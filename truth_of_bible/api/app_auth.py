@@ -14,6 +14,7 @@ password reset, every read) as Administrator. These methods replace that:
 Nothing here ever returns an OTP or another user's data.
 """
 
+import hashlib
 import secrets
 
 import frappe
@@ -68,6 +69,17 @@ def _credentials(user: str) -> dict:
 			"User", user, {"api_key": api_key, "api_secret": "*" * len(api_secret)}, update_modified=False
 		)
 	return {"api_key": api_key, "api_secret": api_secret, "auth": f"token {api_key}:{api_secret}"}
+
+
+def _rotate_secret(user: str) -> None:
+	"""Give the member a new API secret: every phone still using the old one
+	is signed out on its next request (a stolen or leaked key stops working).
+	The api_key stays, so the key id seen in logs is unchanged."""
+	if not frappe.db.get_value("User", user, "api_key"):
+		return
+	secret = frappe.generate_hash(length=15)
+	set_encrypted_password("User", user, secret, "api_secret")
+	frappe.db.set_value("User", user, "api_secret", "*" * len(secret), update_modified=False)
 
 
 def _profile(user: str) -> dict:
@@ -231,7 +243,7 @@ def _send(contact: str, channel: str, otp: str) -> None:
 
 @frappe.whitelist(allow_guest=True, methods=["POST"])
 @rate_limit(limit=5, seconds=600)
-def send_otp(contact: str, channel: str = "email", purpose: str = "login") -> dict:
+def send_otp(contact: str, channel: str = "email", purpose: str = "login", digits: int = 4) -> dict:
 	"""Before login: email codes to an existing account only (password
 	reset). After login: a user may verify a phone for their own profile.
 	The code is never part of the response."""
@@ -265,7 +277,9 @@ def send_otp(contact: str, channel: str = "email", purpose: str = "login") -> di
 	):
 		frappe.delete_doc("OTP Verification", name, ignore_permissions=True)
 
-	otp = f"{secrets.randbelow(10000):04d}"
+	# Apps from 1.4.1 ask for 6 digits (1 in a million per guess, not 1 in
+	# 10,000); older apps only have four boxes, so they keep 4 until updated.
+	otp = f"{secrets.randbelow(10**6):06d}" if cint(digits) == 6 else f"{secrets.randbelow(10**4):04d}"
 	frappe.get_doc(
 		{
 			"doctype": "OTP Verification",
@@ -346,6 +360,9 @@ def reset_password(reset_token: str, new_password: str) -> dict:
 	if not new_password or len(new_password) < 8:
 		frappe.throw(_("Password must be at least 8 characters"))
 	update_password(user, new_password)
+	# A reset usually means the account may be in someone else's hands: sign
+	# every phone out (they sign in again with the new password).
+	_rotate_secret(user)
 	return {"status": "success", "message": _("Password updated")}
 
 
@@ -359,7 +376,26 @@ def change_password(new_password: str) -> dict:
 	if not new_password or len(new_password) < 8:
 		frappe.throw(_("Password must be at least 8 characters"))
 	update_password(user, new_password)
-	return {"status": "success", "message": _("Password updated")}
+	# Other phones are signed out; this one gets the new key in the reply.
+	_rotate_secret(user)
+	return {**signed_in_payload(user), "status": "success", "message": _("Password updated")}
+
+
+@frappe.whitelist(methods=["POST"])
+@rate_limit(limit=5, seconds=600)
+def sign_out_other_devices(fcm_token: str = "") -> dict:
+	"""Signs the member out on every other phone (new API secret; this phone
+	gets it in the reply) and stops pushes to those phones."""
+	user = frappe.session.user
+	if user in ("Guest", "Administrator"):
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	_rotate_secret(user)
+	keep = (fcm_token or "").strip()
+	filters = {"user": user}
+	if keep:
+		filters["fcm_token"] = ["!=", keep]
+	frappe.db.delete("User FCM Token", filters)
+	return signed_in_payload(user)
 
 
 # ----------------------------------------------------------------- update
@@ -469,8 +505,13 @@ def find_members(query: str = "") -> list:
 # ------------------------------------------------------------- push devices
 
 
+_PLATFORMS = ("android", "ios", "web")
+
+
 @frappe.whitelist(methods=["POST"])
-def save_fcm_token(fcm_token: str = "", device: str = "android", remove: int = 0) -> str:
+def save_fcm_token(
+	fcm_token: str = "", device: str = "android", remove: int = 0, app_version: str = "", notifications: str = ""
+) -> str:
 	"""Register this phone's push token for the signed-in member.
 
 	One row per token (not per member + device type), so a member's phones
@@ -478,7 +519,8 @@ def save_fcm_token(fcm_token: str = "", device: str = "android", remove: int = 0
 	is signed in on that phone now — it moves when someone else signs in
 	there. `remove=1` (sent on sign-out) deletes just this phone's row.
 	The sender prunes tokens Google reports as dead, so old devices clear
-	themselves.
+	themselves. Each call also records the phone's platform, app version,
+	whether notifications are allowed, and when it was last seen.
 	"""
 	user = frappe.session.user
 	if user == "Guest":
@@ -496,13 +538,33 @@ def save_fcm_token(fcm_token: str = "", device: str = "android", remove: int = 0
 	if cint(remove):
 		frappe.db.delete("User FCM Token", {"user": user, "fcm_token": fcm_token})
 		return "removed"
-	# This phone now belongs to this member only.
-	frappe.db.delete("User FCM Token", {"fcm_token": fcm_token, "user": ["!=", user]})
-	name = frappe.db.get_value("User FCM Token", {"user": user, "fcm_token": fcm_token})
-	if name:
-		frappe.db.set_value("User FCM Token", name, "device", device)
-	else:
-		frappe.get_doc({"doctype": "User FCM Token", "user": user, "fcm_token": fcm_token, "device": device}).insert(
-			ignore_permissions=True
-		)
+
+	device = (device or "android").strip().lower()
+	values = {"device": device if device in _PLATFORMS else "android", "last_seen": now_datetime()}
+	meta = frappe.get_meta("User FCM Token")
+	if meta.has_field("app_version") and app_version:
+		values["app_version"] = str(app_version).strip()[:20]
+	if meta.has_field("notifications") and notifications in ("Allowed", "Blocked"):
+		values["notifications"] = notifications
+
+	# The app can send the same token twice at once (start-up and sign-in):
+	# one at a time per token, so the two can't insert duplicate rows or
+	# deadlock each other (Error Log, 29 Nov 2026).
+	lock = "tob_fcm_" + hashlib.sha1(fcm_token.encode()).hexdigest()
+	frappe.db.sql("select get_lock(%s, 10)", lock)
+	try:
+		# This phone now belongs to this member only.
+		frappe.db.delete("User FCM Token", {"fcm_token": fcm_token, "user": ["!=", user]})
+		names = frappe.get_all("User FCM Token", filters={"user": user, "fcm_token": fcm_token}, pluck="name")
+		if names:
+			frappe.db.set_value("User FCM Token", names[0], values, update_modified=False)
+			for extra in names[1:]:
+				frappe.db.delete("User FCM Token", {"name": extra})
+		else:
+			frappe.get_doc({"doctype": "User FCM Token", "user": user, "fcm_token": fcm_token, **values}).insert(
+				ignore_permissions=True
+			)
+		frappe.db.commit()
+	finally:
+		frappe.db.sql("select release_lock(%s)", lock)
 	return "success"

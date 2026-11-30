@@ -77,5 +77,30 @@
   "in_standard_filter": 1,
   "translatable": 0,
   "description": "Set when a member (not an admin) generated this quiz for themselves with the AI Quiz Generator. Such a quiz is listed in the app's Quiz List only for this user (see api/quiz_visibility.py); blank means a normal, public quiz."
+ },
+ {
+  "name": "User FCM Token-app_version",
+  "doctype": "Custom Field",
+  "dt": "User FCM Token",
+  "fieldname": "app_version",
+  "label": "App Version",
+  "fieldtype": "Data",
+  "insert_after": "device",
+  "in_list_view": 1,
+  "read_only": 1,
+  "description": "The app version on this phone when it last checked in."
+ },
+ {
+  "name": "User FCM Token-notifications",
+  "doctype": "Custom Field",
+  "dt": "User FCM Token",
+  "fieldname": "notifications",
+  "label": "Notifications",
+  "fieldtype": "Select",
+  "options": "\nAllowed\nBlocked",
+  "insert_after": "app_version",
+  "in_list_view": 1,
+  "read_only": 1,
+  "description": "Whether the member allows notifications on this phone. Blocked = pushes arrive but are never shown."
  }
 ]

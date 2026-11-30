@@ -60,7 +60,8 @@ def send_push(
 	never break the caller, since the in-app Notification Log entry has
 	already been created regardless.
 	"""
-	tokens = frappe.get_all("User FCM Token", filters={"user": user}, pluck="fcm_token")
+	# One send per phone, even if the same token was ever saved twice.
+	tokens = list(dict.fromkeys(frappe.get_all("User FCM Token", filters={"user": user}, pluck="fcm_token")))
 	if not tokens:
 		_record_result(send_id, 0, 0, "No push token registered")
 		return False

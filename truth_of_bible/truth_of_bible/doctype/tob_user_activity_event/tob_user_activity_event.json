@@ -18,7 +18,9 @@
   "event",
   "event_time",
   "column_break_1",
-  "data"
+  "data",
+  "platform",
+  "app_version"
  ],
  "fields": [
   {
@@ -57,6 +59,19 @@
    "fieldtype": "Long Text",
    "label": "Data (JSON)",
    "description": "Event-specific parameters as a JSON object, e.g. {\"book\": \"John\", \"chapter\": 3} for verse_opened — shape varies per event, same JSON-in-Long-Text precedent as TOB Social Post.platforms."
+  },
+  {
+   "fieldname": "platform",
+   "fieldtype": "Data",
+   "label": "Platform",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "android, ios or web: the app that sent the event"
+  },
+  {
+   "fieldname": "app_version",
+   "fieldtype": "Data",
+   "label": "App Version"
   }
  ],
  "permissions": [
@@ -70,5 +85,6 @@
    "export": 1
   }
  ],
- "links": []
+ "links": [],
+ "modified": "2026-11-30 12:00:00.000000"
 }

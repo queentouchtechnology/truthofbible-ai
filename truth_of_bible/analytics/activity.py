@@ -116,7 +116,7 @@ def _to_site_naive(value):
 
 
 @frappe.whitelist(methods=["POST"])
-def record_batch(events):
+def record_batch(events, platform=None, app_version=None):
 	"""Bulk-records one client-flushed batch of curated events for the
 	logged-in user. A bad row (unknown event name, malformed shape, a
 	single insert failing) is skipped, never raised — this must not give
@@ -134,6 +134,10 @@ def record_batch(events):
 			return {"recorded": 0}
 	if not isinstance(rows, list):
 		return {"recorded": 0}
+
+	# Which app sent the batch (android / ios / web) and its version.
+	platform = (platform or "").strip().lower()[:10] or None
+	app_version = (app_version or "").strip()[:20] or None
 
 	recorded = 0
 	failed = 0
@@ -158,6 +162,8 @@ def record_batch(events):
 				"event": event_name,
 				"event_time": event_time,
 				"data": json.dumps(row.get("data") or {}),
+				"platform": platform,
+				"app_version": app_version,
 			}).insert(ignore_permissions=True)
 			recorded += 1
 			try:

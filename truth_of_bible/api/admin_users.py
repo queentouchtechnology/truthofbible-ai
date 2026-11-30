@@ -82,3 +82,27 @@ def search_users(
 		{**values, "limit_page_length": limit_page_length, "limit_start": limit_start},
 		as_dict=True,
 	)
+
+
+@frappe.whitelist(methods=["GET"])
+def get_user_devices(user: str) -> dict:
+	"""The member's phones that can get push (platform, app version, whether
+	notifications are allowed, last seen) and the platform / app version of
+	their latest app activity — so the admin can see why push did or didn't
+	reach them."""
+	require_admin()
+	devices = frappe.get_all(
+		"User FCM Token",
+		filters={"user": user},
+		fields=["device", "last_seen", "creation"]
+		+ [f for f in ("app_version", "notifications") if frappe.get_meta("User FCM Token").has_field(f)],
+		order_by="last_seen desc",
+	)
+	latest = frappe.get_all(
+		"TOB User Activity Event",
+		filters={"user": user, "platform": ["is", "set"]},
+		fields=["platform", "app_version", "event_time"],
+		order_by="event_time desc",
+		limit=1,
+	)
+	return {"devices": devices, "last_activity": latest[0] if latest else None}
