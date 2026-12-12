@@ -1,0 +1,178 @@
+{
+ "doctype": "DocType",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "engine": "InnoDB",
+ "modified": "2026-12-12 12:00:00.000000",
+ "owner": "Administrator",
+ "creation": "2026-12-12 12:00:00.000000",
+ "name": "TOB Library Settings",
+ "istable": 0,
+ "issingle": 1,
+ "track_changes": 1,
+ "description": "How the apps' Bible lists are built and published from TOB Library Module rows.",
+ "fields": [
+  {
+   "fieldname": "section_switch",
+   "fieldtype": "Section Break",
+   "label": "Switch"
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Frappe builds the lists",
+   "default": "0",
+   "description": "Off: Frappe writes nothing (the site deploy's build_library.py keeps building library.json). On: Frappe writes library.json and databases.json; turn the site deploy's builder off at the same time."
+  },
+  {
+   "fieldname": "auto_publish",
+   "fieldtype": "Check",
+   "label": "Publish automatically",
+   "default": "1",
+   "description": "A minute after the last change. Off: only Publish now."
+  },
+  {
+   "fieldname": "column_break_switch",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_published_at",
+   "fieldtype": "Datetime",
+   "label": "Last published",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_result",
+   "fieldtype": "Small Text",
+   "label": "Last result",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_folder",
+   "fieldtype": "Section Break",
+   "label": "Bible folder"
+  },
+  {
+   "fieldname": "bible_root",
+   "fieldtype": "Data",
+   "label": "Bible folder",
+   "default": "/var/www/truthofbible/bible",
+   "description": "The folder nginx serves as /wp-content/uploads/bible/, mounted into the Frappe container at the same path."
+  },
+  {
+   "fieldname": "archive_after_days",
+   "fieldtype": "Int",
+   "label": "Archive files after (days off)",
+   "default": "7"
+  },
+  {
+   "fieldname": "column_break_folder",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cloudflare_zone_id",
+   "fieldtype": "Data",
+   "label": "Cloudflare zone id"
+  },
+  {
+   "fieldname": "cloudflare_token",
+   "fieldtype": "Password",
+   "label": "Cloudflare token",
+   "description": "Zone · Cache Purge only. Without it phones see changes within a day."
+  },
+  {
+   "fieldname": "section_lists",
+   "fieldtype": "Section Break",
+   "label": "Library list"
+  },
+  {
+   "fieldname": "language_order",
+   "fieldtype": "Small Text",
+   "label": "Language order",
+   "description": "Codes listed first in the Library, comma-separated; the rest follow by code. The app puts the phone's own language first anyway."
+  },
+  {
+   "fieldname": "languages",
+   "fieldtype": "Table",
+   "label": "Language names",
+   "options": "TOB Library Language"
+  },
+  {
+   "fieldname": "categories",
+   "fieldtype": "Code",
+   "label": "Categories (JSON)",
+   "options": "JSON"
+  },
+  {
+   "fieldname": "section_advanced",
+   "fieldtype": "Section Break",
+   "label": "Study tools and modules",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "meta_study",
+   "fieldtype": "Code",
+   "label": "Study tool details (JSON)",
+   "options": "JSON"
+  },
+  {
+   "fieldname": "meta_modules",
+   "fieldtype": "Code",
+   "label": "Module details (JSON)",
+   "options": "JSON"
+  },
+  {
+   "fieldname": "state_json",
+   "fieldtype": "Code",
+   "label": "Versions seen (JSON)",
+   "options": "JSON",
+   "read_only": 1
+  },
+  {
+   "fieldname": "publish_pending",
+   "fieldtype": "Check",
+   "label": "Publish pending",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "last_change",
+   "fieldtype": "Datetime",
+   "label": "Last change",
+   "read_only": 1,
+   "hidden": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1
+  }
+ ],
+ "field_order": [
+  "section_switch",
+  "enabled",
+  "auto_publish",
+  "column_break_switch",
+  "last_published_at",
+  "last_result",
+  "section_folder",
+  "bible_root",
+  "archive_after_days",
+  "column_break_folder",
+  "cloudflare_zone_id",
+  "cloudflare_token",
+  "section_lists",
+  "language_order",
+  "languages",
+  "categories",
+  "section_advanced",
+  "meta_study",
+  "meta_modules",
+  "state_json",
+  "publish_pending",
+  "last_change"
+ ]
+}

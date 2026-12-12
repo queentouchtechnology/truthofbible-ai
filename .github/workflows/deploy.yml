@@ -28,13 +28,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Bible search tests (no bench needed)
+      - name: Bible search and Library list tests (no bench needed)
         run: |
           python - <<'EOF'
           import sys, types, unittest
           sys.path.insert(0, ".")
           sys.modules.setdefault("frappe", types.ModuleType("frappe"))  # these modules are pure Python
-          r = unittest.TextTestRunner(verbosity=1).run(unittest.defaultTestLoader.loadTestsFromName("truth_of_bible.tests.test_bible_web"))
+          r = unittest.TextTestRunner(verbosity=1).run(unittest.defaultTestLoader.loadTestsFromNames(["truth_of_bible.tests.test_bible_web", "truth_of_bible.tests.test_library_catalogue"]))
           sys.exit(0 if r.wasSuccessful() else 1)
           EOF
 

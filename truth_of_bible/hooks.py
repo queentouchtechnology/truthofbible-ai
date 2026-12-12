@@ -160,7 +160,12 @@ after_migrate = [
 # ever promises (see NOTIFICATION_ENGINE_PLAN.md Phase 35).
 scheduler_events = {
 	"cron": {
-		"* * * * *": ["truth_of_bible.games.bible_battle.engine.sweep_stale_battles"],
+		"* * * * *": [
+			"truth_of_bible.games.bible_battle.engine.sweep_stale_battles",
+			# Bible Library: publishes library.json + databases.json a minute after the last
+			# TOB Library Module change (does nothing until TOB Library Settings is switched on).
+			"truth_of_bible.library.engine.tick",
+		],
 		# Communication Center campaign queue (Decision 10): every 2 minutes
 		# is small/frequent enough that a "Send Now" campaign starts moving
 		# almost immediately, while staying a bounded, batch-per-tick job
@@ -190,6 +195,8 @@ scheduler_events = {
 	# expiry (see social/meta_connection.py).
 	"daily": [
 		"truth_of_bible.social.meta_connection.check_connection",
+		# Bible Library: files of Bibles switched off for a week go to the archive (never deleted).
+		"truth_of_bible.library.engine.archive_sweep",
 		# Keeps the next 30 Verses of the Day pinned (verse, background, feature) — see verse_of_the_day.py.
 		"truth_of_bible.verse_of_the_day.pin_ahead",
 		# NOTIFICATION_ENGINE_PLAN.md "What's still open" items 3/4 — a

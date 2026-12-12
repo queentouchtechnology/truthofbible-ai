@@ -1,0 +1,827 @@
+{
+ "_about": "Hand-kept details for the app's Library catalogue (library.json): categories, language names, each Bible's language and anything the module files themselves don't say. build_library.py merges this with what it reads from the files on the server.",
+ "categories": [
+  {
+   "id": "bible",
+   "title": "Bibles",
+   "title_ta": "வேதாகமங்கள்"
+  },
+  {
+   "id": "commentary",
+   "title": "Commentaries",
+   "title_ta": "விளக்கவுரைகள்"
+  },
+  {
+   "id": "dictionary",
+   "title": "Dictionaries",
+   "title_ta": "அகராதிகள்"
+  },
+  {
+   "id": "references",
+   "title": "Cross references",
+   "title_ta": "குறுக்குக் குறிப்புகள்"
+  },
+  {
+   "id": "original",
+   "title": "Original languages",
+   "title_ta": "மூல மொழிகள்"
+  },
+  {
+   "id": "book",
+   "title": "Books",
+   "title_ta": "புத்தகங்கள்"
+  },
+  {
+   "id": "devotional",
+   "title": "Devotionals",
+   "title_ta": "தியானங்கள்"
+  },
+  {
+   "id": "map",
+   "title": "Maps",
+   "title_ta": "வரைபடங்கள்"
+  }
+ ],
+ "languages": {
+  "ta": [
+   "Tamil",
+   "தமிழ்"
+  ],
+  "en": [
+   "English",
+   "English"
+  ],
+  "hi": [
+   "Hindi",
+   "हिन्दी"
+  ],
+  "te": [
+   "Telugu",
+   "తెలుగు"
+  ],
+  "ml": [
+   "Malayalam",
+   "മലയാളം"
+  ],
+  "kn": [
+   "Kannada",
+   "ಕನ್ನಡ"
+  ],
+  "bn": [
+   "Bengali",
+   "বাংলা"
+  ],
+  "gu": [
+   "Gujarati",
+   "ગુજરાતી"
+  ],
+  "mr": [
+   "Marathi",
+   "मराठी"
+  ],
+  "ne": [
+   "Nepali",
+   "नेपाली"
+  ],
+  "or": [
+   "Odia",
+   "ଓଡ଼ିଆ"
+  ],
+  "pa": [
+   "Punjabi",
+   "ਪੰਜਾਬੀ"
+  ],
+  "sq": [
+   "Albanian",
+   "Shqip"
+  ],
+  "hy": [
+   "Armenian",
+   "Հայերեն"
+  ],
+  "my": [
+   "Burmese",
+   "မြန်မာ"
+  ],
+  "ceb": [
+   "Cebuano",
+   "Cebuano"
+  ],
+  "chr": [
+   "Cherokee",
+   "ᏣᎳᎩ"
+  ],
+  "zh": [
+   "Chinese",
+   "中文"
+  ],
+  "cop": [
+   "Coptic",
+   "Coptic"
+  ],
+  "hr": [
+   "Croatian",
+   "Hrvatski"
+  ],
+  "cu": [
+   "Church Slavonic",
+   "Church Slavonic"
+  ],
+  "cs": [
+   "Czech",
+   "Čeština"
+  ],
+  "da": [
+   "Danish",
+   "Dansk"
+  ],
+  "nl": [
+   "Dutch",
+   "Nederlands"
+  ],
+  "eo": [
+   "Esperanto",
+   "Esperanto"
+  ],
+  "et": [
+   "Estonian",
+   "Eesti"
+  ],
+  "fi": [
+   "Finnish",
+   "Suomi"
+  ],
+  "fr": [
+   "French",
+   "Français"
+  ],
+  "de": [
+   "German",
+   "Deutsch"
+  ],
+  "el": [
+   "Greek",
+   "Ελληνικά"
+  ],
+  "grc": [
+   "Ancient Greek",
+   "Ἑλληνική"
+  ],
+  "ht": [
+   "Haitian Creole",
+   "Kreyòl"
+  ],
+  "he": [
+   "Hebrew",
+   "עברית"
+  ],
+  "hu": [
+   "Hungarian",
+   "Magyar"
+  ],
+  "ja": [
+   "Japanese",
+   "日本語"
+  ],
+  "ko": [
+   "Korean",
+   "한국어"
+  ],
+  "lv": [
+   "Latvian",
+   "Latviešu"
+  ],
+  "gv": [
+   "Manx",
+   "Gaelg"
+  ],
+  "mi": [
+   "Maori",
+   "Māori"
+  ],
+  "arn": [
+   "Mapudungun",
+   "Mapudungun"
+  ],
+  "mg": [
+   "Malagasy",
+   "Malagasy"
+  ],
+  "no": [
+   "Norwegian",
+   "Norsk"
+  ],
+  "syc": [
+   "Syriac",
+   "ܣܘܪܝܝܐ"
+  ],
+  "pon": [
+   "Pohnpeian",
+   "Pohnpeian"
+  ],
+  "pl": [
+   "Polish",
+   "Polski"
+  ],
+  "pt": [
+   "Portuguese",
+   "Português"
+  ],
+  "ru": [
+   "Russian",
+   "Русский"
+  ],
+  "sk": [
+   "Slovak",
+   "Slovenčina"
+  ],
+  "sl": [
+   "Slovenian",
+   "Slovenščina"
+  ],
+  "sml": [
+   "Central Sama",
+   "Sinama"
+  ],
+  "es": [
+   "Spanish",
+   "Español"
+  ],
+  "sr": [
+   "Serbian",
+   "Српски"
+  ],
+  "sv": [
+   "Swedish",
+   "Svenska"
+  ],
+  "tl": [
+   "Tagalog",
+   "Tagalog"
+  ],
+  "tsg": [
+   "Tausug",
+   "Bahasa Sūg"
+  ],
+  "th": [
+   "Thai",
+   "ไทย"
+  ],
+  "tpi": [
+   "Tok Pisin",
+   "Tok Pisin"
+  ],
+  "uk": [
+   "Ukrainian",
+   "Українська"
+  ],
+  "vi": [
+   "Vietnamese",
+   "Tiếng Việt"
+  ],
+  "vls": [
+   "West Flemish",
+   "West-Vlams"
+  ],
+  "la": [
+   "Latin",
+   "Latina"
+  ],
+  "got": [
+   "Gothic",
+   "Gothic"
+  ],
+  "tlh": [
+   "Klingon",
+   "Klingon"
+  ],
+  "smp": [
+   "Samaritan Hebrew",
+   "Samaritan Hebrew"
+  ],
+  "bea": [
+   "Beaver (Danezaa)",
+   "Dane-zaa"
+  ]
+ },
+ "language_order": [
+  "ta",
+  "en",
+  "hi",
+  "te",
+  "ml",
+  "kn",
+  "bn",
+  "gu",
+  "mr",
+  "ne",
+  "or",
+  "pa"
+ ],
+ "bibles": {
+  "tamil": {
+   "language": "ta",
+   "recommended": true
+  },
+  "ERVTA": {
+   "language": "ta"
+  },
+  "taBCS": {
+   "language": "ta"
+  },
+  "TAMIRV2019": {
+   "language": "ta"
+  },
+  "bengali": {
+   "language": "bn",
+   "recommended": true
+  },
+  "gujarati": {
+   "language": "gu",
+   "recommended": true
+  },
+  "hindi": {
+   "language": "hi",
+   "recommended": true
+  },
+  "kannada": {
+   "language": "kn",
+   "recommended": true
+  },
+  "malayalam": {
+   "language": "ml",
+   "recommended": true
+  },
+  "marathi": {
+   "language": "mr",
+   "recommended": true
+  },
+  "nepali": {
+   "language": "ne",
+   "recommended": true
+  },
+  "oriya": {
+   "language": "or",
+   "recommended": true
+  },
+  "punjabi": {
+   "language": "pa",
+   "recommended": true
+  },
+  "telugu": {
+   "language": "te",
+   "recommended": true
+  },
+  "KJV": {
+   "language": "en",
+   "recommended": true
+  },
+  "ACV": {
+   "language": "en"
+  },
+  "AKJV": {
+   "language": "en"
+  },
+  "Anderson": {
+   "language": "en"
+  },
+  "ASV": {
+   "language": "en"
+  },
+  "BBE": {
+   "language": "en"
+  },
+  "BeaMRK": {
+   "language": "bea"
+  },
+  "BSB": {
+   "language": "en",
+   "recommended": true
+  },
+  "CPDV": {
+   "language": "en"
+  },
+  "Darby": {
+   "language": "en"
+  },
+  "DRC": {
+   "language": "en"
+  },
+  "Geneva1599": {
+   "language": "en"
+  },
+  "Haweis": {
+   "language": "en"
+  },
+  "JPS": {
+   "language": "en"
+  },
+  "Jubilee2000": {
+   "language": "en"
+  },
+  "KJVA": {
+   "language": "en"
+  },
+  "KJVPCE": {
+   "language": "en"
+  },
+  "LEB": {
+   "language": "en"
+  },
+  "LITV": {
+   "language": "en"
+  },
+  "MKJV": {
+   "language": "en"
+  },
+  "NHEB": {
+   "language": "en"
+  },
+  "NHEBJE": {
+   "language": "en"
+  },
+  "NHEBME": {
+   "language": "en"
+  },
+  "Noyes": {
+   "language": "en"
+  },
+  "OEB": {
+   "language": "en"
+  },
+  "OEBcth": {
+   "language": "en"
+  },
+  "RLT": {
+   "language": "en"
+  },
+  "RNKJV": {
+   "language": "en"
+  },
+  "Rotherham": {
+   "language": "en"
+  },
+  "RWebster": {
+   "language": "en"
+  },
+  "Twenty": {
+   "language": "en"
+  },
+  "Tyndale": {
+   "language": "en"
+  },
+  "UKJV": {
+   "language": "en"
+  },
+  "Webster": {
+   "language": "en"
+  },
+  "Wycliffe": {
+   "language": "en"
+  },
+  "YLT": {
+   "language": "en"
+  },
+  "Alb": {
+   "language": "sq"
+  },
+  "ArmEastern": {
+   "language": "hy"
+  },
+  "BurJudson": {
+   "language": "my"
+  },
+  "Byz": {
+   "language": "grc"
+  },
+  "CebPinadayag": {
+   "language": "ceb"
+  },
+  "Che1860": {
+   "language": "chr"
+  },
+  "ChiSB": {
+   "language": "zh"
+  },
+  "ChiUn": {
+   "language": "zh"
+  },
+  "ChiUnL": {
+   "language": "zh"
+  },
+  "CopSahBible2": {
+   "language": "cop"
+  },
+  "CroSaric": {
+   "language": "hr"
+  },
+  "CSlElizabeth": {
+   "language": "cu"
+  },
+  "CzeBKR": {
+   "language": "cs"
+  },
+  "CzeCSP": {
+   "language": "cs"
+  },
+  "DaOT1871NT1907": {
+   "language": "da"
+  },
+  "DutSVV": {
+   "language": "nl"
+  },
+  "DutSVVA": {
+   "language": "nl"
+  },
+  "NlCanisius1939": {
+   "language": "nl"
+  },
+  "Esperanto": {
+   "language": "eo"
+  },
+  "Est": {
+   "language": "et"
+  },
+  "FinBiblia": {
+   "language": "fi"
+  },
+  "FinPR": {
+   "language": "fi"
+  },
+  "FinSTLK2017": {
+   "language": "fi"
+  },
+  "FreBBB": {
+   "language": "fr"
+  },
+  "FreBDM1744": {
+   "language": "fr"
+  },
+  "FreCrampon": {
+   "language": "fr"
+  },
+  "FreGeneve1669": {
+   "language": "fr"
+  },
+  "FreJND": {
+   "language": "fr"
+  },
+  "FreLXX": {
+   "language": "fr"
+  },
+  "FreLXXGiguet": {
+   "language": "fr"
+  },
+  "FreOltramare1874": {
+   "language": "fr"
+  },
+  "FrePGR": {
+   "language": "fr"
+  },
+  "FreStapfer1889": {
+   "language": "fr"
+  },
+  "FreSynodale1921": {
+   "language": "fr"
+  },
+  "GerAlbrecht": {
+   "language": "de"
+  },
+  "GerBoLut": {
+   "language": "de"
+  },
+  "GerElb1871": {
+   "language": "de"
+  },
+  "GerElb1905": {
+   "language": "de"
+  },
+  "GerGruenewald": {
+   "language": "de"
+  },
+  "GerLeoNA28": {
+   "language": "de"
+  },
+  "GerMenge": {
+   "language": "de"
+  },
+  "GerOffBiSt": {
+   "language": "de"
+  },
+  "GerSch": {
+   "language": "de"
+  },
+  "GerTafel": {
+   "language": "de"
+  },
+  "GerTextbibel": {
+   "language": "de"
+  },
+  "GerZurcher": {
+   "language": "de"
+  },
+  "GreVamvas": {
+   "language": "el"
+  },
+  "Haitian": {
+   "language": "ht"
+  },
+  "HebModern": {
+   "language": "he"
+  },
+  "WLC": {
+   "language": "he"
+  },
+  "SP": {
+   "language": "smp"
+  },
+  "HunKar": {
+   "language": "hu"
+  },
+  "JapBungo": {
+   "language": "ja"
+  },
+  "JapDenmo": {
+   "language": "ja"
+  },
+  "JapKougo": {
+   "language": "ja"
+  },
+  "KLV": {
+   "language": "tlh"
+  },
+  "KorHKJV": {
+   "language": "ko"
+  },
+  "KorRV": {
+   "language": "ko"
+  },
+  "LvGluck8": {
+   "language": "lv"
+  },
+  "Mal1910": {
+   "language": "ml"
+  },
+  "ManxGaelic": {
+   "language": "gv"
+  },
+  "Maori": {
+   "language": "mi"
+  },
+  "MapM": {
+   "language": "he"
+  },
+  "Mg1865": {
+   "language": "mg"
+  },
+  "Norsk": {
+   "language": "no"
+  },
+  "NorSMB": {
+   "language": "no"
+  },
+  "Peshitta": {
+   "language": "syc"
+  },
+  "PohnOld": {
+   "language": "pon"
+  },
+  "PolGdanska": {
+   "language": "pl"
+  },
+  "PolUGdanska": {
+   "language": "pl"
+  },
+  "PorBLivre": {
+   "language": "pt"
+  },
+  "PorBLivreTR": {
+   "language": "pt"
+  },
+  "PorNVA": {
+   "language": "pt"
+  },
+  "RusMakarij": {
+   "language": "ru"
+  },
+  "RusSynodal": {
+   "language": "ru"
+  },
+  "SloChraska": {
+   "language": "sl",
+   "title": "Chráska Bible (1914)"
+  },
+  "SloKJV": {
+   "language": "sl"
+  },
+  "SloOjacano": {
+   "language": "sl"
+  },
+  "SloStritar": {
+   "language": "sl"
+  },
+  "sml_BL_2008": {
+   "language": "sml"
+  },
+  "SpaPlatense": {
+   "language": "es"
+  },
+  "SpaRV": {
+   "language": "es"
+  },
+  "SpaRV1865": {
+   "language": "es"
+  },
+  "SpaRVG": {
+   "language": "es"
+  },
+  "SrKDEkavski": {
+   "language": "sr"
+  },
+  "SrKDIjekav": {
+   "language": "sr"
+  },
+  "StatResGNT": {
+   "language": "grc"
+  },
+  "TR": {
+   "language": "grc"
+  },
+  "Swe1917": {
+   "language": "sv"
+  },
+  "SweKarlXII": {
+   "language": "sv"
+  },
+  "SweKarlXII1873": {
+   "language": "sv"
+  },
+  "TagAngBiblia": {
+   "language": "tl"
+  },
+  "Tausug": {
+   "language": "tsg"
+  },
+  "ThaiKJV": {
+   "language": "th"
+  },
+  "TpiKJPB": {
+   "language": "tpi"
+  },
+  "UkrOgienko": {
+   "language": "uk"
+  },
+  "Viet": {
+   "language": "vi"
+  },
+  "vlsJoNT": {
+   "language": "vls"
+  },
+  "Vulgate": {
+   "language": "la"
+  },
+  "VulgClementine": {
+   "language": "la"
+  },
+  "VulgConte": {
+   "language": "la"
+  },
+  "VulgHetzenauer": {
+   "language": "la"
+  },
+  "VulgSistine": {
+   "language": "la"
+  },
+  "Wulfila": {
+   "language": "got"
+  }
+ },
+ "study": {
+  "cross_references": {
+   "category": "references",
+   "title_ta": "குறுக்குக் குறிப்புகள்",
+   "recommended": true
+  },
+  "tsk": {
+   "category": "references",
+   "title_ta": "வேத அறிவுக் களஞ்சியம் (TSK)",
+   "recommended": true,
+   "licence": "Public Domain"
+  },
+  "matthew_henry": {
+   "category": "commentary",
+   "language": "en",
+   "licence": "Public Domain"
+  },
+  "dictionaries": {
+   "category": "dictionary",
+   "title_ta": "வேதாகம அகராதிகள்",
+   "language": "en",
+   "licence": "Public Domain"
+  },
+  "gospel_harmony": {
+   "category": "book",
+   "title_ta": "சுவிசேஷ இணக்கம்"
+  }
+ }
+}
