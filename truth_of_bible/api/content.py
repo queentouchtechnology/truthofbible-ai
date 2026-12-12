@@ -22,11 +22,11 @@ from truth_of_bible import errors
 from truth_of_bible.ai import service
 from truth_of_bible.ai.core.exceptions import AiProviderException
 from truth_of_bible.ai.core.request import AiMessage, AiRequest
-from truth_of_bible.ai.prompts import language_instruction, resolve_prompt
+from truth_of_bible.ai.prompts import STYLE_VERSION, language_instruction, resolve_prompt
 
 
 def _cache_key(task: str, subject: str, variant: str, language: str, prompt_version: int) -> str:
-	return f"{task}|{subject}|{variant}|{language}|{prompt_version}"
+	return f"{task}|{subject}|{variant}|{language}|{prompt_version}|s{STYLE_VERSION}"
 
 
 @frappe.whitelist(methods=["POST"])
