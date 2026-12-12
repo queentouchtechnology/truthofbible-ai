@@ -14,31 +14,16 @@ Merge `feature/library-catalogue` into `main` and push. The deploy runs `bench m
 doctypes (TOB Library Module, TOB Library Settings, TOB Library Language, TOB Library Publish). The minute
 job does nothing while the settings are off.
 
-## 2. Let Frappe see the Bible folder (server)
+## 2. Frappe sees the Bible folder (server) — done 2026-12-12
 
-> **Never run `docker compose up` / `down` or recreate `docker-frappe-1`.** The bench (`/home/frappe/frappe-bench`:
-> every site, app and uploaded file) lives in the container's own layer, not in a volume. Recreating the
-> container deletes it. `docker restart` is safe: it keeps the layer.
-
-The container already has `/root/hrms/docker` mounted as `/workspace`. Bind the Bible folder into that folder
-on the host, then restart the container so it picks the new mount up. Nothing moves, tob-web is not touched,
-download links do not change.
+Since the Frappe server move (QTT-Dev `qtt-os/docs/ops/frappe-move-off-hrms.md`) the container is defined in
+`/root/frappe/compose.yml`, `/home/frappe` is on the volume `frappe-home`, and `/var/www/truthofbible/bible` is
+mounted at the same path, owned by uid 1000 (Frappe writes, tob-web reads). **Bible folder** in TOB Library
+Settings stays at its default. Check:
 
 ```sh
-mkdir -p /root/hrms/docker/bible
-echo '/var/www/truthofbible/bible /root/hrms/docker/bible none bind 0 0' >> /etc/fstab   # survives reboots
-mount /root/hrms/docker/bible
-ls /root/hrms/docker/bible                     # global indian modules study library.json databases.json ...
-
-chown -R 1000:1000 /var/www/truthofbible/bible # Frappe runs as uid 1000; tob-web only reads
-docker restart docker-frappe-1                 # about a minute of downtime for learn.truthofbible.org and the app API
-
-docker exec docker-frappe-1 sh -c 'ls /workspace/bible/library.json && touch /workspace/bible/.w && rm /workspace/bible/.w && echo writable'
+docker exec docker-frappe-1 sh -c 'touch /var/www/truthofbible/bible/.w && rm /var/www/truthofbible/bible/.w && echo writable'
 ```
-
-Then in **TOB Library Settings** set **Bible folder** to `/workspace/bible` (its path inside the container).
-
-Undo: `umount /root/hrms/docker/bible`, remove the line from `/etc/fstab`, `docker restart docker-frappe-1`.
 
 ## 3. Upload size
 
