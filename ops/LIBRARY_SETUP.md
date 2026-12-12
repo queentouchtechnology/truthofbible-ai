@@ -14,33 +14,31 @@ Merge `feature/library-catalogue` into `main` and push. The deploy runs `bench m
 doctypes (TOB Library Module, TOB Library Settings, TOB Library Language, TOB Library Publish). The minute
 job does nothing while the settings are off.
 
-## 2. Mount the Bible folder into Frappe (server)
+## 2. Let Frappe see the Bible folder (server)
 
-The folder must have **the same path inside the container** as on the host.
+> **Never run `docker compose up` / `down` or recreate `docker-frappe-1`.** The bench (`/home/frappe/frappe-bench`:
+> every site, app and uploaded file) lives in the container's own layer, not in a volume. Recreating the
+> container deletes it. `docker restart` is safe: it keeps the layer.
 
-```sh
-# where the compose file is
-docker inspect docker-frappe-1 --format '{{ index .Config.Labels "com.docker.compose.project.working_dir" }}'
-```
-
-In that compose file, add to the Frappe service (and to any worker / scheduler service, if they are separate
-containers):
-
-```yaml
-    volumes:
-      - /var/www/truthofbible/bible:/var/www/truthofbible/bible
-```
-
-Then `docker compose up -d` in that folder (about a minute of downtime for learn.truthofbible.org).
-
-Frappe runs as user `frappe` (uid 1000 in the standard image) and must be able to write the folder; tob-web
-only reads it:
+The container already has `/root/hrms/docker` mounted as `/workspace`. Bind the Bible folder into that folder
+on the host, then restart the container so it picks the new mount up. Nothing moves, tob-web is not touched,
+download links do not change.
 
 ```sh
-docker exec docker-frappe-1 id -u frappe          # usually 1000
-chown -R 1000:1000 /var/www/truthofbible/bible
-docker exec docker-frappe-1 sh -c 'touch /var/www/truthofbible/bible/.w && rm /var/www/truthofbible/bible/.w && echo writable'
+mkdir -p /root/hrms/docker/bible
+echo '/var/www/truthofbible/bible /root/hrms/docker/bible none bind 0 0' >> /etc/fstab   # survives reboots
+mount /root/hrms/docker/bible
+ls /root/hrms/docker/bible                     # global indian modules study library.json databases.json ...
+
+chown -R 1000:1000 /var/www/truthofbible/bible # Frappe runs as uid 1000; tob-web only reads
+docker restart docker-frappe-1                 # about a minute of downtime for learn.truthofbible.org and the app API
+
+docker exec docker-frappe-1 sh -c 'ls /workspace/bible/library.json && touch /workspace/bible/.w && rm /workspace/bible/.w && echo writable'
 ```
+
+Then in **TOB Library Settings** set **Bible folder** to `/workspace/bible` (its path inside the container).
+
+Undo: `umount /root/hrms/docker/bible`, remove the line from `/etc/fstab`, `docker restart docker-frappe-1`.
 
 ## 3. Upload size
 
@@ -67,7 +65,8 @@ Apply the change in truthofbible-site `deploy/web/nginx.conf` (branch `feature/l
 ## 6. Switch on (both at the same time)
 
 1. TOB Library Settings: tick **Frappe builds the lists** (leave **Publish automatically** on). Save.
-2. GitHub → truthofbible-site → Settings → Variables: `LIBRARY_FROM_FRAPPE` = `true`, and merge
+2. GitHub → truthofbible-site → Settings → Variables (a variable, not a secret):
+   `gh variable set LIBRARY_FROM_FRAPPE --body true -R queentouchtechnology/truthofbible-site`, and merge
    `feature/library-from-frappe`. From then on the site deploy asks Frappe to republish instead of running
    `build_library.py`, so there is only one builder.
 
