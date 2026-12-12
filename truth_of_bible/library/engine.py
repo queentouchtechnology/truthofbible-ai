@@ -192,6 +192,9 @@ def _lists(s):
 	rows = frappe.get_all(MODULE, filters={"active": 1}, fields=FIELDS, order_by="legacy_order asc")
 	problems, bibles = [], []
 	for r in rows:
+		for k, v in r.items():
+			if isinstance(v, (datetime.date, datetime.datetime)):
+				r[k] = v.isoformat()  # Date fields come back as dates; the lists hold "YYYY-MM-DD" text
 		if not r.file or not r.sha256:
 			continue  # not uploaded yet
 		path = os.path.join(root, r.file)
