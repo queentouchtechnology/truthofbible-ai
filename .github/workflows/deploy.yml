@@ -34,7 +34,7 @@ jobs:
           import sys, types, unittest
           sys.path.insert(0, ".")
           sys.modules.setdefault("frappe", types.ModuleType("frappe"))  # these modules are pure Python
-          r = unittest.TextTestRunner(verbosity=1).run(unittest.defaultTestLoader.loadTestsFromNames(["truth_of_bible.tests.test_bible_web", "truth_of_bible.tests.test_library_catalogue"]))
+          r = unittest.TextTestRunner(verbosity=1).run(unittest.defaultTestLoader.loadTestsFromNames(["truth_of_bible.tests.test_bible_web", "truth_of_bible.tests.test_library_catalogue", "truth_of_bible.tests.test_saved_rules", "truth_of_bible.tests.test_strongs_entries"]))
           sys.exit(0 if r.wasSuccessful() else 1)
           EOF
 

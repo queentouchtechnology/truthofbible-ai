@@ -64,6 +64,7 @@ doc_events = {
 	},
 	"User": {
 		"after_insert": "truth_of_bible.notifications.triggers.on_user_created",
+		"on_trash": "truth_of_bible.truth_of_bible.doctype.tob_saved_item.tob_saved_item.remove_for_user",
 	},
 	"LMS Enrollment": {
 		"after_insert": "truth_of_bible.notifications.triggers.on_enrollment_created",
