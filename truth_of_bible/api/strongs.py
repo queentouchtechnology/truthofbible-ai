@@ -8,7 +8,6 @@ there are only so many words and languages, so the total work is bounded."""
 import json
 
 import frappe
-from frappe import _
 from frappe.rate_limiter import rate_limit
 
 from truth_of_bible import errors
@@ -146,34 +145,3 @@ def glosses(codes, language: str) -> dict:
 	if missing:
 		out.update(_make(missing, language))
 	return out
-
-
-@frappe.whitelist(methods=["POST"])
-@rate_limit(limit=60, seconds=3600)
-def search_terms(query: str, language: str) -> dict:
-	"""The English words to look for when someone searches the dictionary in their own language."""
-	if frappe.session.user == "Guest":
-		frappe.throw(_("Please sign in."), frappe.PermissionError)
-	query, language = " ".join((query or "").split())[:60], _language(language)
-	if not query or not language:
-		return {"terms": []}
-	key = f"strongs_terms|{language}|{query.lower()}"
-	terms = frappe.cache().get_value(key)
-	if terms is None:
-		prompt = (
-			"The user gives one word or short phrase from a Bible in another language. Return a JSON object "
-			'{"terms": [...]} with up to 4 single English words an English Bible dictionary would use for it, best first.'
-		)
-		try:
-			response = service.generate(AiRequest(
-				task=_TASK, language="en", structured_output=True,
-				messages=[AiMessage(role="system", content=prompt), AiMessage(role="user", content=f"Language: {language}\nWord: {query}")],
-			))
-			content = response.content
-			data = json.loads(content[content.find("{") : content.rfind("}") + 1])
-			terms = [str(t).strip().lower()[:30] for t in data.get("terms", []) if str(t).strip()][:4]
-		except (AiProviderException, ValueError, AttributeError) as exc:
-			errors.log("Strong's search words failed", exc, language=language)
-			return {"terms": []}
-		frappe.cache().set_value(key, terms, expires_in_sec=90 * 86400)
-	return {"terms": terms}

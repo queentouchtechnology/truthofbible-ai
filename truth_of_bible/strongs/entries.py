@@ -20,6 +20,14 @@ MAX_MEANING = 3000
 MAX_GLOSS = 80
 _entries: dict | None = None
 
+# The first line of these entries is a side meaning ("rulers, judges"); kept the same in the app's strongs_entry.dart.
+GLOSSES = {
+	"H430": "God; gods", "H433": "God; a god", "H3068": "the LORD (Jehovah, Yahweh), God's own name", "H136": "the Lord",
+	"H7307": "spirit, wind, breath", "H5315": "soul, living being, life", "H3820": "heart, mind, will",
+	"G2316": "God; a god", "G2962": "Lord, master", "G5547": "Christ, the Anointed One", "G4151": "Spirit, spirit, breath, wind",
+	"G3056": "word, saying, message", "G25": "to love", "G4100": "to believe, to trust", "G2889": "world, universe",
+}
+
 
 def normal_code(code) -> str | None:
 	"""h0026 -> H26; None when it isn't a Strong's number."""
@@ -63,6 +71,15 @@ def _lines(fragment: str) -> list[str]:
 	return out
 
 
+def _is_label(lines: list[str], i: int) -> bool:
+	"""A line that only introduces the ones under it: "(Qal)", "of persons", "individually"."""
+	t = lines[i].strip()
+	if t.startswith("("):
+		return True
+	parent = i + 1 < len(lines) and len(lines[i + 1]) - len(lines[i + 1].lstrip()) > len(lines[i]) - len(lines[i].lstrip())
+	return parent and "," not in t and (t.startswith("of ") or t.endswith("ly") or t.endswith(":"))
+
+
 def parse(data: str) -> tuple[str, str]:
 	"""(gloss, meaning) of one dictionary row."""
 	m = re.search(r"<strong>(?:BDB|Thayer) Definition</strong>:?(.*?)(?=<p>(?:Origin|TWOT|TDNT|Part\(s\))|<p><strong>Strong's|$)", data, re.S)
@@ -71,7 +88,7 @@ def parse(data: str) -> tuple[str, str]:
 	strongs = _plain(m.group(1)) if m else ""
 	if not lines and not strongs:
 		lines = _lines(data)
-	gloss = next((x.strip() for x in lines if not x.strip().startswith("(")), "") or (lines[0].strip() if lines else strongs)
+	gloss = next((x.strip() for i, x in enumerate(lines) if not _is_label(lines, i)), "") or (lines[0].strip() if lines else strongs)
 	if len(gloss) > MAX_GLOSS:
 		gloss = re.split(r"[;:]", gloss)[0]
 	if len(gloss) > MAX_GLOSS:
@@ -87,7 +104,10 @@ def build(db_path: str) -> dict:
 
 	with sqlite3.connect(db_path) as db:
 		rows = db.execute("select word, data from dictionary").fetchall()
-	return {word: list(parse(data)) for word, data in rows if CODE.match(word)}
+	out = {word: list(parse(data)) for word, data in rows if CODE.match(word)}
+	for code, gloss in GLOSSES.items():
+		out[code][0] = gloss
+	return out
 
 
 if __name__ == "__main__":
