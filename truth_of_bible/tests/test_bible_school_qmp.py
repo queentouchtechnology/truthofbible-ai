@@ -209,7 +209,7 @@ class ServerCallsTest(unittest.TestCase):
 			"status": _R(200, {"message": STATUS}),
 			"summary": _R(200, {"message": SUMMARY}),
 			"disconnect": _R(200, {"message": {"status": "Revoked"}}),
-			"join_batch": _R(200, {"message": {"status": "joined", "class": "Genesis"}}),
+			"join_course": _R(200, {"message": {"status": "joined", "course": "C1", "title": "Genesis"}}),
 		})
 		self.patch = mock.patch.object(api, "requests", self.qmp)
 		self.patch.start()
@@ -279,8 +279,8 @@ class ServerCallsTest(unittest.TestCase):
 
 	def test_join_and_disconnect(self):
 		self._connect()
-		self.assertEqual(api.join_class("B1")["status"], "joined")
-		self.assertEqual(self.qmp.calls[-1][2], {"batch": "B1"})
+		self.assertEqual(api.join_course("C1")["status"], "joined")
+		self.assertEqual(self.qmp.calls[-1][2], {"course": "C1"})
 		self.assertEqual(api.disconnect(), {"connected": False})
 		self.assertEqual(self.qmp.calls[-1][1], "disconnect")
 		self.assertEqual(_find("TOB QMP Link", {}).status, "Ended")

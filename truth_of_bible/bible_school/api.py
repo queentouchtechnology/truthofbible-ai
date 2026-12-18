@@ -6,7 +6,7 @@ the one-time code here; this server swaps it for tokens with the client secret, 
 (TOB QMP Link), refreshes them, and asks Quiz Master Plus for the student's summary. Webhooks from Quiz Master Plus
 give Truth of Bible reward points and end a link the student ended there.
 
-App calls (signed in): `config` (also for guests), `connect`, `my_school`, `join_class`, `disconnect`.
+App calls (signed in): `config` (also for guests), `connect`, `my_school`, `join_course`, `disconnect`.
 Quiz Master Plus calls: `webhook` (guest; the signature is the only key).
 """
 
@@ -210,15 +210,15 @@ def _cached(link):
 
 
 @frappe.whitelist(methods=["POST"])
-def join_class(batch: str) -> dict:
-	"""Join one of the Bible School's open classes (needs the `enrol` permission the student gave)."""
+def join_course(course: str) -> dict:
+	"""Join one of the Bible School's open courses (needs the `enrol` permission the student gave)."""
 	link = _active(_user())
 	if not link:
 		frappe.throw(_("Connect Quiz Master Plus first."), title="NOT_CONNECTED")
 	try:
-		return _partner("join_batch", _token(link), {"batch": batch}, post=True)
+		return _partner("join_course", _token(link), {"course": course}, post=True)
 	except QmpError as e:
-		frappe.throw(e.message or _("Couldn't join that class."), title=e.code or "JOIN_FAILED")
+		frappe.throw(e.message or _("Couldn't join that course."), title=e.code or "JOIN_FAILED")
 
 
 @frappe.whitelist(methods=["POST"])
