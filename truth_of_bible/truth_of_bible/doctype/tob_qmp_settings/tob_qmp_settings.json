@@ -1,0 +1,72 @@
+{
+ "doctype": "DocType",
+ "name": "TOB QMP Settings",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 0,
+ "issingle": 1,
+ "engine": "InnoDB",
+ "description": "Bible School through Quiz Master Plus (Partner Connect): Truth of Bible's partner keys. The client secret and webhook secret are kept encrypted and never leave this server.",
+ "field_order": [
+  "enabled",
+  "host",
+  "client_id",
+  "client_secret",
+  "webhook_secret",
+  "redirect_uri"
+ ],
+ "fields": [
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled",
+   "default": "0"
+  },
+  {
+   "fieldname": "host",
+   "fieldtype": "Data",
+   "label": "Quiz Master Plus address",
+   "default": "https://app.quizmasterplus.in",
+   "description": "Change only for a test server."
+  },
+  {
+   "fieldname": "client_id",
+   "fieldtype": "Data",
+   "label": "Client ID"
+  },
+  {
+   "fieldname": "client_secret",
+   "fieldtype": "Password",
+   "label": "Client Secret"
+  },
+  {
+   "fieldname": "webhook_secret",
+   "fieldtype": "Password",
+   "label": "Webhook Secret"
+  },
+  {
+   "fieldname": "redirect_uri",
+   "fieldtype": "Data",
+   "label": "Return address",
+   "default": "truthofbible://qmp-connect",
+   "description": "Exactly as registered with Quiz Master Plus."
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1,
+ "modified": "2026-12-18 12:00:00.000000",
+ "owner": "Administrator",
+ "creation": "2026-12-18 12:00:00.000000"
+}

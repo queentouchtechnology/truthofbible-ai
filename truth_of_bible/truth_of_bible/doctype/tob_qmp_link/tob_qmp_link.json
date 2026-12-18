@@ -1,0 +1,127 @@
+{
+ "doctype": "DocType",
+ "name": "TOB QMP Link",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 0,
+ "issingle": 0,
+ "engine": "InnoDB",
+ "description": "One Truth of Bible user's connection to their Quiz Master Plus account (Bible School). Tokens are encrypted; only this server uses them.",
+ "field_order": [
+  "user",
+  "status",
+  "student_id",
+  "scopes",
+  "institution",
+  "access_token",
+  "refresh_token",
+  "expires_at",
+  "connected_on",
+  "ended_on",
+  "ended_reason",
+  "paused",
+  "last_summary",
+  "last_synced"
+ ],
+ "fields": [
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "User",
+   "options": "User",
+   "reqd": 1,
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Active\nEnded",
+   "default": "Active",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "student_id",
+   "fieldtype": "Data",
+   "label": "Quiz Master Plus student id",
+   "search_index": 1,
+   "description": "Quiz Master Plus's id for this student, for Truth of Bible only (never the email)."
+  },
+  {
+   "fieldname": "scopes",
+   "fieldtype": "Small Text",
+   "label": "Allowed"
+  },
+  {
+   "fieldname": "institution",
+   "fieldtype": "Data",
+   "label": "Institution"
+  },
+  {
+   "fieldname": "access_token",
+   "fieldtype": "Password",
+   "label": "Access token"
+  },
+  {
+   "fieldname": "refresh_token",
+   "fieldtype": "Password",
+   "label": "Refresh token"
+  },
+  {
+   "fieldname": "expires_at",
+   "fieldtype": "Datetime",
+   "label": "Access token expires"
+  },
+  {
+   "fieldname": "connected_on",
+   "fieldtype": "Datetime",
+   "label": "Connected on",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "ended_on",
+   "fieldtype": "Datetime",
+   "label": "Ended on"
+  },
+  {
+   "fieldname": "ended_reason",
+   "fieldtype": "Data",
+   "label": "Ended because"
+  },
+  {
+   "fieldname": "paused",
+   "fieldtype": "Check",
+   "label": "Paused by Quiz Master Plus"
+  },
+  {
+   "fieldname": "last_summary",
+   "fieldtype": "Long Text",
+   "label": "Last summary (JSON)",
+   "description": "Shown when Quiz Master Plus can't be reached."
+  },
+  {
+   "fieldname": "last_synced",
+   "fieldtype": "Datetime",
+   "label": "Last synced"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1,
+ "modified": "2026-12-18 12:00:00.000000",
+ "owner": "Administrator",
+ "creation": "2026-12-18 12:00:00.000000",
+ "autoname": "hash"
+}

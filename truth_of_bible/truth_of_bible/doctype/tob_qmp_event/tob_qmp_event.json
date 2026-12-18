@@ -1,0 +1,76 @@
+{
+ "doctype": "DocType",
+ "name": "TOB QMP Event",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 0,
+ "issingle": 0,
+ "engine": "InnoDB",
+ "description": "A webhook from Quiz Master Plus (Bible School): each delivery id handled once.",
+ "field_order": [
+  "event_id",
+  "event",
+  "user",
+  "student_id",
+  "points",
+  "data"
+ ],
+ "fields": [
+  {
+   "fieldname": "event_id",
+   "fieldtype": "Data",
+   "label": "Delivery id",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "event",
+   "fieldtype": "Data",
+   "label": "Event",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "User",
+   "options": "User",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "student_id",
+   "fieldtype": "Data",
+   "label": "Quiz Master Plus student id"
+  },
+  {
+   "fieldname": "points",
+   "fieldtype": "Int",
+   "label": "Points given",
+   "default": "0"
+  },
+  {
+   "fieldname": "data",
+   "fieldtype": "Code",
+   "label": "Data",
+   "options": "JSON"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1,
+ "modified": "2026-12-18 12:00:00.000000",
+ "owner": "Administrator",
+ "creation": "2026-12-18 12:00:00.000000",
+ "autoname": "hash"
+}

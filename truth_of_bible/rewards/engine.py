@@ -64,6 +64,10 @@ RULES = {
 	"plan_day": {"points": 1, "title": "Read a reading-plan day", "per_day": 2},
 	"plan_complete": {"points": 10, "title": "Finished a reading plan", "once_per_ref": True},
 	"complete_profile": {"points": 2, "title": "Completed your profile", "once": True},
+	# Bible School in Quiz Master Plus (bible_school/api.py webhook): a lesson, a quiz, a certificate.
+	"bible_school_lesson": {"points": 1, "title": "Finished a Bible School lesson", "per_day": 3},
+	"bible_school_quiz": {"points": 3, "title": "Took a Bible School quiz", "per_day": 3},
+	"bible_school_certificate": {"points": 10, "title": "Earned a Bible School certificate", "once_per_ref": True},
 }
 _EVENT_TO_RULE = {r["event"]: code for code, r in RULES.items() if r.get("event")}
 
