@@ -3,6 +3,7 @@
  "name": "TOB Festival Theme",
  "module": "Truth Of Bible",
  "custom": 0,
+ "allow_rename": 1,
  "istable": 0,
  "issingle": 0,
  "autoname": "field:title",
@@ -20,6 +21,11 @@
   "column_break_when",
   "start",
   "end",
+  "section_card",
+  "card_style",
+  "column_break_card",
+  "festival_day",
+  "can_hide",
   "section_where",
   "show_in_app",
   "app_intro",
@@ -27,11 +33,15 @@
   "show_on_website",
   "motion",
   "section_greeting",
+  "label",
   "greeting",
   "message",
   "column_break_greeting",
+  "label_ta",
   "greeting_ta",
   "message_ta",
+  "section_texts",
+  "texts",
   "section_verse",
   "verse_reference",
   "bible_book",
@@ -90,6 +100,36 @@
    "description": "India time. The normal look returns by itself."
   },
   {
+   "fieldname": "section_card",
+   "fieldtype": "Section Break",
+   "label": "How It Looks in the App"
+  },
+  {
+   "fieldname": "card_style",
+   "fieldtype": "Select",
+   "label": "Show As",
+   "options": "Strip, large card on the festival day\nStrip every day\nLarge card every day\nOnly on the festival day",
+   "default": "Strip, large card on the festival day",
+   "description": "Strip = a slim greeting above Explore's cards; tapping it opens the festival page. Large card = the big greeting. Only on the festival day = nothing is shown on the other days, in the app and on the website."
+  },
+  {
+   "fieldname": "column_break_card",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "festival_day",
+   "fieldtype": "Date",
+   "label": "Festival Day",
+   "description": "The day itself, e.g. 25 December. Leave empty for a season such as Advent."
+  },
+  {
+   "fieldname": "can_hide",
+   "fieldtype": "Check",
+   "label": "People Can Hide It",
+   "default": "1",
+   "description": "Shows the × on the strip and \"Hide until the next festival\" on the festival page."
+  },
+  {
    "fieldname": "section_where",
    "fieldtype": "Section Break",
    "label": "Where"
@@ -132,6 +172,12 @@
    "label": "Greeting"
   },
   {
+   "fieldname": "label",
+   "fieldtype": "Data",
+   "label": "Festival Name",
+   "description": "Shown small on the festival page, e.g. Christmas. Empty = the scene's name."
+  },
+  {
    "fieldname": "greeting",
    "fieldtype": "Data",
    "label": "Greeting",
@@ -149,6 +195,11 @@
    "fieldtype": "Column Break"
   },
   {
+   "fieldname": "label_ta",
+   "fieldtype": "Data",
+   "label": "Festival Name (Tamil)"
+  },
+  {
    "fieldname": "greeting_ta",
    "fieldtype": "Data",
    "label": "Greeting (Tamil)"
@@ -157,6 +208,18 @@
    "fieldname": "message_ta",
    "fieldtype": "Small Text",
    "label": "Message (Tamil)"
+  },
+  {
+   "fieldname": "section_texts",
+   "fieldtype": "Section Break",
+   "label": "Other Languages"
+  },
+  {
+   "fieldname": "texts",
+   "fieldtype": "Table",
+   "label": "Greeting in Other Languages",
+   "options": "TOB Festival Text",
+   "description": "One row for each language. People see the language of their Bible; without a row they see the English greeting above."
   },
   {
    "fieldname": "section_verse",
@@ -207,5 +270,5 @@
   }
  ],
  "links": [],
- "modified": "2026-11-17 18:00:00.000000"
+ "modified": "2026-12-18 22:00:00.000000"
 }

@@ -1,0 +1,78 @@
+{
+ "doctype": "DocType",
+ "name": "TOB Festival Words",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 1,
+ "issingle": 0,
+ "editable_grid": 1,
+ "description": "The festival card's and page's buttons in one language (TOB Website Settings → Festival Words).",
+ "engine": "InnoDB",
+ "field_order": [
+  "language",
+  "read",
+  "share",
+  "hide",
+  "hidden",
+  "undo",
+  "tap_to_continue",
+  "week"
+ ],
+ "fields": [
+  {
+   "fieldname": "language",
+   "fieldtype": "Link",
+   "options": "Language",
+   "label": "Language",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "read",
+   "fieldtype": "Data",
+   "label": "Read Button",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "share",
+   "fieldtype": "Data",
+   "label": "Share Button",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "hide",
+   "fieldtype": "Data",
+   "label": "Hide Until the Next Festival",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "hidden",
+   "fieldtype": "Data",
+   "label": "Message After Hiding",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "undo",
+   "fieldtype": "Data",
+   "label": "Undo Button"
+  },
+  {
+   "fieldname": "tap_to_continue",
+   "fieldtype": "Data",
+   "label": "Tap to Continue"
+  },
+  {
+   "fieldname": "week",
+   "fieldtype": "Data",
+   "label": "Week ({0} = number)"
+  }
+ ],
+ "permissions": [],
+ "links": [],
+ "modified": "2026-12-18 22:00:00.000000"
+}

@@ -38,7 +38,12 @@
   "section_app_verse_popup",
   "app_verse_popup",
   "section_festival_themes",
-  "festival_themes"
+  "festival_themes",
+  "column_break_festival",
+  "festival_days_ahead",
+  "festival_intro_seconds",
+  "section_festival_words",
+  "festival_words"
  ],
  "fields": [
   {
@@ -218,6 +223,38 @@
    "options": "Admins only\nEveryone\nOff",
    "default": "Admins only",
    "description": "Admins only = System Managers see them in the app (to try a festival before members do); the website shows them only for Everyone, or with ?festival=christmas (any scene) in the address to preview."
+  },
+  {
+   "fieldname": "column_break_festival",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "festival_days_ahead",
+   "fieldtype": "Int",
+   "label": "Send Festivals Ahead (days)",
+   "default": "60",
+   "non_negative": 1,
+   "description": "Phones keep the festivals starting within this many days, so a look switches on at the right time even offline."
+  },
+  {
+   "fieldname": "festival_intro_seconds",
+   "fieldtype": "Int",
+   "label": "Opening Moment (seconds)",
+   "default": "6",
+   "non_negative": 1,
+   "description": "How long the full-screen greeting stays the first time the app opens during a festival (2 to 20). Tap skips it."
+  },
+  {
+   "fieldname": "section_festival_words",
+   "fieldtype": "Section Break",
+   "label": "Festival Words"
+  },
+  {
+   "fieldname": "festival_words",
+   "fieldtype": "Table",
+   "label": "Festival Words",
+   "options": "TOB Festival Words",
+   "description": "The buttons on the festival strip and page, one row for each language. Other languages see the English row."
   }
  ],
  "permissions": [
@@ -229,5 +266,5 @@
   }
  ],
  "links": [],
- "modified": "2026-11-17 19:00:00.000000"
+ "modified": "2026-12-18 22:00:00.000000"
 }

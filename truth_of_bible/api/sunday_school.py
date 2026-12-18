@@ -453,6 +453,16 @@ def mark_memory_verse_complete(memory_verse):
 	existing = frappe.db.get_value(
 		"TOB Sunday School Verse Completion", {"memory_verse": memory_verse, "user": user}, ["name", "status"], as_dict=True
 	)
+	if existing and existing.status == "Rejected":
+		# Not verified last time: the student practised and asks again. The same
+		# record goes back to the teacher's queue (its history keeps the rejection).
+		doc = frappe.get_doc("TOB Sunday School Verse Completion", existing.name, for_update=True)
+		if doc.status == "Rejected":
+			doc.status = "Pending"
+			doc.completed_at = now_datetime()
+			doc.save(ignore_permissions=True)
+		frappe.db.commit()
+		return {"completion": doc.name, "status": doc.status}
 	if existing:
 		return {"completion": existing.name, "status": existing.status}
 

@@ -1,0 +1,53 @@
+{
+ "doctype": "DocType",
+ "name": "TOB Festival Text",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 1,
+ "issingle": 0,
+ "editable_grid": 1,
+ "description": "One festival's greeting in one language (TOB Festival Theme → Other Languages).",
+ "engine": "InnoDB",
+ "field_order": [
+  "language",
+  "label",
+  "greeting",
+  "message"
+ ],
+ "fields": [
+  {
+   "fieldname": "language",
+   "fieldtype": "Link",
+   "options": "Language",
+   "label": "Language",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "label",
+   "fieldtype": "Data",
+   "label": "Festival Name",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "greeting",
+   "fieldtype": "Data",
+   "label": "Greeting",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "message",
+   "fieldtype": "Small Text",
+   "label": "Message",
+   "in_list_view": 1,
+   "columns": 3
+  }
+ ],
+ "permissions": [],
+ "links": [],
+ "modified": "2026-12-18 22:00:00.000000"
+}

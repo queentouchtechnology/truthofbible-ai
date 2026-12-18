@@ -128,19 +128,38 @@ def popup() -> dict:
 # --- Festival themes -----------------------------------------------------------------------------------------------
 
 _FESTIVAL_FIELDS = ["name", "scene", "start", "end", "show_in_app", "show_on_website", "app_intro", "motion", "greeting",
-	"greeting_ta", "message", "message_ta", "verse_reference", "bible_book", "chapter", "verse_start", "verse_end",
-	"modified"]
+	"greeting_ta", "message", "message_ta", "label", "label_ta", "card_style", "festival_day", "can_hide",
+	"verse_reference", "bible_book", "chapter", "verse_start", "verse_end", "modified"]
 _SCENE_IDS = {"Advent": "advent", "Christmas": "christmas", "New Year": "new_year", "Palm Sunday": "palm_sunday",
 	"Good Friday": "good_friday", "Easter": "easter", "Ascension": "ascension", "Pentecost": "pentecost",
 	"Harvest Thanksgiving": "harvest"}
-_FESTIVAL_AHEAD_DAYS = 60
+
+
+def _festival_rows(doctype: str, **filters) -> list[dict]:
+	"""A child table's rows, without Frappe's own columns."""
+	from frappe.model import child_table_fields, default_fields, optional_fields
+
+	rows = frappe.get_all(doctype, filters=filters, fields=["*"], order_by="idx asc")
+	return [{k: v for k, v in r.items() if k == "parent" or k not in (*default_fields, *child_table_fields, *optional_fields)}
+		for r in rows]
+
+
+def _festival_words() -> dict:
+	from truth_of_bible.festivals.rules import WORDS
+
+	return {r["language"]: {w: r.get(w) or "" for w in WORDS}
+		for r in _festival_rows("TOB Festival Words", parent="TOB Website Settings")}
+
+
+def _festival_setting(field: str, default: int, low: int, high: int) -> int:
+	return min(max(frappe.utils.cint(frappe.db.get_single_value("TOB Website Settings", field)) or default, low), high)
 
 
 @frappe.whitelist(allow_guest=True, methods=["GET"])
 def festival_theme(client: str = "app", preview: str = "") -> dict:
 	"""The festival looks (TOB Festival Theme) for the app's Home and truthofbible.org.
 
-	Sends the one showing now and those starting in the next 60 days, each with its Start/End as an exact moment,
+	Sends the one showing now and those starting in the next days (Send Festivals Ahead), each with its Start/End as an exact moment,
 	so a phone switches by itself at the right time even offline. TOB Website Settings → Festival Themes is the
 	master switch: Off, Admins only (System Managers; the website, which has no sign-in, then shows nothing) or
 	Everyone. preview=<scene id> (e.g. christmas) returns that scene's latest festival whatever the switch and the
@@ -149,14 +168,25 @@ def festival_theme(client: str = "app", preview: str = "") -> dict:
 
 	from frappe.utils import add_days, get_system_timezone, now_datetime
 
+	from truth_of_bible.festivals import rules
+
 	tz = ZoneInfo(get_system_timezone())
 
+	def moment(t) -> str:
+		return t.replace(tzinfo=tz).isoformat()
+
 	def payload(r) -> dict:
+		seen = rules.shown(r.start, r.end, r.card_style, r.festival_day)
 		return {
 			"id": r.name,
 			"scene": _SCENE_IDS.get(r.scene, "christmas"),
-			"start": r.start.replace(tzinfo=tz).isoformat(),
-			"end": r.end.replace(tzinfo=tz).isoformat(),
+			"start": moment(seen["start"]),
+			"end": moment(seen["end"]),
+			"card": seen["card"],
+			"day_start": moment(seen["day"][0]) if seen["day"] else None,
+			"day_end": moment(seen["day"][1]) if seen["day"] else None,
+			"can_hide": bool(r.can_hide),
+			"texts": rules.texts(r, _festival_rows("TOB Festival Text", parent=r.name, parenttype="TOB Festival Theme")),
 			"intro": bool(r.app_intro),
 			"motion": (r.motion or "Normal").lower(),
 			"greeting": r.greeting or "",
@@ -182,7 +212,109 @@ def festival_theme(client: str = "app", preview: str = "") -> dict:
 
 	now = now_datetime()
 	where = {"show_on_website": 1} if website else {"show_in_app": 1}
+	ahead = _festival_setting("festival_days_ahead", 60, 1, 400)
 	rows = frappe.get_all("TOB Festival Theme",
-		filters={"enabled": 1, "end": [">", now], "start": ["<", add_days(now, _FESTIVAL_AHEAD_DAYS)], **where},
+		filters={"enabled": 1, "end": [">", now], "start": ["<", add_days(now, ahead)], **where},
 		fields=_FESTIVAL_FIELDS, order_by="start asc", limit=10)
-	return {"on": True, "festivals": [payload(r) for r in rows]}
+	# "Only on the festival day": that day may be over while End is still ahead.
+	rows = [r for r in rows if rules.shown(r.start, r.end, r.card_style, r.festival_day)["end"] > now]
+	return {"on": True, "festivals": [payload(r) for r in rows], "words": _festival_words(),
+		"intro_seconds": _festival_setting("festival_intro_seconds", 6, 2, 20)}
+
+
+# --- Festival themes: the app's admin screen (Admin → Festivals) ---------------------------------------------------
+
+_FESTIVAL_EDIT = ["title", "enabled", "scene", "start", "end", "card_style", "festival_day", "can_hide", "show_in_app",
+	"app_intro", "show_on_website", "motion", "label", "greeting", "message", "label_ta", "greeting_ta", "message_ta",
+	"verse_reference", "bible_book", "chapter", "verse_start", "verse_end"]
+
+
+def _festival_options(doctype: str, field: str) -> list[str]:
+	return [o for o in (frappe.get_meta(doctype).get_field(field).options or "").split("\n") if o]
+
+
+@frappe.whitelist(methods=["GET"])
+def festival_admin() -> dict:
+	"""Everything the app's Festivals admin screen edits: the same documents as in the desk (TOB Festival Theme and
+	TOB Website Settings → Festival Themes). Dates are the site's own time, as typed in the desk."""
+	frappe.only_for("System Manager")
+	from frappe.utils import get_system_timezone
+
+	texts = {}
+	for row in _festival_rows("TOB Festival Text", parenttype="TOB Festival Theme"):
+		texts.setdefault(row.pop("parent"), []).append(row)
+	festivals = []
+	for r in frappe.get_all("TOB Festival Theme", fields=["name", *_FESTIVAL_EDIT], order_by="start asc", limit=0):
+		for field in ("start", "end", "festival_day"):
+			r[field] = str(r[field]).split(".")[0] if r[field] else None
+		r["scene_id"] = _SCENE_IDS.get(r.scene, "christmas")
+		r["texts"] = texts.get(r.name, [])
+		festivals.append(r)
+	words = _festival_rows("TOB Festival Words", parent="TOB Website Settings")
+	for w in words:
+		w.pop("parent", None)
+	return {
+		"festivals": festivals,
+		"mode": frappe.db.get_single_value("TOB Website Settings", "festival_themes") or "Admins only",
+		"days_ahead": _festival_setting("festival_days_ahead", 60, 1, 400),
+		"intro_seconds": _festival_setting("festival_intro_seconds", 6, 2, 20),
+		"words": words,
+		"timezone": get_system_timezone(),
+		"options": {
+			"mode": _festival_options("TOB Website Settings", "festival_themes"),
+			"scene": _festival_options("TOB Festival Theme", "scene"),
+			"card_style": _festival_options("TOB Festival Theme", "card_style"),
+			"motion": _festival_options("TOB Festival Theme", "motion"),
+		},
+		"scene_ids": _SCENE_IDS,
+	}
+
+
+def _festival_body(value) -> dict:
+	value = frappe.parse_json(value) if isinstance(value, str) else value
+	if not isinstance(value, dict):
+		frappe.throw(_("Nothing to save."))
+	return value
+
+
+@frappe.whitelist(methods=["POST"])
+def save_festival(festival: str | dict, name: str | None = None) -> dict:
+	"""Add a festival, or change the one called [name]. Only the fields sent are changed."""
+	frappe.only_for("System Manager")
+	data = _festival_body(festival)
+	title = (data.get("title") or "").strip()
+	if name and title and title != name:
+		name = frappe.rename_doc("TOB Festival Theme", name, title)
+	doc = frappe.get_doc("TOB Festival Theme", name) if name else frappe.new_doc("TOB Festival Theme")
+	doc.update({f: data[f] for f in _FESTIVAL_EDIT if f in data and not (f == "title" and not title)})
+	if isinstance(data.get("texts"), list):
+		doc.set("texts", [{k: row.get(k) for k in ("language", "label", "greeting", "message")}
+			for row in data["texts"] if isinstance(row, dict) and row.get("language") and row.get("greeting")])
+	doc.save()
+	return {"name": doc.name}
+
+
+@frappe.whitelist(methods=["POST"])
+def delete_festival(name: str) -> dict:
+	frappe.only_for("System Manager")
+	frappe.delete_doc("TOB Festival Theme", name)
+	return {"ok": True}
+
+
+@frappe.whitelist(methods=["POST"])
+def save_festival_settings(settings: str | dict) -> dict:
+	"""The master switch, days ahead, opening seconds and the buttons' words. Only what is sent is changed."""
+	frappe.only_for("System Manager")
+	from truth_of_bible.festivals.rules import WORDS
+
+	data = _festival_body(settings)
+	doc = frappe.get_single("TOB Website Settings")
+	for key, field in {"mode": "festival_themes", "days_ahead": "festival_days_ahead",
+			"intro_seconds": "festival_intro_seconds"}.items():
+		if key in data:
+			doc.set(field, data[key])
+	if isinstance(data.get("words"), list):
+		doc.set("festival_words", [{k: row.get(k) for k in ("language", *WORDS)}
+			for row in data["words"] if isinstance(row, dict) and row.get("language")])
+	doc.save()
+	return {"ok": True}
