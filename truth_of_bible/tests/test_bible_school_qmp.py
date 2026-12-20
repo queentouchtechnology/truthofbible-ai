@@ -116,6 +116,10 @@ awarded = []
 eng = types.ModuleType("truth_of_bible.rewards.engine")
 eng._award_rule = lambda user, code, ref=None: awarded.append((user, code, ref)) or {"bible_school_quiz": 3}.get(code, 1)
 sys.modules["truth_of_bible.rewards.engine"] = eng
+xp_granted = []
+xp_eng = types.ModuleType("truth_of_bible.xp.engine")
+xp_eng.record = lambda user, activity, **kw: xp_granted.append((user, activity, kw.get("once_key"))) or 10
+sys.modules["truth_of_bible.xp.engine"] = xp_eng
 sys.modules.setdefault("requests", types.ModuleType("requests"))
 if not hasattr(sys.modules["requests"], "RequestException"):
 	sys.modules["requests"].RequestException = OSError

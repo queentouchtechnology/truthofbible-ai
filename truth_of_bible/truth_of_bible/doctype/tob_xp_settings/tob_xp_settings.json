@@ -1,0 +1,70 @@
+{
+ "doctype": "DocType",
+ "name": "TOB XP Settings",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 0,
+ "issingle": 1,
+ "editable_grid": 0,
+ "quick_entry": 0,
+ "track_changes": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "engine": "InnoDB",
+ "description": "App-wide XP: missions, badges, levels.",
+ "field_order": [
+  "missions_per_day",
+  "mission_xp",
+  "all_missions_xp",
+  "column_break_1",
+  "badge_xp",
+  "level_step"
+ ],
+ "fields": [
+  {
+   "fieldname": "missions_per_day",
+   "fieldtype": "Int",
+   "label": "Missions per Day",
+   "default": "3"
+  },
+  {
+   "fieldname": "mission_xp",
+   "fieldtype": "Int",
+   "label": "XP per Mission",
+   "default": "15"
+  },
+  {
+   "fieldname": "all_missions_xp",
+   "fieldtype": "Int",
+   "label": "Bonus for All Missions",
+   "default": "25"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "badge_xp",
+   "fieldtype": "Int",
+   "label": "XP per Badge",
+   "default": "20"
+  },
+  {
+   "fieldname": "level_step",
+   "fieldtype": "Int",
+   "label": "Level Step",
+   "default": "50",
+   "description": "Level n needs step × n × (n − 1) XP: 0, 100, 300, 600, 1000 … with the default 50."
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1
+  }
+ ],
+ "links": []
+}

@@ -1,0 +1,116 @@
+{
+ "doctype": "DocType",
+ "name": "TOB Memory Verse",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 0,
+ "issingle": 0,
+ "editable_grid": 0,
+ "quick_entry": 0,
+ "track_changes": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "engine": "InnoDB",
+ "description": "One verse to learn. The verse text always comes from the user's own Bible; this keeps the reference, the part to learn per Bible version, and a short meaning.",
+ "field_order": [
+  "collection",
+  "reference",
+  "title",
+  "column_break_1",
+  "status",
+  "sort_order",
+  "personal_user",
+  "section_2",
+  "memory_part",
+  "simple_meaning",
+  "source_sunday_school_verse"
+ ],
+ "fields": [
+  {
+   "fieldname": "collection",
+   "fieldtype": "Link",
+   "label": "Collection",
+   "options": "TOB Memory Verse Collection",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "reference",
+   "fieldtype": "Data",
+   "label": "Bible Reference",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "e.g. Proverbs 3:5 or Numbers 6:24-26"
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nPublished",
+   "default": "Draft",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "sort_order",
+   "fieldtype": "Int",
+   "label": "Sort Order",
+   "default": "0"
+  },
+  {
+   "fieldname": "personal_user",
+   "fieldtype": "Link",
+   "label": "Personal Verse Of",
+   "options": "User",
+   "description": "Set for a verse a user added for themselves (My verses). Empty for collection verses."
+  },
+  {
+   "fieldname": "section_2",
+   "fieldtype": "Section Break",
+   "label": ""
+  },
+  {
+   "fieldname": "memory_part",
+   "fieldtype": "Long Text",
+   "label": "Part to Learn (per Bible)",
+   "description": "JSON per Bible version: {version: {text, start, end}}. Empty = the full verse."
+  },
+  {
+   "fieldname": "simple_meaning",
+   "fieldtype": "Small Text",
+   "label": "Simple Meaning"
+  },
+  {
+   "fieldname": "source_sunday_school_verse",
+   "fieldtype": "Data",
+   "label": "Copied From Sunday School Verse",
+   "read_only": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "links": [],
+ "autoname": "hash",
+ "naming_rule": "Random",
+ "title_field": "title",
+ "show_title_field_in_link": 1
+}

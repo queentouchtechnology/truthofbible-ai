@@ -1,0 +1,121 @@
+{
+ "doctype": "DocType",
+ "name": "TOB XP Rule",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 0,
+ "issingle": 0,
+ "editable_grid": 0,
+ "quick_entry": 0,
+ "track_changes": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "engine": "InnoDB",
+ "description": "How much XP one activity gives, and how often a day. Every XP grant in the app (except game rounds, which follow the games' own scoring) reads its rule here. Switch a rule off to stop that activity giving XP.",
+ "field_order": [
+  "activity",
+  "label",
+  "category",
+  "column_break_1",
+  "enabled",
+  "xp",
+  "bonus_xp",
+  "daily_limit",
+  "section_2",
+  "event",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "activity",
+   "fieldtype": "Data",
+   "label": "Activity Code",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "description": "Fixed code the app and server use, e.g. read_chapter. Don't change it after creating."
+  },
+  {
+   "fieldname": "label",
+   "fieldtype": "Data",
+   "label": "Label",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Select",
+   "label": "Category",
+   "options": "Bible reading\nReading plans\nMemory verses\nGames\nQuiz\nPrayer\nAI Explore\nDevotionals\nBible School\nDiscover\nSharing\nStreaks\nMissions\nBadges\nOther",
+   "default": "Other",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "xp",
+   "fieldtype": "Int",
+   "label": "XP",
+   "default": "5",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "bonus_xp",
+   "fieldtype": "Int",
+   "label": "Bonus XP for a full score",
+   "default": "0",
+   "description": "Quizzes: extra XP scaled by the score (full score = all of it)."
+  },
+  {
+   "fieldname": "daily_limit",
+   "fieldtype": "Int",
+   "label": "Daily Limit",
+   "default": "5",
+   "in_list_view": 1,
+   "description": "How many times a day this activity gives XP. 0 = no limit."
+  },
+  {
+   "fieldname": "section_2",
+   "fieldtype": "Section Break",
+   "label": ""
+  },
+  {
+   "fieldname": "event",
+   "fieldtype": "Data",
+   "label": "App Event",
+   "description": "When the app reports this activity event, it gives this XP (e.g. verse_opened). Empty = given only by the server itself."
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "links": [],
+ "autoname": "field:activity",
+ "naming_rule": "By fieldname",
+ "title_field": "label",
+ "show_title_field_in_link": 1
+}

@@ -172,6 +172,13 @@ def record_batch(events, platform=None, app_version=None):
 				rewards_engine.on_activity(user, event_name, event_time)
 			except Exception:
 				errors.log_error(title="Rewards: awarding from activity failed", message=frappe.get_traceback())
+			# App-wide XP for the same event (TOB XP Rule.event).
+			try:
+				from truth_of_bible.xp import engine as xp_engine
+
+				xp_engine.on_activity(user, event_name, event_time, row.get("data"))
+			except Exception:
+				errors.log_error(title="XP: awarding from activity failed", message=frappe.get_traceback())
 		except Exception:
 			# One entry per BATCH, not per event — a systemic failure (like
 			# the timezone bug this replaced) used to write up to 100

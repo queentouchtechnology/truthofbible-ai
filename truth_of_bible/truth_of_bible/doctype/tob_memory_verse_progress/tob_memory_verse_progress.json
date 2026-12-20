@@ -1,0 +1,140 @@
+{
+ "doctype": "DocType",
+ "name": "TOB Memory Verse Progress",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 0,
+ "issingle": 0,
+ "editable_grid": 0,
+ "quick_entry": 0,
+ "track_changes": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "engine": "InnoDB",
+ "description": "One row per user and verse: tries, best score, learned date and the next review. Written only by the server after a real recitation check.",
+ "field_order": [
+  "user",
+  "memory_verse",
+  "collection",
+  "status",
+  "column_break_1",
+  "best_score",
+  "attempts",
+  "last_method",
+  "learned_on",
+  "section_2",
+  "review_step",
+  "reviews",
+  "next_review",
+  "column_break_3",
+  "last_heard"
+ ],
+ "fields": [
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "User",
+   "options": "User",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "memory_verse",
+   "fieldtype": "Link",
+   "label": "Memory Verse",
+   "options": "TOB Memory Verse",
+   "reqd": 1,
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "collection",
+   "fieldtype": "Link",
+   "label": "Collection",
+   "options": "TOB Memory Verse Collection"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Learning\nLearned",
+   "default": "Learning",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "best_score",
+   "fieldtype": "Int",
+   "label": "Best Score (%)",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "attempts",
+   "fieldtype": "Int",
+   "label": "Attempts"
+  },
+  {
+   "fieldname": "last_method",
+   "fieldtype": "Select",
+   "label": "Last Method",
+   "options": "\nvoice\ntyped"
+  },
+  {
+   "fieldname": "learned_on",
+   "fieldtype": "Datetime",
+   "label": "Learned On"
+  },
+  {
+   "fieldname": "section_2",
+   "fieldtype": "Section Break",
+   "label": "Review"
+  },
+  {
+   "fieldname": "review_step",
+   "fieldtype": "Int",
+   "label": "Review Step"
+  },
+  {
+   "fieldname": "reviews",
+   "fieldtype": "Int",
+   "label": "Reviews Done"
+  },
+  {
+   "fieldname": "next_review",
+   "fieldtype": "Date",
+   "label": "Next Review",
+   "search_index": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "last_heard",
+   "fieldtype": "Small Text",
+   "label": "Last Heard Words"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "links": [],
+ "autoname": "hash",
+ "naming_rule": "Random"
+}

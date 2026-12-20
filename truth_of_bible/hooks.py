@@ -81,14 +81,9 @@ doc_events = {
 	"LMS Batch": {
 		"on_update": "truth_of_bible.notifications.triggers.on_batch_updated",
 	},
-	# Sunday School weekly rewards — notifies every "Sunday School Student"
-	# the moment an admin assigns a new quiz or publishes a new memory verse.
-	"TOB Sunday School Quiz Assignment": {
-		"after_insert": "truth_of_bible.notifications.triggers.on_sunday_school_quiz_assigned",
-	},
-	"TOB Sunday School Memory Verse": {
-		"on_update": "truth_of_bible.notifications.triggers.on_sunday_school_verse_updated",
-	},
+	# Sunday School is closing (memory verses are now for everyone — see
+	# memory_verses/), so its assignment/verse notifications are no longer
+	# wired here. Its data and read endpoints stay for older app versions.
 	# Awards Sunday School points the moment a submission lands for a quiz
 	# that's this week's Active assignment — see sunday_school/engine.py::
 	# on_lms_quiz_submission's own docstring for why this reacts to the
@@ -146,6 +141,9 @@ after_migrate = [
 	"truth_of_bible.install.ensure_sunday_school_role",
 	"truth_of_bible.install.seed_social_content",
 	"truth_of_bible.communication.newsletter.seed",
+	# App-wide XP: adds any missing TOB XP Rule / default missions; never
+	# changes what an admin saved.
+	"truth_of_bible.xp.engine.seed",
 ]
 
 # Bible Battle's only background-job-shaped mechanism: a cron backstop for
@@ -173,10 +171,6 @@ scheduler_events = {
 		# rather than the HTTP request that creates a campaign ever blocking
 		# on its own size — see communication/campaign.py's own docstring.
 		"*/2 * * * *": ["truth_of_bible.communication.campaign.process_queue"],
-		# Sunday School weekly rewards reset (Monday 00:00) — finalizes any
-		# still-open quiz for the week that just ended, computes the Winner
-		# Group Bonus, and sends every scored student their weekly result.
-		"0 0 * * 1": ["truth_of_bible.notifications.sunday_school.weekly_reset_scan"],
 	},
 	"hourly": [
 		# sends only on the chosen day/hour, once a week, while switched on (TOB Newsletter Settings)
@@ -205,11 +199,9 @@ scheduler_events = {
 		# module's own docstring for why).
 		"truth_of_bible.notifications.stock.daily_check",
 		"truth_of_bible.notifications.selfcheck.daily_check",
-		# Sunday School points expiry clock — warns, then expires, a
-		# student's unredeemed weekly-rewards balance (see
-		# sunday_school/engine.py's Redemption & Expiry section). Only this
-		# reward system expires; the app-wide one never does.
-		"truth_of_bible.notifications.sunday_school.daily_scan",
+		# (Sunday School's weekly reset and points-expiry scans are off:
+		# Sunday School is closing, and students keep their unspent points
+		# under Rewards and coupons instead of losing them to expiry.)
 		# Per-seller low stock — distinct from stock.daily_check's global
 		# admin summary above, which doesn't know which product belongs to
 		# which student (see marketplace/engine.py::check_low_stock).

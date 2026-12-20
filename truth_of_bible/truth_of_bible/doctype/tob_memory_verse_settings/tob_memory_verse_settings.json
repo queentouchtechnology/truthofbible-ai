@@ -1,0 +1,78 @@
+{
+ "doctype": "DocType",
+ "name": "TOB Memory Verse Settings",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 0,
+ "issingle": 1,
+ "editable_grid": 0,
+ "quick_entry": 0,
+ "track_changes": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "engine": "InnoDB",
+ "description": "Memory verses for everyone: automatic checking by voice or typing, no teacher.",
+ "field_order": [
+  "enabled",
+  "default_pass_mark",
+  "allow_typing",
+  "column_break_1",
+  "review_days",
+  "section_2",
+  "pass_marks"
+ ],
+ "fields": [
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled",
+   "default": "1"
+  },
+  {
+   "fieldname": "default_pass_mark",
+   "fieldtype": "Int",
+   "label": "Pass Mark (%)",
+   "default": "90",
+   "description": "Share of the verse's words that must be said (or typed) correctly, in order."
+  },
+  {
+   "fieldname": "allow_typing",
+   "fieldtype": "Check",
+   "label": "Allow Typing Instead of Voice",
+   "default": "1"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "review_days",
+   "fieldtype": "Data",
+   "label": "Review After (days)",
+   "default": "2,7,30",
+   "description": "When a learned verse comes back for review, comma separated. The last gap repeats."
+  },
+  {
+   "fieldname": "section_2",
+   "fieldtype": "Section Break",
+   "label": "Pass mark by language"
+  },
+  {
+   "fieldname": "pass_marks",
+   "fieldtype": "Table",
+   "label": "Pass Marks",
+   "options": "TOB Memory Verse Pass Mark",
+   "description": "Optional: a lower or higher pass mark for a language where voice recognition is weaker or stronger."
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1
+  }
+ ],
+ "links": []
+}

@@ -263,6 +263,9 @@ def on_order_completed(user: str, order_id) -> None:
 
 def check_in(user: str) -> dict:
 	granted = _award_rule(user, "daily_checkin")
+	from truth_of_bible.xp import engine as xp_engine
+
+	xp_engine.record(user, "daily_checkin", once_key=nowdate())
 	return {"granted": granted, "already": granted == 0}
 
 

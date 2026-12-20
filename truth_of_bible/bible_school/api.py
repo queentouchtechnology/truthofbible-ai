@@ -273,6 +273,10 @@ def handle_event(payload: dict) -> dict:
 			from truth_of_bible.rewards import engine
 
 			points = engine._award_rule(user, reward[0], ref=reward[1])
+			from truth_of_bible.xp import engine as xp_engine
+
+			xp_engine.record(user, reward[0], reference=reward[1],
+							 once_key=reward[1] if reward[0] == "bible_school_certificate" else None)
 	frappe.get_doc({"doctype": EVENT, "event_id": event_id, "event": event, "user": user, "student_id": student,
 					"points": points, "data": json.dumps(payload.get("data") or {})}).insert(ignore_permissions=True)
 	return {"ok": True, "points": points}

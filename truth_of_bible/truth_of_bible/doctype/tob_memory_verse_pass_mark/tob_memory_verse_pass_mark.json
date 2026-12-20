@@ -1,0 +1,38 @@
+{
+ "doctype": "DocType",
+ "name": "TOB Memory Verse Pass Mark",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 1,
+ "issingle": 0,
+ "editable_grid": 1,
+ "quick_entry": 0,
+ "track_changes": 0,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "engine": "InnoDB",
+ "description": "",
+ "field_order": [
+  "language",
+  "pass_mark"
+ ],
+ "fields": [
+  {
+   "fieldname": "language",
+   "fieldtype": "Link",
+   "label": "Language",
+   "options": "Language",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "pass_mark",
+   "fieldtype": "Int",
+   "label": "Pass Mark (%)",
+   "reqd": 1,
+   "in_list_view": 1
+  }
+ ],
+ "permissions": [],
+ "links": []
+}

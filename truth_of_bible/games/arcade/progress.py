@@ -1,5 +1,7 @@
-"""Game progress shared by every game, Bible Battle included: XP and
-levels, badges, daily missions, and the global leaderboard.
+"""XP and levels, badges, daily missions and the global leaderboard for
+the whole app. Started with the games (Bible Battle included); every other
+activity now feeds the same ledger through truth_of_bible.xp.engine, which
+holds the editable rules, missions and settings.
 
 How it ties into the rest of the app:
 
@@ -16,7 +18,6 @@ How it ties into the rest of the app:
 
 import json
 import math
-import random
 
 import frappe
 from frappe.utils import add_days, getdate, now_datetime, nowdate
@@ -29,9 +30,6 @@ from truth_of_bible import errors
 #: be farmed.
 DAILY_XP_ROUNDS = 10
 PERFECT_BONUS = 20
-MISSION_XP = 25
-ALL_MISSIONS_XP = 50
-BADGE_XP = 20
 BATTLE_XP = {"win": 40, "draw": 25, "loss": 15}
 
 
@@ -42,15 +40,23 @@ def _lock_user(user: str) -> None:
 	frappe.db.sql("select name from `tabUser` where name=%s for update", user)
 
 
-def award_xp(user: str, xp: int, source: str, title: str, dedupe_key: str, session: str | None = None) -> int:
-	"""Grants XP once per (user, dedupe_key). Returns the XP granted."""
+def award_xp(user: str, xp: int, source: str, title: str, dedupe_key: str, session: str | None = None,
+			 category: str | None = None) -> int:
+	"""Grants XP once per (user, dedupe_key). Returns the XP granted.
+	`category` defaults from the source (games → Games, …); game XP stops
+	when TOB XP Rule "game_round" is switched off."""
+	from truth_of_bible.xp import engine as xp_engine
+
 	if xp <= 0:
+		return 0
+	category = category or xp_engine.category_of(source)
+	if category == xp_engine.GAME_CATEGORY and not xp_engine.games_enabled():
 		return 0
 	_lock_user(user)
 	if frappe.db.exists("TOB Game XP Ledger", {"user": user, "dedupe_key": dedupe_key}):
 		return 0
 	frappe.get_doc({
-		"doctype": "TOB Game XP Ledger", "user": user, "xp": xp, "source": source,
+		"doctype": "TOB Game XP Ledger", "user": user, "xp": xp, "source": source, "category": category,
 		"title": title, "dedupe_key": dedupe_key, "session": session,
 	}).insert(ignore_permissions=True)
 	profile = get_profile(user)
@@ -127,18 +133,28 @@ _TITLES = (
 )
 
 
-def _level_floor(level: int) -> int:
-	"""XP needed to reach `level`: 0, 100, 300, 600, 1000, …"""
-	return 50 * level * (level - 1)
+def _level_step() -> int:
+	from truth_of_bible.xp import engine as xp_engine
+
+	try:
+		return max(1, int(xp_engine.settings()["level_step"]))
+	except Exception:
+		return 50
+
+
+def _level_floor(level: int, step: int = 50) -> int:
+	"""XP needed to reach `level`: 0, 100, 300, 600, 1000, … (step 50)."""
+	return step * level * (level - 1)
 
 
 def level_info(xp: int, language: str = "en") -> dict:
-	level = int((1 + math.sqrt(1 + xp / 12.5)) / 2)
-	while _level_floor(level + 1) <= xp:
+	step = _level_step()
+	level = max(1, int((1 + math.sqrt(1 + xp * 4 / step)) / 2))
+	while _level_floor(level + 1, step) <= xp:
 		level += 1
-	while level > 1 and _level_floor(level) > xp:
+	while level > 1 and _level_floor(level, step) > xp:
 		level -= 1
-	floor, ceil = _level_floor(level), _level_floor(level + 1)
+	floor, ceil = _level_floor(level, step), _level_floor(level + 1, step)
 	title = next((t for t in _TITLES if level >= t[0]))
 	return {
 		"level": level, "xp": xp, "level_xp": xp - floor, "level_span": ceil - floor,
@@ -169,7 +185,25 @@ BADGES = [
 	{"code": "plan_streak_7", "icon": "local_fire_department", "en": "Daily Bread", "ta": "அன்றாட அப்பம்", "desc_en": "Read a plan 7 days in a row", "desc_ta": "7 நாள் தொடர்ந்து திட்டம் வாசியுங்கள்"},
 	{"code": "bible_year", "icon": "auto_awesome", "en": "Whole Bible", "ta": "முழு வேதாகமம்", "desc_en": "Finish Bible in a Year", "desc_ta": "ஒரு வருடத்தில் வேதாகமம் முடியுங்கள்"},
 	{"code": "bir_1200", "icon": "trending_up", "en": "Rising Star", "ta": "உயரும் நட்சத்திரம்", "desc_en": "Reach 1,200 BIR", "desc_ta": "1,200 BIR அடையுங்கள்"},
+	{"code": "memory_1", "icon": "favorite", "en": "First Verse", "desc_en": "Learn your first memory verse"},
+	{"code": "memory_20", "icon": "auto_stories", "en": "Hidden in My Heart", "desc_en": "Learn 20 memory verses"},
+	{"code": "memory_100", "icon": "workspace_premium", "en": "Living Word", "desc_en": "Learn 100 memory verses"},
+	{"code": "review_10", "icon": "replay", "en": "Faithful Reviewer", "desc_en": "Review learned verses 10 times"},
+	{"code": "quiz_10", "icon": "quiz", "en": "Quiz Regular", "desc_en": "Finish 10 quizzes"},
+	{"code": "chapters_50", "icon": "menu_book", "en": "Bible Reader", "desc_en": "Read 50 Bible chapters"},
 ]
+
+#: Badge shelf groups (the app groups badges by app area).
+BADGE_GROUPS = {
+	"first_game": "Games", "verse_20": "Games", "character_20": "Games", "who_said_20": "Games",
+	"scramble_20": "Games", "treasure_5": "Games", "explorer": "Games", "perfect_1": "Games", "perfect_10": "Games",
+	"battle_win_1": "Games", "battle_win_10": "Games", "bir_1200": "Games",
+	"streak_7": "Streaks", "streak_30": "Streaks", "xp_1000": "XP", "xp_5000": "XP",
+	"plan_first": "Reading plans", "plan_5": "Reading plans", "plan_streak_7": "Reading plans", "bible_year": "Reading plans",
+	"chapters_50": "Bible reading",
+	"memory_1": "Memory verses", "memory_20": "Memory verses", "memory_100": "Memory verses", "review_10": "Memory verses",
+	"quiz_10": "Quiz",
+}
 
 
 def _badge_context(user: str, profile) -> dict:
@@ -179,14 +213,23 @@ def _badge_context(user: str, profile) -> dict:
 
 	stats = _json(profile.stats, {})
 	rating = frappe.db.get_value("TOB Bible Battle Rating", user, ["bir", "wins"], as_dict=True) or {}
+	from truth_of_bible.xp import engine as xp_engine
+
 	finished = frappe.get_all("TOB User Reading Plan", filters={"user": user, "status": "Completed"}, pluck="plan")
 	year_plan = frappe.db.get_value("TOB Reading Plan", {"title": "Bible in a Year"}, "name")
+	memory = frappe.db.sql(
+		"""select count(*), coalesce(sum(reviews),0) from `tabTOB Memory Verse Progress` where user=%s and status='Learned'""", user
+	)[0]
 	return {
 		"stats": stats,
 		"played": profile.games_played or 0,
 		"perfect": profile.perfect_rounds or 0,
 		"xp": profile.total_xp or 0,
-		"streak": rewards.streak(user),
+		"streak": max(rewards.streak(user), xp_engine.streak(user)),
+		"memory_learned": int(memory[0] or 0),
+		"memory_reviews": int(memory[1] or 0),
+		"quizzes": frappe.db.count("TOB Game XP Ledger", {"user": user, "source": "quiz_completed"}),
+		"chapters": frappe.db.count("TOB Game XP Ledger", {"user": user, "source": "read_chapter"}),
 		"wins": rating.get("wins") or 0,
 		"bir": rating.get("bir") or 0,
 		"plans_done": len(set(finished)),
@@ -195,37 +238,84 @@ def _badge_context(user: str, profile) -> dict:
 	}
 
 
-def _badge_met(code: str, c: dict) -> bool:
+def _badge_progress(code: str, c: dict) -> tuple[int, int]:
+	"""(current, target) for one badge — the locked badge's progress bar."""
 	s = c["stats"]
 	correct = lambda g: (s.get(g) or {}).get("correct", 0)  # noqa: E731
+	played = lambda g: (s.get(g) or {}).get("played", 0)  # noqa: E731
 	return {
-		"first_game": c["played"] >= 1,
-		"verse_20": correct("verse") >= 20,
-		"character_20": correct("character") >= 20,
-		"who_said_20": correct("who_said") >= 20,
-		"scramble_20": correct("scramble") >= 20,
-		"treasure_5": (s.get("treasure") or {}).get("played", 0) >= 5,
-		"explorer": all((s.get(g) or {}).get("played", 0) for g in GAMES),
-		"perfect_1": c["perfect"] >= 1,
-		"perfect_10": c["perfect"] >= 10,
-		"streak_7": c["streak"] >= 7,
-		"streak_30": c["streak"] >= 30,
-		"xp_1000": c["xp"] >= 1000,
-		"xp_5000": c["xp"] >= 5000,
-		"battle_win_1": c["wins"] >= 1,
-		"battle_win_10": c["wins"] >= 10,
-		"bir_1200": c["bir"] >= 1200,
-		"plan_first": c["plans_done"] >= 1,
-		"plan_5": c["plans_done"] >= 5,
-		"plan_streak_7": c["plan_streak"] >= 7,
-		"bible_year": c["bible_year"],
-	}.get(code, False)
+		"first_game": (c["played"], 1),
+		"verse_20": (correct("verse"), 20),
+		"character_20": (correct("character"), 20),
+		"who_said_20": (correct("who_said"), 20),
+		"scramble_20": (correct("scramble"), 20),
+		"treasure_5": (played("treasure"), 5),
+		"explorer": (sum(1 for g in GAMES if played(g)), len(GAMES)),
+		"perfect_1": (c["perfect"], 1),
+		"perfect_10": (c["perfect"], 10),
+		"streak_7": (c["streak"], 7),
+		"streak_30": (c["streak"], 30),
+		"xp_1000": (c["xp"], 1000),
+		"xp_5000": (c["xp"], 5000),
+		"battle_win_1": (c["wins"], 1),
+		"battle_win_10": (c["wins"], 10),
+		"bir_1200": (c["bir"], 1200),
+		"plan_first": (c["plans_done"], 1),
+		"plan_5": (c["plans_done"], 5),
+		"plan_streak_7": (c["plan_streak"], 7),
+		"bible_year": (1 if c["bible_year"] else 0, 1),
+		"memory_1": (c["memory_learned"], 1),
+		"memory_20": (c["memory_learned"], 20),
+		"memory_100": (c["memory_learned"], 100),
+		"review_10": (c["memory_reviews"], 10),
+		"quiz_10": (c["quizzes"], 10),
+		"chapters_50": (c["chapters"], 50),
+	}.get(code, (0, 1))
 
 
-def _badge_row(b: dict, language: str, earned_on: str | None) -> dict:
+def badge_defs() -> list[dict]:
+	"""The badges as the admin set them in TOB XP Badge (title,
+	description, icon, group, target, on/off), in their order. BADGES above
+	only supplies the codes the server can count and the first-time
+	defaults (xp.engine.seed copies them into Frappe)."""
+	known = {b["code"]: b for b in BADGES}
+	try:
+		rows = frappe.get_all(
+			"TOB XP Badge", fields=["code", "title", "description", "icon", "group", "target", "enabled", "sort_order"],
+			order_by="sort_order asc, creation asc", limit_page_length=0,
+		)
+	except Exception:
+		rows = []
+	seen, out = set(), []
+	for r in rows:
+		if r.code not in known:
+			continue
+		seen.add(r.code)
+		if not r.enabled:
+			continue
+		b = known[r.code]
+		out.append({
+			"code": r.code, "title": r.title or b["en"], "description": r.description or b["desc_en"],
+			"icon": r.icon or b["icon"], "group": r.group or BADGE_GROUPS.get(r.code, "Other"), "target": r.target or 0,
+		})
+	for b in BADGES:  # not in Frappe yet (before the first migrate): built-in text
+		if b["code"] not in seen:
+			out.append({"code": b["code"], "title": b["en"], "description": b["desc_en"], "icon": b["icon"],
+						"group": BADGE_GROUPS.get(b["code"], "Other"), "target": 0})
+	return out
+
+
+def _progress_of(b: dict, c: dict) -> tuple[int, int]:
+	current, default_target = _badge_progress(b["code"], c)
+	return int(current or 0), max(1, int(b.get("target") or default_target))
+
+
+def _badge_row(b: dict, earned_on: str | None, ctx: dict | None = None) -> dict:
+	current, target = _progress_of(b, ctx) if ctx else (0, max(1, int(b.get("target") or 1)))
 	return {
-		"code": b["code"], "icon": b["icon"], "title": b[language] if language in b else b["en"],
-		"description": b[f"desc_{language}"], "earned": bool(earned_on), "earned_on": earned_on,
+		"code": b["code"], "icon": b["icon"], "title": b["title"], "description": b["description"],
+		"earned": bool(earned_on), "earned_on": earned_on, "group": b["group"],
+		"progress": min(current, target), "target": target,
 	}
 
 
@@ -235,8 +325,11 @@ def check_badges(user: str, language: str = "en") -> list[dict]:
 	earned = _json(profile.badges, {})
 	ctx = _badge_context(user, profile)
 	new = []
-	for b in BADGES:
-		if b["code"] in earned or not _badge_met(b["code"], ctx):
+	for b in badge_defs():
+		if b["code"] in earned:
+			continue
+		current, target = _progress_of(b, ctx)
+		if current < target:
 			continue
 		earned[b["code"]] = nowdate()
 		new.append(b)
@@ -244,84 +337,31 @@ def check_badges(user: str, language: str = "en") -> list[dict]:
 		return []
 	profile.badges = json.dumps(earned)
 	profile.save(ignore_permissions=True)
+	from truth_of_bible.xp import engine as xp_engine
+
+	badge_xp = xp_engine.settings()["badge_xp"]
 	for b in new:
-		award_xp(user, BADGE_XP, "badge", f"Badge: {b['en']}", f"badge:{b['code']}")
-	return [_badge_row(b, language, earned[b["code"]]) for b in new]
+		award_xp(user, badge_xp, "badge", f"Badge: {b['title']}", f"badge:{b['code']}", category="Badges")
+	return [_badge_row(b, earned[b["code"]], ctx) for b in new]
 
 
 def badges(user: str, language: str = "en") -> list[dict]:
-	earned = _json(get_profile(user).badges, {})
-	return [_badge_row(b, language, earned.get(b["code"])) for b in BADGES]
+	"""Every enabled badge, earned or with its progress. Titles are the
+	admin's (English); the app translates them like other content."""
+	profile = get_profile(user)
+	earned = _json(profile.badges, {})
+	ctx = _badge_context(user, profile)
+	return [_badge_row(b, earned.get(b["code"]), ctx) for b in badge_defs()]
 
 
 # --- daily missions -------------------------------------------------------
 
-MISSIONS = [
-	{"code": "play_3", "target": 3, "en": "Play 3 games", "ta": "3 விளையாட்டுகள் விளையாடுங்கள்"},
-	{"code": "correct_15", "target": 15, "en": "Get 15 answers right", "ta": "15 சரியான பதில்கள்"},
-	{"code": "perfect_1", "target": 1, "en": "Score a perfect round", "ta": "ஒரு சுற்றில் எல்லாம் சரி"},
-	{"code": "xp_150", "target": 150, "en": "Earn 150 XP from games", "ta": "விளையாட்டுகளில் 150 XP பெறுங்கள்"},
-	{"code": "battle_1", "target": 1, "en": "Play a Bible Battle", "ta": "ஒரு வேதாகமப் போர் விளையாடுங்கள்"},
-	{"code": "verse_1", "target": 1, "game": "verse", "en": "Finish a Complete the Verse round", "ta": "வசனத்தை நிறைவுசெய் ஒரு சுற்று முடியுங்கள்"},
-	{"code": "character_1", "target": 1, "game": "character", "en": "Finish a Guess the Character round", "ta": "நபரைக் கண்டுபிடி ஒரு சுற்று முடியுங்கள்"},
-	{"code": "who_said_1", "target": 1, "game": "who_said", "en": "Finish a Who Said It? round", "ta": "யார் சொன்னது? ஒரு சுற்று முடியுங்கள்"},
-	{"code": "scramble_1", "target": 1, "game": "scramble", "en": "Finish a Word Scramble round", "ta": "சொல் புதிர் ஒரு சுற்று முடியுங்கள்"},
-	{"code": "treasure_1", "target": 1, "game": "treasure", "en": "Finish a Treasure Hunt", "ta": "ஒரு புதையல் வேட்டையை முடியுங்கள்"},
-]
-
-
-def _todays_missions(user: str) -> list[dict]:
-	"""Three missions a day, the same all day for a player, different
-	between players and days."""
-	rng = random.Random(f"{user}:{nowdate()}")
-	general = [m for m in MISSIONS if "game" not in m]
-	per_game = [m for m in MISSIONS if "game" in m]
-	return rng.sample(general, 2) + rng.sample(per_game, 1)
-
-
-def _mission_progress(user: str, m: dict) -> int:
-	today = nowdate()
-	done = {"user": user, "status": "Completed", "completed_at": [">=", today]}
-	code = m["code"]
-	if code == "play_3":
-		battles = frappe.db.count("TOB Game XP Ledger", {"user": user, "source": "battle", "creation": [">=", today]})
-		return frappe.db.count("TOB Game Session", done) + battles
-	if code == "correct_15":
-		return int(frappe.db.sql(
-			"select coalesce(sum(correct),0) from `tabTOB Game Session` where user=%s and status='Completed' and completed_at >= %s",
-			(user, today),
-		)[0][0])
-	if code == "perfect_1":
-		return int(frappe.db.sql(
-			"""select count(*) from `tabTOB Game Session` where user=%s and status='Completed'
-			and completed_at >= %s and total > 0 and correct = total""", (user, today),
-		)[0][0])
-	if code == "xp_150":
-		return xp_today(user, tuple(GAMES) + ("battle",))
-	if code == "battle_1":
-		return frappe.db.count("TOB Game XP Ledger", {"user": user, "source": "battle", "creation": [">=", today]})
-	return frappe.db.count("TOB Game Session", {**done, "game": m["game"]})
-
 
 def missions(user: str, language: str = "en", award: bool = True) -> dict:
-	"""Today's missions with progress; completes (and pays) any that are
-	now done. Returns {"missions": [...], "completed_now": [...]}"""
-	rows, completed_now = [], []
-	today = nowdate()
-	for m in _todays_missions(user):
-		progress = min(m["target"], _mission_progress(user, m))
-		done = progress >= m["target"]
-		key = f"mission:{today}:{m['code']}"
-		if done and award and award_xp(user, MISSION_XP, "mission", f"Mission: {m['en']}", key):
-			completed_now.append(m[language])
-		rows.append({
-			"code": m["code"], "title": m[language], "progress": progress, "target": m["target"],
-			"done": done, "xp": MISSION_XP, "game": m.get("game"),
-		})
-	all_done = all(r["done"] for r in rows)
-	if all_done and award and award_xp(user, ALL_MISSIONS_XP, "mission", "All daily missions", f"mission:{today}:all"):
-		completed_now.append("all")
-	return {"missions": rows, "all_done": all_done, "bonus_xp": ALL_MISSIONS_XP, "completed_now": completed_now}
+	"""Today's missions — app-wide now (TOB XP Mission), not only games."""
+	from truth_of_bible.xp import engine as xp_engine
+
+	return xp_engine.missions(user, language, award)
 
 
 # --- Bible Battle ----------------------------------------------------------
@@ -360,8 +400,13 @@ def _since(period: str):
 	return None
 
 
-def leaderboard(user: str, board: str = "xp", period: str = "week", country: str | None = None, limit: int = 50) -> dict:
+def leaderboard(user: str, board: str = "xp", period: str = "week", country: str | None = None, limit: int = 50,
+				category: str | None = None) -> dict:
+	"""XP (or BIR) ranking. `category` narrows XP to one app area (Games,
+	Memory verses, Quiz …); `country` to one country. Countries carry no
+	preference: the list is every country that has players, A to Z by code."""
 	country = (country or "").strip().upper() or None
+	category = (category or "").strip() or None
 	args: list = []
 	if board == "bir":
 		cond = " and p.country = %s" if country else ""
@@ -383,6 +428,9 @@ def leaderboard(user: str, board: str = "xp", period: str = "week", country: str
 		if country:
 			cond += " and p.country = %s"
 			args.append(country)
+		if category:
+			cond += " and l.category = %s"
+			args.append(category)
 		rows = frappe.db.sql(
 			f"""select l.user, sum(l.xp) as score, p.country
 			from `tabTOB Game XP Ledger` l left join `tabTOB Game Profile` p on p.user = l.user
@@ -412,11 +460,11 @@ def leaderboard(user: str, board: str = "xp", period: str = "week", country: str
 
 	countries = frappe.db.sql(
 		"""select country, count(*) as players from `tabTOB Game Profile`
-		where country is not null and country != '' and total_xp > 0 group by country order by players desc limit 40""",
+		where country is not null and country != '' and total_xp > 0 group by country order by country asc""",
 		as_dict=True,
 	)
 	return {
-		"board": board, "period": period, "country": country,
+		"board": board, "period": period, "country": country, "category": category,
 		"rows": [row(r) for r in top], "me": row(me) if me else None, "total": len(rows),
 		"countries": [{"code": c.country, "players": c.players} for c in countries],
 	}
