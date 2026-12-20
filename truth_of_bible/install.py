@@ -2459,7 +2459,7 @@ def seed_social_content():
 			frappe.get_doc({
 				"doctype": "TOB Social Content",
 				"source": "Import",
-				**{k: entry.get(k) or "" for k in ("content_type", "title", "image_text", "image_footer", "caption",
+				**{k: entry.get(k) or "" for k in ("content_type", "title", "reference", "image_text", "image_footer", "caption",
 					"how_to_find")},
 			}).insert(ignore_permissions=True)
 			frappe.db.commit()

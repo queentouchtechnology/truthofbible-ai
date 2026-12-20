@@ -1,0 +1,49 @@
+{
+ "doctype": "DocType",
+ "name": "TOB Share Caption",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 1,
+ "issingle": 0,
+ "editable_grid": 1,
+ "quick_entry": 0,
+ "track_changes": 0,
+ "engine": "InnoDB",
+ "description": "The words that go with a shared picture, per language (TOB Share Settings → Words).",
+ "field_order": [
+  "language",
+  "share_type",
+  "template"
+ ],
+ "fields": [
+  {
+   "fieldname": "language",
+   "fieldtype": "Link",
+   "label": "Language",
+   "options": "Language",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "share_type",
+   "fieldtype": "Data",
+   "label": "Share Type Key",
+   "in_list_view": 1,
+   "columns": 2,
+   "description": "Empty = every type in this language."
+  },
+  {
+   "fieldname": "template",
+   "fieldtype": "Small Text",
+   "label": "Words",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 6,
+   "description": "Placeholders: {title} {reference} {link} {personal}. Example: {title} — {reference}\\n{personal}\\nRead it free in the Truth of Bible app: {link}"
+  }
+ ],
+ "permissions": [],
+ "links": [],
+ "modified": "2026-12-20 12:00:00.000000"
+}

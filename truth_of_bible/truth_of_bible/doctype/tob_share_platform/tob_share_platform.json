@@ -1,0 +1,80 @@
+{
+ "doctype": "DocType",
+ "name": "TOB Share Platform",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 1,
+ "issingle": 0,
+ "editable_grid": 1,
+ "quick_entry": 0,
+ "track_changes": 0,
+ "engine": "InnoDB",
+ "description": "One service Post for Me can post to (TOB Share Settings → Post for Me Services). Order = row order.",
+ "field_order": [
+  "platform",
+  "label",
+  "enabled",
+  "caption_limit",
+  "needs_media",
+  "connection_type",
+  "note"
+ ],
+ "fields": [
+  {
+   "fieldname": "platform",
+   "fieldtype": "Data",
+   "label": "Key",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2,
+   "description": "The posting service's key: instagram, facebook, threads, x, linkedin, bluesky, pinterest, tiktok, youtube."
+  },
+  {
+   "fieldname": "label",
+   "fieldtype": "Data",
+   "label": "Label",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Offered",
+   "default": "1",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "caption_limit",
+   "fieldtype": "Int",
+   "label": "Longest Caption",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "needs_media",
+   "fieldtype": "Check",
+   "label": "Needs a Picture",
+   "default": "1",
+   "columns": 1
+  },
+  {
+   "fieldname": "connection_type",
+   "fieldtype": "Data",
+   "label": "Connection Type",
+   "description": "Sent to the posting service when connecting, e.g. instagram (Login with Instagram) or organization (LinkedIn page)."
+  },
+  {
+   "fieldname": "note",
+   "fieldtype": "Data",
+   "label": "Note in the App",
+   "in_list_view": 1,
+   "columns": 3,
+   "description": "e.g. Creator or Business account."
+  }
+ ],
+ "permissions": [],
+ "links": [],
+ "modified": "2026-12-20 12:00:00.000000"
+}

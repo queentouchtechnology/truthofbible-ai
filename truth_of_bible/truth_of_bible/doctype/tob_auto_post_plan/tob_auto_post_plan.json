@@ -1,0 +1,212 @@
+{
+ "doctype": "DocType",
+ "name": "TOB Auto Post Plan",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 0,
+ "issingle": 0,
+ "editable_grid": 0,
+ "quick_entry": 0,
+ "track_changes": 1,
+ "engine": "InnoDB",
+ "description": "One person's Post for Me: what, where, when and how long. Admins may pause (Status) or read; people change it in the app.",
+ "autoname": "hash",
+ "naming_rule": "Random",
+ "title_field": "user",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "field_order": [
+  "user",
+  "status",
+  "pause_until",
+  "needs_you",
+  "needs_you_sent_on",
+  "column_break_1",
+  "every_days",
+  "post_time",
+  "timezone",
+  "ask_first",
+  "section_break_1",
+  "share_types",
+  "accounts",
+  "language",
+  "bible_version",
+  "column_break_2",
+  "personal_line",
+  "look",
+  "section_break_2",
+  "until",
+  "posts_limit",
+  "until_date",
+  "column_break_3",
+  "made",
+  "next_on",
+  "last_error"
+ ],
+ "fields": [
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "User",
+   "options": "User",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Not started\nActive\nPaused\nEnded",
+   "default": "Not started",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "pause_until",
+   "fieldtype": "Date",
+   "label": "Paused Until",
+   "depends_on": "eval:doc.status=='Paused'",
+   "description": "Empty = until they carry on."
+  },
+  {
+   "fieldname": "needs_you",
+   "fieldtype": "Small Text",
+   "label": "Needs You",
+   "read_only": 1
+  },
+  {
+   "fieldname": "needs_you_sent_on",
+   "fieldtype": "Date",
+   "label": "Needs You Sent On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "every_days",
+   "fieldtype": "Int",
+   "label": "Every N Days",
+   "default": "1"
+  },
+  {
+   "fieldname": "post_time",
+   "fieldtype": "Time",
+   "label": "Time",
+   "default": "07:00:00"
+  },
+  {
+   "fieldname": "timezone",
+   "fieldtype": "Data",
+   "label": "Time Zone",
+   "description": "The phone's, e.g. Africa/Lagos."
+  },
+  {
+   "fieldname": "ask_first",
+   "fieldtype": "Check",
+   "label": "Ask Me First"
+  },
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "What and Where"
+  },
+  {
+   "fieldname": "share_types",
+   "fieldtype": "Small Text",
+   "label": "What to Post",
+   "description": "Share type keys, in turn (JSON list)."
+  },
+  {
+   "fieldname": "accounts",
+   "fieldtype": "Small Text",
+   "label": "Accounts",
+   "description": "Posting-service account ids (JSON list)."
+  },
+  {
+   "fieldname": "language",
+   "fieldtype": "Data",
+   "label": "Language"
+  },
+  {
+   "fieldname": "bible_version",
+   "fieldtype": "Data",
+   "label": "Bible"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "personal_line",
+   "fieldtype": "Data",
+   "label": "Personal Line"
+  },
+  {
+   "fieldname": "look",
+   "fieldtype": "Long Text",
+   "label": "Picture Look",
+   "description": "The app's wallpaper look (JSON)."
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "How Long"
+  },
+  {
+   "fieldname": "until",
+   "fieldtype": "Select",
+   "label": "Until",
+   "options": "stop\ncount\ndate",
+   "default": "stop"
+  },
+  {
+   "fieldname": "posts_limit",
+   "fieldtype": "Int",
+   "label": "Number of Posts"
+  },
+  {
+   "fieldname": "until_date",
+   "fieldtype": "Date",
+   "label": "Until Date"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "made",
+   "fieldtype": "Int",
+   "label": "Posts Planned",
+   "read_only": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "next_on",
+   "fieldtype": "Date",
+   "label": "Next Day to Plan",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_error",
+   "fieldtype": "Small Text",
+   "label": "Last Error",
+   "read_only": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-20 12:00:00.000000"
+}

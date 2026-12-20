@@ -4,7 +4,7 @@ from frappe.model.document import Document
 from frappe.utils import now_datetime
 
 # Everything that ends up in the published post.
-POST_FIELDS = ("content_type", "title", "image_text", "image_footer", "caption", "how_to_find")
+POST_FIELDS = ("content_type", "title", "reference", "image_text", "image_footer", "caption", "how_to_find")
 
 
 class TOBSocialContent(Document):
@@ -20,8 +20,17 @@ class TOBSocialContent(Document):
 			self.social_approved = 0
 			frappe.msgprint(_("Post wording changed, so social approval was cleared. Check it and approve again."))
 
-		if self.social_approved and not (self.image_text and self.caption):
-			frappe.throw(_("Add the image text and post text before approving."))
+		if self.reference:
+			from truth_of_bible.social.verse_reference import canonical, parse
+
+			parsed = parse(self.reference)
+			if not parsed:
+				frappe.throw(_("Write the Bible reference like Isaiah 41:10 or Psalm 23:1-3."))
+			self.reference = canonical(parsed)
+
+		# A verse-based item needs no typed image text: the verse comes from each person's own Bible.
+		if self.social_approved and not ((self.image_text or self.reference) and self.caption):
+			frappe.throw(_("Add the image text (or a Bible reference) and post text before approving."))
 
 		if self.social_approved and (self.is_new() or self.has_value_changed("social_approved")):
 			self.approved_by = frappe.session.user

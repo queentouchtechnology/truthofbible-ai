@@ -45,6 +45,11 @@ DEFAULT_RULES = [
 	("bible_school_lesson", "Finish a Bible School lesson", "Bible School", 10, 3, "", 0),
 	("bible_school_quiz", "Take a Bible School quiz", "Bible School", 15, 3, "", 0),
 	("bible_school_certificate", "Earn a Bible School certificate", "Bible School", 100, 0, "", 0),
+	# Share tab and Post for Me (share/engine.py, share/autopost.py)
+	("share_sent", "Share God's Word", "Sharing", 5, 3, "", 0),
+	("share_mission", "Finish today's sharing mission", "Sharing", 15, 1, "", 0),
+	("friend_joined", "A friend you invited joins", "Sharing", 50, 0, "", 0),
+	("auto_post", "Post for me posted", "Sharing", 2, 1, "", 0),
 ]
 
 DEFAULT_MISSIONS = [

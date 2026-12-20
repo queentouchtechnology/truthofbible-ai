@@ -1,0 +1,92 @@
+{
+ "doctype": "DocType",
+ "name": "TOB Share Type",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 1,
+ "issingle": 0,
+ "editable_grid": 1,
+ "quick_entry": 0,
+ "track_changes": 0,
+ "engine": "InnoDB",
+ "description": "One thing people can share (TOB Share Settings → What to Share). Order = row order.",
+ "field_order": [
+  "type_key",
+  "label",
+  "icon",
+  "source",
+  "content_type",
+  "enabled",
+  "for_post_for_me",
+  "labels"
+ ],
+ "fields": [
+  {
+   "fieldname": "type_key",
+   "fieldtype": "Data",
+   "label": "Key",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2,
+   "description": "Stable id the app uses, e.g. verse, promise, teaching. Don't change it once people use it."
+  },
+  {
+   "fieldname": "label",
+   "fieldtype": "Data",
+   "label": "Label",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "icon",
+   "fieldtype": "Data",
+   "label": "Icon",
+   "in_list_view": 1,
+   "columns": 1,
+   "description": "Material icon name, e.g. menu_book, favorite, forum."
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Select",
+   "label": "Comes From",
+   "options": "Verse of the Day\nSocial Content\nInvite",
+   "default": "Social Content",
+   "in_list_view": 1,
+   "columns": 2,
+   "description": "Verse of the Day: TOB Verse of the Day. Social Content: approved TOB Social Content rows of the Content Type below. Invite: the person's invite link."
+  },
+  {
+   "fieldname": "content_type",
+   "fieldtype": "Data",
+   "label": "Content Type",
+   "in_list_view": 1,
+   "columns": 2,
+   "description": "For Social Content: the TOB Social Content type, e.g. Promise."
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Shown",
+   "default": "1",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "for_post_for_me",
+   "fieldtype": "Check",
+   "label": "In Post for Me",
+   "default": "1",
+   "description": "Offered in Post for me's What to post."
+  },
+  {
+   "fieldname": "labels",
+   "fieldtype": "Small Text",
+   "label": "Label in Other Languages",
+   "description": "One per line: language code | label, e.g. ta | வாக்குத்தத்தம்."
+  }
+ ],
+ "permissions": [],
+ "links": [],
+ "modified": "2026-12-20 12:00:00.000000"
+}

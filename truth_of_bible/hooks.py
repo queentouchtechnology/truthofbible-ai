@@ -144,6 +144,8 @@ after_migrate = [
 	# App-wide XP: adds any missing TOB XP Rule / default missions; never
 	# changes what an admin saved.
 	"truth_of_bible.xp.engine.seed",
+	# Share tab / Post for Me: fills an empty TOB Share Settings once.
+	"truth_of_bible.share.engine.seed",
 ]
 
 # Bible Battle's only background-job-shaped mechanism: a cron backstop for
@@ -171,6 +173,8 @@ scheduler_events = {
 		# rather than the HTTP request that creates a campaign ever blocking
 		# on its own size — see communication/campaign.py's own docstring.
 		"*/2 * * * *": ["truth_of_bible.communication.campaign.process_queue"],
+		# Post for Me: plan ahead, ask "Ask me first" people, send what's due, learn results (share/autopost.py).
+		"*/5 * * * *": ["truth_of_bible.share.autopost.tick"],
 	},
 	"hourly": [
 		# sends only on the chosen day/hour, once a week, while switched on (TOB Newsletter Settings)

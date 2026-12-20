@@ -1,0 +1,188 @@
+{
+ "doctype": "DocType",
+ "name": "TOB Auto Post",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 0,
+ "issingle": 0,
+ "editable_grid": 0,
+ "quick_entry": 0,
+ "track_changes": 1,
+ "engine": "InnoDB",
+ "description": "One automatic post of a TOB Auto Post Plan: planned ahead, its picture made by the app (or the server), sent at its time, then each account's result.",
+ "autoname": "hash",
+ "naming_rule": "Random",
+ "title_field": "reference",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "field_order": [
+  "plan",
+  "user",
+  "scheduled_for",
+  "status",
+  "error",
+  "column_break_1",
+  "share_type",
+  "content",
+  "verse_of_the_day",
+  "reference",
+  "title",
+  "section_break_1",
+  "image_text",
+  "caption",
+  "media_url",
+  "picture_by",
+  "column_break_2",
+  "accounts",
+  "provider_post",
+  "results",
+  "asked",
+  "xp_awarded"
+ ],
+ "fields": [
+  {
+   "fieldname": "plan",
+   "fieldtype": "Link",
+   "label": "Plan",
+   "options": "TOB Auto Post Plan",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "User",
+   "options": "User",
+   "reqd": 1,
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "scheduled_for",
+   "fieldtype": "Datetime",
+   "label": "Goes Out At",
+   "in_list_view": 1,
+   "search_index": 1,
+   "description": "Server time."
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Planned\nWaiting approval\nApproved\nPosting\nPosted\nPartly posted\nFailed\nSkipped",
+   "default": "Planned",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "error",
+   "fieldtype": "Small Text",
+   "label": "Why"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "share_type",
+   "fieldtype": "Data",
+   "label": "Share Type",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "content",
+   "fieldtype": "Link",
+   "label": "Social Content",
+   "options": "TOB Social Content"
+  },
+  {
+   "fieldname": "verse_of_the_day",
+   "fieldtype": "Link",
+   "label": "Verse of the Day",
+   "options": "TOB Verse of the Day"
+  },
+  {
+   "fieldname": "reference",
+   "fieldtype": "Data",
+   "label": "Reference",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title"
+  },
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Post"
+  },
+  {
+   "fieldname": "image_text",
+   "fieldtype": "Small Text",
+   "label": "Image Text"
+  },
+  {
+   "fieldname": "caption",
+   "fieldtype": "Small Text",
+   "label": "Words"
+  },
+  {
+   "fieldname": "media_url",
+   "fieldtype": "Small Text",
+   "label": "Picture"
+  },
+  {
+   "fieldname": "picture_by",
+   "fieldtype": "Select",
+   "label": "Picture Made By",
+   "options": "\nApp\nServer"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "accounts",
+   "fieldtype": "Small Text",
+   "label": "Accounts"
+  },
+  {
+   "fieldname": "provider_post",
+   "fieldtype": "Data",
+   "label": "Posting Service Post",
+   "read_only": 1
+  },
+  {
+   "fieldname": "results",
+   "fieldtype": "Long Text",
+   "label": "Results",
+   "read_only": 1
+  },
+  {
+   "fieldname": "asked",
+   "fieldtype": "Check",
+   "label": "Asked",
+   "read_only": 1
+  },
+  {
+   "fieldname": "xp_awarded",
+   "fieldtype": "Check",
+   "label": "XP Given",
+   "read_only": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-20 12:00:00.000000"
+}

@@ -749,6 +749,9 @@ def _settle_referral(user: str) -> int:
 	else:
 		frappe.db.set_value("TOB Reward Referral", row.name, {"status": "REWARDED", "rewarded_at": now_datetime()})
 		_award(row.referrer, "referral", REFERRER_POINTS, "A friend you invited started reading", f"referral:{user}")
+		from truth_of_bible.xp import engine as xp_engine
+
+		xp_engine.record(row.referrer, "friend_joined", once_key=f"friend:{user}")
 		total = frappe.db.count("TOB Reward Referral", {"referrer": row.referrer, "status": "REWARDED"})
 		for friends, bonus in REFERRAL_MILESTONES:
 			if total == friends:

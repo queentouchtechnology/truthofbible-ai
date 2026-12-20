@@ -1,0 +1,269 @@
+{
+ "doctype": "DocType",
+ "name": "TOB Share Settings",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 0,
+ "issingle": 1,
+ "editable_grid": 0,
+ "quick_entry": 0,
+ "track_changes": 1,
+ "engine": "InnoDB",
+ "description": "Share tab and Post for Me: what people can share, the words, which services, limits and messages. XP amounts are in TOB XP Rule.",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "field_order": [
+  "enabled",
+  "daily_target",
+  "app_link",
+  "column_break_1",
+  "hashtags",
+  "encouragement",
+  "section_break_1",
+  "share_types",
+  "section_break_2",
+  "captions",
+  "section_break_3",
+  "post_for_me_enabled",
+  "default_provider",
+  "post_for_me_api_key",
+  "frequencies",
+  "default_post_time",
+  "ask_time",
+  "column_break_3",
+  "prepare_days",
+  "max_accounts",
+  "max_posts_per_day",
+  "count_choices",
+  "personal_line_max",
+  "batch_size",
+  "platforms",
+  "section_break_4",
+  "ask_title",
+  "ask_body",
+  "needs_you_title",
+  "needs_you_body",
+  "column_break_4",
+  "no_picture_body",
+  "reminder_title",
+  "reminder_body"
+ ],
+ "fields": [
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Share Tab On",
+   "default": "1"
+  },
+  {
+   "fieldname": "daily_target",
+   "fieldtype": "Int",
+   "label": "Today's Mission: Shares",
+   "default": "3",
+   "description": "Shares a day that complete the mission (XP: TOB XP Rule share_sent / share_mission)."
+  },
+  {
+   "fieldname": "app_link",
+   "fieldtype": "Data",
+   "label": "App Link",
+   "default": "https://truthofbible.org/app",
+   "description": "{link} in the words."
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "hashtags",
+   "fieldtype": "Small Text",
+   "label": "Hashtags",
+   "description": "Added after the words on services that use them. Leave empty for none."
+  },
+  {
+   "fieldname": "encouragement",
+   "fieldtype": "Small Text",
+   "label": "Encouragement Lines",
+   "description": "One per line: text | reference. One is shown on the Share tab each day."
+  },
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "What to Share"
+  },
+  {
+   "fieldname": "share_types",
+   "fieldtype": "Table",
+   "label": "What to Share",
+   "options": "TOB Share Type"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Words"
+  },
+  {
+   "fieldname": "captions",
+   "fieldtype": "Table",
+   "label": "Words",
+   "options": "TOB Share Caption",
+   "description": "Per language; English is used where a language has none."
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Post for Me"
+  },
+  {
+   "fieldname": "post_for_me_enabled",
+   "fieldtype": "Check",
+   "label": "Post for Me On",
+   "default": "0",
+   "description": "Lets signed-in people connect their own accounts and post automatically."
+  },
+  {
+   "fieldname": "default_provider",
+   "fieldtype": "Select",
+   "label": "Posting Service for People's Own Accounts",
+   "options": "Post for Me",
+   "default": "Post for Me",
+   "description": "The ministry's own pages keep using TOB Blessing Automation Settings (Buffer / Meta)."
+  },
+  {
+   "fieldname": "post_for_me_api_key",
+   "fieldtype": "Password",
+   "label": "Post for Me API Key",
+   "description": "From the posting service. Never shared with the app."
+  },
+  {
+   "fieldname": "frequencies",
+   "fieldtype": "Data",
+   "label": "How Often Choices (every N days)",
+   "default": "1,2,7",
+   "description": "Every day, 3 a week, once a week = 1,2,7."
+  },
+  {
+   "fieldname": "default_post_time",
+   "fieldtype": "Time",
+   "label": "Default Time",
+   "default": "07:00:00"
+  },
+  {
+   "fieldname": "ask_time",
+   "fieldtype": "Time",
+   "label": "Ask Me First: Evening Before At",
+   "default": "19:00:00"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "prepare_days",
+   "fieldtype": "Int",
+   "label": "Prepare Posts Days Ahead",
+   "default": "7",
+   "description": "Posts are planned this far ahead, so the app can make their pictures in the person's own Bible and look."
+  },
+  {
+   "fieldname": "max_accounts",
+   "fieldtype": "Int",
+   "label": "Accounts per Person",
+   "default": "5"
+  },
+  {
+   "fieldname": "max_posts_per_day",
+   "fieldtype": "Int",
+   "label": "Automatic Posts per Person a Day",
+   "default": "1"
+  },
+  {
+   "fieldname": "count_choices",
+   "fieldtype": "Data",
+   "label": "How Long: Number Choices",
+   "default": "30"
+  },
+  {
+   "fieldname": "personal_line_max",
+   "fieldtype": "Int",
+   "label": "Personal Line: Longest",
+   "default": "120"
+  },
+  {
+   "fieldname": "batch_size",
+   "fieldtype": "Int",
+   "label": "Posts per Run",
+   "default": "100",
+   "description": "How many posts each 5-minute run sends at most."
+  },
+  {
+   "fieldname": "platforms",
+   "fieldtype": "Table",
+   "label": "Post for Me Services",
+   "options": "TOB Share Platform"
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Messages"
+  },
+  {
+   "fieldname": "ask_title",
+   "fieldtype": "Data",
+   "label": "Ask Me First: Title",
+   "default": "Tomorrow's post is ready"
+  },
+  {
+   "fieldname": "ask_body",
+   "fieldtype": "Small Text",
+   "label": "Ask Me First: Text",
+   "default": "{title} — {reference}. Open to post it, change it or skip it."
+  },
+  {
+   "fieldname": "needs_you_title",
+   "fieldtype": "Data",
+   "label": "Needs You: Title",
+   "default": "Post for me needs you"
+  },
+  {
+   "fieldname": "needs_you_body",
+   "fieldtype": "Small Text",
+   "label": "Needs You: Text",
+   "default": "{account} needs you to sign in again to keep posting there."
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "no_picture_body",
+   "fieldtype": "Small Text",
+   "label": "No Picture: Text",
+   "default": "Open Truth of Bible so we can make this week's pictures in your Bible."
+  },
+  {
+   "fieldname": "reminder_title",
+   "fieldtype": "Data",
+   "label": "Daily Reminder: Title",
+   "default": "Today's verse is ready to share"
+  },
+  {
+   "fieldname": "reminder_body",
+   "fieldtype": "Small Text",
+   "label": "Daily Reminder: Text",
+   "default": "{reference} — share it with your family and friends."
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-20 12:00:00.000000"
+}
