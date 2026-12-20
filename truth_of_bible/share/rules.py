@@ -110,6 +110,7 @@ def fill(template: str, values: dict, limit: int | None = None) -> str:
 	for line in text.splitlines():
 		line = line.strip().strip("—-·").strip() if not line.strip(" —-·") else line.strip()
 		line = re.sub(r"\s*[—·-]\s*$", "", line)
+		line = re.sub(r"^\s*[—·]\s*", "", line)
 		if line:
 			kept.append(line)
 	out = "\n".join(kept)

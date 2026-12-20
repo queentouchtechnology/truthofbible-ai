@@ -73,3 +73,9 @@ class TestResults(unittest.TestCase):
 	def test_server_font_only_for_latin(self):
 		self.assertTrue(R.latin_only("“Fear thou not; for I am with thee” — Isaiah 41:10"))
 		self.assertFalse(R.latin_only("பயப்படாதே"))
+
+
+class TestFillDash(unittest.TestCase):
+	def test_empty_title_drops_leading_dash(self):
+		self.assertEqual(R.fill("{title} — {reference}\n{link}", {"title": "", "reference": "Psalms 121:8", "link": "L"}),
+						 "Psalms 121:8\nL")

@@ -113,7 +113,10 @@ def caption_for(item: dict, language: str, personal: str = "", limit: int | None
 		template = item["caption"] + "\n{personal}\n{link}"
 	else:
 		template = R.pick_caption(caption_rows(s), language, item.get("type") or "")
-	return R.fill(template, {"title": item.get("title") or "", "reference": item.get("reference") or "",
+	title, reference = item.get("title") or "", item.get("reference") or ""
+	if title.strip() == reference.strip():  # a verse's title is its reference: say it once
+		title = ""
+	return R.fill(template, {"title": title, "reference": reference,
 							 "link": s.app_link or "", "personal": personal or ""}, limit)
 
 
