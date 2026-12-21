@@ -266,7 +266,10 @@ def _get_verse_for(user: str, name: str):
 	if not v or (v.personal_user and v.personal_user != user):
 		frappe.throw(_("This verse isn't available."), frappe.DoesNotExistError)
 	if not v.personal_user:
-		if v.status != "Published" or not v.collection or frappe.db.get_value(COLLECTION, v.collection, "status") != "Published":
+		published = v.collection and frappe.db.get_value(COLLECTION, v.collection, "status") == "Published"
+		# A verse someone has already started or learned stays theirs to practise
+		# and review, also when its collection goes back to Draft.
+		if v.status != "Published" or not (published or frappe.db.exists(PROGRESS, {"user": user, "memory_verse": v.name})):
 			frappe.throw(_("This verse isn't available."), frappe.DoesNotExistError)
 	return v
 
