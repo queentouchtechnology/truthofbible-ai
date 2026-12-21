@@ -12,14 +12,26 @@ Forgiving on purpose — speech recognition is not perfect:
 - punctuation, capitals and extra words (saying the reference first, "um")
   never count against the user;
 - a word heard slightly differently (one letter, a name spelled another way)
-  still counts as said.
+  still counts as said;
+- one long word written as two or three, or two or three words run together by
+  someone speaking fast, are the same words.
+
+The app shows words as they are heard with the same rules
+(lib/src/users/bible/memory_verses/verse_match.dart): change both together.
 """
 
+import re
 import unicodedata
 from difflib import SequenceMatcher
 
 #: Two words of 4+ letters count as the same when this similar.
 SIMILAR = 0.75
+#: Words split or joined by the phone must agree more closely than that, and
+#: each word in a joined one must really be there (this share of its letters).
+SIMILAR_JOINED = 0.85
+COVERED = 0.6
+#: At most this many words are split or joined.
+MAX_JOINED = 3
 #: Longest text ever compared (characters) — a verse is far shorter.
 MAX_CHARS = 5000
 
@@ -70,13 +82,72 @@ def same_word(target: str, heard: str) -> bool:
 	return False
 
 
+#: Letters a phone writes one way and a printed Bible another, though they sound alike.
+_TAMIL = str.maketrans("ஜஸஷனணறளழ", "சசசநநரலல")
+_DEVANAGARI = str.maketrans({"ँ": "ं", "़": None})
+_ARABIC = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ى": "ي", "ة": "ه", "ـ": None})
+#: Run together, a Tamil word's last consonant takes the next word's first vowel: அவள் ஒரு, அவளொரு.
+_TAMIL_JOIN = str.maketrans({"்": None, "ஆ": "ா", "இ": "ி", "ஈ": "ீ", "உ": "ு", "ஊ": "ூ", "எ": "ெ", "ஏ": "ே", "ஐ": "ை",
+							"ஒ": "ொ", "ஓ": "ோ"})
+_VOWEL_SIGNS = re.compile("[\u064b-\u065f\u0670\u0591-\u05c7]")  # Arabic and Hebrew points
+
+
+def sounds(word: str) -> str:
+	"""A normalised word as it sounds, for spellings that differ only on paper."""
+	first = next((ch for ch in word if ch > "\u02ff"), "")
+	if "\u0b80" <= first <= "\u0bff":
+		word = word.translate(_TAMIL)
+		word = re.sub("^இ(?=[ரல])", "", word)  # இரட்சிப்பார், ரட்சிப்பார்
+		return re.sub("[கசதப]்$", "", word)  # குமாரனைப், குமாரனை
+	if "\u0900" <= first <= "\u097f":
+		return word.translate(_DEVANAGARI)
+	if "\u0590" <= first <= "\u06ff":
+		return _VOWEL_SIGNS.sub("", word).translate(_ARABIC)
+	return word
+
+
+def _likeness(targets: tuple, heard: tuple) -> float:
+	"""How alike these neighbouring words are (0-1); 0 when they don't count as the same."""
+	if len(targets) == 1 and len(heard) == 1:
+		a, b = targets[0], heard[0]
+		if a == b:
+			return 1.0
+		sa, sb = sounds(a), sounds(b)
+		if sa and sa == sb:
+			return 0.99
+		if same_word(a, b) or same_word(sa, sb):
+			return min(0.98, SequenceMatcher(None, sa, sb, autojunk=False).ratio())
+		return 0.0
+	parts = [sounds(t).translate(_TAMIL_JOIN) for t in targets]
+	a, b = "".join(parts), "".join(sounds(h).translate(_TAMIL_JOIN) for h in heard)
+	if min(len(a), len(b)) < 4 or 2 * min(len(a), len(b)) / (len(a) + len(b)) < SIMILAR_JOINED:
+		return 0.0
+	m = SequenceMatcher(None, a, b, autojunk=False)
+	ratio = m.ratio()
+	if ratio < SIMILAR_JOINED:
+		return 0.0
+	if len(parts) > 1:  # a small word that was left out must not ride along on a long one
+		there = [False] * len(a)
+		for block in m.get_matching_blocks():
+			there[block.a:block.a + block.size] = [True] * block.size
+		at = 0
+		for part in parts:
+			if sum(there[at:at + len(part)]) < COVERED * len(part):
+				return 0.0
+			at += len(part)
+	return min(0.97, ratio)
+
+
+_SHAPES = [(1, 1)] + [(1, k) for k in range(2, MAX_JOINED + 1)] + [(k, 1) for k in range(2, MAX_JOINED + 1)]
+
+
 def compare(target_text: str, heard_text: str) -> dict:
 	"""Scores `heard_text` against `target_text`.
 
 	Returns {"score": 0-100, "said": [bool per target word], "words": [the
 	target's words as written], "total": n, "matched": k}. The match is the
-	longest run of the verse's words found in the heard words in the same
-	order (a word-level longest common subsequence with forgiving equality).
+	most words of the verse found in the heard words in the same order, where
+	neighbouring words may be split or joined.
 	"""
 	target = words(target_text)
 	shown = display_words(target_text)
@@ -85,28 +156,39 @@ def compare(target_text: str, heard_text: str) -> dict:
 	if n == 0:
 		return {"score": 0, "said": [], "words": [], "total": 0, "matched": 0}
 
-	# dp[i][j] = best match count of target[i:] against heard[j:]
-	dp = [[0] * (m + 1) for _ in range(n + 1)]
-	eq = [[same_word(target[i], heard[j]) for j in range(m)] for i in range(n)]
+	known = {}
+
+	def like(i, a, j, b):
+		key = (tuple(target[i:i + a]), tuple(heard[j:j + b]))
+		if key not in known:
+			known[key] = _likeness(*key)
+		return known[key]
+
+	# best[i][j] = (verse words matched, likeness, step) of target[i:] against heard[j:]
+	nothing = (0, 0.0, None)
+	best = [[nothing] * (m + 1) for _ in range(n + 1)]
 	for i in range(n - 1, -1, -1):
-		row, below = dp[i], dp[i + 1]
 		for j in range(m - 1, -1, -1):
-			best = below[j] if below[j] >= row[j + 1] else row[j + 1]
-			if eq[i][j] and below[j + 1] + 1 > best:
-				best = below[j + 1] + 1
-			row[j] = best
+			down, right = best[i + 1][j], best[i][j + 1]
+			top = (down[0], down[1], (1, 0)) if down[:2] >= right[:2] else (right[0], right[1], (0, 1))
+			for a, b in _SHAPES:
+				if i + a > n or j + b > m:
+					continue
+				after = best[i + a][j + b]
+				if after[0] + a < top[0]:
+					continue
+				k = like(i, a, j, b)
+				if k and (after[0] + a, after[1] + k) > top[:2]:
+					top = (after[0] + a, after[1] + k, (a, b))
+			best[i][j] = top
 
 	said = [False] * n
 	i = j = 0
-	while i < n and j < m:
-		if eq[i][j] and dp[i][j] == dp[i + 1][j + 1] + 1:
-			said[i] = True
-			i += 1
-			j += 1
-		elif dp[i + 1][j] >= dp[i][j + 1]:
-			i += 1
-		else:
-			j += 1
+	while i < n and j < m and best[i][j][2]:
+		a, b = best[i][j][2]
+		if a and b:
+			said[i:i + a] = [True] * a
+		i, j = i + a, j + b
 
 	matched = sum(said)
 	return {
@@ -116,6 +198,17 @@ def compare(target_text: str, heard_text: str) -> dict:
 		"total": n,
 		"matched": matched,
 	}
+
+
+def with_again(result: dict, again: dict) -> dict:
+	"""`result` with the missed words that were said one by one afterwards: {place: what was heard}."""
+	said = list(result["said"])
+	for place, heard in again.items():
+		if 0 <= place < len(said) and not said[place] and compare(result["words"][place], heard)["matched"]:
+			said[place] = True
+	matched = sum(said)
+	total = result["total"]
+	return {**result, "said": said, "matched": matched, "score": round(100 * matched / total) if total else 0}
 
 
 def review_gap(review_days: str, step: int) -> int:

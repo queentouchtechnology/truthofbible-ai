@@ -51,10 +51,10 @@ def remove_my_verse(verse: str):
 @frappe.whitelist(methods=["POST"])
 @rate_limit(limit=60, seconds=60)
 def check_recitation(verse: str, heard: str = "", method: str = "voice", version: str | None = None,
-					 language: str | None = None, shown_text: str | None = None):
+					 language: str | None = None, shown_text: str | None = None, again: str | None = None):
 	"""The words the phone heard (or the user typed) → score, which words
 	were said, and learned / reviewed / try again."""
-	return engine.check_recitation(_user(), verse, heard, method, version, language, shown_text)
+	return engine.check_recitation(_user(), verse, heard, method, version, language, shown_text, again)
 
 
 @frappe.whitelist(methods=["GET"])

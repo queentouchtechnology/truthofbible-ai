@@ -47,13 +47,15 @@ def _require_enabled():
 		frappe.throw(_("Memory verses are switched off right now."), frappe.ValidationError)
 
 
-def pass_mark(language: str | None) -> int:
+def pass_mark(language: str | None, method: str = "typed") -> int:
+	"""The language's own mark, else the voice mark (phones mishear) or the typing mark."""
 	s = settings()
 	language = (language or "").strip().lower()
 	for row in s.get("pass_marks") or []:
 		if (row.language or "").lower() == language and row.pass_mark:
 			return max(1, min(100, int(row.pass_mark)))
-	return max(1, min(100, int(s.default_pass_mark or 90)))
+	mark = (s.get("voice_pass_mark") or 80) if method == "voice" else (s.default_pass_mark or 90)
+	return max(1, min(100, int(mark)))
 
 
 # --- verse text from the server's own Bible -------------------------------
@@ -206,6 +208,7 @@ def home(user: str) -> dict:
 		"collections": collections,
 		"my_verses": frappe.db.count(VERSE, {"personal_user": user}),
 		"allow_typing": bool(settings().allow_typing),
+		"voice_quiet_seconds": max(10, int(settings().get("voice_quiet_seconds") or 45)),
 	}
 
 
@@ -274,8 +277,19 @@ def _get_verse_for(user: str, name: str):
 	return v
 
 
+def _again(text: str) -> dict:
+	"""{place in the verse: what was heard} from the app; anything else is left out."""
+	try:
+		given = json.loads(text)
+	except ValueError:
+		return {}
+	if not isinstance(given, dict):
+		return {}
+	return {int(k): str(v)[:200] for k, v in list(given.items())[:200] if str(k).isdecimal()}
+
+
 def check_recitation(user: str, verse: str, heard: str, method: str = "voice", version: str | None = None,
-					 language: str | None = None, shown_text: str | None = None) -> dict:
+					 language: str | None = None, shown_text: str | None = None, again: str | None = None) -> dict:
 	_require_enabled()
 	method = "typed" if method == "typed" else "voice"
 	if method == "typed" and not settings().allow_typing:
@@ -286,7 +300,11 @@ def check_recitation(user: str, verse: str, heard: str, method: str = "voice", v
 		frappe.throw(_("We couldn't find this verse in your Bible. Please try again."), frappe.ValidationError)
 
 	result = match.compare(text, heard or "")
-	mark = pass_mark(bible_lang or language)
+	mark = pass_mark(bible_lang or language, method)
+	# Missed words can be said once more, reading them, but only by someone who knew most of the verse.
+	from_memory = method == "voice" and result["score"] >= max(1, min(100, int(settings().get("from_memory_mark") or 60)))
+	if again and from_memory:
+		result = match.with_again(result, _again(again))
 	passed = result["total"] > 0 and result["score"] >= mark
 
 	frappe.db.sql("select name from `tabUser` where name=%s for update", user)
@@ -337,6 +355,7 @@ def check_recitation(user: str, verse: str, heard: str, method: str = "voice", v
 	return {
 		"verse": v.name, "reference": v.reference,
 		"score": result["score"], "pass_mark": mark, "passed": passed, "outcome": outcome,
+		"can_say_missed": from_memory and not passed,
 		"words": result["words"], "said": result["said"], "matched": result["matched"], "total": result["total"],
 		"checked_against": source,
 		"xp": xp, "level": xp_progress.level_info(profile_xp),

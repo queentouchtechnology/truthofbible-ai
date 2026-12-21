@@ -14,10 +14,13 @@
  "description": "Memory verses for everyone: automatic checking by voice or typing, no teacher.",
  "field_order": [
   "enabled",
+  "voice_pass_mark",
+  "from_memory_mark",
   "default_pass_mark",
   "allow_typing",
   "column_break_1",
   "review_days",
+  "voice_quiet_seconds",
   "section_2",
   "pass_marks"
  ],
@@ -29,11 +32,25 @@
    "default": "1"
   },
   {
+   "fieldname": "voice_pass_mark",
+   "fieldtype": "Int",
+   "label": "Voice Pass Mark (%)",
+   "default": "80",
+   "description": "Share of the verse's words that must be heard, in order. Lower than typing, because phones mishear some words."
+  },
+  {
+   "fieldname": "from_memory_mark",
+   "fieldtype": "Int",
+   "label": "Missed Words May Be Said Again From (%)",
+   "default": "60",
+   "description": "Who said at least this much from memory may say only the missed words again to pass. Below it, the whole verse is said again."
+  },
+  {
    "fieldname": "default_pass_mark",
    "fieldtype": "Int",
-   "label": "Pass Mark (%)",
+   "label": "Typing Pass Mark (%)",
    "default": "90",
-   "description": "Share of the verse's words that must be said (or typed) correctly, in order."
+   "description": "Share of the verse's words that must be typed correctly, in order."
   },
   {
    "fieldname": "allow_typing",
@@ -54,6 +71,13 @@
    "description": "When a learned verse comes back for review, comma separated. The last gap repeats."
   },
   {
+   "fieldname": "voice_quiet_seconds",
+   "fieldtype": "Int",
+   "label": "Keep Listening Through Silence (seconds)",
+   "default": "45",
+   "description": "How long the microphone stays on while nobody speaks, so people have time to remember."
+  },
+  {
    "fieldname": "section_2",
    "fieldtype": "Section Break",
    "label": "Pass mark by language"
@@ -63,7 +87,7 @@
    "fieldtype": "Table",
    "label": "Pass Marks",
    "options": "TOB Memory Verse Pass Mark",
-   "description": "Optional: a lower or higher pass mark for a language where voice recognition is weaker or stronger."
+   "description": "Optional: a pass mark for one language, used for both voice and typing there."
   }
  ],
  "permissions": [
