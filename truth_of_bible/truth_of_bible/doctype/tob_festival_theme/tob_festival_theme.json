@@ -26,6 +26,21 @@
   "column_break_card",
   "festival_day",
   "can_hide",
+  "section_moving",
+  "moving_scene",
+  "scene_still",
+  "scene_loop",
+  "column_break_moving",
+  "open_still",
+  "open_video",
+  "open_seconds",
+  "close_seconds",
+  "section_moving_look",
+  "scene_height",
+  "spare_sky",
+  "column_break_moving_look",
+  "title_color",
+  "sky_color",
   "section_where",
   "show_in_app",
   "app_intro",
@@ -36,10 +51,14 @@
   "label",
   "greeting",
   "message",
+  "scene_line",
+  "page_title",
   "column_break_greeting",
   "label_ta",
   "greeting_ta",
   "message_ta",
+  "scene_line_ta",
+  "page_title_ta",
   "section_texts",
   "texts",
   "section_verse",
@@ -130,6 +149,107 @@
    "description": "Shows the × on the strip and \"Hide until the next festival\" on the festival page."
   },
   {
+   "fieldname": "section_moving",
+   "fieldtype": "Section Break",
+   "label": "Moving Scene at the Top of Explore",
+   "description": "A video behind the app bar and greeting in place of the strip or card. Tapping it slides the page away and opens the festival page. Phones download the files a few days ahead, so it also works offline."
+  },
+  {
+   "fieldname": "moving_scene",
+   "fieldtype": "Check",
+   "label": "Use the Moving Scene",
+   "default": "0",
+   "description": "Off = the strip or large card above is shown, as before."
+  },
+  {
+   "fieldname": "scene_still",
+   "fieldtype": "Attach Image",
+   "label": "Still Picture",
+   "depends_on": "moving_scene",
+   "description": "The first moment of the looping video. Shown at once while the video starts, and always for people who turn motion off."
+  },
+  {
+   "fieldname": "scene_loop",
+   "fieldtype": "Attach",
+   "label": "Looping Video",
+   "depends_on": "moving_scene",
+   "description": "MP4 (H.264), no sound, 720 x 1600. The last moment should join the first."
+  },
+  {
+   "fieldname": "column_break_moving",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "open_still",
+   "fieldtype": "Attach Image",
+   "label": "Still Picture After Opening",
+   "depends_on": "moving_scene",
+   "description": "The view when the festival page is open."
+  },
+  {
+   "fieldname": "open_video",
+   "fieldtype": "Attach",
+   "label": "Opening Video",
+   "depends_on": "moving_scene",
+   "description": "MP4, same size. Three parts in one: opening, a part that repeats while the page is open, and closing. It begins and ends at the first moment of the looping video."
+  },
+  {
+   "fieldname": "open_seconds",
+   "fieldtype": "Float",
+   "label": "Opening Part (Seconds)",
+   "default": "2.6",
+   "precision": "2",
+   "depends_on": "moving_scene"
+  },
+  {
+   "fieldname": "close_seconds",
+   "fieldtype": "Float",
+   "label": "Closing Part (Seconds)",
+   "default": "2.6",
+   "precision": "2",
+   "depends_on": "moving_scene"
+  },
+  {
+   "fieldname": "section_moving_look",
+   "fieldtype": "Section Break",
+   "label": "Moving Scene: Size and Colours",
+   "collapsible": 1,
+   "depends_on": "moving_scene"
+  },
+  {
+   "fieldname": "scene_height",
+   "fieldtype": "Float",
+   "label": "Height (% of the Width)",
+   "default": "106",
+   "precision": "1",
+   "description": "How much of the video shows on Explore, below the phone's status bar."
+  },
+  {
+   "fieldname": "spare_sky",
+   "fieldtype": "Float",
+   "label": "Spare Sky (% of the Width)",
+   "default": "12.6",
+   "precision": "1",
+   "description": "Extra sky at the top of the video that goes behind the status bar."
+  },
+  {
+   "fieldname": "column_break_moving_look",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "title_color",
+   "fieldtype": "Color",
+   "label": "Greeting Colour",
+   "default": "#FFE3A3"
+  },
+  {
+   "fieldname": "sky_color",
+   "fieldtype": "Color",
+   "label": "Sky Colour",
+   "default": "#0C143A",
+   "description": "Behind the video until it is ready."
+  },
+  {
    "fieldname": "section_where",
    "fieldtype": "Section Break",
    "label": "Where"
@@ -191,6 +311,18 @@
    "description": "One short line under the greeting (optional)."
   },
   {
+   "fieldname": "scene_line",
+   "fieldtype": "Data",
+   "label": "Line on the Moving Scene",
+   "description": "Small, under the greeting, e.g. Follow the star"
+  },
+  {
+   "fieldname": "page_title",
+   "fieldtype": "Data",
+   "label": "Festival Page Title",
+   "description": "Above the verse when the moving scene is open, e.g. A Saviour is born. Empty = the greeting."
+  },
+  {
    "fieldname": "column_break_greeting",
    "fieldtype": "Column Break"
   },
@@ -208,6 +340,16 @@
    "fieldname": "message_ta",
    "fieldtype": "Small Text",
    "label": "Message (Tamil)"
+  },
+  {
+   "fieldname": "scene_line_ta",
+   "fieldtype": "Data",
+   "label": "Line on the Moving Scene (Tamil)"
+  },
+  {
+   "fieldname": "page_title_ta",
+   "fieldtype": "Data",
+   "label": "Festival Page Title (Tamil)"
   },
   {
    "fieldname": "section_texts",
@@ -270,5 +412,5 @@
   }
  ],
  "links": [],
- "modified": "2026-12-18 22:00:00.000000"
+ "modified": "2026-12-21 23:40:00.000000"
 }

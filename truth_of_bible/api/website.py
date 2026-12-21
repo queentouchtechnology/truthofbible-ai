@@ -129,7 +129,9 @@ def popup() -> dict:
 
 _FESTIVAL_FIELDS = ["name", "scene", "start", "end", "show_in_app", "show_on_website", "app_intro", "motion", "greeting",
 	"greeting_ta", "message", "message_ta", "label", "label_ta", "card_style", "festival_day", "can_hide",
-	"verse_reference", "bible_book", "chapter", "verse_start", "verse_end", "modified"]
+	"verse_reference", "bible_book", "chapter", "verse_start", "verse_end", "modified",
+	"moving_scene", "scene_still", "scene_loop", "open_still", "open_video", "open_seconds", "close_seconds",
+	"scene_height", "spare_sky", "title_color", "sky_color", "scene_line", "page_title", "scene_line_ta", "page_title_ta"]
 _SCENE_IDS = {"Advent": "advent", "Christmas": "christmas", "New Year": "new_year", "Palm Sunday": "palm_sunday",
 	"Good Friday": "good_friday", "Easter": "easter", "Ascension": "ascension", "Pentecost": "pentecost",
 	"Harvest Thanksgiving": "harvest"}
@@ -196,6 +198,7 @@ def festival_theme(client: str = "app", preview: str = "") -> dict:
 			"verse": {"reference": r.verse_reference, "book": r.bible_book, "chapter": r.chapter,
 				"verse_start": r.verse_start, "verse_end": r.verse_end or r.verse_start} if r.bible_book and r.chapter else None,
 			"version": str(r.modified),
+			"clip": rules.clip(r),
 		}
 
 	scene = next((name for name, sid in _SCENE_IDS.items() if sid == (preview or "").strip().lower()), None)
@@ -226,7 +229,8 @@ def festival_theme(client: str = "app", preview: str = "") -> dict:
 
 _FESTIVAL_EDIT = ["title", "enabled", "scene", "start", "end", "card_style", "festival_day", "can_hide", "show_in_app",
 	"app_intro", "show_on_website", "motion", "label", "greeting", "message", "label_ta", "greeting_ta", "message_ta",
-	"verse_reference", "bible_book", "chapter", "verse_start", "verse_end"]
+	"verse_reference", "bible_book", "chapter", "verse_start", "verse_end",
+	"moving_scene", "scene_line", "page_title", "scene_line_ta", "page_title_ta"]
 
 
 def _festival_options(doctype: str, field: str) -> list[str]:
@@ -288,7 +292,12 @@ def save_festival(festival: str | dict, name: str | None = None) -> dict:
 	doc = frappe.get_doc("TOB Festival Theme", name) if name else frappe.new_doc("TOB Festival Theme")
 	doc.update({f: data[f] for f in _FESTIVAL_EDIT if f in data and not (f == "title" and not title)})
 	if isinstance(data.get("texts"), list):
-		doc.set("texts", [{k: row.get(k) for k in ("language", "label", "greeting", "message")}
+		from truth_of_bible.festivals.rules import TEXTS
+
+		# An app from before the moving scene doesn't send its words: they stay as they are.
+		before = {row.language: row for row in doc.texts}
+		doc.set("texts", [{"language": row["language"],
+				**{k: row[k] if k in row else (before.get(row["language"]) or {}).get(k) for k in TEXTS}}
 			for row in data["texts"] if isinstance(row, dict) and row.get("language") and row.get("greeting")])
 	doc.save()
 	return {"name": doc.name}
