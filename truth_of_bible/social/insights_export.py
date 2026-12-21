@@ -29,30 +29,30 @@ def _values(m):
 	return [m[k] for k in _KEYS]
 
 
-def tables(kind, want, a, b, pa, pb):
-	"""[(title, header, rows)] for the app or the website, all asked for together."""
+def tables(kind, want, a, b, pa, pb, code=None):
+	"""[(title, header, rows)] for the app or the website, all asked for together; for one country if given."""
 	acc = S.access(kind)
 	if not acc:
 		return []
 	now, labels, main = (a, b), R.LABELS[kind], dict(R.METRICS[kind])[R.MAIN[kind]]
 	head = [labels["people"], labels["real"], labels["fresh"], labels["views"], "Average time (minutes)", "Stayed (%)"]
 	count = "engagedSessions" if kind == "web" else "activeUsers"
-	ask = {}
+	ask, where = {}, ("countryId", code) if code else None
 	if "sum" in want:
-		ask["now"], ask["before"] = R.body(kind, now), R.body(kind, (pa, pb))
+		ask["now"], ask["before"] = R.body(kind, now, where=where), R.body(kind, (pa, pb), where=where)
 	if "ctry" in want:
-		ask["ctry"] = R.body(kind, now, ["countryId", "country"], limit=300, by=main)
+		ask["ctry"] = R.body(kind, now, ["countryId", "country"], where=where, limit=300, by=main)
 	if "day" in want:
-		ask["day"] = R.body(kind, now, ["date"], limit=400, asc="date")
+		ask["day"] = R.body(kind, now, ["date"], where=where, limit=400, asc="date")
 	if "top" in want:
-		ask["top"] = S.top_body(kind, now, 5000)
+		ask["top"] = S.top_body(kind, now, 5000, where)
 	if "src" in want:
 		dims = [("devices", "deviceCategory"), ("languages", "language")]
 		dims.append(("sources", "sessionDefaultChannelGroup") if kind == "web" else ("versions", "appVersion"))
 		for title, dim in dims:
-			ask["src:" + title] = R.body(kind, now, [dim], [count], limit=200, by=count)
+			ask["src:" + title] = R.body(kind, now, [dim], [count], where, limit=200, by=count)
 	if "busy" in want:
-		ask["busy"] = R.body(kind, now, ["dayOfWeek", "hour"], [count], limit=200)
+		ask["busy"] = R.body(kind, now, ["dayOfWeek", "hour"], [count], where, limit=200)
 	if not ask:
 		return []
 	got, name, out = dict(zip(ask, S.reports(acc, list(ask.values())))), _KIND[kind], []
@@ -78,13 +78,15 @@ def tables(kind, want, a, b, pa, pb):
 	return out
 
 
-def who(a, b):
-	known = S.names()
+def who(a, b, code=None):
+	known, values = S.names(), [a, add_days(b, 1)]
+	where = f" and {S._COUNTRY} = %s" if code else ""
+	if code:
+		values.append(code)
 	rows = frappe.db.sql(
-		"""select u.full_name, a.event, count(*) as times, max(a.event_time) as last_time
-		from `tabTOB User Activity Event` a left join `tabUser` u on u.name = a.user
-		where a.event_time >= %s and a.event_time < %s
-		group by a.user, a.event order by last_time desc limit 20000""", (a, add_days(b, 1)), as_dict=True)
+		f"""select u.full_name, a.event, count(*) as times, max(a.event_time) as last_time from {S.PEOPLE}
+		where a.event_time >= %s and a.event_time < %s{where}
+		group by a.user, a.event order by last_time desc limit 20000""", values, as_dict=True)
 	return ("App: who did what", ["Name", "Action", "Times", "Last time"],
 			[[r.full_name or "No name", R.event_name(r.event, known)[0], int(r.times), str(r.last_time)[:16]] for r in rows])
 
@@ -123,7 +125,7 @@ def _cell(v):
 	return escape(f"{v:,}" if isinstance(v, (int, float)) else str(v))
 
 
-def html(all_tables, a, b):
+def html(all_tables, a, b, about=""):
 	parts = []
 	for title, head, rows in all_tables:
 		more = f"<p>{len(rows) - _PDF_ROWS:,} more rows are in the Excel file.</p>" if len(rows) > _PDF_ROWS else ""
@@ -133,13 +135,14 @@ def html(all_tables, a, b):
 	return f"""<html><head><meta charset="utf-8"><style>
 body{{font-family:'DejaVu Sans',sans-serif;font-size:11px;color:#1E293B}}h1{{font-size:24px;margin:0}}h2{{font-size:15px;margin:26px 0 8px;color:#92400E}}
 table{{width:100%;border-collapse:collapse}}th{{background:#FEF0E0;text-align:left}}th,td{{padding:6px 7px;border-bottom:1px solid #E5E7EB}}tr{{page-break-inside:avoid}}p{{color:#64748B}}
-</style></head><body><h1>Truth of Bible analytics</h1><p>{a.strftime('%d %b %Y')} to {b.strftime('%d %b %Y')}</p>{''.join(parts)}</body></html>"""
+</style></head><body><h1>Truth of Bible analytics</h1><p>{a.strftime('%d %b %Y')} to {b.strftime('%d %b %Y')}{escape(about)}</p>{''.join(parts)}</body></html>"""
 
 
 @frappe.whitelist(methods=["POST"])
 @rate_limit(limit=20, seconds=300)
-def export(file="excel", scope="both", parts=None, days=None, start=None, end=None):
+def export(file="excel", scope="both", parts=None, days=None, start=None, end=None, country=None):
 	"""file: pdf, excel or csv. scope: app, web or both. parts: sum,ctry,day,top,src,busy,who.
+	country: a two-letter code, to export only that country.
 	Answers with the files themselves (base64); nothing is kept on the server."""
 	require_admin()
 	want = [p for p in (parts or "").split(",") if p in PARTS]
@@ -147,20 +150,22 @@ def export(file="excel", scope="both", parts=None, days=None, start=None, end=No
 		frappe.throw(_("Choose at least one part."))
 	if file not in ("pdf", "excel", "csv"):
 		frappe.throw(_("Choose a file type."))
+	code = S.clean_code(country) if country else None
 	a, b, pa, pb = S.the_period(days, start, end)
 	kinds = ["app", "web"] if scope == "both" else [S.clean_kind(scope)]
-	out = [t for k in kinds for t in tables(k, want, a, b, pa, pb)]
+	out = [t for k in kinds for t in tables(k, want, a, b, pa, pb, code)]
 	if "who" in want and "app" in kinds:
-		out.append(who(a, b))
+		out.append(who(a, b, code))
 	if not out:
 		frappe.throw(_("There is nothing to export yet."))
-	base = f"truth-of-bible-analytics-{a}-to-{b}"
+	place = f"-{code.lower()}" if code else ""
+	base = f"truth-of-bible-analytics{place}-{a}-to-{b}"
 	if file == "excel":
 		files = [(base + ".xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", xlsx(out))]
 	elif file == "csv":
-		files = [(f"{t.lower().replace(': ', '-').replace(' ', '-')}-{a}-to-{b}.csv", "text/csv", csv_file(h, r)) for t, h, r in out]
+		files = [(f"{t.lower().replace(': ', '-').replace(' ', '-')}{place}-{a}-to-{b}.csv", "text/csv", csv_file(h, r)) for t, h, r in out]
 	else:
 		from frappe.utils.pdf import get_pdf
 
-		files = [(base + ".pdf", "application/pdf", get_pdf(html(out, a, b), {"page-size": "A4", "orientation": "Landscape"}))]
+		files = [(base + ".pdf", "application/pdf", get_pdf(html(out, a, b, f" · {frappe.db.get_value('Country', {'code': code.lower()}, 'name') or code}" if code else ""), {"page-size": "A4", "orientation": "Landscape"}))]
 	return {"files": [{"name": n, "mime": m, "data": base64.b64encode(d).decode()} for n, m, d in files]}

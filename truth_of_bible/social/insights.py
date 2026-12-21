@@ -18,6 +18,7 @@ from frappe import _
 from frappe.utils import getdate, now_datetime, nowdate
 
 from truth_of_bible.communication.auth import require_admin
+from truth_of_bible.games.arcade.progress import _COUNTRY
 from truth_of_bible.social import app_analytics as app_mod
 from truth_of_bible.social import ga4
 from truth_of_bible.social import insights_rules as R
@@ -25,6 +26,9 @@ from truth_of_bible.social import insights_rules as R
 SETTINGS = "TOB Analytics Settings"
 # Things that happen by themselves, not something the person chose to do.
 _PASSIVE = ("app_session_ended", "notification_received", "login_success", "verse_popup_shown")
+# A person's country, worked out the same way as on the leaderboard.
+PEOPLE = """`tabTOB User Activity Event` a left join `tabUser` u on u.name = a.user
+		left join `tabTOB Game Profile` p on p.user = a.user left join `tabCountry` c on c.name = u.country"""
 
 
 def settings():
@@ -66,6 +70,13 @@ def cached(key, seconds, make):
 
 def clean_kind(kind):
 	return "web" if kind == "web" else "app"
+
+
+def clean_code(code):
+	code = (code or "").strip().upper()
+	if not re.fullmatch(r"[A-Z]{2}", code):
+		frappe.throw(_("Please pick a country."))
+	return code
 
 
 def the_period(days, start, end):
@@ -220,9 +231,7 @@ def get_live(kind="all"):
 def get_country(code, kind="app", days=None, start=None, end=None):
 	"""The country card: its own numbers, change, and most used pages or actions."""
 	require_admin()
-	kind, code = clean_kind(kind), (code or "").upper()
-	if not re.fullmatch(r"[A-Z]{2}", code):
-		frappe.throw(_("Please pick a country."))
+	kind, code = clean_kind(kind), clean_code(code)
 	a, b, pa, pb = the_period(days, start, end)
 	acc = access(kind)
 	if not acc:
@@ -238,16 +247,19 @@ def get_country(code, kind="app", days=None, start=None, end=None):
 
 
 @frappe.whitelist(methods=["GET"])
-def get_recent_people(limit=5):
-	"""The last few people to do something in the app, each once, newest first."""
+def get_recent_people(limit=5, country=None):
+	"""The last few people to do something in the app, each once, newest first; from one country if given."""
 	require_admin()
-	limit, known = max(1, min(int(limit), 20)), names()
+	limit, known = max(1, min(int(limit), 50)), names()
+	where, values = "", [_PASSIVE, now_datetime()]
+	if country:
+		where = f" and {_COUNTRY} = %s"
+		values.append(clean_code(country))
 	seen, out = set(), []
 	for r in frappe.db.sql(
-		"""select a.user, a.event, a.event_time, a.data, u.full_name, u.user_image
-		from `tabTOB User Activity Event` a left join `tabUser` u on u.name = a.user
-		where a.event not in %s and a.event_time <= %s order by a.event_time desc limit 300""",
-		(_PASSIVE, now_datetime()), as_dict=True,
+		f"""select a.user, a.event, a.event_time, a.data, u.full_name, u.user_image from {PEOPLE}
+		where a.event not in %s and a.event_time <= %s{where} order by a.event_time desc limit {limit * 60}""",
+		values, as_dict=True,
 	):
 		if r.user in seen:
 			continue
