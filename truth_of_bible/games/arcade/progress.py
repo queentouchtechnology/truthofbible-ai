@@ -20,7 +20,7 @@ import json
 import math
 
 import frappe
-from frappe.utils import add_days, getdate, now_datetime, nowdate
+from frappe.utils import add_days, get_url, getdate, now_datetime, nowdate
 
 from truth_of_bible.games.arcade.rounds import GAMES
 from truth_of_bible import errors
@@ -89,6 +89,9 @@ def get_profile(user: str, country: str | None = None, language: str | None = No
 		profile = frappe.get_doc({"doctype": "TOB Game Profile", "user": user, "total_xp": 0})
 		profile.insert(ignore_permissions=True)
 	changed = False
+	if not country and not profile.country:
+		home = frappe.db.get_value("User", user, "country")
+		country = home and frappe.db.get_value("Country", home, "code")
 	if country and (country or "").upper() != (profile.country or ""):
 		profile.country = country.upper()
 		changed = True
@@ -392,12 +395,22 @@ def on_battle_finished(battle) -> None:
 # --- leaderboard ------------------------------------------------------------
 
 
+def _image(path: str | None) -> str | None:
+	"""A photo's whole address: uploaded photos are saved as /files/…, which an app can't open by itself."""
+	path = (path or "").strip()
+	return get_url(path) if path.startswith("/files/") else path or None
+
+
 def _since(period: str):
 	if period == "week":
 		return add_days(getdate(nowdate()), -6)
 	if period == "month":
 		return add_days(getdate(nowdate()), -29)
 	return None
+
+
+#: A person's country on the leaderboard: the one the app last sent, else the one on their profile.
+_COUNTRY = "coalesce(nullif(p.country, ''), upper(c.code))"
 
 
 def leaderboard(user: str, board: str = "xp", period: str = "week", country: str | None = None, limit: int = 50,
@@ -409,12 +422,13 @@ def leaderboard(user: str, board: str = "xp", period: str = "week", country: str
 	category = (category or "").strip() or None
 	args: list = []
 	if board == "bir":
-		cond = " and p.country = %s" if country else ""
+		cond = f" and {_COUNTRY} = %s" if country else ""
 		if country:
 			args.append(country)
 		rows = frappe.db.sql(
-			f"""select r.user, r.bir as score, p.country
+			f"""select r.user, r.bir as score, {_COUNTRY} as country
 			from `tabTOB Bible Battle Rating` r left join `tabTOB Game Profile` p on p.user = r.user
+			left join `tabUser` u on u.name = r.user left join `tabCountry` c on c.name = u.country
 			where r.games_played > 0{cond} order by r.bir desc, r.wins desc""",
 			args, as_dict=True,
 		)
@@ -426,15 +440,16 @@ def leaderboard(user: str, board: str = "xp", period: str = "week", country: str
 		else:
 			cond = ""
 		if country:
-			cond += " and p.country = %s"
+			cond += f" and {_COUNTRY} = %s"
 			args.append(country)
 		if category:
 			cond += " and l.category = %s"
 			args.append(category)
 		rows = frappe.db.sql(
-			f"""select l.user, sum(l.xp) as score, p.country
+			f"""select l.user, sum(l.xp) as score, {_COUNTRY} as country
 			from `tabTOB Game XP Ledger` l left join `tabTOB Game Profile` p on p.user = l.user
-			where 1=1{cond} group by l.user, p.country having score > 0 order by score desc""",
+			left join `tabUser` u on u.name = l.user left join `tabCountry` c on c.name = u.country
+			where 1=1{cond} group by l.user, {_COUNTRY} having score > 0 order by score desc""",
 			args, as_dict=True,
 		)
 	me = None
@@ -453,14 +468,15 @@ def leaderboard(user: str, board: str = "xp", period: str = "week", country: str
 	def row(r):
 		u = names.get(r.user) or {}
 		return {
-			"rank": r["rank"], "user": r.user, "name": u.get("full_name") or "Player", "image": u.get("user_image"),
+			"rank": r["rank"], "user": r.user, "name": u.get("full_name") or "Player", "image": _image(u.get("user_image")),
 			"country": r.country, "score": int(r.score or 0), "level": level_info(int(xp_by_user.get(r.user) or 0))["level"],
 			"is_me": r.user == user,
 		}
 
 	countries = frappe.db.sql(
-		"""select country, count(*) as players from `tabTOB Game Profile`
-		where country is not null and country != '' and total_xp > 0 group by country order by country asc""",
+		f"""select {_COUNTRY} as country, count(*) as players from `tabTOB Game Profile` p
+		left join `tabUser` u on u.name = p.user left join `tabCountry` c on c.name = u.country
+		where p.total_xp > 0 and {_COUNTRY} != '' group by {_COUNTRY} order by 1 asc""",
 		as_dict=True,
 	)
 	return {
