@@ -1,0 +1,69 @@
+{
+ "doctype": "DocType",
+ "name": "TOB Analytics Name",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 1,
+ "issingle": 0,
+ "editable_grid": 1,
+ "quick_entry": 0,
+ "track_changes": 0,
+ "engine": "InnoDB",
+ "description": "A friendly name for one event or page on the Analytics page (TOB Analytics Settings → Names).",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "field_order": [
+  "kind",
+  "match",
+  "shown_name",
+  "icon",
+  "hidden"
+ ],
+ "fields": [
+  {
+   "fieldname": "kind",
+   "fieldtype": "Select",
+   "label": "Kind",
+   "options": "Event\nPage",
+   "default": "Event",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "match",
+   "fieldtype": "Data",
+   "label": "Event or Page Address",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3,
+   "description": "The event's own name (verse_opened) or the page address (/app-features)."
+  },
+  {
+   "fieldname": "shown_name",
+   "fieldtype": "Data",
+   "label": "Shown Name",
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "icon",
+   "fieldtype": "Select",
+   "label": "Icon",
+   "options": "\nbook\nplay\nbell\nstar\nhome\nheart\nshare\nsearch\nai\nperson\nlist\npage\nimage\nphone",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "hidden",
+   "fieldtype": "Check",
+   "label": "Hide",
+   "default": "0",
+   "in_list_view": 1,
+   "columns": 1
+  }
+ ],
+ "permissions": [],
+ "links": [],
+ "modified": "2026-12-21 18:00:00.000000"
+}

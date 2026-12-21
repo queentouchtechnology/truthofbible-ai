@@ -1,0 +1,111 @@
+{
+ "doctype": "DocType",
+ "name": "TOB Analytics Settings",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 0,
+ "issingle": 1,
+ "editable_grid": 0,
+ "quick_entry": 0,
+ "track_changes": 1,
+ "engine": "InnoDB",
+ "description": "The Analytics page in the app's Admin Panel: periods, live refresh, what the map can glow by, and friendly names.",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "field_order": [
+  "periods",
+  "default_days",
+  "column_break_1",
+  "live_seconds",
+  "keep_minutes",
+  "section_break_1",
+  "app_glow",
+  "column_break_2",
+  "web_glow",
+  "section_break_2",
+  "names"
+ ],
+ "fields": [
+  {
+   "fieldname": "periods",
+   "fieldtype": "Data",
+   "label": "Period Choices (days)",
+   "default": "7,28,90",
+   "description": "Up to 365 days each."
+  },
+  {
+   "fieldname": "default_days",
+   "fieldtype": "Int",
+   "label": "Period Shown First (days)",
+   "default": "28"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "live_seconds",
+   "fieldtype": "Int",
+   "label": "Live Card Refresh (seconds)",
+   "default": "30",
+   "description": "15 or more."
+  },
+  {
+   "fieldname": "keep_minutes",
+   "fieldtype": "Int",
+   "label": "Keep a Report For (minutes)",
+   "default": "10",
+   "description": "Google limits how often it can be asked."
+  },
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "World Map"
+  },
+  {
+   "fieldname": "app_glow",
+   "fieldtype": "Data",
+   "label": "App: Glow Choices",
+   "default": "people,real,fresh,views,time,now",
+   "description": "In order, the first one is shown first: people, real, fresh, views, time, now."
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "web_glow",
+   "fieldtype": "Data",
+   "label": "Website: Glow Choices",
+   "default": "real,people,fresh,views,time,now",
+   "description": "real = visits where the person stayed, so bots don't light up the map."
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Names"
+  },
+  {
+   "fieldname": "names",
+   "fieldtype": "Table",
+   "label": "Names",
+   "options": "TOB Analytics Name",
+   "description": "Anything not listed gets a name from its own words; Bible chapters are named by themselves."
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-21 18:00:00.000000"
+}
