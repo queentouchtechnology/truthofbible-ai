@@ -6,6 +6,7 @@ Rule); these functions only apply those values."""
 import json
 import re
 from datetime import date, datetime, timedelta
+from urllib.parse import quote
 
 PLAN_STATUSES = ("Not started", "Active", "Paused", "Ended")
 UNTIL = ("stop", "count", "date")
@@ -222,3 +223,12 @@ def latin_only(text: str) -> bool:
 			continue
 		return False
 	return True
+
+
+def connect_link(url: str, page: str | None) -> str:
+	"""The address the app opens to connect an account. With a start page set, the page notes that Truth of Bible
+	started and goes on to `url`; the sign-in address is after the #, so it never reaches that site's logs."""
+	page = (page or "").strip()
+	if not url or not page.startswith("https://"):
+		return url
+	return f"{page.split('#')[0]}#for=tob&go={quote(url, safe='')}"

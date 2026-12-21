@@ -162,7 +162,8 @@ def connect(user: str, platform: str, reconnect=0) -> dict:
 	connected = [a for a in _accounts(plan) if a.get("status") == "connected"]
 	if not cint(reconnect) and len(connected) >= (s.max_accounts or 5):
 		frappe.throw(_("You can connect up to {0} accounts. Remove one first.").format(s.max_accounts or 5))
-	return {"url": S.auth_url(platform, external_id(plan), p["connection_type"], bool(cint(reconnect)))}
+	url = S.auth_url(platform, external_id(plan), p["connection_type"], bool(cint(reconnect)))
+	return {"url": R.connect_link(url, s.get("connect_page"))}
 
 
 def disconnect(user: str, account: str) -> dict:

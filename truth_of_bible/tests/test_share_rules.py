@@ -1,5 +1,6 @@
 import unittest
 from datetime import date, datetime, timedelta
+from urllib.parse import parse_qs
 
 from truth_of_bible.share import rules as R
 
@@ -79,3 +80,17 @@ class TestFillDash(unittest.TestCase):
 	def test_empty_title_drops_leading_dash(self):
 		self.assertEqual(R.fill("{title} — {reference}\n{link}", {"title": "", "reference": "Psalms 121:8", "link": "L"}),
 						 "Psalms 121:8\nL")
+
+
+class TestConnectLink(unittest.TestCase):
+	URL = "https://www.instagram.com/oauth/authorize?a=1&state=x%20y#z"
+
+	def test_start_page_carries_the_whole_address(self):
+		link = R.connect_link(self.URL, "https://queentouchtech.in/connected/")
+		page, _, rest = link.partition("#")
+		self.assertEqual(page, "https://queentouchtech.in/connected/")
+		self.assertEqual(parse_qs(rest), {"for": ["tob"], "go": [self.URL]})
+
+	def test_without_a_page_goes_straight_to_the_sign_in(self):
+		for page in (None, "", "  ", "http://x.org/", "x"):
+			self.assertEqual(R.connect_link(self.URL, page), self.URL)

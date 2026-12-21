@@ -27,6 +27,7 @@
   "post_for_me_enabled",
   "default_provider",
   "post_for_me_api_key",
+  "connect_page",
   "frequencies",
   "default_post_time",
   "ask_time",
@@ -133,6 +134,12 @@
    "fieldtype": "Password",
    "label": "Post for Me API Key",
    "description": "From the posting service. Never shared with the app."
+  },
+  {
+   "fieldname": "connect_page",
+   "fieldtype": "Data",
+   "label": "Connect Start Page",
+   "description": "Only while the key is shared with QTT OS: https://queentouchtech.in/connected/ remembers who started, so people come back to this app after connecting an account. Leave empty when Truth of Bible has its own project with its own redirect URL."
   },
   {
    "fieldname": "frequencies",
@@ -265,5 +272,5 @@
   }
  ],
  "links": [],
- "modified": "2026-12-20 12:00:00.000000"
+ "modified": "2026-12-21 12:00:00.000000"
 }
