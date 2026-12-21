@@ -28,6 +28,8 @@ DEFAULT_TYPES = [
 	("quiz", "Quiz challenge", "quiz", "Social Content", "Quiz Challenge"),
 	("invite", "Invite to the app", "group_add", "Invite", ""),
 ]
+# Connection Type of a service without a sign-in page: the person gives a username and an app password in the app.
+APP_PASSWORD = "app_password"
 DEFAULT_PLATFORMS = [
 	# key, label, caption limit, needs a picture, connection type, note
 	("instagram", "Instagram", 2200, 1, "instagram", "Creator or Business account"),
@@ -35,7 +37,7 @@ DEFAULT_PLATFORMS = [
 	("threads", "Threads", 500, 0, "", "Your profile"),
 	("x", "X", 280, 0, "", "Your profile"),
 	("linkedin", "LinkedIn page", 3000, 0, "organization", "A page you run"),
-	("bluesky", "Bluesky", 300, 0, "", "Your profile"),
+	("bluesky", "Bluesky", 300, 0, APP_PASSWORD, "Your profile"),
 	("pinterest", "Pinterest", 500, 1, "", "Your boards"),
 	("tiktok", "TikTok", 2200, 1, "", "Picture posts"),
 	("youtube", "YouTube", 5000, 1, "", "Your channel"),
@@ -232,3 +234,42 @@ def connect_link(url: str, page: str | None) -> str:
 	if not url or not page.startswith("https://"):
 		return url
 	return f"{page.split('#')[0]}#for=tob&go={quote(url, safe='')}"
+
+
+# --- services that take a username and an app password (Bluesky) ---
+
+_HIDDEN = re.compile("[\\s\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]")
+_HANDLE = re.compile(r"^(?=.{4,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]([a-z0-9-]{0,61}[a-z0-9])?$")
+_APP_PASSWORD = re.compile(r"^[a-z0-9]{4}(-[a-z0-9]{4}){3}$")
+
+
+def clean_handle(value) -> str:
+	"""name, @name.bsky.social or a profile link → name.bsky.social; "" when it can't be a username."""
+	v = _HIDDEN.sub("", str(value or "")).lower()
+	if "/profile/" in v:
+		v = v.split("/profile/", 1)[1].split("/")[0].split("?")[0]
+	v = v.lstrip("@")
+	if v and "." not in v:
+		v += ".bsky.social"
+	return v if _HANDLE.match(v) else ""
+
+
+def clean_app_password(value) -> str:
+	"""The app password, or "" when it isn't shaped like one (somebody's main password must never be sent on)."""
+	v = _HIDDEN.sub("", str(value or "")).lower()
+	return v if _APP_PASSWORD.match(v) else ""
+
+
+def sign_in_problem(error) -> str:
+	"""rejected (wrong username or app password), taken (connected by someone else) or service."""
+	e = str(error or "").lower()
+	if "external id already exists" in e:
+		return "taken"
+	if "invalid identifier" in e or "password" in e or "unable to resolve handle" in e:
+		return "rejected"
+	return "service"
+
+
+def offered_platforms(platforms: list[dict], can: str = "") -> list[dict]:
+	"""App versions without the app password screen aren't offered services that need it."""
+	return [p for p in platforms if p["connection_type"] != APP_PASSWORD or APP_PASSWORD in (can or "").split(",")]

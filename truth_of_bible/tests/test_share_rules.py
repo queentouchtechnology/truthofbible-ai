@@ -94,3 +94,27 @@ class TestConnectLink(unittest.TestCase):
 	def test_without_a_page_goes_straight_to_the_sign_in(self):
 		for page in (None, "", "  ", "http://x.org/", "x"):
 			self.assertEqual(R.connect_link(self.URL, page), self.URL)
+
+
+class TestAppPassword(unittest.TestCase):
+	def test_handle(self):
+		for v in ("grace", "@Grace.bsky.social ", "https://bsky.app/profile/grace.bsky.social?x=1", "\u202agrace.bsky.social\u202c"):
+			self.assertEqual(R.clean_handle(v), "grace.bsky.social")
+		self.assertEqual(R.clean_handle("my-church.org"), "my-church.org")
+		for v in ("", None, "a b@c", "grace@mail.com", "-x.org", "x..org"):
+			self.assertEqual(R.clean_handle(v), "", v)
+
+	def test_only_app_passwords_pass(self):
+		self.assertEqual(R.clean_app_password(" abcd-ef12-ijkl-mnop\n"), "abcd-ef12-ijkl-mnop")
+		for v in ("", None, "MyMainPassword1!", "abcd-efgh-ijkl", "abcd-efgh-ijkl-mnop-qrst"):
+			self.assertEqual(R.clean_app_password(v), "", v)
+
+	def test_problem(self):
+		self.assertEqual(R.sign_in_problem("Invalid identifier or password"), "rejected")
+		self.assertEqual(R.sign_in_problem("External Id already exists for account spc_1|No valid accounts found"), "taken")
+		self.assertEqual(R.sign_in_problem(""), "service")
+
+	def test_offered_only_to_apps_with_the_screen(self):
+		p = [{"key": "x", "connection_type": "oauth2"}, {"key": "bluesky", "connection_type": R.APP_PASSWORD}]
+		self.assertEqual([x["key"] for x in R.offered_platforms(p)], ["x"])
+		self.assertEqual([x["key"] for x in R.offered_platforms(p, "app_password")], ["x", "bluesky"])

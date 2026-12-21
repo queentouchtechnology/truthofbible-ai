@@ -3,11 +3,14 @@
 Every account a person connects is tagged with their plan's random id (external_id), never their email, so no one
 else's account can be used and nothing personal leaves the server. The key lives in TOB Share Settings (Password)."""
 
+from urllib.parse import parse_qs, urlsplit
+
 import frappe
 import requests
 from frappe import _
 
 from truth_of_bible import errors
+from truth_of_bible.share import rules as R
 
 API = "https://api.postforme.dev/v1"
 TIMEOUT = 30
@@ -28,19 +31,21 @@ def ready() -> bool:
 	return bool(frappe.db.get_single_value(SETTINGS, "post_for_me_enabled") and key())
 
 
-def call(method: str, path: str, *, params=None, body=None) -> dict:
-	"""One request. Raises ServiceError (logged, without the key) when the service can't be reached or says no."""
+def call(method: str, path: str, *, params=None, body=None, timeout=TIMEOUT, hide: str = "") -> dict:
+	"""One request. Raises ServiceError (logged, without the key and without `hide`) when the service can't be reached
+	or says no."""
 	k = key()
 	if not k:
 		raise ServiceError("not configured")
 	try:
-		r = requests.request(method, f"{API}{path}", params=params, json=body, timeout=TIMEOUT,
+		r = requests.request(method, f"{API}{path}", params=params, json=body, timeout=timeout,
 							 headers={"Authorization": f"Bearer {k}", "Content-Type": "application/json"})
 	except requests.RequestException as e:
 		errors.log_error(title="Post for Me: service unreachable", message=frappe.get_traceback())
 		raise ServiceError("unreachable") from e
 	if not r.ok:
-		errors.log_error(title=f"Post for Me: {method} {path} → {r.status_code}", message=r.text[:2000])
+		text = r.text.replace(hide, "***") if hide else r.text
+		errors.log_error(title=f"Post for Me: {method} {path} → {r.status_code}", message=text[:2000])
 		raise ServiceError(f"{r.status_code}")
 	return r.json() if r.content else {}
 
@@ -77,6 +82,31 @@ def auth_url(platform: str, external_id: str, connection_type: str = "", reconne
 	if not data.get("url"):
 		frappe.throw(_("Couldn't start connecting. Try again."))
 	return data["url"]
+
+
+def sign_in(platform: str, external_id: str, handle: str, app_password: str) -> str:
+	"""Connects a service that takes a username and an app password. "" when connected, else why not
+	(rules.sign_in_problem). The password goes to the posting service only: never saved or logged here."""
+	try:
+		url = call("POST", "/social-accounts/auth-url", timeout=12, hide=app_password, body={
+			"platform": platform, "external_id": external_id, "permissions": ["posts", "feeds"],
+			"platform_data": {platform: {"handle": handle, "app_password": app_password}}}).get("url") or ""
+		to = urlsplit(url)
+		if to.scheme != "https" or not (to.hostname or "").endswith(".postforme.dev"):
+			raise ServiceError("no address")
+		# What a browser would open: it signs in and answers with a redirect that says how it went (not followed).
+		r = requests.get(url, allow_redirects=False, timeout=15)
+		said = parse_qs(urlsplit(r.headers.get("location") or "").query)
+	except (ServiceError, requests.RequestException) as e:
+		errors.log_error(title=f"Post for Me: {platform} sign-in", message=type(e).__name__)
+		return "service"
+	if (said.get("isSuccess") or [""])[0] == "true":
+		return ""
+	error = (said.get("error") or [""])[0]
+	why = R.sign_in_problem(error)
+	if why == "service":
+		errors.log_error(title=f"Post for Me: {platform} sign-in", message=f"HTTP {r.status_code}: {error.replace(app_password, '***')[:500]}")
+	return why
 
 
 def disconnect(account_id: str) -> None:

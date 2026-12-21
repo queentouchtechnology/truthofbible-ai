@@ -57,8 +57,9 @@ def record_share(share_type: str = "", item: str = "", reference: str = "", targ
 
 
 @frappe.whitelist(methods=["GET"])
-def pfm_overview(language: str = "en"):
-	return A.overview(_user(), language)
+def pfm_overview(language: str = "en", can: str = ""):
+	"""`can` = what this app version has a screen for (app_password); see rules.offered_platforms."""
+	return A.overview(_user(), language, can)
 
 
 @frappe.whitelist(methods=["POST"])
@@ -68,13 +69,20 @@ def pfm_connect(platform: str, reconnect: int = 0):
 
 
 @frappe.whitelist(methods=["POST"])
-def pfm_disconnect(account: str):
-	return A.disconnect(_user(), account)
+@rate_limit(limit=8, seconds=300)
+def pfm_connect_password(platform: str, handle: str = "", app_password: str = "", reconnect: int = 0, language: str = "en",
+						 can: str = "app_password"):
+	return A.connect_password(_user(), platform, handle, app_password, reconnect, language, can)
 
 
 @frappe.whitelist(methods=["POST"])
-def pfm_save(data=None, start: int = 0):
-	return A.save(_user(), _data(data), bool(int(start or 0)))
+def pfm_disconnect(account: str, can: str = ""):
+	return A.disconnect(_user(), account, can)
+
+
+@frappe.whitelist(methods=["POST"])
+def pfm_save(data=None, start: int = 0, can: str = ""):
+	return A.save(_user(), _data(data), bool(int(start or 0)), can)
 
 
 @frappe.whitelist(methods=["POST"])

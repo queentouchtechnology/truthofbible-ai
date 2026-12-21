@@ -47,7 +47,7 @@ def caption_rows(s=None) -> list[dict]:
 def platforms(s=None) -> list[dict]:
 	s = s or settings()
 	return [{"key": p.platform, "label": p.label, "limit": p.caption_limit or 0, "needs_media": bool(p.needs_media),
-			 "connection_type": p.connection_type or "", "note": p.note or ""} for p in s.platforms or [] if p.enabled]
+			 "connection_type": p.connection_type or "", "note": p.note or "", "sign_in_page": p.get("sign_in_page") or ""} for p in s.platforms or [] if p.enabled]
 
 
 # --- content -----------------------------------------------------------------

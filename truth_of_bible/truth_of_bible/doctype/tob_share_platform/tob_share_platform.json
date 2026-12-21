@@ -17,6 +17,7 @@
   "caption_limit",
   "needs_media",
   "connection_type",
+  "sign_in_page",
   "note"
  ],
  "fields": [
@@ -63,7 +64,13 @@
    "fieldname": "connection_type",
    "fieldtype": "Data",
    "label": "Connection Type",
-   "description": "Sent to the posting service when connecting, e.g. instagram (Login with Instagram) or organization (LinkedIn page)."
+   "description": "Sent to the posting service when connecting, e.g. instagram (Login with Instagram) or organization (LinkedIn page). app_password (Bluesky): the person gives a username and an app password in the app."
+  },
+  {
+   "fieldname": "sign_in_page",
+   "fieldtype": "Data",
+   "label": "App Password Page",
+   "description": "Only for app_password: where people make one, e.g. https://bsky.app/settings/app-passwords"
   },
   {
    "fieldname": "note",
@@ -76,5 +83,5 @@
  ],
  "permissions": [],
  "links": [],
- "modified": "2026-12-20 12:00:00.000000"
+ "modified": "2026-12-21 14:00:00.000000"
 }

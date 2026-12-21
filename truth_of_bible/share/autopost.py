@@ -125,7 +125,7 @@ def summary(user: str) -> dict:
 			"accounts": len(R.load_list(plan.accounts)), "needs_you": plan.needs_you or None}
 
 
-def overview(user: str, language: str = "en") -> dict:
+def overview(user: str, language: str = "en", can: str = "") -> dict:
 	s = E.settings()
 	plan = plan_of(user, create=True)
 	labels = _labels()
@@ -142,7 +142,7 @@ def overview(user: str, language: str = "en") -> dict:
 			"frequencies": R.int_choices(s.frequencies, (1, 2, 7)),
 			"count_choices": R.int_choices(s.count_choices, (30,)),
 			"types": E.types(s, language, for_post_for_me=True),
-			"platforms": E.platforms(s),
+			"platforms": R.offered_platforms(E.platforms(s), can),
 			"default_time": str(s.default_post_time or "07:00:00")[:5],
 			"personal_line_max": s.personal_line_max or 120,
 			"max_accounts": s.max_accounts or 5,
@@ -151,7 +151,8 @@ def overview(user: str, language: str = "en") -> dict:
 	}
 
 
-def connect(user: str, platform: str, reconnect=0) -> dict:
+def _connecting(user: str, platform: str, reconnect=0):
+	"""Checks before connecting: (settings, the service, this person's plan)."""
 	s = E.settings()
 	if not S.ready():
 		frappe.throw(_("Post for me isn't switched on yet."))
@@ -162,18 +163,40 @@ def connect(user: str, platform: str, reconnect=0) -> dict:
 	connected = [a for a in _accounts(plan) if a.get("status") == "connected"]
 	if not cint(reconnect) and len(connected) >= (s.max_accounts or 5):
 		frappe.throw(_("You can connect up to {0} accounts. Remove one first.").format(s.max_accounts or 5))
+	return s, p, plan
+
+
+def connect(user: str, platform: str, reconnect=0) -> dict:
+	s, p, plan = _connecting(user, platform, reconnect)
+	if p["connection_type"] == R.APP_PASSWORD:
+		frappe.throw(_("Please update the app to connect {0}.").format(p["label"]))
 	url = S.auth_url(platform, external_id(plan), p["connection_type"], bool(cint(reconnect)))
 	return {"url": R.connect_link(url, s.get("connect_page"))}
 
 
-def disconnect(user: str, account: str) -> dict:
+def connect_password(user: str, platform: str, handle: str, app_password: str, reconnect=0, language: str = "en",
+					 can: str = "") -> dict:
+	"""{problem} to show under the form (handle, app_password, rejected, taken, service), or {overview} once connected."""
+	_s, p, plan = _connecting(user, platform, reconnect)
+	if p["connection_type"] != R.APP_PASSWORD:
+		frappe.throw(_("Choose where to post."))
+	handle, app_password = R.clean_handle(handle), R.clean_app_password(app_password)
+	if not handle:
+		return {"problem": "handle"}
+	if not app_password:
+		return {"problem": "app_password"}
+	problem = S.sign_in(platform, external_id(plan), handle, app_password)
+	return {"problem": problem} if problem else {"overview": overview(user, language, can)}
+
+
+def disconnect(user: str, account: str, can: str = "") -> dict:
 	plan = plan_of(user)
 	if not plan or account not in {a.get("id") for a in _accounts(plan)}:
 		frappe.throw(_("Not found."), frappe.DoesNotExistError)
 	S.disconnect(account)
 	plan.accounts = json.dumps([a for a in R.load_list(plan.accounts) if a != account])
 	plan.save(ignore_permissions=True)
-	return overview(user, plan.language or "en")
+	return overview(user, plan.language or "en", can)
 
 
 def _clear_open(plan) -> None:
@@ -185,7 +208,7 @@ def _clear_open(plan) -> None:
 	plan.next_on = None
 
 
-def save(user: str, data: dict, start: bool = False) -> dict:
+def save(user: str, data: dict, start: bool = False, can: str = "") -> dict:
 	"""New settings from the app (and Start). Unknown values are refused, not guessed."""
 	s = E.settings()
 	if not S.ready():
@@ -231,7 +254,7 @@ def save(user: str, data: dict, start: bool = False) -> dict:
 	plan.save(ignore_permissions=True)
 	if plan.status == "Active":
 		prepare(plan)
-	return overview(user, plan.language or "en")
+	return overview(user, plan.language or "en", can)
 
 
 def set_status(user: str, status: str, pause_until=None) -> dict:
