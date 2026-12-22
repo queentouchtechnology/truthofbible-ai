@@ -25,9 +25,9 @@ def execute():
 		if t.type_key == "quiz" and t.source == "Social Content":
 			t.source = "Quiz"
 			if not t.item_text:
-				t.item_text = "Can you answer the {title} quiz?"
+				t.item_text = "Bible quiz: {title}. Can you answer it?"
 			if not t.item_texts:
-				t.item_texts = "ta | {title} – இந்த வினாடி வினாவுக்கு பதில் சொல்ல முடியுமா?"
+				t.item_texts = "ta | பைபிள் வினாடி வினா: {title}. உங்களால் பதில் சொல்ல முடியுமா?"
 			changed = True
 		if t.type_key == "prayer" and (t.content_type or "").strip() == "Prayer":
 			t.content_type = "Prayer, Salvation Prayer"

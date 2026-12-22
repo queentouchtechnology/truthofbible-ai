@@ -91,7 +91,7 @@
    "fieldname": "item_text",
    "fieldtype": "Data",
    "label": "Words on the Picture",
-   "description": "For Quiz: the words on each quiz's picture. {title} is the quiz's name, e.g. Can you answer the {title} quiz?"
+   "description": "For Quiz: the words on each quiz's picture. {title} is the quiz's name, e.g. Bible quiz: {title}. Can you answer it?"
   },
   {
    "fieldname": "item_texts",
