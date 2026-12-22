@@ -1,4 +1,5 @@
-"""Keeps a member's saved verses, folders, highlights, notes and favourite songs the same on every phone.
+"""Keeps a member's saved verses, folders, highlights, notes, favourite songs, AI answers, prayer progress and
+reader preferences the same on every phone.
 
 The phone works on its own copy, online or not. When it has a connection it first sends what changed
 (`push`), then asks for everything new since last time (`pull`). Rules for two phones changing the same
@@ -49,7 +50,7 @@ def push(items, cursor: int = 0) -> dict:
 	stored_count, rejected = 0, []
 	for raw in items:
 		item = rules.clean(raw, now_ms)
-		if item is None or len(json.dumps(item["payload"])) > (rules.MAX_NOTE * 2 if item["kind"] == "note" else rules.MAX_PAYLOAD):
+		if item is None or len(json.dumps(item["payload"])) > (rules.MAX_NOTE * 2 if item["kind"] in rules.LONG_KINDS else rules.MAX_PAYLOAD):
 			rejected.append({"kind": (raw or {}).get("kind"), "key": (raw or {}).get("key")} if isinstance(raw, dict) else {})
 			continue
 		name = _row_name(user, item["kind"], item["key"])

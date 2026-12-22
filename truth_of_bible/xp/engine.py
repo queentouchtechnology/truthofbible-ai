@@ -322,7 +322,7 @@ def streak(user: str) -> int:
 
 def _todays_missions(user: str) -> list:
 	enabled = frappe.get_all(
-		"TOB XP Mission", filters={"enabled": 1}, fields=["name", "title", "activity", "target"], order_by="sort_order asc, creation asc"
+		"TOB XP Mission", filters={"enabled": 1}, fields=["name", "title", "activity", "target", "opens"], order_by="sort_order asc, creation asc"
 	)
 	if not enabled:
 		return []
@@ -336,6 +336,22 @@ def _todays_missions(user: str) -> list:
 			seen.add(m.activity)
 			out.append(m)
 	return out
+
+
+# Counts → the app screen a mission opens when "Opens in app" is Auto.
+_OPENS_AUTO = {
+	"read_chapter": "Bible", "category:Bible reading": "Bible", "category:Reading plans": "Reading plans",
+	"devotional": "Devotional", "category:Memory verses": "Memory verses", "category:Games": "Games",
+	"quiz_completed": "Quiz", "category:Quizzes": "Quiz", "category:AI Explore": "AI Explore",
+	"category:Prayer": "Pray", "category:Sharing": "Share", "category:Bible School": "Bible School",
+}
+
+
+def mission_opens(chosen, counts: str) -> str:
+	"""Where the app goes when the mission is tapped (TOB XP Mission → Opens in app)."""
+	if chosen and chosen != "Auto":
+		return chosen
+	return _OPENS_AUTO.get(counts or "", "")
 
 
 def _mission_progress(user: str, counts: str) -> int:
@@ -364,6 +380,7 @@ def missions(user: str, language: str = "en", award: bool = True) -> dict:
 		rows.append({
 			"code": m.name, "title": m.title, "progress": done_count, "target": target, "done": done,
 			"xp": cfg["mission_xp"], "counts": m.activity, "game": None,
+			"opens": mission_opens(m.get("opens"), m.activity),
 		})
 	all_done = bool(rows) and all(r["done"] for r in rows)
 	if all_done and award and cfg["all_missions_xp"] and progress.award_xp(

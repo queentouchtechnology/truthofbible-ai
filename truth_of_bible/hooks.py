@@ -64,7 +64,10 @@ doc_events = {
 	},
 	"User": {
 		"after_insert": "truth_of_bible.notifications.triggers.on_user_created",
-		"on_trash": "truth_of_bible.truth_of_bible.doctype.tob_saved_item.tob_saved_item.remove_for_user",
+		"on_trash": [
+			"truth_of_bible.truth_of_bible.doctype.tob_saved_item.tob_saved_item.remove_for_user",
+			"truth_of_bible.truth_of_bible.doctype.tob_activity_log.tob_activity_log.remove_for_user",
+		],
 	},
 	"LMS Enrollment": {
 		"after_insert": "truth_of_bible.notifications.triggers.on_enrollment_created",
@@ -200,6 +203,8 @@ scheduler_events = {
 		"truth_of_bible.verse_of_the_day.pin_ahead",
 		# XP fair play: lists accounts whose XP came faster than a person could (TOB XP Review).
 		"truth_of_bible.xp.engine.daily_review",
+		# Members' activity: drops rows past TOB Activity Settings → Keep for (days) / Most rows per member.
+		"truth_of_bible.api.activity.daily_cleanup",
 		# NOTIFICATION_ENGINE_PLAN.md "What's still open" items 3/4 — a
 		# slow-moving trend signal each, daily is enough for both (see each
 		# module's own docstring for why).

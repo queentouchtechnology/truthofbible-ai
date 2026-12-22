@@ -1,10 +1,14 @@
 """What happens when two phones changed the same saved thing (pure functions; no site or database needed).
 
-- The newest change wins, for folders, saved verses, highlights and songs.
+- The newest change wins, for folders, saved verses, highlights, songs, AI answers, prayer progress and
+  reader preferences.
 - Notes are never lost: if the phone had not seen the note already on the server, both texts are kept.
+- Prayer progress from two phones is joined (prayed days, notes, private prayers), never replaced.
 """
 
-KINDS = ("folder", "verse", "highlight", "note", "song")
+KINDS = ("folder", "verse", "highlight", "note", "song", "ai_answer", "prayer", "pref")
+# Kinds whose contents may be long (a note, an AI answer).
+LONG_KINDS = ("note", "ai_answer", "prayer")
 MAX_KEY = 140
 MAX_PAYLOAD = 20_000
 MAX_NOTE = 60_000
@@ -18,6 +22,50 @@ def merge_notes(stored: str, incoming: str) -> str:
 	if not b or b in a:
 		return a
 	return f"{a}\n\n{b}"
+
+
+def merge_prayer(a: dict, b: dict) -> dict:
+	"""Prayer progress from two phones, joined so no prayed day, note or prayer is lost:
+	days and removed things are joined, counts take the larger, notes and prayers are joined by id
+	(the one prayed more often wins), anything listed as removed stays out."""
+	a, b = a or {}, b or {}
+	gone = sorted(set(a.get("gone") or []) | set(b.get("gone") or []))
+	gone_set = set(gone)
+	days = sorted(set(a.get("days") or []) | set(b.get("days") or []))[-400:]
+	done = dict(a.get("pathDone") or {})
+	for k, v in (b.get("pathDone") or {}).items():
+		try:
+			done[k] = max(int(done.get(k) or 0), int(v or 0))
+		except (TypeError, ValueError):
+			pass
+	notes = {}
+	for n in (a.get("notes") or []) + (b.get("notes") or []):
+		if isinstance(n, dict) and n.get("at") and f"note:{n['at']}" not in gone_set:
+			notes[n["at"]] = n
+	mine = {}
+	for m in (a.get("mine") or []) + (b.get("mine") or []):
+		if not isinstance(m, dict) or not m.get("id") or m["id"] in gone_set:
+			continue
+		old = mine.get(m["id"])
+		if old is None or int(m.get("count") or 0) > int(old.get("count") or 0) or (m.get("answered") and not old.get("answered")):
+			mine[m["id"]] = m
+	newest = b if (b.get("changed") or 0) >= (a.get("changed") or 0) else a
+	try:
+		times = max(int(a.get("times") or 0), int(b.get("times") or 0))
+	except (TypeError, ValueError):
+		times = 0
+	out = {
+		"days": days,
+		"times": times,
+		"path": newest.get("path") or a.get("path") or b.get("path"),
+		"pathDone": done,
+		"amen": max(a.get("amen") or "", b.get("amen") or "") or None,
+		"notes": sorted(notes.values(), key=lambda n: n["at"], reverse=True)[:200],
+		"mine": list(mine.values()),
+		"gone": gone[-500:],
+		"changed": max(a.get("changed") or 0, b.get("changed") or 0),
+	}
+	return out
 
 
 def clamp_ms(value, now_ms: int) -> int:
@@ -41,6 +89,12 @@ def decide(stored: dict | None, item: dict, seen_rev: int) -> dict | None:
 		return None
 	if not new["deleted"] and not stored["deleted"] and new["payload"] == stored["payload"]:
 		return None
+
+	if item["kind"] == "prayer" and not new["deleted"] and not stored["deleted"]:
+		payload = merge_prayer(stored["payload"], new["payload"])
+		if payload == stored["payload"]:
+			return None
+		return {"payload": payload, "deleted": False, "changed_ms": max(new["changed_ms"], stored["changed_ms"])}
 
 	unseen = stored["rev"] > seen_rev
 	if item["kind"] == "note" and unseen:

@@ -12,11 +12,11 @@
  "sort_field": "modified",
  "sort_order": "DESC",
  "engine": "InnoDB",
- "description": "One thing a member saved while reading: a verse, a folder, a highlight, a note or a favourite song. Written only by truth_of_bible.api.saved, which keeps every phone of that member the same. Deleted things stay as a row marked Deleted, so the other phones hear about it.",
+ "description": "One thing a member saved while reading: a verse, a folder, a highlight, a note, a favourite song, an AI answer they read, their prayer progress or a reader preference. Written only by truth_of_bible.api.saved, which keeps every phone of that member the same. Deleted things stay as a row marked Deleted, so the other phones hear about it.",
  "field_order": ["user", "kind", "item_key", "column_break_1", "rev", "changed_ms", "deleted", "section_break_1", "payload"],
  "fields": [
   {"fieldname": "user", "fieldtype": "Link", "options": "User", "label": "User", "reqd": 1, "in_list_view": 1, "in_standard_filter": 1},
-  {"fieldname": "kind", "fieldtype": "Select", "options": "folder\nverse\nhighlight\nnote\nsong", "label": "Kind", "reqd": 1, "in_list_view": 1, "in_standard_filter": 1},
+  {"fieldname": "kind", "fieldtype": "Select", "options": "folder\nverse\nhighlight\nnote\nsong\nai_answer\nprayer\npref", "label": "Kind", "reqd": 1, "in_list_view": 1, "in_standard_filter": 1},
   {"fieldname": "item_key", "fieldtype": "Data", "label": "Item", "reqd": 1, "in_list_view": 1, "description": "book:chapter:verse for verses, highlights and notes (saved verses add the Bible); the folder's name; the song's number."},
   {"fieldname": "column_break_1", "fieldtype": "Column Break"},
   {"fieldname": "rev", "fieldtype": "Int", "label": "Revision", "description": "Counts up per member; a phone asks for everything after the last one it has."},
@@ -28,5 +28,6 @@
  "permissions": [
   {"role": "System Manager", "read": 1, "delete": 1, "report": 1}
  ],
- "links": []
+ "links": [],
+ "modified": "2026-12-22 15:00:00.000000"
 }

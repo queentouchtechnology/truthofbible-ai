@@ -1,0 +1,41 @@
+{
+ "doctype": "DocType",
+ "name": "TOB Activity Log",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 0,
+ "issingle": 0,
+ "quick_entry": 0,
+ "track_changes": 0,
+ "autoname": "prompt",
+ "naming_rule": "Set by user",
+ "title_field": "title",
+ "sort_field": "happened_at",
+ "sort_order": "DESC",
+ "engine": "InnoDB",
+ "description": "What a member did in the app (read a chapter, prayed, took a quiz, practised a memory verse, listened, asked the AI, shared...), saved first on the phone and copied here by truth_of_bible.api.activity, so it comes back on a new phone, after a reinstall and on a second device. How long rows are kept: TOB Activity Settings.",
+ "field_order": ["user", "kind", "title", "description", "column_break_1", "happened_at", "book", "chapter", "verse", "ref", "section_break_sync", "item_key", "rev", "changed_ms", "deleted", "payload"],
+ "fields": [
+  {"fieldname": "user", "fieldtype": "Link", "options": "User", "label": "Member", "reqd": 1, "in_list_view": 1, "in_standard_filter": 1},
+  {"fieldname": "kind", "fieldtype": "Data", "label": "Kind", "length": 40, "in_list_view": 1, "in_standard_filter": 1, "description": "Bible, prayer, Quiz, memory_verse, listen, ai, checkin, mission, share, bible_school, game..."},
+  {"fieldname": "title", "fieldtype": "Data", "label": "Title", "length": 200, "in_list_view": 1},
+  {"fieldname": "description", "fieldtype": "Small Text", "label": "Description"},
+  {"fieldname": "column_break_1", "fieldtype": "Column Break"},
+  {"fieldname": "happened_at", "fieldtype": "Datetime", "label": "When", "in_list_view": 1, "in_standard_filter": 1},
+  {"fieldname": "book", "fieldtype": "Int", "label": "Book"},
+  {"fieldname": "chapter", "fieldtype": "Int", "label": "Chapter"},
+  {"fieldname": "verse", "fieldtype": "Int", "label": "Verse"},
+  {"fieldname": "ref", "fieldtype": "Data", "label": "Opens", "length": 140, "description": "What tapping the row opens: a quiz id, a memory verse, a song number..."},
+  {"fieldname": "section_break_sync", "fieldtype": "Section Break", "label": "Sync", "collapsible": 1},
+  {"fieldname": "item_key", "fieldtype": "Data", "label": "Phone id", "length": 80, "reqd": 1},
+  {"fieldname": "rev", "fieldtype": "Int", "label": "Revision", "description": "Counts up per member; a phone asks for everything after the last one it has."},
+  {"fieldname": "changed_ms", "fieldtype": "Data", "label": "Changed (ms)", "length": 20},
+  {"fieldname": "deleted", "fieldtype": "Check", "label": "Removed by the member", "default": "0"},
+  {"fieldname": "payload", "fieldtype": "Small Text", "label": "Extra (JSON)"}
+ ],
+ "permissions": [
+  {"role": "System Manager", "read": 1, "delete": 1, "report": 1, "export": 1}
+ ],
+ "links": [],
+ "modified": "2026-12-22 15:00:00.000000"
+}

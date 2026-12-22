@@ -24,3 +24,4 @@ truth_of_bible.patches.v1_0.admin_guides
 truth_of_bible.patches.v1_0.xp_level_names
 truth_of_bible.patches.v1_0.xp_fair_play
 truth_of_bible.patches.v1_0.faith_points
+truth_of_bible.patches.v1_0.activity_log

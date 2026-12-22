@@ -51,5 +51,22 @@ class CleanTest(unittest.TestCase):
 		self.assertEqual(R.clean({"kind": "note", "key": "1:1:1", "payload": {"note": "a"}, "changed_ms": 99}, 10)["changed_ms"], 10)
 
 
+class PrayerTest(unittest.TestCase):
+	def test_two_phones_join(self):
+		a = {"days": ["2026-12-01"], "times": 3, "notes": [{"at": "1", "text": "x"}], "mine": [{"id": "p1", "count": 2}], "changed": 5}
+		b = {"days": ["2026-12-02"], "times": 1, "notes": [{"at": "2", "text": "y"}], "mine": [{"id": "p1", "count": 4}, {"id": "p2"}], "changed": 6}
+		got = R.decide(stored(a, ms=50), item("prayer", b, ms=60), 9)["payload"]
+		self.assertEqual(got["days"], ["2026-12-01", "2026-12-02"])
+		self.assertEqual(got["times"], 3)
+		self.assertEqual(len(got["notes"]), 2)
+		self.assertEqual({m["id"]: m.get("count") for m in got["mine"]}, {"p1": 4, "p2": None})
+
+	def test_removed_prayer_stays_out(self):
+		a = {"mine": [{"id": "p1"}, {"id": "p2"}]}
+		b = {"mine": [{"id": "p2"}], "gone": ["p1"]}
+		got = R.merge_prayer(a, b)
+		self.assertEqual([m["id"] for m in got["mine"]], ["p2"])
+
+
 if __name__ == "__main__":
 	unittest.main()
