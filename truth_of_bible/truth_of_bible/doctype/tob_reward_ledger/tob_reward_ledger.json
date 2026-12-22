@@ -12,13 +12,14 @@
  "sort_field": "creation",
  "sort_order": "DESC",
  "engine": "InnoDB",
- "description": "One row per points movement (earned or spent) \u2014 the reward balance is the sum of `points` for a user. Written only by rewards/engine.py; `dedupe_key` (unique per user) is what makes every automatic award idempotent.",
+ "description": "One row per points movement (earned or spent) — the reward balance is the sum of `points` for a user. Written only by rewards/engine.py; `dedupe_key` (unique per user) is what makes every automatic award idempotent.",
  "field_order": [
   "user",
   "reason",
   "title",
   "points",
-  "dedupe_key"
+  "dedupe_key",
+  "xp_used"
  ],
  "fields": [
   {
@@ -57,7 +58,14 @@
    "fieldtype": "Data",
    "label": "Dedupe Key",
    "search_index": 1,
-   "description": "Unique per user \u2014 e.g. 'read_chapter:2026-09-25'. Stops the same award being granted twice."
+   "description": "Unique per user — e.g. 'read_chapter:2026-09-25'. Stops the same award being granted twice."
+  },
+  {
+   "fieldname": "xp_used",
+   "fieldtype": "Int",
+   "label": "XP Turned In",
+   "read_only": 1,
+   "description": "For Faith Points made from XP: the XP used."
   }
  ],
  "permissions": [
@@ -71,5 +79,6 @@
    "export": 1
   }
  ],
- "links": []
+ "links": [],
+ "modified": "2026-12-22 13:00:00.000000"
 }

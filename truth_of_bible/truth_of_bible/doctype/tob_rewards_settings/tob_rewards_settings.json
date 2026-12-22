@@ -1,0 +1,236 @@
+{
+ "doctype": "DocType",
+ "name": "TOB Rewards Settings",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 0,
+ "issingle": 1,
+ "engine": "InnoDB",
+ "description": "Faith Points, coupons, streak bonus and invites for the app's Rewards screen. Also editable in the app: Admin → Rewards settings.",
+ "field_order": [
+  "rewards_on",
+  "section_faith",
+  "xp_per_point",
+  "needs_checkin",
+  "needs_missions",
+  "column_break_faith",
+  "checkin_note",
+  "profile_points",
+  "section_coupons",
+  "percent_per_point",
+  "max_active_coupons",
+  "coupon_tiers",
+  "column_break_coupons",
+  "shop_name",
+  "shop_url",
+  "shop_countries",
+  "code_prefix",
+  "section_streak",
+  "streak_bonus",
+  "section_referral",
+  "referrer_points",
+  "friend_points",
+  "referrer_monthly_cap",
+  "column_break_ref",
+  "claim_window_days",
+  "referee_min_days",
+  "referral_bonus",
+  "section_help",
+  "how_it_works"
+ ],
+ "fields": [
+  {
+   "fieldname": "rewards_on",
+   "fieldtype": "Check",
+   "label": "Rewards On",
+   "default": "1",
+   "description": "Off: nobody can turn XP into Faith Points or get coupons. Everything else keeps working."
+  },
+  {
+   "fieldname": "section_faith",
+   "fieldtype": "Section Break",
+   "label": "Faith Points from XP",
+   "description": "People earn XP for everything they do in the app. After today's check-in and all of today's missions, they can turn today's XP into Faith Points."
+  },
+  {
+   "fieldname": "xp_per_point",
+   "fieldtype": "Int",
+   "label": "XP for 1 Faith Point",
+   "default": "25",
+   "description": "e.g. 25: 180 XP today make 7 Faith Points. 0 turns converting off."
+  },
+  {
+   "fieldname": "needs_checkin",
+   "fieldtype": "Check",
+   "label": "Needs Today's Check-in",
+   "default": "1"
+  },
+  {
+   "fieldname": "needs_missions",
+   "fieldtype": "Check",
+   "label": "Needs All of Today's Missions",
+   "default": "1",
+   "description": "The missions are in TOB XP Mission and TOB XP Settings."
+  },
+  {
+   "fieldname": "column_break_faith",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "checkin_note",
+   "fieldtype": "Data",
+   "label": "Check-in Button Words",
+   "default": "Check in",
+   "description": "The check-in gives XP (TOB XP Rule daily_checkin); the XP is shown after these words."
+  },
+  {
+   "fieldname": "profile_points",
+   "fieldtype": "Int",
+   "label": "Faith Points for Completing the Profile",
+   "default": "2",
+   "description": "Once, after name and mobile number are added. 0 = none."
+  },
+  {
+   "fieldname": "section_coupons",
+   "fieldtype": "Section Break",
+   "label": "Coupons People Get with Faith Points",
+   "description": "Always percentage coupons. Admins make other kinds (fixed cart, fixed product) in TOB Coupon Offer."
+  },
+  {
+   "fieldname": "percent_per_point",
+   "fieldtype": "Float",
+   "label": "% Off for 1 Faith Point",
+   "default": "0.25",
+   "description": "e.g. 0.25: a 10% coupon costs 40 Faith Points."
+  },
+  {
+   "fieldname": "max_active_coupons",
+   "fieldtype": "Int",
+   "label": "Most Unused Coupons per Person",
+   "default": "3"
+  },
+  {
+   "fieldname": "coupon_tiers",
+   "fieldtype": "Table",
+   "label": "Coupons",
+   "options": "TOB Reward Coupon Tier"
+  },
+  {
+   "fieldname": "column_break_coupons",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "shop_name",
+   "fieldtype": "Data",
+   "label": "Shop Name",
+   "default": "Edenza"
+  },
+  {
+   "fieldname": "shop_url",
+   "fieldtype": "Data",
+   "label": "Shop Address",
+   "default": "https://www.edenza.org",
+   "description": "The WooCommerce shop the coupons are made in. Its API key stays in site config (woocommerce_api_auth)."
+  },
+  {
+   "fieldname": "shop_countries",
+   "fieldtype": "Data",
+   "label": "Shop Countries",
+   "default": "IN",
+   "description": "Country codes that can get shop coupons, split by commas."
+  },
+  {
+   "fieldname": "code_prefix",
+   "fieldtype": "Data",
+   "label": "Coupon Code Start",
+   "default": "TOB"
+  },
+  {
+   "fieldname": "section_streak",
+   "fieldtype": "Section Break",
+   "label": "Streak Bonus",
+   "description": "A streak counts days with a check-in or any XP earned."
+  },
+  {
+   "fieldname": "streak_bonus",
+   "fieldtype": "Table",
+   "label": "Streak Bonus",
+   "options": "TOB Reward Streak Bonus"
+  },
+  {
+   "fieldname": "section_referral",
+   "fieldtype": "Section Break",
+   "label": "Inviting Friends"
+  },
+  {
+   "fieldname": "referrer_points",
+   "fieldtype": "Int",
+   "label": "Faith Points for the Inviter",
+   "default": "5"
+  },
+  {
+   "fieldname": "friend_points",
+   "fieldtype": "Int",
+   "label": "Welcome Faith Points for the Friend",
+   "default": "2"
+  },
+  {
+   "fieldname": "referrer_monthly_cap",
+   "fieldtype": "Int",
+   "label": "Most Rewarded Friends a Month",
+   "default": "20"
+  },
+  {
+   "fieldname": "column_break_ref",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "claim_window_days",
+   "fieldtype": "Int",
+   "label": "New Members Can Enter a Code for (Days)",
+   "default": "30"
+  },
+  {
+   "fieldname": "referee_min_days",
+   "fieldtype": "Int",
+   "label": "Friend Must Be Active on (Days)",
+   "default": "2",
+   "description": "Different days with XP before the inviter is paid."
+  },
+  {
+   "fieldname": "referral_bonus",
+   "fieldtype": "Table",
+   "label": "Extra for Many Friends",
+   "options": "TOB Reward Referral Bonus"
+  },
+  {
+   "fieldname": "section_help",
+   "fieldtype": "Section Break",
+   "label": "How It Works (in the App)"
+  },
+  {
+   "fieldname": "how_it_works",
+   "fieldtype": "Small Text",
+   "label": "Steps",
+   "description": "One step per line: title | words. {xp_per_point}, {percent_per_point}, {example_points} and {shop} are filled in. Shown from the ? on Rewards."
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "report": 0,
+   "export": 1
+  }
+ ],
+ "modified": "2026-12-22 13:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "creation": "2026-12-22 13:00:00.000000"
+}

@@ -26,7 +26,9 @@
   "kind",
   "amount",
   "used_on",
-  "legacy_coupon"
+  "legacy_coupon",
+  "offer",
+  "discount_type"
  ],
  "fields": [
   {
@@ -112,6 +114,20 @@
    "label": "Old Customer Coupon",
    "search_index": 1,
    "read_only": 1
+  },
+  {
+   "fieldname": "offer",
+   "fieldtype": "Link",
+   "label": "From Offer",
+   "options": "TOB Coupon Offer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "discount_type",
+   "fieldtype": "Select",
+   "label": "Kind",
+   "options": "\nPercentage\nFixed cart\nFixed product",
+   "read_only": 1
   }
  ],
  "permissions": [
@@ -125,5 +141,6 @@
    "export": 1
   }
  ],
- "links": []
+ "links": [],
+ "modified": "2026-12-22 13:00:00.000000"
 }

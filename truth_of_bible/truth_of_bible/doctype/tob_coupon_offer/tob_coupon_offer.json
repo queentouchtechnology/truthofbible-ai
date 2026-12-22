@@ -1,0 +1,182 @@
+{
+ "doctype": "DocType",
+ "name": "TOB Coupon Offer",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 0,
+ "issingle": 0,
+ "engine": "InnoDB",
+ "description": "A coupon admins give: percentage, fixed cart or fixed product, to selected people or everyone. Also in the app: Admin → Coupons.",
+ "field_order": [
+  "title",
+  "coupon_type",
+  "amount",
+  "product_ids",
+  "column_break_1",
+  "valid_days",
+  "minimum_spend",
+  "uses_per_person",
+  "status",
+  "section_who",
+  "audience",
+  "people",
+  "shared_code",
+  "section_result",
+  "sent_count",
+  "expires_on",
+  "log",
+  "section_help",
+  "help"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "What people see, e.g. Christmas gift."
+  },
+  {
+   "fieldname": "coupon_type",
+   "fieldtype": "Select",
+   "label": "Kind",
+   "options": "Percentage\nFixed cart\nFixed product",
+   "default": "Percentage",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Percentage: % off the order. Fixed cart: an amount off the whole order. Fixed product: an amount off each chosen product."
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Float",
+   "label": "Amount",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Percentage: e.g. 15 (= 15% off). Fixed: the amount off in the shop's currency, e.g. 100."
+  },
+  {
+   "fieldname": "product_ids",
+   "fieldtype": "Small Text",
+   "label": "Shop Product IDs",
+   "description": "WooCommerce product IDs split by commas. Needed for Fixed product; for the other kinds it limits the coupon to these products."
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "valid_days",
+   "fieldtype": "Int",
+   "label": "Valid for (Days)",
+   "default": "30",
+   "reqd": 1
+  },
+  {
+   "fieldname": "minimum_spend",
+   "fieldtype": "Float",
+   "label": "Smallest Order",
+   "description": "Optional: the order must be at least this much."
+  },
+  {
+   "fieldname": "uses_per_person",
+   "fieldtype": "Int",
+   "label": "Uses per Person",
+   "default": "1"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nSending\nSent\nFailed",
+   "default": "Draft",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "section_who",
+   "fieldtype": "Section Break",
+   "label": "Who Gets It"
+  },
+  {
+   "fieldname": "audience",
+   "fieldtype": "Select",
+   "label": "Give To",
+   "options": "Selected people\nEveryone",
+   "default": "Selected people",
+   "reqd": 1,
+   "description": "Selected people: each gets their own code, in their My coupons. Everyone: one shared code in everyone's My coupons."
+  },
+  {
+   "fieldname": "people",
+   "fieldtype": "Table",
+   "label": "People",
+   "options": "TOB Coupon Offer User",
+   "depends_on": "eval:doc.audience==\"Selected people\""
+  },
+  {
+   "fieldname": "shared_code",
+   "fieldtype": "Data",
+   "label": "Shared Code",
+   "read_only": 1,
+   "depends_on": "eval:doc.audience==\"Everyone\""
+  },
+  {
+   "fieldname": "section_result",
+   "fieldtype": "Section Break",
+   "label": "Result",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "sent_count",
+   "fieldtype": "Int",
+   "label": "Coupons Made",
+   "read_only": 1
+  },
+  {
+   "fieldname": "expires_on",
+   "fieldtype": "Datetime",
+   "label": "Ends",
+   "read_only": 1
+  },
+  {
+   "fieldname": "log",
+   "fieldtype": "Small Text",
+   "label": "What Happened",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_help",
+   "fieldtype": "Section Break",
+   "label": "How to Use",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "help",
+   "fieldtype": "HTML",
+   "label": "",
+   "options": "<ol><li>Fill the title, kind and amount.</li><li>Pick Selected people (tick them in the table) or Everyone.</li><li>Save, then click <b>Send coupons</b>.</li><li>The codes are made in the shop and appear in each person's My coupons in the app.</li></ol>"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "modified": "2026-12-22 13:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "creation": "2026-12-22 13:00:00.000000",
+ "autoname": "hash",
+ "title_field": "title",
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

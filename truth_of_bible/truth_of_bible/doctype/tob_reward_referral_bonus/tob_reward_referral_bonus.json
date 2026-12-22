@@ -1,0 +1,38 @@
+{
+ "doctype": "DocType",
+ "name": "TOB Reward Referral Bonus",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 1,
+ "issingle": 0,
+ "engine": "InnoDB",
+ "description": "Extra Faith Points when this many invited friends have joined.",
+ "field_order": [
+  "friends",
+  "points"
+ ],
+ "fields": [
+  {
+   "fieldname": "friends",
+   "fieldtype": "Int",
+   "label": "Friends Joined",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "points",
+   "fieldtype": "Int",
+   "label": "Bonus Faith Points",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  }
+ ],
+ "permissions": [],
+ "modified": "2026-12-22 13:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "creation": "2026-12-22 13:00:00.000000",
+ "editable_grid": 1
+}

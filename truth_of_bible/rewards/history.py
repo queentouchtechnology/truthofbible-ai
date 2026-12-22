@@ -39,6 +39,7 @@ _POINT_LABELS = {
 	"complete_profile": "Profile",
 	"referral": "Referral",
 	"wallet": "Points conversion",
+	"xp_convert": "XP turned in",
 	"redeem": "Coupon",
 	"order": "Shop order",
 	"order_reverted": "Shop order (reversed)",
@@ -77,7 +78,7 @@ def points_history(
 ) -> dict:
 	start, size = _window(page, page_size)
 	sort = _sort(sort)
-	where, args = ["user=%s"], [user]
+	where, args = ["user=%s", "points != 0"], [user]
 	q = (q or "").strip()
 	if q:
 		where.append("title like %s")
@@ -118,7 +119,7 @@ def points_history(
 		(*args, start, size + 1),
 		as_dict=True,
 	)
-	reasons = frappe.db.sql_list("select distinct reason from `tabTOB Reward Ledger` where user=%s", user)
+	reasons = frappe.db.sql_list("select distinct reason from `tabTOB Reward Ledger` where user=%s and points != 0", user)
 	cats = sorted({_point_category(r) for r in reasons})
 	return {
 		"items": [

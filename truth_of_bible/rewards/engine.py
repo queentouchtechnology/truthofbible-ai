@@ -1,41 +1,19 @@
-"""Rewards: points earned automatically for real engagement with the Bible
-app, spent on short-lived shop coupons. No manual approval anywhere — a
-person can't be "approved" into points; the app's own activity earns them.
+"""Rewards: Faith Points and shop coupons.
 
-What earns points (all automatic, all capped so nothing can be farmed):
+Every app activity earns XP only (truth_of_bible/xp). Faith Points come from:
 
-- Reading, quizzes, devotionals — awarded from the activity
-  events the app already reports (analytics/activity.py calls
-  `on_activity`), so there is no separate "claim" step and no way to claim
-  something that didn't happen.
-- Streak milestones — a daily-reading streak, celebrated at 3/7/14/30 days.
-- Daily check-in, sharing the app (capped), completing the profile (once).
-- Playing a Bible game or a Bible Battle (capped at 2 a day).
-- Reading-plan days (capped at 2 a day) and finishing a plan.
+- Turning today's XP in (`convert_xp`): after today's check-in and all of today's missions, every
+  "XP for 1 Faith Point" of today's XP makes one point. Leftover XP waits for more XP the same day.
+- The streak bonus, inviting friends, and completing the profile once.
 
-Removed: "Placed a shop order" (20) and "Explored a prayer topic" (1) —
-neither was on the Earn Points list. Points already credited for orders
-are taken back by rewards.legacy.revert_points.
+Faith Points buy percentage coupons for the shop (`redeem`). A coupon's price is its % off divided by
+"% Off for 1 Faith Point", rounded up. Admins can also give percentage, fixed cart or fixed product
+coupons to anyone (rewards/offers.py, TOB Coupon Offer).
 
-Deliberately NOT included: "follow on Instagram", "write a review" and
-similar — they can't be verified from here, and an honour-system reward
-teaches people to click through for points.
+Points no longer turn into wallet money: the wallet holds only real money paid in (AI credits, donations).
 
-Every award goes through `_award`, whose `dedupe_key` (unique per user)
-makes it idempotent: a retried request, a re-sent event or a double tap can
-never pay twice.
-
-Points can be spent two ways, both automatic:
-
-- `redeem`: a real, global WooCommerce coupon for the Edenza shop (single
-  use, short expiry, deliberately NOT tied to one email — a shopper may
-  check out with a different address). Created FIRST; points are debited
-  only if that succeeded, so a failure never costs anyone points.
-- `convert_to_wallet`: points become wallet balance (an ERPNext Journal
-  Entry crediting "User Wallet - TOB" for the user's Customer), which then
-  pays for AI credits or anything else the wallet covers. The expense
-  side is a configured account (`rewards_wallet_expense_account`) — never
-  the Bank account the top-up flow uses, which would misstate the books.
+Every number is in TOB Rewards Settings (rewards/config.py), also editable in the app's admin screens.
+Every award goes through `_award`, whose `dedupe_key` (unique per user) makes it pay once.
 """
 
 import re
@@ -47,48 +25,24 @@ import requests
 from frappe.utils import add_days, flt, get_datetime, getdate, now_datetime, nowdate
 from truth_of_bible import errors
 
-_WC_BASE = "https://www.edenza.org/wp-json/wc/v3"
 _TIMEOUT = 20
 
-# code -> rule. per_day = max awards of this kind per calendar day.
-RULES = {
-	"daily_checkin": {"points": 1, "title": "Daily check-in", "per_day": 1},
-	"read_chapter": {"points": 2, "title": "Read a Bible chapter", "per_day": 1, "event": "verse_opened"},
-	"complete_quiz": {"points": 3, "title": "Completed a quiz", "per_day": 3, "event": "quiz_completed"},
-	"devotional": {"points": 1, "title": "Read a devotional", "per_day": 1, "event": "devotional_viewed"},
-	"share_app": {"points": 1, "title": "Shared the app", "per_day": 3},
-	# Bible games + Bible Battle (games/arcade/progress.py). XP is the
-	# games' own currency; these points are the small daily share.
-	"play_game": {"points": 2, "title": "Played a Bible game", "per_day": 2},
-	# Reading plans (api/reading_plan.py): a day ticked, a plan finished.
-	"plan_day": {"points": 1, "title": "Read a reading-plan day", "per_day": 2},
-	"plan_complete": {"points": 10, "title": "Finished a reading plan", "once_per_ref": True},
-	"complete_profile": {"points": 2, "title": "Completed your profile", "once": True},
-	# Bible School in Quiz Master Plus (bible_school/api.py webhook): a lesson, a quiz, a certificate.
-	"bible_school_lesson": {"points": 1, "title": "Finished a Bible School lesson", "per_day": 3},
-	"bible_school_quiz": {"points": 3, "title": "Took a Bible School quiz", "per_day": 3},
-	"bible_school_certificate": {"points": 10, "title": "Earned a Bible School certificate", "once_per_ref": True},
-}
-_EVENT_TO_RULE = {r["event"]: code for code, r in RULES.items() if r.get("event")}
-
-# Streak length -> bonus. A streak counts days with a check-in, a chapter
-# read or a Bible game played.
-STREAK_MILESTONES = ((3, 2), (7, 5), (14, 10), (30, 25))
+# Only these still pay points; every other activity earns XP only. daily_checkin writes a 0-point row that
+# marks the day (week row and streak).
+_POINT_RULES = {"daily_checkin", "complete_profile"}
+_TITLES = {"daily_checkin": "Daily check-in", "complete_profile": "Completed your profile"}
+# Older rows that still count toward a streak, from before Faith Points.
 _STREAK_REASONS = ("daily_checkin", "read_chapter", "play_game", "plan_day")
 
-# Coupon tiers — deliberately small and short-lived. Edit here (or override
-# with `rewards_tiers` in site_config.json) to change the economics.
-TIERS = (
-	{"id": "save10", "points": 25, "percent": 10, "valid_days": 7},
-	{"id": "save20", "points": 60, "percent": 20, "valid_days": 7},
-	{"id": "save35", "points": 120, "percent": 35, "valid_days": 5},
-)
-MAX_ACTIVE_COUPONS = 3
+
+def cfg() -> dict:
+	from truth_of_bible.rewards import config
+
+	return config.cfg()
 
 
 def tiers():
-	custom = frappe.get_site_config().get("rewards_tiers")
-	return custom if isinstance(custom, list) and custom else list(TIERS)
+	return cfg()["tiers"]
 
 
 def _today():
@@ -162,38 +116,42 @@ def _award(user: str, code: str, points: int, title: str, dedupe_key: str) -> bo
 
 
 def _award_rule(user: str, code: str, day=None, ref: str | None = None) -> int:
-	"""Awards a rule's points subject to its cap. Returns points granted."""
-	rule = RULES[code]
-	day = day or _today()
-	if rule.get("once"):
-		key = code
-	elif rule.get("once_per_ref"):
-		key = f"{code}:{ref}"
-	else:
-		n = int(
-			frappe.db.count("TOB Reward Ledger", {"user": user, "reason": code, "dedupe_key": ["like", f"{code}:{day}:%"]})
-		)
-		if n >= rule.get("per_day", 1):
-			return 0
-		key = f"{code}:{day}:{n + 1}"
-	if not _award(user, code, rule["points"], rule["title"], key):
+	"""Points for the few rules that still pay them. Activities (reading, quizzes, games, plans, Bible School,
+	sharing) earn XP only, so for them this returns 0 and writes nothing; callers stay unchanged."""
+	if code not in _POINT_RULES:
 		return 0
-	granted = rule["points"]
-	if code in _STREAK_REASONS:
-		granted += _award_streak_milestone(user)
-	return granted
+	day = day or _today()
+	if code == "complete_profile":
+		points = cfg()["profile_points"]
+		if points <= 0 or not _award(user, code, points, _TITLES[code], code):
+			return 0
+		return points
+	# daily_checkin: one 0-point row a day.
+	if not _award(user, code, 0, _TITLES[code], f"{code}:{day}:1"):
+		return 0
+	return 0
+
+
+def _checked_in(user: str, day=None) -> bool:
+	return bool(frappe.db.exists("TOB Reward Ledger", {"user": user, "dedupe_key": f"daily_checkin:{day or _today()}:1"}))
 
 
 # --- streaks -----------------------------------------------------------
 
 
 def _active_days(user: str) -> set:
+	"""Days with a check-in or any XP earned (plus older reading/game point rows)."""
+	since = add_days(_today(), -400)
 	rows = frappe.db.sql(
 		"""select distinct date(creation) from `tabTOB Reward Ledger`
 		where user=%s and reason in %s and creation >= %s""",
-		(user, _STREAK_REASONS, add_days(_today(), -400)),
+		(user, _STREAK_REASONS, since),
 	)
-	return {getdate(r[0]) for r in rows}
+	xp_rows = frappe.db.sql(
+		"""select distinct date(creation) from `tabTOB Game XP Ledger` where user=%s and xp > 0 and creation >= %s""",
+		(user, since),
+	)
+	return {getdate(r[0]) for r in rows} | {getdate(r[0]) for r in xp_rows}
 
 
 def _checkin_days(user: str) -> set:
@@ -227,10 +185,10 @@ def streak(user: str) -> int:
 
 def _award_streak_milestone(user: str) -> int:
 	current = streak(user)
-	for length, bonus in STREAK_MILESTONES:
+	for length, bonus in cfg()["streak"]:
 		if current == length:
 			start = add_days(_today(), -(length - 1))
-			if _award(user, f"streak_{length}", bonus, f"{length}-day streak bonus", f"streak_{length}:{start}"):
+			if bonus > 0 and _award(user, f"streak_{length}", bonus, f"{length}-day streak bonus", f"streak_{length}:{start}"):
 				return bonus
 	return 0
 
@@ -239,17 +197,20 @@ def _award_streak_milestone(user: str) -> int:
 
 
 def on_activity(user: str, event: str, event_time) -> None:
-	"""Called for every recorded activity event (analytics/activity.py).
-	Only today's events earn — a queue that flushes days late can't be used
-	to back-fill points. Never raises into the activity logger."""
-	code = _EVENT_TO_RULE.get(event)
-	if not code:
+	"""Called for every recorded activity event (analytics/activity.py). Activities earn XP only; this just
+	checks a pending friend invite and the streak bonus. Never raises into the activity logger."""
+	if event not in ("verse_opened", "quiz_completed", "devotional_viewed"):
 		return
 	day = getdate(event_time) if event_time else _today()
 	if day != _today():
 		return
-	if _award_rule(user, code, day) and code in ("read_chapter", "complete_quiz"):
-		_settle_referral(user)
+	# Once a day is enough: the streak and an invite only change by the day.
+	key = f"tob_rewards_active:{user}:{day}"
+	if frappe.cache().get_value(key):
+		return
+	frappe.cache().set_value(key, 1, expires_in_sec=26 * 3600)
+	_settle_referral(user)
+	_award_streak_milestone(user)
 
 
 def on_order_completed(user: str, order_id) -> None:
@@ -262,11 +223,17 @@ def on_order_completed(user: str, order_id) -> None:
 
 
 def check_in(user: str) -> dict:
-	granted = _award_rule(user, "daily_checkin")
+	"""Marks today (week row + streak) and gives the check-in XP (TOB XP Rule daily_checkin). No points: the
+	check-in is what lets today's XP be turned into Faith Points."""
+	already = _checked_in(user)
+	if not already:
+		_award_rule(user, "daily_checkin")
 	from truth_of_bible.xp import engine as xp_engine
 
-	xp_engine.record(user, "daily_checkin", once_key=nowdate())
-	return {"granted": granted, "already": granted == 0}
+	xp = xp_engine.record(user, "daily_checkin", once_key=nowdate())
+	bonus = _award_streak_milestone(user)
+	_settle_referral(user)
+	return {"granted": bonus, "xp": xp, "already": already}
 
 
 def record_share(user: str) -> dict:
@@ -288,16 +255,13 @@ def claim_profile(user: str) -> dict:
 # currency (`rewards_wallet_currency`, default INR — the Razorpay currency)
 # and the app formats it, so it stays usable for every country.
 
-_WALLET_MIN_POINTS = 20
-_WALLET_PRESETS = (20, 50, 100)
-
-
 def _wallet_config() -> dict:
 	conf = frappe.get_site_config()
 	return {
 		"rate": float(conf.get("rewards_wallet_rate") or 0.5),
 		"currency": conf.get("rewards_wallet_currency") or "INR",
-		"enabled": conf.get("rewards_wallet_enabled", 1) not in (0, False, "0"),
+		# Points never turn into wallet money any more; the wallet takes only real payments.
+		"enabled": False,
 	}
 
 
@@ -323,48 +287,16 @@ def wallet_options(user: str, bal: int, country: str | None = None) -> dict:
 		"balance": wallet_balance(user),
 		"topup": _topup_options(country, user),
 		"display": display_currency(country, user),
-		"min_points": _WALLET_MIN_POINTS,
-		"options": [
-			{"points": p, "amount": round(p * cfg["rate"], 2), "affordable": bal >= p} for p in _WALLET_PRESETS
-		],
+		"min_points": 0,
+		"options": [],
 	}
 
 
 def convert_to_wallet(user: str, points: int) -> dict:
-	cfg = _wallet_config()
-	if not cfg["enabled"]:
-		frappe.throw(frappe._("Wallet conversion isn't available yet."), frappe.ValidationError)
-	points = int(points)
-	if points < _WALLET_MIN_POINTS:
-		frappe.throw(
-			frappe._("Convert at least {0} points at a time.").format(_WALLET_MIN_POINTS), frappe.ValidationError
-		)
-	if balance(user) < points:
-		frappe.throw(frappe._("You don't have enough points for that."), frappe.ValidationError)
-	amount = round(points * cfg["rate"], 2)
-	key = f"convert:{secrets.token_hex(6)}"
-	# Points out and wallet in in one request — an error rolls both back.
-	frappe.get_doc(
-		{
-			"doctype": "TOB Reward Ledger",
-			"user": user,
-			"reason": "wallet",
-			"title": f"Converted to {cfg['currency']} {amount:g} wallet balance",
-			"points": -points,
-			"dedupe_key": key,
-		}
-	).insert(ignore_permissions=True)
-	frappe.get_doc(
-		{
-			"doctype": "TOB Reward Wallet Ledger",
-			"user": user,
-			"kind": "CONVERT",
-			"title": f"{points} points converted",
-			"amount": amount,
-			"dedupe_key": key,
-		}
-	).insert(ignore_permissions=True)
-	return {"points": points, "amount": amount, "currency": cfg["currency"]}
+	"""Switched off: the wallet holds only real money (AI credits, donations). Faith Points buy coupons."""
+	frappe.throw(
+		frappe._("Faith Points can't be turned into wallet money. Use them for coupons instead."), frappe.ValidationError
+	)
 
 
 def wallet_spend(user: str, amount: float, title: str, ref: str) -> bool:
@@ -397,6 +329,16 @@ def _wc_auth():
 	return frappe.get_site_config().get("woocommerce_api_auth")
 
 
+def wc_base() -> str:
+	from truth_of_bible.rewards import config
+
+	return config.wc_base()
+
+
+def new_code(prefix: str = "") -> str:
+	return (prefix or "") + "".join(secrets.choice("ABCDEFGHJKLMNPQRSTUVWXYZ23456789") for _ in range(7))
+
+
 def _tier(tier_id: str):
 	return next((t for t in tiers() if t["id"] == tier_id), None)
 
@@ -415,8 +357,9 @@ def region(country: str | None, user: str | None = None) -> str:
 
 
 def shop_available(country: str | None, user: str | None = None) -> bool:
-	"""The Edenza shop ships in India only."""
-	return region(country, user) == "IN"
+	"""Shop coupons only where the shop delivers (TOB Rewards Settings → Shop Countries; empty = everywhere)."""
+	countries = cfg()["shop_countries"]
+	return not countries or region(country, user) in countries
 
 
 # Country -> the currency amounts are DISPLAYED in. The wallet itself is always
@@ -466,15 +409,16 @@ def display_currency(country: str | None, user: str | None = None) -> dict:
 
 
 def _discount_label(t: dict) -> str:
-	return f"{t['percent']}% off at Edenza"
+	shop = cfg()["shop_name"]
+	return f"{t['percent']:g}% off" + (f" at {shop}" if shop else "")
 
 
 def redeem(user: str, tier_id: str, country: str | None = None) -> dict:
+	c = cfg()
+	if not c["on"]:
+		frappe.throw(frappe._("Coupons are paused right now."), frappe.ValidationError)
 	if not shop_available(country, user):
-		frappe.throw(
-			frappe._("Shop coupons are for members in India. Convert your points to wallet balance instead."),
-			frappe.ValidationError,
-		)
+		frappe.throw(frappe._("Shop coupons aren't available in your country yet."), frappe.ValidationError)
 	tier = _tier(tier_id)
 	if not tier:
 		frappe.throw(frappe._("That reward isn't available."), frappe.ValidationError)
@@ -489,27 +433,27 @@ def redeem(user: str, tier_id: str, country: str | None = None) -> dict:
 		)
 	_expire_stale(user)
 	active = frappe.db.count("TOB Reward Coupon", {"user": user, "status": "ACTIVE", "kind": ["!=", "CASH"]})
-	if active >= MAX_ACTIVE_COUPONS:
+	if c["max_active"] and active >= c["max_active"]:
 		frappe.throw(
 			frappe._("You already have {0} unused coupons — use one before getting another.").format(active),
 			frappe.ValidationError,
 		)
 	auth = _wc_auth()
-	if not auth:
+	if not auth or not wc_base():
 		frappe.throw(
 			frappe._("Coupons aren't available right now. Please try again later."), frappe.ValidationError
 		)
 
-	code = "TOB" + "".join(secrets.choice("ABCDEFGHJKLMNPQRSTUVWXYZ23456789") for _ in range(7))
+	code = new_code(c["code_prefix"])
 	expires = (now_datetime() + timedelta(days=tier["valid_days"])).replace(hour=23, minute=59, second=0, microsecond=0)
 	try:
 		response = requests.post(
-			f"{_WC_BASE}/coupons",
+			f"{wc_base()}/coupons",
 			headers={"Authorization": auth},
 			json={
 				"code": code,
 				"discount_type": "percent",
-				"amount": str(tier["percent"]),
+				"amount": f"{tier['percent']:g}",
 				"date_expires": expires.strftime("%Y-%m-%dT%H:%M:%S"),
 				"individual_use": True,
 				"usage_limit": 1,
@@ -534,7 +478,7 @@ def redeem(user: str, tier_id: str, country: str | None = None) -> dict:
 			"doctype": "TOB Reward Ledger",
 			"user": user,
 			"reason": "redeem",
-			"title": f"Redeemed for {tier['percent']}% off coupon",
+			"title": f"Redeemed for {tier['percent']:g}% off coupon",
 			"points": -tier["points"],
 			"dedupe_key": f"redeem:{code}",
 		}
@@ -545,7 +489,8 @@ def redeem(user: str, tier_id: str, country: str | None = None) -> dict:
 			"user": user,
 			"code": code,
 			"tier": tier["id"],
-			"title": f"{tier['percent']}% off",
+			"title": f"{tier['percent']:g}% off",
+			"discount_type": "Percentage",
 			"discount_label": _discount_label(tier),
 			"points_spent": tier["points"],
 			"expires_on": expires,
@@ -569,7 +514,7 @@ def _sync_used(user: str) -> None:
 	this runs when the screen opens, and WooCommerce shouldn't be hit on
 	every visit."""
 	auth = _wc_auth()
-	if not auth:
+	if not auth or not wc_base():
 		return
 	for c in frappe.get_all(
 		"TOB Reward Coupon",
@@ -581,7 +526,7 @@ def _sync_used(user: str) -> None:
 			continue
 		try:
 			r = requests.get(
-				f"{_WC_BASE}/coupons", headers={"Authorization": auth}, params={"code": c.code}, timeout=_TIMEOUT
+				f"{wc_base()}/coupons", headers={"Authorization": auth}, params={"code": c.code}, timeout=_TIMEOUT
 			)
 			if r.status_code == 200 and r.json() and int(r.json()[0].get("usage_count") or 0) > 0:
 				frappe.db.set_value("TOB Reward Coupon", c.name, "status", "USED")
@@ -621,7 +566,7 @@ def all_coupons(user: str) -> list:
 	rows = frappe.get_all(
 		"TOB Reward Coupon", filters={"user": user}, fields=_COUPON_FIELDS, order_by="creation desc", limit_page_length=0
 	)
-	coupons = [_coupon_row(c) for c in rows]
+	coupons = offer_coupons(user) + [_coupon_row(c) for c in rows]
 	# Unredeemed Sunday School points, as a card the member can redeem.
 	from truth_of_bible.sunday_school import engine as sunday_school
 
@@ -676,12 +621,7 @@ def redeem_cash_coupon(user: str, code: str) -> dict:
 # itself — the referral stays PENDING until the friend really starts reading,
 # so throwaway accounts can't farm points.
 
-REFERRER_POINTS = 5
-FRIEND_POINTS = 2
-REFERRER_MONTHLY_CAP = 20  # rewarded friends per calendar month
-REFERRAL_MILESTONES = ((3, 5), (10, 15), (25, 40))  # rewarded friends -> bonus
-_CLAIM_WINDOW_DAYS = 30  # only fairly new accounts can enter a code
-_REFEREE_MIN_DAYS = 2  # a friend must be genuinely active on this many different days
+# The numbers (points, monthly cap, code window, active days, extra bonuses) are in TOB Rewards Settings.
 _CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 
 
@@ -711,8 +651,9 @@ def claim_referral(user: str, code: str) -> dict:
 	if referrer == user:
 		frappe.throw(frappe._("You can't use your own code."), frappe.ValidationError)
 	created = frappe.db.get_value("User", user, "creation")
-	if created and (now_datetime() - get_datetime(created)).days > _CLAIM_WINDOW_DAYS:
-		frappe.throw(frappe._("Invite codes are for new members (first 30 days)."), frappe.ValidationError)
+	window = cfg()["claim_window_days"]
+	if window and created and (now_datetime() - get_datetime(created)).days > window:
+		frappe.throw(frappe._("Invite codes are for new members (first {0} days).").format(window), frappe.ValidationError)
 	frappe.get_doc(
 		{"doctype": "TOB Reward Referral", "referrer": referrer, "referee": user, "code": code, "status": "PENDING"}
 	).insert(ignore_permissions=True)
@@ -728,36 +669,37 @@ def _settle_referral(user: str) -> int:
 	)
 	if not row:
 		return 0
-	# Real activity = a chapter read or quiz done (not just a check-in tap).
-	if not frappe.db.exists("TOB Reward Ledger", {"user": user, "reason": ["in", ["read_chapter", "complete_quiz"]]}):
-		return 0
-	# One quick session isn't enough — several throwaway accounts would each
-	# do that. The friend has to come back on a second day.
+	c = cfg()
+	# Real activity = XP earned from something other than the check-in tap, on enough different days, so
+	# throwaway accounts can't farm invites.
 	active_days = frappe.db.sql(
-		"""select count(distinct date(creation)) from `tabTOB Reward Ledger`
-		where user=%s and reason in ('daily_checkin', 'read_chapter', 'complete_quiz')""",
+		"""select count(distinct date(creation)) from `tabTOB Game XP Ledger`
+		where user=%s and xp > 0 and coalesce(source, '') != 'daily_checkin'""",
 		user,
 	)[0][0]
-	if int(active_days or 0) < _REFEREE_MIN_DAYS:
+	if int(active_days or 0) < max(1, c["referee_min_days"]):
 		return 0
 	month_start = getdate(nowdate()).replace(day=1)
 	rewarded_this_month = frappe.db.count(
 		"TOB Reward Referral", {"referrer": row.referrer, "status": "REWARDED", "rewarded_at": [">=", month_start]}
 	)
-	if rewarded_this_month >= REFERRER_MONTHLY_CAP:
+	if c["referrer_monthly_cap"] and rewarded_this_month >= c["referrer_monthly_cap"]:
 		frappe.db.set_value("TOB Reward Referral", row.name, "status", "CAPPED")
 	else:
 		frappe.db.set_value("TOB Reward Referral", row.name, {"status": "REWARDED", "rewarded_at": now_datetime()})
-		_award(row.referrer, "referral", REFERRER_POINTS, "A friend you invited started reading", f"referral:{user}")
+		if c["referrer_points"]:
+			_award(row.referrer, "referral", c["referrer_points"], "A friend you invited started reading", f"referral:{user}")
 		from truth_of_bible.xp import engine as xp_engine
 
 		xp_engine.record(row.referrer, "friend_joined", once_key=f"friend:{user}")
 		total = frappe.db.count("TOB Reward Referral", {"referrer": row.referrer, "status": "REWARDED"})
-		for friends, bonus in REFERRAL_MILESTONES:
-			if total == friends:
+		for friends, bonus in c["referral_bonus"]:
+			if total == friends and bonus:
 				_award(row.referrer, f"referral_{friends}", bonus, f"{friends} friends joined — bonus", f"referral_ms:{friends}")
-	granted = _award(user, "referral_welcome", FRIEND_POINTS, "Welcome bonus — invited by a friend", "referral_welcome")
-	return FRIEND_POINTS if granted else 0
+	if not c["friend_points"]:
+		return 0
+	granted = _award(user, "referral_welcome", c["friend_points"], "Welcome bonus — invited by a friend", "referral_welcome")
+	return c["friend_points"] if granted else 0
 
 
 def referral_code_exists(code) -> bool:
@@ -768,6 +710,8 @@ def referral_code_exists(code) -> bool:
 
 
 def referral_overview(user: str) -> dict:
+	c = cfg()
+	REFERRER_POINTS, FRIEND_POINTS, REFERRAL_MILESTONES = c["referrer_points"], c["friend_points"], c["referral_bonus"]
 	code = referral_code(user)
 	rewarded = frappe.db.count("TOB Reward Referral", {"referrer": user, "status": ["in", ["REWARDED", "CAPPED"]]})
 	pending = frappe.db.count("TOB Reward Referral", {"referrer": user, "status": "PENDING"})
@@ -782,9 +726,9 @@ def referral_overview(user: str) -> dict:
 	package = frappe.get_site_config().get("play_package") or "in.bizzui.truthofbible"
 	invite_link = f"https://play.google.com/store/apps/details?id={package}&referrer=ref_{code}"
 	tiers = [
-		{"kind": "referrer", "title": f"+{REFERRER_POINTS} points per friend",
+		{"kind": "referrer", "title": f"+{REFERRER_POINTS} Faith Points per friend",
 		 "subtitle": "Each friend who joins with your code and starts reading.", "reached": False},
-		{"kind": "friend", "title": f"+{FRIEND_POINTS} points for your friend",
+		{"kind": "friend", "title": f"+{FRIEND_POINTS} Faith Points for your friend",
 		 "subtitle": "A welcome bonus once they start reading.", "reached": False},
 	] + [
 		{"kind": "milestone", "title": f"{f} friends → +{b} bonus",
@@ -792,9 +736,9 @@ def referral_overview(user: str) -> dict:
 		for f, b in REFERRAL_MILESTONES
 	]
 	rules = [
-		f"A friend counts once they read or take a quiz on {_REFEREE_MIN_DAYS} different days — signing up alone earns nothing.",
-		f"Codes can be entered in the first {_CLAIM_WINDOW_DAYS} days of a new account.",
-		f"Up to {REFERRER_MONTHLY_CAP} rewarded friends per month.",
+		f"A friend counts once they earn XP on {max(1, c['referee_min_days'])} different days — signing up alone earns nothing.",
+		f"Codes can be entered in the first {c['claim_window_days']} days of a new account.",
+		f"Up to {c['referrer_monthly_cap']} rewarded friends per month.",
 	]
 	return {
 		"invite_link": invite_link,
@@ -803,7 +747,7 @@ def referral_overview(user: str) -> dict:
 			f"together. Install with my link and my code {code} is applied automatically:\n{invite_link}"
 		),
 		"summary": (
-			f"You get {REFERRER_POINTS} points, they get {FRIEND_POINTS} — once they start reading. "
+			f"You get {REFERRER_POINTS} Faith Points, they get {FRIEND_POINTS} — once they start using the app. "
 			"Your code is applied automatically when they install from your link."
 		),
 		"headline": f"{rewarded} friend{'' if rewarded == 1 else 's'} joined",
@@ -825,6 +769,95 @@ def referral_overview(user: str) -> dict:
 		),
 		"milestones": [{"friends": f, "bonus": b, "reached": rewarded >= f} for f, b in REFERRAL_MILESTONES],
 	}
+
+
+# --- Faith Points from XP ------------------------------------------------
+
+
+def _xp_today(user: str) -> int:
+	return int(frappe.db.sql(
+		"select coalesce(sum(xp), 0) from `tabTOB Game XP Ledger` where user=%s and creation >= %s", (user, _today())
+	)[0][0] or 0)
+
+
+def _xp_turned_in(user: str) -> tuple:
+	"""(XP already turned in today, points made from it, times)."""
+	row = frappe.db.sql(
+		"""select coalesce(sum(xp_used), 0), coalesce(sum(points), 0), count(*) from `tabTOB Reward Ledger`
+		where user=%s and reason='xp_convert' and dedupe_key like %s""",
+		(user, f"xp_convert:{_today()}:%"),
+	)[0]
+	return int(row[0] or 0), int(row[1] or 0), int(row[2] or 0)
+
+
+def today_xp(user: str, language: str = "en") -> dict:
+	"""The Rewards screen's "Today's XP" card: what can be turned into Faith Points now, and what is still needed."""
+	from truth_of_bible.xp import engine as xp_engine
+
+	c = cfg()
+	per = c["xp_per_point"]
+	earned = _xp_today(user)
+	used, made, _ = _xp_turned_in(user)
+	left = max(0, earned - used)
+	checked = _checked_in(user)
+	rows = (xp_engine.missions(user, language, award=False) or {}).get("missions") or []
+	done = sum(1 for r in rows if r["done"])
+	missions_ok = not rows or done == len(rows)
+	held = user in xp_engine.held_users()
+	ready = left // per if per > 0 else 0
+	needs = []
+	if c["needs_checkin"] and not checked:
+		needs.append("checkin")
+	if c["needs_missions"] and not missions_ok:
+		needs.append("missions")
+	if not c["on"] or per <= 0:
+		state, note = "off", "Turning XP into Faith Points is paused right now."
+	elif held:
+		state, note = "held", "Your XP is being checked. You can turn it in once that's done."
+	elif needs == ["checkin"]:
+		state, note = "locked", "Check in today to turn today's XP into Faith Points."
+	elif needs == ["missions"]:
+		state, note = "locked", "Finish today's missions to turn today's XP into Faith Points."
+	elif needs:
+		state, note = "locked", "Check in and finish today's missions to turn today's XP into Faith Points."
+	elif ready:
+		state, note = "ready", f"{ready * per} XP makes {ready} Faith Point{'' if ready == 1 else 's'}."
+	else:
+		state, note = "wait", f"Earn {per - left % per} more XP for the next Faith Point."
+	return {
+		"state": state, "note": note, "xp_today": earned, "xp_turned_in": used, "points_today": made,
+		"xp_left": left, "xp_per_point": per, "points_ready": int(ready) if state == "ready" else 0,
+		"xp_to_next": (per - left % per) if per > 0 else 0,
+		"checked_in": checked, "needs": needs, "needs_checkin": c["needs_checkin"], "needs_missions": c["needs_missions"],
+		"missions_done": done, "missions_total": len(rows),
+		"missions_left": [r["title"] for r in rows if not r["done"]],
+	}
+
+
+def convert_xp(user: str, language: str = "en") -> dict:
+	"""Turns today's XP into Faith Points: every "XP for 1 Faith Point" makes one point, the rest waits. Locked
+	per person and written once, so a double tap can't pay twice."""
+	_lock_user(user)
+	t = today_xp(user, language)
+	if t["state"] != "ready":
+		frappe.throw(frappe._(t["note"]), frappe.ValidationError)
+	points = t["points_ready"]
+	xp = points * t["xp_per_point"]
+	_, _, times = _xp_turned_in(user)
+	inserted = _insert_once({
+		"doctype": "TOB Reward Ledger", "user": user, "reason": "xp_convert",
+		"title": f"{xp} XP turned into Faith Points", "points": points, "xp_used": xp,
+		"dedupe_key": f"xp_convert:{_today()}:{times + 1}",
+	})
+	if not inserted:
+		frappe.throw(frappe._("That was already done. Pull down to refresh."), frappe.ValidationError)
+	return {"points": points, "xp": xp}
+
+
+def how_it_works() -> list:
+	from truth_of_bible.rewards import config
+
+	return config.how_it_works(cfg())
 
 
 # --- the screen's data -------------------------------------------------
@@ -854,32 +887,10 @@ def overview(user: str, country: str | None = None) -> dict:
 		d = add_days(monday, i)
 		week.append({"date": str(d), "label": d.strftime("%a")[0], "done": d in checkin_days, "today": d == today})
 
-	def count_today(code):
-		return int(
-			frappe.db.count("TOB Reward Ledger", {"user": user, "reason": code, "dedupe_key": ["like", f"{code}:{today}:%"]})
-		)
-
 	profile_done = bool(frappe.db.exists("TOB Reward Ledger", {"user": user, "dedupe_key": "complete_profile"}))
-	goals = [
-		{"key": "daily_checkin", "title": "Daily check-in", "subtitle": "Tap to check in", "points": 1,
-		 "done": count_today("daily_checkin") >= 1, "kind": "action", "progress": None},
-		{"key": "read_chapter", "title": "Read a Bible chapter", "subtitle": "Counts automatically", "points": 2,
-		 "done": count_today("read_chapter") >= 1, "kind": "auto", "progress": None},
-		{"key": "complete_quiz", "title": "Complete a quiz", "subtitle": "Up to 3 a day", "points": 3,
-		 "done": count_today("complete_quiz") >= 3, "kind": "auto", "progress": f"{count_today('complete_quiz')}/3"},
-		{"key": "devotional", "title": "Read a devotional", "subtitle": "Counts automatically", "points": 1,
-		 "done": count_today("devotional") >= 1, "kind": "auto", "progress": None},
-		{"key": "play_game", "title": "Play a Bible game", "subtitle": "Up to 2 a day", "points": 2,
-		 "done": count_today("play_game") >= 2, "kind": "auto", "progress": f"{count_today('play_game')}/2"},
-		{"key": "share_app", "title": "Share the app", "subtitle": "Up to 3 a day", "points": 1,
-		 "done": count_today("share_app") >= 3, "kind": "action", "progress": f"{count_today('share_app')}/3"},
-	]
-	if not profile_done:
-		goals.append({"key": "complete_profile", "title": "Complete your profile", "subtitle": "One time",
-			"points": 2, "done": False, "kind": "action", "progress": None})
-
+	c = cfg()
 	current = streak(user)
-	milestones = [{"days": d, "points": p, "reached": current >= d} for d, p in STREAK_MILESTONES]
+	milestones = [{"days": d, "points": p, "reached": current >= d} for d, p in c["streak"]]
 
 	tier_rows = []
 	for t in tiers():
@@ -887,6 +898,7 @@ def overview(user: str, country: str | None = None) -> dict:
 			"id": t["id"],
 			"points": t["points"],
 			"discount_label": _discount_label(t),
+			"title": f"{t['percent']:g}% off",
 			"percent": t["percent"],
 			"valid_days": t["valid_days"],
 			"affordable": bal >= t["points"],
@@ -913,16 +925,51 @@ def overview(user: str, country: str | None = None) -> dict:
 		"lifetime": lifetime(user),
 		"streak": {
 			"current": current,
-			"checked_in_today": count_today("daily_checkin") >= 1,
+			"checked_in_today": _checked_in(user),
 			"week": week,
 		},
-		"goals": goals,
+		"goals": [],
+		"faith": {
+			"name": "Faith Points",
+			"today": today_xp(user),
+			"checkin_label": c["checkin_note"],
+			"checkin_xp": _checkin_xp(),
+			"percent_per_point": c["percent_per_point"],
+			"max_active_coupons": c["max_active"],
+			"shop_name": c["shop_name"],
+			"rewards_on": c["on"],
+			"how_it_works": how_it_works(),
+			"profile_points": c["profile_points"],
+			"profile_done": profile_done,
+		},
 		"milestones": milestones,
 		"shop_available": shop_available(country, user),
 		"tiers": tier_rows,
 		"next_tier": next_tier,
 		"wallet": wallet_options(user, bal, country),
 		"referral": referral_overview(user),
-		"coupons": [_coupon_row(c) for c in coupons],
-		"history": [{"title": h.title, "points": h.points, "when": str(h.creation)} for h in history],
+		"coupons": offer_coupons(user) + [_coupon_row(row) for row in coupons],
+		"history": [{"title": h.title, "points": h.points, "when": str(h.creation)} for h in history if h.points],
 	}
+
+
+def _checkin_xp() -> int:
+	rule = frappe.db.get_value("TOB XP Rule", "daily_checkin", ["enabled", "xp"], as_dict=True)
+	return int(rule.xp or 0) if rule and rule.enabled else 0
+
+
+def offer_coupons(user: str) -> list:
+	"""Coupons an admin gave to everyone (one shared code), in everyone's coupons while they last."""
+	rows = frappe.get_all(
+		"TOB Coupon Offer",
+		filters={"audience": "Everyone", "status": "Sent", "expires_on": [">", now_datetime()]},
+		fields=["name", "title", "shared_code", "coupon_type", "amount", "expires_on", "creation"],
+		order_by="creation desc",
+	)
+	from truth_of_bible.rewards import offers
+
+	return [
+		{**_coupon_row({"code": r.shared_code, "title": r.title, "discount_label": offers.label(r), "status": "ACTIVE",
+						"expires_on": r.expires_on, "kind": "SHOP", "creation": r.creation}), "gift": True}
+		for r in rows if r.shared_code
+	]

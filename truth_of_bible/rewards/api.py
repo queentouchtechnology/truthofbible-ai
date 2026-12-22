@@ -33,6 +33,14 @@ def check_in(country=None):
 
 
 @frappe.whitelist(methods=["POST"])
+def convert_xp(country=None, language="en"):
+	"""Turns today's XP into Faith Points (after today's check-in and missions)."""
+	user = _user()
+	result = engine.convert_xp(user, language or "en")
+	return {**result, "overview": engine.overview(user, country)}
+
+
+@frappe.whitelist(methods=["POST"])
 def record_share(country=None):
 	user = _user()
 	result = engine.record_share(user)

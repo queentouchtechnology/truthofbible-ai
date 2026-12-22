@@ -26,7 +26,7 @@ def _wc(method: str, path: str, **kwargs) -> dict:
 		frappe.throw(frappe._("The shop isn't available right now. Please try again later."), frappe.ValidationError)
 	try:
 		response = requests.request(
-			method, f"{engine._WC_BASE}{path}", headers={"Authorization": auth}, timeout=engine._TIMEOUT, **kwargs
+			method, f"{engine.wc_base()}{path}", headers={"Authorization": auth}, timeout=engine._TIMEOUT, **kwargs
 		)
 	except requests.RequestException:
 		errors.log_error(title="Rewards shop: WooCommerce unreachable", message=frappe.get_traceback())
