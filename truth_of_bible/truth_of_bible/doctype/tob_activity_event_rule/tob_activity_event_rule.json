@@ -1,0 +1,90 @@
+{
+ "doctype": "DocType",
+ "name": "TOB Activity Event Rule",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 1,
+ "editable_grid": 1,
+ "field_order": [
+  "event",
+  "shown_by_app",
+  "record",
+  "show",
+  "kind",
+  "title",
+  "opens",
+  "once_a_day"
+ ],
+ "fields": [
+  {
+   "fieldname": "event",
+   "fieldtype": "Data",
+   "label": "Event",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2,
+   "description": "The name the app sends (bible_search, quiz_completed …). For one screen: screen:Name, e.g. screen:Bible Places."
+  },
+  {
+   "fieldname": "shown_by_app",
+   "fieldtype": "Check",
+   "label": "Shown by the app",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1,
+   "description": "The app already adds its own line for this (reading, prayer, bookmarks, AI chat, quiz started, verse pictures), so Show to member stays off: no line shows twice."
+  },
+  {
+   "fieldname": "record",
+   "fieldtype": "Check",
+   "label": "Keep in cloud",
+   "default": "1",
+   "in_list_view": 1,
+   "columns": 1,
+   "description": "Stored in TOB User Activity Event for reports. Off: the server drops it."
+  },
+  {
+   "fieldname": "show",
+   "fieldtype": "Check",
+   "label": "Show to member",
+   "in_list_view": 1,
+   "columns": 1,
+   "description": "Adds a line to the Member timeline. Locked on rows Shown by the app.",
+   "read_only_depends_on": "eval:doc.shown_by_app"
+  },
+  {
+   "fieldname": "kind",
+   "fieldtype": "Data",
+   "label": "Kind",
+   "in_list_view": 1,
+   "columns": 1,
+   "description": "Groups the line and picks its icon and filter chip: search, places, church, course, devotional, Quiz, ai, share, saved, game …"
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Line",
+   "in_list_view": 1,
+   "columns": 3,
+   "description": "What the member reads. Words in {curly brackets} come from the event: {query}, {title}, {subject}, {reference}, {score}, {total}, {screen}."
+  },
+  {
+   "fieldname": "opens",
+   "fieldtype": "Data",
+   "label": "Tap opens",
+   "in_list_view": 1,
+   "columns": 1,
+   "description": "An app place: Bible, Bible search, Bible Places, Church Finder, Reading plans, Devotional, Memory verses, Games, Quiz, AI Explore, Bible School, Check-in, Pray, Explore, Listen, Share. verse = the verse in the event. Empty: nothing opens."
+  },
+  {
+   "fieldname": "once_a_day",
+   "fieldtype": "Check",
+   "label": "Once a day",
+   "default": "1",
+   "columns": 1,
+   "description": "The same line again on the same day is not added twice."
+  }
+ ],
+ "permissions": [],
+ "modified": "2026-12-22 19:00:00.000000"
+}

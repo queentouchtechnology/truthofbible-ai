@@ -8,18 +8,68 @@
  "quick_entry": 0,
  "track_changes": 1,
  "engine": "InnoDB",
- "description": "Members' activity (Profile → Recent activity and the Activity screen) is kept in TOB Activity Log so it comes back on any phone.",
- "field_order": ["enabled", "keep_days", "max_per_member", "column_break_1", "help"],
+ "description": "Member timeline (TOB Activity Log) and Event log for reports (TOB User Activity Event): what is kept and what members see.",
+ "field_order": [
+  "enabled",
+  "keep_days",
+  "max_per_member",
+  "column_break_1",
+  "help",
+  "events_section",
+  "events"
+ ],
  "fields": [
-  {"fieldname": "enabled", "fieldtype": "Check", "label": "Copy activity to the cloud", "default": "1", "description": "Off: phones keep their activity to themselves and nothing new is stored here."},
-  {"fieldname": "keep_days", "fieldtype": "Int", "label": "Keep for (days)", "default": "365", "description": "Older activity is removed every night. 0 keeps it for ever."},
-  {"fieldname": "max_per_member", "fieldtype": "Int", "label": "Most rows per member", "default": "5000", "description": "When a member has more, the oldest go first."},
-  {"fieldname": "column_break_1", "fieldtype": "Column Break"},
-  {"fieldname": "help", "fieldtype": "HTML", "options": "<p><b>How it works</b></p><ol><li>The app saves each activity on the phone first, so it shows at once and works offline.</li><li>When online, the phone sends new activity here and fetches activity from the member's other phones.</li><li>Guests keep activity on their phone; it moves to their account when they sign in.</li><li>See everything in <b>TOB Activity Log</b> (filter by Member, Kind, When).</li></ol>"}
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Copy the member timeline to the cloud",
+   "default": "1",
+   "description": "Off: phones keep their activity to themselves and nothing new is stored here."
+  },
+  {
+   "fieldname": "keep_days",
+   "fieldtype": "Int",
+   "label": "Keep for (days)",
+   "default": "365",
+   "description": "Older activity is removed every night. 0 keeps it for ever."
+  },
+  {
+   "fieldname": "max_per_member",
+   "fieldtype": "Int",
+   "label": "Most rows per member",
+   "default": "5000",
+   "description": "When a member has more, the oldest go first."
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "help",
+   "fieldtype": "HTML",
+   "options": "<p><b>How it works</b></p><ol><li>The app saves each activity on the phone first, so it shows at once and works offline.</li><li>When online, the phone sends new activity here and fetches activity from the member's other phones.</li><li>Guests keep activity on their phone; it moves to their account when they sign in.</li><li>See everything in <b>TOB Activity Log</b> (filter by Member, Kind, When).</li><li><b>Events</b> below: what the app sends, what is kept, and which lines members see. Example: event <code>bible_search</code>, Show to member on, Kind <code>search</code>, Line <code>Searched \"{query}\"</code>, Tap opens <code>Bible search</code>.</li><li>A screen: event <code>screen:Bible Places</code> shows a line when the member opens that screen (every screen opened is kept as <code>screen_opened</code>).</li></ol>"
+  },
+  {
+   "fieldname": "events_section",
+   "fieldtype": "Section Break",
+   "label": "Events from the app",
+   "description": "Every event the app sends. Keep in cloud: stored in the Event log (reports), TOB User Activity Event. Show to member: also a line in the Member timeline, TOB Activity Log. Rows Shown by the app already get a line from the app, so they can't be shown twice."
+  },
+  {
+   "fieldname": "events",
+   "fieldtype": "Table",
+   "label": "Events",
+   "options": "TOB Activity Event Rule"
+  }
  ],
  "permissions": [
-  {"role": "System Manager", "read": 1, "write": 1, "create": 1}
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1
+  }
  ],
  "links": [],
- "modified": "2026-12-22 15:00:00.000000"
+ "modified": "2026-12-22 19:00:00.000000"
 }

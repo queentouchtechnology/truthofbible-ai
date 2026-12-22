@@ -28,8 +28,8 @@ from frappe.utils import get_datetime, now_datetime
 from truth_of_bible.communication.auth import require_admin
 from truth_of_bible import errors
 
-# Kept in lockstep with ActivityQueueService's own curated list in the
-# Flutter app — add to both sides together. Silently rejecting anything
+# Used only until TOB Activity Settings → Events has rows (the patch
+# activity_events copies this list there); after that Frappe decides. Silently rejecting anything
 # else here means a stray/typo'd event name from a client never becomes a
 # permanent row (or a KeyError) — it's just dropped, same "silent failure"
 # principle as the queue's own upload behavior.
@@ -94,6 +94,17 @@ _ALLOWED_EVENTS = {
 _MAX_BATCH_SIZE = 100
 
 
+def _allowed_events() -> set:
+	"""TOB Activity Settings → Events (Keep in cloud); the list above only until that table has rows."""
+	try:
+		from truth_of_bible.activity import rules
+
+		chosen = rules.recorded_events(frappe.get_cached_doc("TOB Activity Settings").get("events") or [])
+	except Exception:
+		chosen = None
+	return _ALLOWED_EVENTS if chosen is None else chosen
+
+
 def _to_site_naive(value):
 	"""The app sends ISO 8601 timestamps with a "Z" (UTC) suffix, which
 	parse as timezone-aware. Frappe stores naive datetimes in the site's
@@ -139,6 +150,7 @@ def record_batch(events, platform=None, app_version=None):
 	platform = (platform or "").strip().lower()[:10] or None
 	app_version = (app_version or "").strip()[:20] or None
 
+	allowed = _allowed_events()
 	recorded = 0
 	failed = 0
 	last_traceback = ""
@@ -146,7 +158,7 @@ def record_batch(events, platform=None, app_version=None):
 		if not isinstance(row, dict):
 			continue
 		event_name = row.get("event")
-		if event_name not in _ALLOWED_EVENTS:
+		if event_name not in allowed:
 			continue
 
 		event_time = row.get("event_time")

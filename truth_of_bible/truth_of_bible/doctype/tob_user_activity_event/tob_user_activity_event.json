@@ -12,7 +12,7 @@
  "sort_field": "event_time",
  "sort_order": "DESC",
  "engine": "InnoDB",
- "description": "One row per curated in-app event (see truth_of_bible/analytics/activity.py's _ALLOWED_EVENTS) — the real per-user activity log behind the admin 'who did what' report, deliberately separate from Firebase/GA4 (aggregate-only, no per-user drill-down or avatars in-app). Written in small batches by record_batch(), never one row per client HTTP request — track_changes is off since this is high-volume log data, not a document anyone edits.",
+ "description": "Event log (reports): every app event kept for reports, one row each, never shown to members. Which events are kept: TOB Activity Settings → Events. One row per curated in-app event (see truth_of_bible/analytics/activity.py's _ALLOWED_EVENTS) — the real per-user activity log behind the admin 'who did what' report, deliberately separate from Firebase/GA4 (aggregate-only, no per-user drill-down or avatars in-app). Written in small batches by record_batch(), never one row per client HTTP request — track_changes is off since this is high-volume log data, not a document anyone edits.",
  "field_order": [
   "user",
   "event",
@@ -86,5 +86,5 @@
   }
  ],
  "links": [],
- "modified": "2026-11-30 12:00:00.000000"
+ "modified": "2026-12-22 19:00:00.000000"
 }

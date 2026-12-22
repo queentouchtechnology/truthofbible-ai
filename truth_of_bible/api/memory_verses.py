@@ -39,8 +39,14 @@ def get_learned():
 
 
 @frappe.whitelist(methods=["POST"])
-def add_my_verse(reference: str, title: str | None = None):
-	return engine.add_my_verse(_user(), reference, title)
+def add_my_verse(reference: str, title: str | None = None, memory_part: str | None = None):
+	return engine.add_my_verse(_user(), reference, title, memory_part)
+
+
+@frappe.whitelist(methods=["POST"])
+def edit_my_verse(verse: str, title: str | None = None, memory_part: str | None = None):
+	"""The member's own verse: a new title, or the full verse / a part to learn."""
+	return engine.edit_my_verse(_user(), verse, title, memory_part)
 
 
 @frappe.whitelist(methods=["POST"])

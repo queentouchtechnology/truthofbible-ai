@@ -235,7 +235,30 @@ def learned_verses(user: str) -> list:
 	return [_verse_row(vmap[p.memory_verse], p) for p in rows if p.memory_verse in vmap]
 
 
-def add_my_verse(user: str, reference: str, title: str | None = None) -> dict:
+def clean_parts(raw) -> str:
+	"""The part a member picked to learn, per Bible version ({"KJV": {"text", "start", "end"}}), checked
+	and trimmed; "" for the full verse."""
+	try:
+		parts = json.loads(raw) if isinstance(raw, str) else raw
+	except Exception:
+		return ""
+	if not isinstance(parts, dict):
+		return ""
+	out = {}
+	for version, p in list(parts.items())[:10]:
+		if not isinstance(p, dict):
+			continue
+		text = str(p.get("text") or "").strip()[:2000]
+		try:
+			start, end = int(p.get("start")), int(p.get("end"))
+		except (TypeError, ValueError):
+			continue
+		if text and 0 <= start <= end < 5000:
+			out[str(version)[:40]] = {"text": text, "start": start, "end": end}
+	return json.dumps(out) if out else ""
+
+
+def add_my_verse(user: str, reference: str, title: str | None = None, memory_part=None) -> dict:
 	_require_enabled()
 	parsed = verse_reference.parse(reference or "")
 	if not parsed:
@@ -243,13 +266,30 @@ def add_my_verse(user: str, reference: str, title: str | None = None) -> dict:
 	reference = verse_reference.canonical(parsed)
 	existing = frappe.db.get_value(VERSE, {"personal_user": user, "reference": reference}, "name")
 	if existing:
+		# Added again with a new choice (full or a part): the new choice wins.
+		if memory_part is not None:
+			return edit_my_verse(user, existing, memory_part=memory_part)
 		return _verse_row(frappe.get_doc(VERSE, existing))
 	if frappe.db.count(VERSE, {"personal_user": user}) >= MAX_PERSONAL:
 		frappe.throw(_("You can keep up to {0} verses of your own.").format(MAX_PERSONAL), frappe.ValidationError)
 	doc = frappe.get_doc({
 		"doctype": VERSE, "reference": reference, "title": (title or reference)[:140],
 		"status": "Published", "personal_user": user,
+		"memory_part": clean_parts(memory_part) if memory_part else "",
 	}).insert(ignore_permissions=True)
+	return _verse_row(doc)
+
+
+def edit_my_verse(user: str, name: str, title: str | None = None, memory_part=None) -> dict:
+	"""A member's own verse: a new title, or learn the full verse / another part of it."""
+	if frappe.db.get_value(VERSE, name, "personal_user") != user:
+		frappe.throw(_("That verse isn't one of yours."), frappe.PermissionError)
+	doc = frappe.get_doc(VERSE, name)
+	if title is not None:
+		doc.title = (title.strip() or doc.reference)[:140]
+	if memory_part is not None:
+		doc.memory_part = clean_parts(memory_part)
+	doc.save(ignore_permissions=True)
 	return _verse_row(doc)
 
 

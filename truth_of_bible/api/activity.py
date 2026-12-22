@@ -85,6 +85,13 @@ def push(items, cursor: int = 0) -> dict:
 	return {"stored": stored_count, "rejected": rejected, "enabled": True}
 
 
+@frappe.whitelist(allow_guest=True, methods=["GET"])
+def feed() -> dict:
+	"""Which app events add a line to the member's activity, and how it reads (TOB Activity Settings → Events)."""
+	rows = frappe.get_cached_doc("TOB Activity Settings").get("events") or []
+	return {"rules": rules.shown_rules(rows)}
+
+
 @frappe.whitelist(methods=["GET", "POST"])
 def pull(cursor: int = 0) -> dict:
 	"""Everything that changed after `cursor`, oldest first. Ask again with the new cursor while `more` is true."""

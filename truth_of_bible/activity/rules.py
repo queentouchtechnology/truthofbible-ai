@@ -77,3 +77,37 @@ def keep(stored_ms: int | None, stored_deleted: bool, item: dict) -> bool:
 	if item["deleted"] and stored_deleted:
 		return False
 	return item["changed_ms"] >= stored_ms
+
+
+# ── Events from the app (TOB Activity Settings → Events) ────────────────────
+_EVENT = re.compile(r"^(?:[a-z][a-z0-9_]{0,59}|screen:[^{}]{1,60})$")
+
+
+def _row(r, field):
+	return r.get(field) if isinstance(r, dict) else getattr(r, field, None)
+
+
+def recorded_events(rows) -> set | None:
+	"""Event names to keep in TOB User Activity Event. None when the table is empty (the built-in list is used)."""
+	names = [str(_row(r, "event") or "").strip() for r in rows or []]
+	if not any(names):
+		return None
+	return {n for r, n in zip(rows, names) if n and _EVENT.match(n) and _row(r, "record")}
+
+
+def shown_rules(rows) -> list:
+	"""The events that put a line in the member's activity, as the app reads them."""
+	out = []
+	for r in rows or []:
+		event = str(_row(r, "event") or "").strip()
+		if not _row(r, "show") or _row(r, "shown_by_app") or not _EVENT.match(event):
+			continue
+		title = _text(_row(r, "title"), MAX_TITLE)
+		if not title:
+			continue
+		kind = _text(_row(r, "kind"), 40) or event.split(":")[0]
+		if not _KIND.match(kind):
+			kind = "activity"
+		out.append({"event": event, "kind": kind, "title": title, "opens": _text(_row(r, "opens"), 40),
+					"once_a_day": 1 if _row(r, "once_a_day") else 0})
+	return out
