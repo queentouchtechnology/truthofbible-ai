@@ -16,7 +16,7 @@ or from the app's activity events, each capped per day by its rule.
 import random
 
 import frappe
-from frappe.utils import add_days, getdate, nowdate
+from frappe.utils import add_days, add_to_date, get_datetime, getdate, now_datetime, nowdate
 
 from truth_of_bible import errors
 
@@ -50,6 +50,23 @@ DEFAULT_RULES = [
 	("share_mission", "Finish today's sharing mission", "Sharing", 15, 1, "", 0),
 	("friend_joined", "A friend you invited joins", "Sharing", 50, 0, "", 0),
 	("auto_post", "Post for me posted", "Sharing", 2, 1, "", 0),
+	# Reading plans (api/reading_plan.py); the activity names keep the ledger keys they always had
+	("plan_day", "Reading plan day", "Reading plans", 10, 3, "", 0),
+	("plan_done", "Finished a reading plan", "Reading plans", 50, 0, "", 0),
+]
+
+#: First fair-play limits (TOB XP Settings → Fair Play). Memory verses and quizzes prove themselves: no row.
+DEFAULT_GUARDS = [
+	# category, most XP a day, seconds between, most times a minute
+	("Bible reading", 60, 45, 2),
+	("Reading plans", 80, 60, 1),
+	("Games", 300, 15, 4),
+	("AI Explore", 0, 20, 3),
+	("Discover", 0, 20, 3),
+	("Prayer", 0, 20, 3),
+	("Sharing", 0, 20, 3),
+	("Devotionals", 0, 60, 1),
+	("Bible School", 0, 60, 2),
 ]
 
 DEFAULT_MISSIONS = [
@@ -107,6 +124,10 @@ def settings() -> dict:
 		"all_missions_xp": s.all_missions_xp if s.all_missions_xp is not None else 25,
 		"badge_xp": s.badge_xp if s.badge_xp is not None else 20,
 		"level_step": s.level_step or 50,
+		"guards": {(g.category or "").strip(): g for g in (s.get("xp_guards") or [])},
+		"plan_days_ahead": s.get("plan_days_ahead") if s.get("plan_days_ahead") is not None else 1,
+		"review_xp_per_day": s.get("review_xp_per_day") or 400,
+		"review_per_minute": s.get("review_per_minute") or 8,
 	}
 
 
@@ -123,7 +144,8 @@ def rules() -> dict:
 
 def rule(activity: str):
 	return frappe.db.get_value(
-		"TOB XP Rule", activity, ["activity", "label", "category", "enabled", "xp", "bonus_xp", "daily_limit", "event"], as_dict=True
+		"TOB XP Rule", activity,
+		["activity", "label", "category", "enabled", "xp", "bonus_xp", "daily_limit", "event", "pay_after_seconds"], as_dict=True
 	)
 
 
@@ -183,6 +205,51 @@ def record(user: str, activity: str, title: str | None = None, reference: str | 
 		return 0
 
 
+# --- fair play -------------------------------------------------------------
+
+
+def guard(user: str, category: str, xp: int) -> int:
+	"""How much of this XP may be paid now, by the category's Fair Play limits: none while it comes faster than
+	"Seconds Between" or "Most Times a Minute" allow, and never past "Most XP a Day"."""
+	g = settings()["guards"].get((category or "").strip())
+	if not g or xp <= 0:
+		return xp
+	if g.gap_seconds and frappe.db.exists("TOB Game XP Ledger", {
+			"user": user, "category": category, "creation": [">=", add_to_date(now_datetime(), seconds=-int(g.gap_seconds))]}):
+		return 0
+	if g.per_minute and frappe.db.count("TOB Game XP Ledger", {
+			"user": user, "category": category, "creation": [">=", add_to_date(now_datetime(), seconds=-60)]}) >= g.per_minute:
+		return 0
+	if g.daily_xp_cap:
+		today = int(frappe.db.sql("""select coalesce(sum(xp),0) from `tabTOB Game XP Ledger`
+			where user=%s and category=%s and creation >= %s""", (user, category, nowdate()))[0][0])
+		return max(0, min(xp, int(g.daily_xp_cap) - today))
+	return xp
+
+
+def _pending_key(user: str) -> str:
+	return f"tob_xp_pending:{user}"
+
+
+def _settle(user: str, event_time) -> None:
+	"""Pays what was waiting for a long enough stay (a chapter left open ≥ its rule's seconds). Anything left
+	sooner earns nothing: opened and swiped past."""
+	cache = frappe.cache()
+	raw = cache.get_value(_pending_key(user))
+	if not raw:
+		return
+	cache.delete_value(_pending_key(user))
+	at = get_datetime(event_time) if event_time else now_datetime()
+	try:
+		started = get_datetime(raw["at"])
+	except Exception:
+		return
+	if getdate(started) != getdate(nowdate()):
+		return
+	if (at - started).total_seconds() >= int(raw.get("seconds") or 0):
+		record(user, raw["activity"], once_key=raw.get("once_key"))
+
+
 def on_activity(user: str, event: str, event_time, data=None) -> None:
 	"""The app's activity events (analytics/activity.py) → XP, for rules
 	that name that event. Only today's events earn, so a queue that
@@ -193,8 +260,17 @@ def on_activity(user: str, event: str, event_time, data=None) -> None:
 	if day != getdate(nowdate()):
 		return
 	data = data if isinstance(data, dict) else {}
-	for activity in frappe.get_all("TOB XP Rule", filters={"event": event, "enabled": 1}, pluck="activity"):
-		record(user, activity, once_key=_once_key(data, day))
+	if not user or user == "Guest":
+		return
+	# Whatever they do next shows how long they stayed on the last thing that waits for a stay.
+	_settle(user, event_time)
+	for r in frappe.get_all("TOB XP Rule", filters={"event": event, "enabled": 1}, fields=["activity", "pay_after_seconds"]):
+		if r.pay_after_seconds:
+			frappe.cache().set_value(_pending_key(user), {
+				"activity": r.activity, "once_key": _once_key(data, day), "seconds": int(r.pay_after_seconds),
+				"at": str(get_datetime(event_time) if event_time else now_datetime())}, expires_in_sec=6 * 3600)
+		else:
+			record(user, r.activity, once_key=_once_key(data, day))
 
 
 def _once_key(data: dict, day) -> str | None:
@@ -330,3 +406,45 @@ def admin_stats() -> dict:
 		(add_days(today, -1),),
 	)[0][0]
 	return {"xp_today": int(given[0] or 0), "active_today": int(given[1] or 0), "on_streak": int(on_streak or 0)}
+
+
+# --- the daily check: accounts too fast to be real ---------------------------
+
+
+def review_scan(day=None) -> int:
+	"""Lists yesterday's accounts whose XP came faster than a person could (TOB XP Review). Changes nobody's XP;
+	Open and Confirmed reviews keep them off the leaderboard until an admin clears them."""
+	cfg = settings()
+	day = getdate(day or add_days(nowdate(), -1))
+	start, end = str(day), str(add_days(day, 1))
+	rows = frappe.db.sql("""select user, sum(xp) xp, count(*) n from `tabTOB Game XP Ledger`
+		where creation >= %s and creation < %s and coalesce(category,'') not in ('Missions','Badges')
+		group by user""", (start, end), as_dict=True)
+	made = 0
+	for r in rows:
+		busiest = int(frappe.db.sql("""select coalesce(max(c),0) from (select count(*) c from `tabTOB Game XP Ledger`
+			where user=%s and creation >= %s and creation < %s and coalesce(category,'') not in ('Missions','Badges')
+			group by date_format(creation, '%%Y-%%m-%%d %%H:%%i')) t""", (r.user, start, end))[0][0])
+		why = []
+		if int(r.xp or 0) > cfg["review_xp_per_day"]:
+			why.append(f"{int(r.xp)} XP in the day (check above {cfg['review_xp_per_day']})")
+		if busiest > cfg["review_per_minute"]:
+			why.append(f"{busiest} paid actions in one minute (check above {cfg['review_per_minute']})")
+		if not why or frappe.db.exists("TOB XP Review", {"user": r.user, "day": day}):
+			continue
+		frappe.get_doc({"doctype": "TOB XP Review", "user": r.user, "day": day, "status": "Open", "xp": int(r.xp or 0),
+						"actions": int(r.n or 0), "busiest_minute": busiest, "reason": "\n".join(why)}).insert(ignore_permissions=True)
+		made += 1
+	return made
+
+
+def held_users() -> set:
+	"""Accounts kept off the leaderboard: an Open or Confirmed review."""
+	return set(frappe.get_all("TOB XP Review", filters={"status": ["in", ["Open", "Confirmed"]]}, pluck="user", distinct=True))
+
+
+def daily_review() -> None:
+	try:
+		review_scan()
+	except Exception:
+		errors.log_error(title="XP: daily review failed", message=frappe.get_traceback())

@@ -1,0 +1,107 @@
+{
+ "doctype": "DocType",
+ "name": "TOB XP Review",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 0,
+ "issingle": 0,
+ "engine": "InnoDB",
+ "description": "Accounts whose XP looked too fast to be real, found by the daily check (TOB XP Settings → Fair Play).",
+ "field_order": [
+  "user",
+  "day",
+  "status",
+  "column_break_1",
+  "xp",
+  "actions",
+  "busiest_minute",
+  "section_reason",
+  "reason",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "User",
+   "options": "User",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "day",
+   "fieldtype": "Date",
+   "label": "Day",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Open\nCleared\nConfirmed",
+   "default": "Open",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Open or Confirmed: kept off the leaderboard (they still see themselves). Cleared: a real person, shown again. Nobody's XP is changed here."
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "xp",
+   "fieldtype": "Int",
+   "label": "XP That Day",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "actions",
+   "fieldtype": "Int",
+   "label": "Paid Actions That Day",
+   "read_only": 1
+  },
+  {
+   "fieldname": "busiest_minute",
+   "fieldtype": "Int",
+   "label": "Most in One Minute",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_reason",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Small Text",
+   "label": "Why It Was Flagged",
+   "read_only": 1
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "modified": "2026-12-22 12:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "creation": "2026-12-22 12:00:00.000000",
+ "autoname": "hash",
+ "title_field": "user",
+ "sort_field": "day",
+ "sort_order": "DESC"
+}

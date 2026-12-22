@@ -198,6 +198,8 @@ scheduler_events = {
 		"truth_of_bible.library.engine.archive_sweep",
 		# Keeps the next 30 Verses of the Day pinned (verse, background, feature) — see verse_of_the_day.py.
 		"truth_of_bible.verse_of_the_day.pin_ahead",
+		# XP fair play: lists accounts whose XP came faster than a person could (TOB XP Review).
+		"truth_of_bible.xp.engine.daily_review",
 		# NOTIFICATION_ENGINE_PLAN.md "What's still open" items 3/4 — a
 		# slow-moving trend signal each, daily is enough for both (see each
 		# module's own docstring for why).

@@ -1,0 +1,57 @@
+{
+ "doctype": "DocType",
+ "name": "TOB XP Guard",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 1,
+ "issingle": 0,
+ "engine": "InnoDB",
+ "description": "Fair play for one XP category (TOB XP Settings → Fair Play).",
+ "field_order": [
+  "category",
+  "daily_xp_cap",
+  "gap_seconds",
+  "per_minute"
+ ],
+ "fields": [
+  {
+   "fieldname": "category",
+   "fieldtype": "Data",
+   "label": "Category",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3,
+   "description": "An XP category, e.g. Bible reading, Reading plans, Games."
+  },
+  {
+   "fieldname": "daily_xp_cap",
+   "fieldtype": "Int",
+   "label": "Most XP a Day",
+   "in_list_view": 1,
+   "columns": 2,
+   "description": "0 = no limit."
+  },
+  {
+   "fieldname": "gap_seconds",
+   "fieldtype": "Int",
+   "label": "Seconds Between",
+   "in_list_view": 1,
+   "columns": 2,
+   "description": "XP again only after this many seconds. 0 = no wait."
+  },
+  {
+   "fieldname": "per_minute",
+   "fieldtype": "Int",
+   "label": "Most Times a Minute",
+   "in_list_view": 1,
+   "columns": 2,
+   "description": "0 = no limit."
+  }
+ ],
+ "permissions": [],
+ "modified": "2026-12-22 12:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "creation": "2026-12-22 12:00:00.000000",
+ "editable_grid": 1
+}

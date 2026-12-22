@@ -37,8 +37,6 @@ from truth_of_bible import errors
 # Best row to show for a plan when a user has several runs of it.
 _STATUS_RANK = {"Active": 0, "Completed": 1, "Abandoned": 2}
 
-DAY_XP = 10
-FINISH_XP = 50
 _CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 
 
@@ -419,6 +417,22 @@ def mark_day_complete(plan, day_number):
 	return {**_enrollment_dict(enrollment, day_numbers), "rewards": rewards}
 
 
+def _on_time(enrollment, day_number: int) -> bool:
+	"""Whether this day's date (from the plan's start) has come, give or take TOB XP Settings → Reading Plan Days
+	Ahead. A plan with no dates counts as on time."""
+	from truth_of_bible.xp import engine as xp_engine
+
+	start = enrollment.schedule_start or (getdate(enrollment.started_at) if enrollment.started_at else None)
+	if not start:
+		return True
+	try:
+		index = sorted(_day_numbers(enrollment.plan)).index(int(day_number))
+	except ValueError:
+		index = max(0, int(day_number) - 1)
+	due = add_days(getdate(start), index)
+	return getdate(due) <= getdate(add_days(nowdate(), int(xp_engine.settings()["plan_days_ahead"])))
+
+
 def _reward_day(user: str, enrollment, day_number: int, finished: bool) -> dict:
 	"""XP + reward points + badges for a ticked day (and a finished plan).
 	Dedupe keys are per run + day, so unticking and re-ticking never pays
@@ -428,14 +442,17 @@ def _reward_day(user: str, enrollment, day_number: int, finished: bool) -> dict:
 		from truth_of_bible.games.arcade import progress
 		from truth_of_bible.rewards import engine as rewards
 
-		out["xp"] += progress.award_xp(
-			user, DAY_XP, "reading_plan", "Reading plan day", f"plan_day:{enrollment.name}:{day_number}", enrollment.name
-		)
+		from truth_of_bible.xp import engine as xp_engine
+
+		# XP only for a day reached by the plan's own dates (TOB XP Settings → Reading Plan Days Ahead), within the
+		# TOB XP Rule "plan_day" limits; ticking ahead still marks it done.
+		if _on_time(enrollment, day_number):
+			out["xp"] += xp_engine.record(user, "plan_day", "Reading plan day", enrollment.name,
+										  once_key=f"{enrollment.name}:{day_number}")
 		out["points"] += rewards._award_rule(user, "plan_day")
 		if finished:
-			out["xp"] += progress.award_xp(
-				user, FINISH_XP, "reading_plan", "Finished a reading plan", f"plan_done:{enrollment.name}", enrollment.name
-			)
+			out["xp"] += xp_engine.record(user, "plan_done", "Finished a reading plan", enrollment.name,
+										  once_key=enrollment.name)
 			out["points"] += rewards._award_rule(user, "plan_complete", ref=enrollment.name)
 		out["badges"] = [b["title"] for b in progress.check_badges(user)]
 		progress.missions(user)

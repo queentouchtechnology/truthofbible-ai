@@ -20,7 +20,13 @@
   "badge_xp",
   "level_step",
   "section_levels",
-  "level_names"
+  "level_names",
+  "section_fair",
+  "xp_guards",
+  "plan_days_ahead",
+  "column_break_fair",
+  "review_xp_per_day",
+  "review_per_minute"
  ],
  "fields": [
   {
@@ -70,6 +76,43 @@
    "label": "Level Names",
    "options": "TOB XP Level Name",
    "description": "The name shown with each level (Level 4 · Disciple). A name lasts from its level until the next row's."
+  },
+  {
+   "fieldname": "section_fair",
+   "fieldtype": "Section Break",
+   "label": "Fair Play",
+   "description": "XP is for real use. Memory verses and quizzes prove themselves; taps and opens are checked here."
+  },
+  {
+   "fieldname": "xp_guards",
+   "fieldtype": "Table",
+   "label": "Limits per Category",
+   "options": "TOB XP Guard"
+  },
+  {
+   "fieldname": "plan_days_ahead",
+   "fieldtype": "Int",
+   "label": "Reading Plan Days Ahead",
+   "default": "1",
+   "description": "A plan day ticked more than this many days before its date gets no XP (it is still marked done)."
+  },
+  {
+   "fieldname": "column_break_fair",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "review_xp_per_day",
+   "fieldtype": "Int",
+   "label": "Check Above XP a Day",
+   "default": "400",
+   "description": "The daily check lists anyone who earned more than this in a day (TOB XP Review)."
+  },
+  {
+   "fieldname": "review_per_minute",
+   "fieldtype": "Int",
+   "label": "Check Above Actions a Minute",
+   "default": "8",
+   "description": "…or who was paid more than this many times in one minute."
   }
  ],
  "permissions": [
@@ -81,5 +124,5 @@
   }
  ],
  "links": [],
- "modified": "2026-12-22 11:00:00.000000"
+ "modified": "2026-12-22 12:00:00.000000"
 }

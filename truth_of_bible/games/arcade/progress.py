@@ -55,6 +55,9 @@ def award_xp(user: str, xp: int, source: str, title: str, dedupe_key: str, sessi
 	_lock_user(user)
 	if frappe.db.exists("TOB Game XP Ledger", {"user": user, "dedupe_key": dedupe_key}):
 		return 0
+	xp = xp_engine.guard(user, category, xp)  # fair play: too fast or past the day's most earns nothing
+	if xp <= 0:
+		return 0
 	frappe.get_doc({
 		"doctype": "TOB Game XP Ledger", "user": user, "xp": xp, "source": source, "category": category,
 		"title": title, "dedupe_key": dedupe_key, "session": session,
@@ -424,6 +427,12 @@ def _since(period: str):
 _COUNTRY = "coalesce(nullif(p.country, ''), upper(c.code))"
 
 
+def xp_engine_held() -> set:
+	from truth_of_bible.xp import engine as xp_engine
+
+	return xp_engine.held_users()
+
+
 def leaderboard(user: str, board: str = "xp", period: str = "week", country: str | None = None, limit: int = 50,
 				category: str | None = None) -> dict:
 	"""XP (or BIR) ranking. `category` narrows XP to one app area (Games,
@@ -463,6 +472,8 @@ def leaderboard(user: str, board: str = "xp", period: str = "week", country: str
 			where 1=1{cond} group by l.user, {_COUNTRY} having score > 0 order by score desc""",
 			args, as_dict=True,
 		)
+	held = xp_engine_held() if board != "bir" else set()
+	rows = [r for r in rows if r.user not in held or r.user == user]
 	me = None
 	for i, r in enumerate(rows):
 		r["rank"] = i + 1

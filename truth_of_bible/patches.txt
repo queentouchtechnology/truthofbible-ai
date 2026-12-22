@@ -22,3 +22,4 @@ truth_of_bible.patches.v1_0.christmas_scene
 truth_of_bible.patches.v1_0.share_quizzes
 truth_of_bible.patches.v1_0.admin_guides
 truth_of_bible.patches.v1_0.xp_level_names
+truth_of_bible.patches.v1_0.xp_fair_play
