@@ -1,0 +1,127 @@
+{
+ "doctype": "DocType",
+ "name": "TOB Admin Guide",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 0,
+ "issingle": 0,
+ "autoname": "hash",
+ "engine": "InnoDB",
+ "track_changes": 1,
+ "title_field": "title",
+ "show_title_field_in_link": 1,
+ "description": "The app's admin screen \"Edit content in Frappe\": where each kind of content is changed, with the steps.",
+ "sort_field": "sort_order",
+ "sort_order": "ASC",
+ "field_order": [
+  "title",
+  "group_name",
+  "doctype_name",
+  "summary",
+  "column_break_1",
+  "icon",
+  "sort_order",
+  "enabled",
+  "desk_path",
+  "section_steps",
+  "steps",
+  "shows"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "What admins look for, e.g. Share content."
+  },
+  {
+   "fieldname": "group_name",
+   "fieldtype": "Data",
+   "label": "Group",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "The heading it sits under in the app, e.g. Share tab."
+  },
+  {
+   "fieldname": "doctype_name",
+   "fieldtype": "Data",
+   "label": "Search For",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "The Frappe name to type in Desk's search bar, e.g. TOB Social Content."
+  },
+  {
+   "fieldname": "summary",
+   "fieldtype": "Data",
+   "label": "Short Line",
+   "description": "Shown under the title, e.g. promises, prayers, teachings."
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "icon",
+   "fieldtype": "Select",
+   "label": "Icon",
+   "options": "\nbook\nheart\nsettings\nquiz\nimage\nstar\nrule\nflag\nbadge\ntune\ncollection\nverse\nvoice\nfestival\nmusic\nlibrary\nbell\nmessage\nchart\nweb\nlink\nplan\nmap\ngift"
+  },
+  {
+   "fieldname": "sort_order",
+   "fieldtype": "Int",
+   "label": "Order",
+   "default": "0",
+   "in_list_view": 1,
+   "description": "Smaller first. A group's place follows its first row."
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Show in the App",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "desk_path",
+   "fieldtype": "Data",
+   "label": "Desk Address",
+   "description": "After /app/, e.g. tob-social-content. Empty: made from Search For."
+  },
+  {
+   "fieldname": "section_steps",
+   "fieldtype": "Section Break",
+   "label": "Steps"
+  },
+  {
+   "fieldname": "steps",
+   "fieldtype": "Small Text",
+   "label": "Steps",
+   "description": "One step per line. Signing in and searching are added before them by the app."
+  },
+  {
+   "fieldname": "shows",
+   "fieldtype": "Data",
+   "label": "When It Shows in the App",
+   "description": "e.g. Within a minute. No new release."
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1
+  }
+ ],
+ "modified": "2026-12-22 10:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "creation": "2026-12-22 10:00:00.000000"
+}
