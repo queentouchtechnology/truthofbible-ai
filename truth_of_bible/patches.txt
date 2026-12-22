@@ -19,3 +19,4 @@ truth_of_bible.patches.v1_0.xp_and_memory_verses
 truth_of_bible.patches.v1_0.analytics_page
 truth_of_bible.patches.v1_0.memory_voice_settings
 truth_of_bible.patches.v1_0.christmas_scene
+truth_of_bible.patches.v1_0.share_quizzes

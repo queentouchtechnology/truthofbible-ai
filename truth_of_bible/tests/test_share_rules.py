@@ -118,3 +118,23 @@ class TestAppPassword(unittest.TestCase):
 		p = [{"key": "x", "connection_type": "oauth2"}, {"key": "bluesky", "connection_type": R.APP_PASSWORD}]
 		self.assertEqual([x["key"] for x in R.offered_platforms(p)], ["x"])
 		self.assertEqual([x["key"] for x in R.offered_platforms(p, "app_password")], ["x", "bluesky"])
+
+
+class TestShareQuizzes(unittest.TestCase):
+	def test_guess_language(self):
+		self.assertEqual(R.guess_language("ஆதியாகமம் 1-5"), "ta")
+		self.assertEqual(R.guess_language("Psalm 1-20 Tamil Quiz"), "ta")
+		self.assertEqual(R.guess_language("Miracles of jesus"), "en")
+		self.assertEqual(R.guess_language(""), "en")
+
+	def test_quizzes_for_language_then_english(self):
+		rows = [{"name": "a", "tob_language": "en"}, {"name": "b", "tob_language": "ta"},
+				{"name": "c", "tob_language": "ta", "tob_share_off": 1}, {"name": "d", "tob_language": None}]
+		self.assertEqual([r["name"] for r in R.quizzes_for(rows, "ta")], ["b"])
+		self.assertEqual([r["name"] for r in R.quizzes_for(rows, "en")], ["a", "d"])
+		self.assertEqual([r["name"] for r in R.quizzes_for(rows, "hi")], ["a", "d"])
+
+	def test_content_types(self):
+		self.assertEqual(R.content_types("Prayer, Salvation Prayer"), ["Prayer", "Salvation Prayer"])
+		self.assertEqual(R.content_types("Promise"), ["Promise"])
+		self.assertEqual(R.content_types(""), [""])

@@ -273,3 +273,40 @@ def sign_in_problem(error) -> str:
 def offered_platforms(platforms: list[dict], can: str = "") -> list[dict]:
 	"""App versions without the app password screen aren't offered services that need it."""
 	return [p for p in platforms if p["connection_type"] != APP_PASSWORD or APP_PASSWORD in (can or "").split(",")]
+
+
+# --- quizzes on the Share tab -------------------------------------------------
+
+_SCRIPTS = {"ta": "\u0b80-\u0bff", "hi": "\u0900-\u097f", "mr": "\u0900-\u097f", "te": "\u0c00-\u0c7f",
+			"kn": "\u0c80-\u0cff", "ml": "\u0d00-\u0d7f", "bn": "\u0980-\u09ff", "gu": "\u0a80-\u0aff",
+			"pa": "\u0a00-\u0a7f", "or": "\u0b00-\u0b7f"}
+_NAMES = {"tamil": "ta", "hindi": "hi", "telugu": "te", "kannada": "kn", "malayalam": "ml", "marathi": "mr",
+		  "bengali": "bn", "gujarati": "gu", "punjabi": "pa", "odia": "or"}
+
+
+def guess_language(title: str) -> str:
+	"""A first guess for a quiz's Share Language, from its title's script or a language named in it; else English.
+	Only used to fill the field once: admins change it on the quiz."""
+	t = title or ""
+	for code, chars in _SCRIPTS.items():
+		if re.search(f"[{chars}]", t):
+			return code
+	low = t.lower()
+	for name, code in _NAMES.items():
+		if re.search(rf"\b{name}\b", low):
+			return code
+	return "en"
+
+
+def quizzes_for(rows: list[dict], language: str) -> list[dict]:
+	"""The quizzes to offer: in the person's language; when there are none, the English ones (as content falls back
+	to how it was written). Hidden ones never."""
+	lang = (language or "en").lower()
+	shown = [r for r in rows if not r.get("tob_share_off")]
+	mine = [r for r in shown if (r.get("tob_language") or "en").lower() == lang]
+	return mine or [r for r in shown if (r.get("tob_language") or "en").lower() == "en"]
+
+
+def content_types(text: str) -> list[str]:
+	"""A Share Type's Content Type: one, or several split by commas ("Prayer, Salvation Prayer")."""
+	return [t.strip() for t in (text or "").split(",") if t.strip()] or [""]

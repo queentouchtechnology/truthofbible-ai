@@ -79,6 +79,30 @@
   "description": "Set when a member (not an admin) generated this quiz for themselves with the AI Quiz Generator. Such a quiz is listed in the app's Quiz List only for this user (see api/quiz_visibility.py); blank means a normal, public quiz."
  },
  {
+  "name": "LMS Quiz-tob_language",
+  "doctype": "Custom Field",
+  "dt": "LMS Quiz",
+  "fieldname": "tob_language",
+  "label": "Share Language",
+  "fieldtype": "Data",
+  "insert_after": "tob_private_to",
+  "in_standard_filter": 1,
+  "translatable": 0,
+  "description": "The language code of this quiz (en, ta, hi …). The app's Share tab offers a quiz to people who use this language; first filled from the title, change it here."
+ },
+ {
+  "name": "LMS Quiz-tob_share_off",
+  "doctype": "Custom Field",
+  "dt": "LMS Quiz",
+  "fieldname": "tob_share_off",
+  "label": "Hide from Share",
+  "fieldtype": "Check",
+  "default": "0",
+  "insert_after": "tob_language",
+  "translatable": 0,
+  "description": "Tick to leave this quiz out of the app's Share tab and Post for me."
+ },
+ {
   "name": "User FCM Token-app_version",
   "doctype": "Custom Field",
   "dt": "User FCM Token",

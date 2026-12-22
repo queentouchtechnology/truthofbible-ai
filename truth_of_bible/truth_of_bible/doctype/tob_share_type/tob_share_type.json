@@ -18,7 +18,9 @@
   "content_type",
   "enabled",
   "for_post_for_me",
-  "labels"
+  "labels",
+  "item_text",
+  "item_texts"
  ],
  "fields": [
   {
@@ -50,11 +52,11 @@
    "fieldname": "source",
    "fieldtype": "Select",
    "label": "Comes From",
-   "options": "Verse of the Day\nSocial Content\nInvite",
+   "options": "Verse of the Day\nSocial Content\nQuiz\nInvite",
    "default": "Social Content",
    "in_list_view": 1,
    "columns": 2,
-   "description": "Verse of the Day: TOB Verse of the Day. Social Content: approved TOB Social Content rows of the Content Type below. Invite: the person's invite link."
+   "description": "Verse of the Day: TOB Verse of the Day. Social Content: approved TOB Social Content rows of the Content Type below. Quiz: every public LMS Quiz with questions in the person's language (on the quiz: Share Language, and Hide from Share to leave one out), plus approved TOB Social Content of the Content Type below if one is set. Invite: a link to the app."
   },
   {
    "fieldname": "content_type",
@@ -62,7 +64,7 @@
    "label": "Content Type",
    "in_list_view": 1,
    "columns": 2,
-   "description": "For Social Content: the TOB Social Content type, e.g. Promise."
+   "description": "For Social Content (and optionally Quiz): the TOB Social Content type, e.g. Promise. Several are split by commas, e.g. Prayer, Salvation Prayer."
   },
   {
    "fieldname": "enabled",
@@ -84,9 +86,21 @@
    "fieldtype": "Small Text",
    "label": "Label in Other Languages",
    "description": "One per line: language code | label, e.g. ta | வாக்குத்தத்தம்."
+  },
+  {
+   "fieldname": "item_text",
+   "fieldtype": "Data",
+   "label": "Words on the Picture",
+   "description": "For Quiz: the words on each quiz's picture. {title} is the quiz's name, e.g. Can you answer the {title} quiz?"
+  },
+  {
+   "fieldname": "item_texts",
+   "fieldtype": "Small Text",
+   "label": "Words on the Picture in Other Languages",
+   "description": "One per line: language code | words, e.g. ta | {title} வினாடி வினாவுக்கு பதில் சொல்ல முடியுமா?"
   }
  ],
  "permissions": [],
  "links": [],
- "modified": "2026-12-20 12:00:00.000000"
+ "modified": "2026-12-22 09:00:00.000000"
 }

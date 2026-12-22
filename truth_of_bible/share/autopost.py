@@ -429,7 +429,7 @@ def prepare(plan) -> int:
 
 def _pick_content(plan, content_type: str):
 	"""The approved item of this type this plan used least recently (never used first)."""
-	rows = frappe.get_all(E.CONTENT, filters={"content_type": content_type, "social_approved": 1},
+	rows = frappe.get_all(E.CONTENT, filters={"content_type": ["in", R.content_types(content_type)], "social_approved": 1},
 						  fields=["name", "title", "reference", "image_text", "caption", "image_footer"], order_by="title asc")
 	if not rows:
 		return None
@@ -440,6 +440,18 @@ def _pick_content(plan, content_type: str):
 	return rows[0]
 
 
+def _pick_quiz(plan, t, share_type: str) -> dict | None:
+	"""The quiz this plan posted least recently (never posted first), as an item."""
+	qs = E.quizzes(plan.language or "en")
+	if not qs:
+		return None
+	used = {r.title: r.last for r in frappe.db.sql(
+		f"select title, max(scheduled_for) as last from `tab{POST}` where plan=%s and share_type=%s group by title",
+		(plan.name, share_type), as_dict=True)}
+	qs.sort(key=lambda q: (q.title in used, used.get(q.title) or datetime.min))
+	return dict(E.quiz_item(qs[0], t, plan.language or "en"), type=share_type)
+
+
 def _plan_post(plan, day, share_type: str | None, s) -> None:
 	t = E.type_row(share_type, s) if share_type else None
 	item, content, vod = None, None, None
@@ -448,6 +460,8 @@ def _plan_post(plan, day, share_type: str | None, s) -> None:
 		if row:
 			item = dict(E.content_item(row, plan.language), type=share_type)
 			content = row.name
+	elif t and t.source == "Quiz":
+		item = _pick_quiz(plan, t, share_type)
 	if not item:  # the verse of that day (also when a type has nothing approved yet)
 		item = E.verse_item(day)
 		if not item:

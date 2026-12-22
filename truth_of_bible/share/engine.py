@@ -101,10 +101,30 @@ def items(share_type: str, language: str = "en", limit: int = 30) -> list[dict]:
 		return [dict(i, type=share_type) for i in out if i]
 	if t.source == "Invite":
 		return []
-	rows = frappe.get_all(CONTENT, filters={"content_type": t.content_type, "social_approved": 1},
-						  fields=["name", "title", "reference", "image_text", "caption", "image_footer"],
-						  order_by="title asc", limit_page_length=limit)
-	return [dict(content_item(r, language), type=share_type) for r in rows]
+	out = []
+	if t.source == "Quiz":
+		out = [quiz_item(q, t, language) for q in quizzes(language)]
+	if t.content_type:
+		rows = frappe.get_all(CONTENT, filters={"content_type": ["in", R.content_types(t.content_type)], "social_approved": 1},
+							  fields=["name", "title", "reference", "image_text", "caption", "image_footer"],
+							  order_by="title asc", limit_page_length=limit)
+		out += [content_item(r, language) for r in rows]
+	return [dict(i, type=share_type) for i in out[:limit]]
+
+
+def quizzes(language: str = "en") -> list[dict]:
+	"""Public LMS Quizzes that have questions, for the person's language (see rules.quizzes_for)."""
+	rows = frappe.get_all("LMS Quiz", filters={"tob_private_to": ["is", "not set"]},
+						  fields=["name", "title", "tob_language", "tob_share_off"], order_by="modified desc")
+	with_questions = set(frappe.get_all("LMS Quiz Question", filters={"parenttype": "LMS Quiz"}, pluck="parent", distinct=True))
+	return R.quizzes_for([r for r in rows if r.name in with_questions], language)
+
+
+def quiz_item(q, t, language: str) -> dict:
+	"""A quiz as something to share: its name in the Share Type's words for the picture."""
+	words = R.labelled(t.get("item_text") or "{title}", t.get("item_texts") or "", language)
+	return {"item": f"quiz:{q.name}", "title": q.title, "reference": "", "caption": "", "image_footer": "",
+			"image_text": R.fill(words, {"title": q.title})}
 
 
 def caption_for(item: dict, language: str, personal: str = "", limit: int | None = None, s=None) -> str:
