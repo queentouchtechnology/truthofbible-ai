@@ -41,7 +41,7 @@ TA = {
 }
 
 GUIDES = [
-	("Bible tools", "TOB Explore Tool", "Explore → Bible tools: names, slide, order, on/off", "grid",
+	("Bible tools", "TOB Explore Tool", "Explore → Bible tools: names, slide, order, on/off", "web",
 	 ["Open a tool to change its Name, Slide or Order, or switch it off.", "Names in other languages: the Names table.",
 	  "Starter: shown on For you to new members.", "Activity kinds and XP categories: what counts as using it.", "Click Save."]),
 	("For you settings", "TOB Explore Settings", "The For you slide: how many, what to try, weights", "tune",
