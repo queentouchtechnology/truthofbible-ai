@@ -1,0 +1,133 @@
+{
+ "doctype": "DocType",
+ "name": "TOB Explore Tool",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 0,
+ "issingle": 0,
+ "autoname": "field:tool",
+ "naming_rule": "By fieldname",
+ "track_changes": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "engine": "InnoDB",
+ "title_field": "label",
+ "show_title_field_in_link": 1,
+ "description": "Explore → Bible tools. Each row is one tool: which slide it is on, its order, its name in each language, and what counts as using it for the For you slide (TOB Explore Settings).",
+ "field_order": [
+  "tool",
+  "label",
+  "tab",
+  "sort_order",
+  "column_break_1",
+  "enabled",
+  "starter",
+  "badge",
+  "section_use",
+  "activity_kinds",
+  "xp_categories",
+  "section_names",
+  "names"
+ ],
+ "fields": [
+  {
+   "fieldname": "tool",
+   "fieldtype": "Select",
+   "label": "Opens",
+   "options": "reading_plans\nbible_search\nai_explore\nsongs\nprayers\nbible_notes\ndevotions\nwallpapers\ncommentary\ncross_refs\ndictionary\ntopics\nharmony\nstrongs\nlibrary\nlife_of_jesus\npeople\nmap\ntimeline\nthemes\nmemory_verses\ngames\nplaces\nquiz",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "description": "The app screen this tool opens. A new app screen needs a new app version first."
+  },
+  {
+   "fieldname": "label",
+   "fieldtype": "Data",
+   "label": "Name (English)",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Short: it must fit two lines under the icon (Prayers, Wallpapers, Cross refs)."
+  },
+  {
+   "fieldname": "tab",
+   "fieldtype": "Select",
+   "label": "Slide",
+   "options": "Daily\nStudy\nDiscover",
+   "default": "Daily",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "sort_order",
+   "fieldtype": "Int",
+   "label": "Order",
+   "default": "10",
+   "in_list_view": 1,
+   "description": "Smaller comes first on its slide."
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "On",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "starter",
+   "fieldtype": "Check",
+   "label": "Starter",
+   "in_list_view": 1,
+   "description": "Shown on For you to new members, before they have used enough tools."
+  },
+  {
+   "fieldname": "badge",
+   "fieldtype": "Data",
+   "label": "Badge",
+   "description": "A small word on the icon, e.g. New. Empty: none."
+  },
+  {
+   "fieldname": "section_use",
+   "fieldtype": "Section Break",
+   "label": "What counts as using it"
+  },
+  {
+   "fieldname": "activity_kinds",
+   "fieldtype": "Data",
+   "label": "Activity kinds",
+   "description": "Kinds in TOB Activity Log that count for this tool, split by commas: memory, prayer, ai, Quiz, listen, share, checkin, Bible. Taps on the tool always count."
+  },
+  {
+   "fieldname": "xp_categories",
+   "fieldtype": "Data",
+   "label": "XP categories",
+   "description": "XP categories (TOB XP Rule) that count for this tool, split by commas, e.g. Memory verses, Games."
+  },
+  {
+   "fieldname": "section_names",
+   "fieldtype": "Section Break",
+   "label": "Names in other languages"
+  },
+  {
+   "fieldname": "names",
+   "fieldtype": "Table",
+   "label": "Names",
+   "options": "TOB Explore Tool Name"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-22 16:00:00.000000"
+}

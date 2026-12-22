@@ -1,0 +1,96 @@
+{
+ "doctype": "DocType",
+ "name": "TOB Explore Settings",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 0,
+ "issingle": 1,
+ "track_changes": 1,
+ "engine": "InnoDB",
+ "description": "The For you slide in Explore → Bible tools: the tools each member uses most, then a few to try.",
+ "field_order": [
+  "for_you",
+  "for_you_count",
+  "try_count",
+  "look_back_days",
+  "min_uses",
+  "column_break_1",
+  "weight_taps",
+  "weight_activity",
+  "weight_xp",
+  "help"
+ ],
+ "fields": [
+  {
+   "fieldname": "for_you",
+   "fieldtype": "Check",
+   "label": "Show the For you slide",
+   "default": "1"
+  },
+  {
+   "fieldname": "for_you_count",
+   "fieldtype": "Int",
+   "label": "Tools on For you",
+   "default": "8",
+   "description": "8 fills one slide (4 a row, 2 rows)."
+  },
+  {
+   "fieldname": "try_count",
+   "fieldtype": "Int",
+   "label": "Places for Try",
+   "default": "2",
+   "description": "Tools the member has never used, marked Try. 0 turns it off."
+  },
+  {
+   "fieldname": "look_back_days",
+   "fieldtype": "Int",
+   "label": "Look back (days)",
+   "default": "30",
+   "description": "Only what was done in these days counts."
+  },
+  {
+   "fieldname": "min_uses",
+   "fieldtype": "Int",
+   "label": "Uses before it becomes personal",
+   "default": "5",
+   "description": "Until then the member sees the Starter tools."
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "weight_taps",
+   "fieldtype": "Int",
+   "label": "Weight: taps in Bible tools",
+   "default": "3"
+  },
+  {
+   "fieldname": "weight_activity",
+   "fieldtype": "Int",
+   "label": "Weight: activity log",
+   "default": "2"
+  },
+  {
+   "fieldname": "weight_xp",
+   "fieldtype": "Int",
+   "label": "Weight: XP earned",
+   "default": "1"
+  },
+  {
+   "fieldname": "help",
+   "fieldtype": "HTML",
+   "options": "<p><b>How For you is picked</b></p><ol><li>Each tool gets points: days it was tapped × the taps weight, matching activity (its Activity kinds) × the activity weight, and matching XP entries (its XP categories) × the XP weight.</li><li>The highest come first; then the Try places go to tools never used.</li><li>Members with fewer uses than the number above see the Starter tools.</li><li>Guests see the Starter tools.</li></ol><p>Tools, names and order: <b>TOB Explore Tool</b>. Changes show in the app within a few minutes, no new release.</p>"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-22 16:00:00.000000"
+}
