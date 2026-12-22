@@ -127,13 +127,17 @@ def record_round(profile, game: str, correct: int, total: int, perfect: bool) ->
 
 # --- levels ---------------------------------------------------------------
 
-_TITLES = (
-	(12, "Elder", "மூப்பர்"),
-	(8, "Teacher", "போதகர்"),
-	(5, "Scholar", "கல்விமான்"),
-	(3, "Disciple", "சீஷன்"),
-	(1, "Seeker", "தேடுபவர்"),
-)
+def _titles(language: str = "en") -> list[tuple[int, str]]:
+	"""Level names from TOB XP Settings → Level Names, highest level first, in the person's language."""
+	from truth_of_bible.share import rules as share_rules
+
+	rows = frappe.get_cached_doc("TOB XP Settings").get("level_names") or []
+	out = [(int(r.from_level or 1), share_rules.labelled(r.level_name or "", r.other_names or "", language)) for r in rows]
+	return sorted(out, key=lambda t: -t[0])
+
+
+def _title(level: int, titles: list[tuple[int, str]]) -> str:
+	return next((name for start, name in titles if level >= start), "")
 
 
 def _level_step() -> int:
@@ -158,11 +162,18 @@ def level_info(xp: int, language: str = "en") -> dict:
 	while level > 1 and _level_floor(level, step) > xp:
 		level -= 1
 	floor, ceil = _level_floor(level, step), _level_floor(level + 1, step)
-	title = next((t for t in _TITLES if level >= t[0]))
 	return {
 		"level": level, "xp": xp, "level_xp": xp - floor, "level_span": ceil - floor,
-		"next_level_xp": ceil, "title": title[2] if language == "ta" else title[1],
+		"next_level_xp": ceil, "title": _title(level, _titles(language)),
 	}
+
+
+def levels(language: str = "en", reach: int = 0) -> list[dict]:
+	"""Every level for the Levels sheet: the XP it needs and its name, up to a little past the last named level
+	(and past the person's own level)."""
+	step, titles = _level_step(), _titles(language)
+	last = max([t[0] for t in titles] + [reach, 1]) + 3
+	return [{"level": n, "xp": _level_floor(n, step), "title": _title(n, titles)} for n in range(1, last + 1)]
 
 
 # --- badges -----------------------------------------------------------------

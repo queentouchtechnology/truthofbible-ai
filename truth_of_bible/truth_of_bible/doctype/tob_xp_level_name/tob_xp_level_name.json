@@ -1,0 +1,49 @@
+{
+ "doctype": "DocType",
+ "name": "TOB XP Level Name",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 1,
+ "issingle": 0,
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "description": "A level's name on My progress (TOB XP Settings → Level Names).",
+ "field_order": [
+  "from_level",
+  "level_name",
+  "other_names"
+ ],
+ "fields": [
+  {
+   "fieldname": "from_level",
+   "fieldtype": "Int",
+   "label": "From Level",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 1,
+   "description": "This name is used from this level until the next row's level."
+  },
+  {
+   "fieldname": "level_name",
+   "fieldtype": "Data",
+   "label": "Name",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3,
+   "description": "In English, e.g. Disciple."
+  },
+  {
+   "fieldname": "other_names",
+   "fieldtype": "Small Text",
+   "label": "Name in Other Languages",
+   "in_list_view": 1,
+   "columns": 4,
+   "description": "One per line: language code | name, e.g. ta | சீஷன்."
+  }
+ ],
+ "permissions": [],
+ "modified": "2026-12-22 11:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "creation": "2026-12-22 11:00:00.000000"
+}

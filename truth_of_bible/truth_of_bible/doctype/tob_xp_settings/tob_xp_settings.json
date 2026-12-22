@@ -18,7 +18,9 @@
   "all_missions_xp",
   "column_break_1",
   "badge_xp",
-  "level_step"
+  "level_step",
+  "section_levels",
+  "level_names"
  ],
  "fields": [
   {
@@ -55,7 +57,19 @@
    "fieldtype": "Int",
    "label": "Level Step",
    "default": "50",
-   "description": "Level n needs step × n × (n − 1) XP: 0, 100, 300, 600, 1000 … with the default 50."
+   "description": "How big levels are. XP needed for a level = Level Step × level × (level − 1): with 300, level 2 needs 600 XP, level 5 needs 6,000, level 12 needs 39,600. Changing it changes everyone's level at once; nobody loses XP."
+  },
+  {
+   "fieldname": "section_levels",
+   "fieldtype": "Section Break",
+   "label": "Level Names"
+  },
+  {
+   "fieldname": "level_names",
+   "fieldtype": "Table",
+   "label": "Level Names",
+   "options": "TOB XP Level Name",
+   "description": "The name shown with each level (Level 4 · Disciple). A name lasts from its level until the next row's."
   }
  ],
  "permissions": [
@@ -66,5 +80,6 @@
    "create": 1
   }
  ],
- "links": []
+ "links": [],
+ "modified": "2026-12-22 11:00:00.000000"
 }
