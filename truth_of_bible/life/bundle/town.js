@@ -6,6 +6,15 @@
 'use strict';
 const TOWN = (() => {
   const L = LIFE3D, { M, add, ball, V, limb, rnd } = L;
+  // A beam of light that fades out along its length.
+  let BT = null; const BEAMTEX = () => { if (BT) return BT; const c = document.createElement('canvas'); c.width = 4; c.height = 64; const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 64); g.addColorStop(0, '#ffffff'); g.addColorStop(.35, '#7a7a7a'); g.addColorStop(1, '#000000'); x.fillStyle = g; x.fillRect(0, 0, 4, 64); BT = new T.CanvasTexture(c); BT.userData.keep = 1; return BT };
+  // The welcome banner: gold letters on deep red cloth (the words come from TOB Life Settings).
+  function BANNER(text) {
+    const c = document.createElement('canvas'); c.width = 512; c.height = 166; const tx = new T.CanvasTexture(c); tx.colorSpace = T.SRGBColorSpace; tx.anisotropy = 4;
+    const draw = () => { const x = c.getContext('2d'); x.fillStyle = '#7a1f24'; x.fillRect(0, 0, 512, 166); x.strokeStyle = '#c9a227'; x.lineWidth = 8; x.strokeRect(10, 10, 492, 146); x.fillStyle = '#f3d27a'; let f = 64; x.font = `700 ${f}px Poppins, "Noto Sans Tamil", sans-serif`; while (x.measureText(text).width > 450 && f > 22) { f -= 2; x.font = `700 ${f}px Poppins, "Noto Sans Tamil", sans-serif` } x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, 256, 86); tx.needsUpdate = true };
+    draw(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+    return new T.MeshStandardMaterial({ map: tx, side: T.DoubleSide, roughness: .85 });
+  }
   const MCm = (k, c, o) => L.MC('tw' + k, () => M(c, o || {}));
   const box0 = () => L.G('twbox0', () => new T.BoxGeometry(1, 1, 1).translate(0, .5, 0));
   const cyl = (r0, r1, h, n = 10) => L.G('twc' + r0 + '_' + r1 + '_' + h + '_' + n, () => new T.CylinderGeometry(r0, r1, h, n).translate(0, h / 2, 0));
@@ -357,11 +366,63 @@ const TOWN = (() => {
     function lighthouse(side, z) {
       const xs = shoreAt(side, z), x = xs - side * .45; USED.push([x, z, .7]); const v = scene(x, z, 'beacon', 1.6), h0 = H(x, z), rd = MCm('lhred', 0xb83a2a);
       add(v.R, cyl(.36, .42, .22, 14), stone, 0, h0, 0); add(v.R, cyl(.2, .28, 1.45, 14), white, 0, h0 + .2, 0); for (const y of [.55, 1.1]) add(v.R, cyl(.25, .27, .14, 14), rd, 0, h0 + y, 0); add(v.R, cyl(.3, .3, .05, 14), dark, 0, h0 + 1.65, 0); add(v.R, cyl(.13, .13, .24, 10), MCm('lamp', 0xfff2c0, { emissive: 0xffd070, emissiveIntensity: 1.2 }), 0, h0 + 1.7, 0); add(v.R, L.G('twlhr', () => new T.ConeGeometry(.2, .2, 10).translate(0, .1, 0)), rd, 0, h0 + 1.94, 0); add(v.R, box0(), dark, side * .02, h0 + .2, 0, [.02, .24, .1]).position.x = (side > 0 ? -1 : 1) * .27;
-      const gl = L.sprite(v.R, 0, h0 + 1.82, 0, 1.2, 1.2, .9, 0xffd890), bm = new T.Group(); bm.position.set(0, h0 + 1.82, 0); v.R.add(bm); const bmM = new T.MeshBasicMaterial({ color: 0xfff0b8, transparent: true, opacity: .16, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide, fog: false }); for (const q of [-1, 1]) { const c = new T.Mesh(L.G('twbeam', () => new T.ConeGeometry(.35, 5, 14, 1, true).translate(0, -2.5, 0)), bmM); c.rotation.z = q * Math.PI / 2; bm.add(c) }
+      const gl = L.sprite(v.R, 0, h0 + 1.82, 0, 1.2, 1.2, .9, 0xffd890), bm = new T.Group(); bm.position.set(0, h0 + 1.82, 0); v.R.add(bm); const bmM = new T.MeshBasicMaterial({ color: 0xfff0b8, map: BEAMTEX(), transparent: true, opacity: .16, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide, fog: false }); for (const q of [-1, 1]) { const c = new T.Mesh(L.G('twbeam', () => new T.ConeGeometry(.28, 4, 14, 1, true).translate(0, -2, 0)), bmM); c.rotation.z = q * Math.PI / 2; bm.add(c) }
       const kp = man(v, x - side * .1, z + .4, 0x4f6b5a, { turban: 0xe8dcc2, beard: GREY }, 'look'); face(kp, side, 0);
-      VG.pop(); TICK.push(t => { bm.rotation.y = t * .7; const f = L.since(v.e); gl.scale.setScalar(1.2 + (f < 1.2 ? 2.4 * Math.sin(Math.PI * f / 1.2) : .15 * Math.sin(t * 3))); bmM.opacity = .14 + (f < 1.2 ? .25 : 0) });
+      VG.pop(); TICK.push(t => { bm.rotation.y = t * .7; const f = L.since(v.e); gl.scale.setScalar(1.2 + (f < 1.2 ? 2.4 * Math.sin(Math.PI * f / 1.2) : .15 * Math.sin(t * 3))); bmM.opacity = .1 + (f < 1.2 ? .22 : 0) });
     }
     lighthouse(-1, Z0 - 1.4); lighthouse(1, Z1 + 1.6);
+    // ---- Where the journey starts: a ship has come in at the end of the road. Travellers walk down the
+    // gangplank and along the pier, up through a gate with a welcome banner, onto the road to the first stop.
+    {
+      const s0 = curve.getPointAt(0), t0 = curve.getTangentAt(0), ux = -t0.x, uz = -t0.z, ul = Math.hypot(ux, uz) || 1, dx = ux / ul, dz = uz / ul, nx = -dz, nz = dx;
+      const at = (a, b) => [s0.x + dx * a + nx * b, s0.z + dz * a + nz * b];
+      // How far the land goes before the sea, along the road's line.
+      let land = 0; for (let k = 0; k < 40; k++) { const [x, z] = at(k * .1, 0); if (H(x, z) < SEA + .05) { land = k * .1; break } }
+      const [cx, cz] = at(land + 1.2, 0), v = scene(cx, cz, 'ship', .6), deckY = SEA + .32, yaw = Math.atan2(dx, dz); USED.push([cx, cz, 2.6]);
+      const at2 = (a, b) => { const [x, z] = at(a, b); return [x - v.x, z - v.z] };
+      // The pier: planks on posts from the shore out into the sea.
+      const PL = 3.1, pier = new T.Group(); { const [x, z] = at2(land + PL / 2 - .35, 0); pier.position.set(x, deckY, z); pier.rotation.y = yaw; v.R.add(pier) }
+      add(pier, box0(), wood, 0, -.05, 0, [.85, .06, PL]); for (let k = 0; k < 6; k++) for (const q of [-1, 1]) add(pier, cyl(.04, .045, 1.5, 6), MCm('post', 0x5a3e28), q * .4, -1.45, -PL / 2 + .2 + k * (PL - .4) / 5);
+      for (let k = 0; k < 9; k++) add(pier, box0(), MCm('plank', 0x8a6644), 0, .01, -PL / 2 + .17 + k * .34, [.86, .012, .02]);
+      for (const [a, b, sx] of [[-.9, .3, 1], [-.7, .32, .8], [.6, -.3, 1]]) add(pier, box0(), MCm('crate', 0x9a7a52), b, 0, a, [.2 * sx, .18 * sx, .2 * sx]);
+      add(pier, cyl(.08, .06, .2, 8), clay, -.3, 0, -1.1); add(pier, cyl(.07, .05, .18, 8), clay, -.32, 0, -.9);
+      // The ship, tied up alongside, rocking a little: a rounded hull, a deck, a mast and a striped sail.
+      const ship = new T.Group(); { const [x, z] = at2(land + 1.8, .95); ship.position.set(x, SEA, z); ship.rotation.y = yaw; v.R.add(ship) }
+      const hullG = L.G('twhull', () => { const g = new T.CylinderGeometry(.42, .42, 2.3, 18, 6, false, Math.PI / 2, Math.PI); g.rotateX(Math.PI / 2); g.rotateZ(Math.PI); const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const z = p.getZ(i), q = Math.max(0, Math.abs(z) - .55) / .6; p.setX(i, p.getX(i) * (1 - .8 * q * q)); p.setY(i, p.getY(i) * (1 - .25 * q) + .12 * q * q) } g.computeVertexNormals(); return g });
+      const hull = add(ship, hullG, MCm('hull', 0x6a4426), 0, .2, 0); hull.scale.set(1, .9, 1);
+      add(ship, box0(), MCm('deck', 0x9a7650), 0, .18, 0, [.7, .04, 1.5]); add(ship, box0(), MCm('hullband', 0x2f4d6a), 0, .14, 0, [.86, .06, 1.62]);
+      add(ship, cyl(.035, .045, 1.9, 8), wood, 0, .2, -.1); add(ship, cyl(.02, .02, 1.2, 6), wood, 0, 1.75, -.1).rotation.z = Math.PI / 2;
+      const sailM = L.MC('twsail', () => { const c = document.createElement('canvas'); c.width = 64; c.height = 64; const x = c.getContext('2d'); x.fillStyle = '#efe4cc'; x.fillRect(0, 0, 64, 64); x.fillStyle = '#a8433a'; for (const y of [10, 30, 50]) x.fillRect(0, y, 64, 7); const tx = new T.CanvasTexture(c); tx.colorSpace = T.SRGBColorSpace; tx.userData.keep = 1; return new T.MeshStandardMaterial({ map: tx, side: T.DoubleSide, roughness: .9 }) });
+      const sailG = L.G('twsailg', () => { const g = new T.PlaneGeometry(1.1, 1.05, 8, 4), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i); p.setZ(i, .16 * (1 - (x / .55) ** 2)) } g.computeVertexNormals(); return g });
+      const sail = add(ship, sailG, sailM, 0, 1.2, -.02); sail.castShadow = false; for (const q of [-1, 1]) add(ship, box0(), MCm('hull', 0x6a4426), q * .36, .18, 0, [.07, .16, 1.5]); for (const q of [-1, 1]) { const post = add(ship, L.G('twpost', () => new T.TorusGeometry(.22, .045, 6, 10, Math.PI / 1.6)), MCm('hull', 0x6a4426), 0, .38, q * .82); post.rotation.y = Math.PI / 2; post.rotation.z = q > 0 ? -.4 : Math.PI + .4 }
+      const flag = add(ship, L.G('twflag', () => new T.PlaneGeometry(.22, .12).translate(.11, 0, 0)), MCm('flag', 0xc9a227, { side: T.DoubleSide }), 0, 2.05, -.1); flag.castShadow = false;
+      for (let k = 0; k < 3; k++) add(ship, box0(), MCm('crate', 0x9a7a52), (k - 1) * .2, .2, .45, [.16, .14, .16]);
+      const sailor = man({ R: ship, x: 0, z: 0, say: 'ship' }, 0, -.55, 0x3f5a7a, { turban: 0xe8dcc2, beard: BEARD }, 'wave'); sailor.position.y = .2;
+      // The gangplank from the deck down to the pier.
+      { const [x, z] = at2(land + 1.75, .52); const gp = add(v.R, box0(), MCm('plank', 0x8a6644), x, deckY - .02, z, [.5, .03, .22]); gp.rotation.y = yaw + Math.PI / 2; gp.rotation.z = .1 }
+      // Travellers off the ship: down the plank, along the pier, through the gate and up the road.
+      const route = [at(land + 1.75, .95), at(land + 1.75, .2), at(land - .2, 0), at(-.4, 0), ...[0, .018, .036, .055].map(u => { const p = curve.getPointAt(u); return [p.x, p.z] })], segs = []; let tot = 0;
+      for (let k = 1; k < route.length; k++) { const l = Math.hypot(route[k][0] - route[k - 1][0], route[k][1] - route[k - 1][1]); segs.push(l); tot += l }
+      const walkAt = q => { let d = q * tot; for (let k = 0; k < segs.length; k++) { if (d <= segs[k]) { const f = d / segs[k], a = route[k], b = route[k + 1]; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, b[0] - a[0], b[1] - a[1], k] } d -= segs[k] } const e = route[route.length - 1]; return [e[0], e[1], 0, -1, segs.length] };
+      const trav = [0, 1, 2, 3, 4].map(k => { const p = k === 2 ? woman(v, cx, cz, k, 'walk') : k === 4 ? kid(v, cx, cz, k, 'walk') : male(v, cx, cz, k, 'walk'); if (k === 1) onHead(p, cyl(.12, .1, .1, 8), MCm('bundle', 0xa8844a)); return p });
+      v.ticks.push(t => trav.forEach((p, k) => { const q = ((t * .028 + k * .2) % 1), [x, z, ddx, ddz, sg] = walkAt(q), onBoat = sg <= 1, y = sg <= 2 ? deckY + (onBoat ? .06 * Math.sin(t * .9) : 0) - .02 : H(x, z); p.position.set(x - v.x, Math.max(y, sg <= 2 ? deckY - .02 : -9), z - v.z); face(p, ddx, ddz); p.visible = q < .96 && q > .02 }));
+      // A dock hand carrying a crate up and down the pier.
+      const dh = male(v, cx, cz, 5, 'carry'); onHead(dh, box0(), MCm('crate', 0x9a7a52), .38, [.18, .14, .18]);
+      v.ticks.push(t => { const ph = (t * .08) % 2, u = ph < 1 ? ph : 2 - ph, [x, z] = at(land + 1.9 - u * 2.1, -.25); dh.position.set(x - v.x, u > .8 ? H(x, z) : deckY - .02, z - v.z); face(dh, ph < 1 ? -dx : dx, ph < 1 ? -dz : dz) });
+      v.ticks.push(t => { ship.rotation.z = .035 * Math.sin(t * .9); ship.rotation.x = .015 * Math.sin(t * .63); ship.position.y = SEA + .03 * Math.sin(t * .9 + 1); flag.rotation.y = .4 * Math.sin(t * 2.3); sailor.rotation.y = Math.PI / 2 + .3 * Math.sin(t * .5) });
+      // The gate at the top of the beach: two stone towers, a beam, and a banner that sways in the wind.
+      const [gx, gz] = at(-.55, 0), gv = scene(gx, gz, 'welcome', 1.2); USED.push([gx, gz, 1.3]); const gy = H(gx, gz);
+      const gate = new T.Group(); gate.position.set(0, gy, 0); gate.rotation.y = yaw; gv.R.add(gate);
+      for (const q of [-1, 1]) { add(gate, box0(), stone, q * .72, 0, 0, [.32, 1.45, .32]); add(gate, box0(), stone, q * .72, 1.45, 0, [.4, .1, .4]); for (const c of [-1, 1]) add(gate, box0(), stone, q * .72 + c * .12, 1.55, 0, [.1, .1, .4]) }
+      add(gate, box0(), wood, 0, 1.3, 0, [1.8, .1, .12]);
+      const BW = 1.3, ban = add(gate, L.G('twbanner', () => { const g = new T.PlaneGeometry(BW, .42, 10, 2); g.translate(0, -.21, 0); return g }), BANNER(X.welcome || 'Welcome'), 0, 1.28, .07); ban.castShadow = false;
+      const bp = ban.geometry.attributes.position, b0 = Float32Array.from(bp.array);
+      gv.ticks.push(t => { for (let i = 0; i < bp.count; i++) { const x = b0[i * 3], y = b0[i * 3 + 1]; bp.setZ(i, (-y) * .12 * Math.sin(t * 1.7 + x * 2.2)) } bp.needsUpdate = true });
+      for (const q of [-1, 1]) { const [x, z] = at(-.55, q * 1.05); palm2(x + nx * q * .1, z + nz * q * .1, .55) }
+      // A guard at the gate who greets the travellers.
+      const gd = man(gv, gx + nx * .45 - dx * .1, gz + nz * .45 - dz * .1, 0x8a2a2a, { turban: 0xc9a227 }, 'greet'); face(gd, -nx, -nz);
+    }
+
     if (SC) {
       // Islands out at sea, each with its own life: a campfire, fishermen at their nets, people praying, a boat being
       // built, shepherds, a family picnic. Some have a ferry to the mainland. Tap an island to fly down to it.

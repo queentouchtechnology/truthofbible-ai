@@ -25,6 +25,7 @@
   "section_map",
   "map_talks",
   "map_return",
+  "map_welcome",
   "section_sound",
   "sound_on",
   "music_on",
@@ -136,6 +137,13 @@
    "description": "Some groups on the journey map (and the people watching the sky on the Mount of Olives) talk about these verses, ; between. Empty: they talk about their stop's verses like everyone else."
   },
   {
+   "fieldname": "map_welcome",
+   "fieldtype": "Data",
+   "default": "Welcome to Jerusalem",
+   "label": "Welcome banner on the journey map",
+   "description": "The words on the banner over the gate where travellers come off the ship at the start of the road. Empty uses Welcome to Jerusalem (or the phone's language when English only is off)."
+  },
+  {
    "fieldname": "section_sound",
    "fieldtype": "Section Break",
    "label": "Sounds"
@@ -218,5 +226,5 @@
   }
  ],
  "links": [],
- "modified": "2026-12-25 15:00:00.000000"
+ "modified": "2026-12-25 15:30:00.000000"
 }

@@ -102,6 +102,7 @@ const SOUND = (() => {
     vineyard: () => burst(900, .8, .5, .25), press: () => { for (let i = 0; i < 3; i++) burst(800, .9, .2, .3, i * .3) },
     potter: () => tone('sawtooth', 90, 95, 1.2, .05, { ff: 300, vib: .05, vr: 6 }), baker: () => TAPS.fire(),
     island: () => burst(700, .5, 1.2, .2), watchers: () => TAPS.star(), prayer: () => tone('sine', 293.66, 293.66, 1.4, .06),
+    ship: () => { tone('sawtooth', 110, 108, 1.4, .14, { ff: 420, fq: 2, a: .15 }); tone('sawtooth', 165, 163, 1.4, .08, { ff: 500, fq: 2, a: .15 }) }, welcome: () => TAPS.star(),
     boatyard: () => TAPS.carpenter(), picnic: () => TAPS.hen(), shaduf: () => burst(800, 1, .4, .3), strangers: null, neighbours: null,
   });
   const soft = () => tone('sine', 660, 640, .18, .05); // a soft tick for people and things without their own sound

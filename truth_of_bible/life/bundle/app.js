@@ -28,7 +28,7 @@
     const E = eras[era] || {}, doneE = lv.filter(l => l.state === 'done'), soon = lv.length && lv.every(l => l.state === 'soon');
     $('#et').innerHTML = `<b>${esc(E.title || '')}</b>${esc(soon ? t('eraSoon') : (E.line || ''))}`;
     $('#ed').hidden = !doneE.length; if (doneE.length) $('#ed').textContent = t('eraDone', { a: doneE[0].n, b: doneE[doneE.length - 1].n });
-    if (mapOk === null) mapOk = MAP3D.mount($('#pth'), (n, a) => openLevel(n, a === 'rev'), { verses: refs => call('verses', { refs }), openRef: ref => call('open_ref', { ref }), ret: () => ((HOME || {}).settings || {}).map_return || '' });
+    if (mapOk === null) mapOk = MAP3D.mount($('#pth'), (n, a) => openLevel(n, a === 'rev'), { verses: refs => call('verses', { refs }), openRef: ref => call('open_ref', { ref }), ret: () => ((HOME || {}).settings || {}).map_return || '', welcome: () => ((HOME || {}).settings || {}).map_welcome || '' });
     const focus = (lv.find(l => l.state === 'now') || lv.find(l => l.due) || doneE[doneE.length - 1] || lv[0] || {}).n;
     if (mapOk) MAP3D.show(lv, focus);
   }
