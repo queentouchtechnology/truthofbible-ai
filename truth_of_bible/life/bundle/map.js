@@ -59,7 +59,7 @@ const MAP3D = (() => {
     holder.addEventListener('click', e => { const b = e.target.closest('.m3n'); if (b && !b.disabled) onPick(+b.dataset.n, b.dataset.a) });
     new ResizeObserver(() => { size(); go() }).observe(holder); return true
   }
-  const cl = z => Math.min(zMax + 2, Math.max(zMin - 4, z)), clX = x => Math.max(-14, Math.min(14, x)), clD = d => Math.max(3.2, Math.min(30, d)), clP = p => Math.max(.32, Math.min(1.3, p));
+  const cl = z => Math.min(zMax + 2, Math.max(zMin - 4, z)), clX = x => Math.max(-21, Math.min(21, x)), clD = d => Math.max(3.2, Math.min(30, d)), clP = p => Math.max(.32, Math.min(1.3, p));
   function size() { if (!R2) return; const w = holder.clientWidth || 360, h = holder.clientHeight || 520; R2.setSize(w, h, false); c3.aspect = w / h; c3.updateProjectionMatrix() }
 
   // levels: [{n, title, state:'done'|'now'|'lock'|'soon', score, due, mark, g:'ML'}]; focus: the level to start at.

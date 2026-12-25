@@ -214,7 +214,7 @@ const LIFE3D = (() => {
     // A real donkey when its model is ready: the shapes above stay (hidden) so the rider, baskets and head positions still work.
     const md = window.MODELS && MODELS.swap(g, 'donkey', 1.38); if (md) { b.children.forEach(c => c.visible = false); add(b, box, M(0x7c1728), -.04, DK_BACK + .02, 0, [.42, .04, .5]) }
     let r = null; if (rider) { r = person(b, -.05, md ? DK_BACK - .2 : 1.12, 0, .78, 0xe6d6c4, { veil: 0x2f62b5 }); if (child) baby(r, .34, .9, 0, 1.1) }
-    return { g, b, neck, r, legs, off: 0, x, z }
+    return { g, b, neck, r, legs, off: 0, x, z, seat: md ? DK_BACK - .2 : 1.12 } // seat: where a rider sits on this donkey.
   }
   function sheep(p, x, z, r = 0, s = 1) {
     const g0 = new T.Group(); g0.position.set(x, 0, z); g0.rotation.y = r; g0.scale.setScalar(s); p.add(g0); const g = new T.Group(); g0.add(g); touch(g0, 'sheep', { hop: g, y: .4, by: .7, r: .45 }); const f = MC('wool', () => MT(0xf3e9d8, 'thatch', [2, 2], { roughness: 1 })), d = M(0x5a4236);

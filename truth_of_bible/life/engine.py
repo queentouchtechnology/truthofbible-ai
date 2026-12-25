@@ -78,9 +78,10 @@ def settings() -> dict:
 			"sound_volume": max(0, min(100, cint(s.get("sound_volume")) if s.get("sound_volume") is not None else 70)),
 			# Real animals and plants: an empty number means the scene's own fallback.
 			"models": {"on": cint(s.get("models_on")), "plants": cint(s.get("plants_on")),
-					   "max": _num(s.get("models_max"), 40), "each": _num(s.get("models_each"), 14),
-					   "trees": _num(s.get("trees_max"), 8), "rocks": _num(s.get("rocks_max"), 40),
-					   "first": (s.get("models_first") or "").strip(), "wait": _num(s.get("models_wait"), 3)},
+					   "max": _num(s.get("models_max"), 150), "each": _num(s.get("models_each"), 70), "birds": _num(s.get("birds_max"), 60),
+					   "trees": _num(s.get("trees_max"), 24), "rocks": _num(s.get("rocks_max"), 400), "dress": _num(s.get("dress_pct"), 100),
+					   "first": (s.get("models_first") or "").strip(), "wait": _num(s.get("models_wait"), 3),
+					   "forest": cint(s.get("forest_on")), "ftrees": _num(s.get("forest_trees"), 24)},
 		}
 	s = _cached("settings", make)
 	if not (s["order"] or s["match"] or s["retell"]):

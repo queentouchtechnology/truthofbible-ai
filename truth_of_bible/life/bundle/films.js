@@ -248,6 +248,9 @@ const FILMS = (() => {
   function build(VS, d, i) {
     if (SPECIAL[d.kit]) return SPECIAL[d.kit](VS, d);
     const v = mk(VS, d), g = v.g; L.reseed(101 + i * 7); const info = (KITS[d.kit] || KITS.room)(g, d) || {};
+    // Real plants and stones round the edge of outdoor places, never where the people stand (nature kit, CC0).
+    const DRESS = { field: 0, hill: 0, village: 0, road: 0, garden: 0, mount: 0, wheat: 0, desert: 1, egypt: 1, stable: 0, river: 0 }, wet = d.kit === 'river' ? z => z > -4.5 && z < -.7 : () => false;
+    if (d.kit in DRESS && window.MODELS) MODELS.dress(g, 26, () => { for (let k = 0; k < 12; k++) { const x = (Math.random() - .5) * 17, z = -10 + Math.random() * 12.5; if ((Math.abs(x) < 4.2 && z > -4.5) || wet(z)) continue; return [x, z] } return null }, H, 1, DRESS[d.kit] === 1);
     if (d.time !== 'night') dust(g, info.light === 'indoor' || d.time === 'dusk');
     v.sky = info.sky; v.bg = info.bg; v.fogKind = info.fog || (info.sky || 'night'); v.light = info.light || info.sky || 'night';
     const C = (d.cast || []).map(c => cast(g, c, d)); const P = (d.props || []).map(p => prop(g, p));

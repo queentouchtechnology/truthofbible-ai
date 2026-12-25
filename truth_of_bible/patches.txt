@@ -36,3 +36,4 @@ truth_of_bible.patches.v1_0.life_sounds
 truth_of_bible.patches.v1_0.life_welcome
 truth_of_bible.patches.v1_0.life_era3
 truth_of_bible.patches.v1_0.life_models
+truth_of_bible.patches.v1_0.life_models_birds

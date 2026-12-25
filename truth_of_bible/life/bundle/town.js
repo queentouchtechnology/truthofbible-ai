@@ -33,6 +33,8 @@ const TOWN = (() => {
     if (ox) { add(neck, ball, m, .1, .02, 0, [.2, .2, .18]); add(neck, ball, m, .3, -.05, 0, [.17, .14, .13]); add(neck, ball, dk, .45, -.09, 0, [.05, .05, .08]); for (const q of [-1, 1]) { const hn = add(neck, L.G('twhorn', () => new T.ConeGeometry(.03, .2, 6)), MCm('horn', 0xe8dcc0), .22, .13, q * .14); hn.rotation.x = q * -1.1 } add(b, ball, m, .32, H + .17, 0, [.14, .1, .18]) }
     else { add(neck, limb([V(0, 0), V(.14, .22), V(.26, .42)], .12, .08), m); add(neck, ball, m, .38, .44, 0, [.22, .09, .09]).rotation.z = -.5; add(neck, box0(), mn, .08, .08, 0, [.07, .38, .03]).rotation.z = -.55; for (const q of [-1, 1]) add(neck, L.G('twear', () => new T.ConeGeometry(.025, .09, 5)), m, .28, .58, q * .04); add(b, limb([V(-.55, H + .05), V(-.68, H - .15), V(-.66, H - .45)], .05, .03), mn) }
     const legs = []; for (const [lx, lz, ph] of [[.36, .13, 0], [.36, -.13, 3.14], [-.38, .13, 1.4], [-.38, -.13, 4.5]]) { const hip = new T.Group(); hip.position.set(lx, H - .08, lz); b.add(hip); add(hip, limb([V(0, .04), V(0, -(H - .08) * .52)], ox ? .1 : .08, .055), m); const kn = new T.Group(); kn.position.y = -(H - .08) * .52; hip.add(kn); add(kn, limb([V(0, 0), V(0, -(H - .08) * .46)], .045, .035), m); add(kn, ball, dk, .01, -(H - .08) * .48, 0, [.055, .035, .055]); legs.push({ hip, kn, ph }) }
+    // Real oxen and horses when their models are ready; the shapes above stay hidden so the plough, cart and legs still work.
+    const mk = { ox: 'ox', ox2: 'cow', horse: 'horse', horse2: 'whitehorse', horse3: 'horse' }[kind]; if (mk && window.MODELS && MODELS.swap(g, mk, ox ? 1.3 : 1.35)) b.children.forEach(c => c.visible = false); // Riders added later stay visible.
     return { g, b, neck, legs, H };
   }
   function gait(a, t, sp, amp = .35) { a.legs.forEach(l => { l.hip.rotation.z = amp * Math.sin(t * sp + l.ph); l.kn.rotation.z = -amp * 1.4 * Math.max(0, Math.cos(t * sp + l.ph)) }); a.b.position.y = .02 * Math.abs(Math.sin(t * sp)) }
@@ -354,7 +356,7 @@ const TOWN = (() => {
     {
       const Q = V(0, 0), TG = V(0, 0), go = [];
       for (let k = 0; k < 2; k++) { const hs = quad(S3, k ? 'horse3' : 'horse'); hs.g.scale.setScalar(.36); const rd = L.person(hs.b, -.04, hs.H + .1, 0, .95, 0x9a2a24, { turban: 0xa8a8b0 }); add(L.headOf(rd), box0(), MCm('crest', 0xc8302a), 0, .36, 0, [.04, .1, .22]); const e = L.touch(hs.g, 'scene', { say: 'horse', y: 1.3, by: 2.4, r: .5 }); go.push({ o: hs, e, u0: .1 + k * .015, sp: .0045, lane: .22, horse: 1 }) }
-      { const dk = L.donkey(S3, 0, 0, .3, false, false), rd = L.person(dk.b, -.05, 1.12, 0, .8, 0x7a5236, { turban: 0xd8c8a8, beard: BEARD }); L.touch(dk.g, 'scene', { say: 'donkey', y: 1.1, by: 2.2, r: .5 }); go.push({ d: dk, u0: .55, sp: -.0018, lane: -.25 }) }
+      { const dk = L.donkey(S3, 0, 0, .3, false, false), rd = L.person(dk.b, -.05, dk.seat || 1.12, 0, .8, 0x7a5236, { turban: 0xd8c8a8, beard: BEARD }); L.touch(dk.g, 'scene', { say: 'donkey', y: 1.1, by: 2.2, r: .5 }); go.push({ d: dk, u0: .55, sp: -.0018, lane: -.25 }) }
       { const ox = quad(S3, 'ox'); ox.g.scale.setScalar(.3); const cart = new T.Group(); S3.add(cart); add(cart, box0(), wood, -.1, .1, 0, [.5, .1, .32]); const wl = []; for (const q of [-1, 1]) { const w = add(cart, L.G('twcw', () => new T.CylinderGeometry(.12, .12, .03, 14).rotateX(Math.PI / 2)), MCm('wheel', 0x5a3a24), -.1, .12, q * .19); wl.push(w) } add(cart, box0(), wood, .3, .12, 0, [.5, .02, .03]); for (let k = 0; k < 4; k++) add(cart, ball, MCm('sack', 0xd8c8a0), -.22 + (k % 2) * .14, .24, -.07 + Math.floor(k / 2) * .14, [.07, .06, .06]); const dr = L.person(cart, .05, .1, 0, .3, 0x4f6b5a, { turban: 0xe8dcc2, beard: BEARD }); dr.position.y = .12; L.touch(cart, 'scene', { say: 'cart', y: .3, by: .9, r: .45 }); go.push({ o: ox, cart, wl, u0: .32, sp: .0011, lane: .27 }) }
       TICK.push(t => go.forEach(g => { const u = (((g.u0 + t * g.sp) % 1) + 1) % 1; curve.getPointAt(u, Q); curve.getTangentAt(u, TG); const nx = -TG.z, nz = TG.x, x = Q.x + nx * g.lane, z = Q.z + nz * g.lane, ry = g.sp > 0 ? Math.atan2(-TG.z, TG.x) : Math.atan2(TG.z, -TG.x), h = H(x, z) + .02;
         if (g.d) { g.d.g.position.set(x, h, z); g.d.g.rotation.y = ry; donkeyGait(g.d, t, 5); return }
@@ -447,6 +449,33 @@ const TOWN = (() => {
         const hb = male(v, x - side * .3, z + .3, 2, 'carry'); onHead(hb, cyl(.12, .09, .08, 10), MCm('basket', 0xa8844a)); v.ticks.push(t => { const ph = (t * .1) % 2, u = ph < 1 ? ph : 2 - ph, xx = xs - side * .1 - side * u * 1.2; place(v, hb, xx, z + .45); face(hb, -side * (ph < 1 ? 1 : -1), 0) });
       }
     }
+
+
+    // The living land on the big island too: real bushes, ferns, flowers, stones and field walls between the scenes.
+    if (window.MODELS) { const MZ = Z0 - 1, MN = -len + 2; MODELS.dress(S3, Math.round(len * 2.2), () => { for (let k = 0; k < 30; k++) { const z = MN + rnd() * (MZ - MN), e = edge(z), x = (rnd() - .5) * 2 * (e - .6); if (dRoad(x, z) < 1 || dRiver(x, z) < .6 || H(x, z) < SEA + .08 || !isFree(x, z, .25)) continue; return [x, z] } return null }, H, .38) }
+
+    // ---- The forest: its own island out at sea, with tall pines, shade trees and olives, bushes, ferns and rocks,
+    // and the wild animals of the hills: a stag and deer, foxes, wolves, a husky and an alpaca, all walking about.
+    // Real models first; the shapes made in code only if a model is missing.
+    const MD = window.MODELS; if (SC && (!MD || MD.CFG.forest)) try {
+      const NI = Math.max(4, Math.round(N / 2.5)), z = -(1 + .5) * len / NI + 1, side = -1, rx = 4.6, rz = 4, ix = side * (edge(z) + 4.4 + rx); ISLE.push({ x: ix, z, rx, rz });
+      add(S3, L.G('twforest', () => L.lumpy(new T.SphereGeometry(1, 32, 18), .1, 1.4, 11)), MCm('isand', 0xe6d3a2, { roughness: 1 }), ix, SEA - .3, z, [rx, .5, rz]).receiveShadow = true;
+      add(S3, L.G('twforestg', () => L.lumpy(new T.SphereGeometry(1, 28, 14), .12, 1.6, 13)), MCm('fgrass', 0x5d8c3e, { roughness: 1 }), ix, SEA - .05, z, [rx * .82, .28, rz * .82]).receiveShadow = true;
+      const v = scene(ix, z, 'forest', .6), inside = q => { for (let k = 0; k < 40; k++) { const a = rnd() * 6.283, r = Math.sqrt(rnd()) * q; const x = ix + Math.cos(a) * rx * r, zz = z + Math.sin(a) * rz * r; if (H(x, zz) > SEA + .05) return [x, zz] } return [ix, z] };
+      // Trees: real pines, shade trees and olives up to the setting; the forest keeps its own count.
+      const nT = MD ? MD.CFG.ftrees : 14, TK = ['pine', 'tree', 'pine', 'olive'];
+      for (let k = 0; k < nT; k++) { const [x, zz] = inside(.72), kind = TK[k % TK.length], hgt = kind === 'pine' ? .95 + rnd() * .4 : kind === 'tree' ? .8 + rnd() * .25 : .6;
+        const g = new T.Group(); v.R.add(g); place(v, g, x, zz); const real = MD && MD.prop(g, kind, hgt, { cap: nT }); if (!real) { g.parent.remove(g); const t = L.tree(v.R, x - v.x, zz - v.z, .32, kind === 'olive' ? 0x8a9a5e : 0x4f8a3e); t.position.y = H(x, zz) } }
+      for (let k = 0; k < 16; k++) { const [x, zz] = inside(.85), kind = ['bush', 'fern', 'bushf', 'rock', 'plant', 'flowers'][k % 6]; const g = new T.Group(); v.R.add(g); place(v, g, x, zz); if (!(MD && MD.prop(g, kind, null, { cap: 16 }))) v.R.remove(g); else g.scale.multiplyScalar(.45) }
+      // The animals: each walks to a free spot, waits a while, then goes on; wolves and foxes sometimes run.
+      const WILD = [['stag', 1.7, .32, 'deer'], ['deer', 1.45, .34, 'deer'], ['deer', 1.45, .34, 'deer'], ['fox', .8, .5, 'dog'], ['wolf', 1.15, .55, 'dog'], ['wolf', 1.15, .55, 'dog'], ['husky', .95, .5, 'dog'], ['alpaca', 1.5, .25, null]];
+      const herd = []; for (const [k, ln, sp, code] of WILD) { const hd = new T.Group(); v.R.add(hd); hd.scale.setScalar(.3); const [x, zz] = inside(.6); place(v, hd, x, zz);
+        let ok = MD && MD.put(hd, k, ln, { force: 1 }); if (!ok && code) { const b = SC.beast(hd, code); b.g.scale.setScalar(code === 'dog' ? 1 : .9); ok = b.g } if (!ok) { v.R.remove(hd); continue }
+        L.touch(hd, 'scene', { say: k, y: .3, by: .8, r: .35 }); herd.push({ hd, sp, x, z: zz, tx: x, tz: zz, wait: rnd() * 4, run: 1 }) }
+      v.ticks.push((t, dt) => { for (const a of herd) { const dx = a.tx - a.x, dz = a.tz - a.z, d = Math.hypot(dx, dz);
+        if (d < .05) { if ((a.wait -= dt) < 0) { const p = inside(.62); a.tx = p[0]; a.tz = p[1]; a.wait = 2 + rnd() * 6; a.run = a.sp > .45 && rnd() < .3 ? 2.6 : 1 } continue }
+        const st = Math.min(d, a.sp * a.run * dt); a.x += dx / d * st; a.z += dz / d * st; place(v, a.hd, a.x, a.z); face(a.hd, dx, dz) } });
+    } catch (e) { window.MAP_ERR = String(e && e.stack || e) }
 
     TALKS.forEach((g, i) => { if (i % 6 === 3) g.ret = true });
     // Only the larger shapes (robes, bodies, walls) cast real shadows; small parts would cost a lot on phones for nothing.

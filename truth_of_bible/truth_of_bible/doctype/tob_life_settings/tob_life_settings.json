@@ -34,12 +34,16 @@
   "models_on",
   "models_max",
   "models_each",
+  "birds_max",
   "column_break_models",
   "plants_on",
   "trees_max",
   "rocks_max",
+  "dress_pct",
   "models_first",
   "models_wait",
+  "forest_on",
+  "forest_trees",
   "section_bundle",
   "use_built_in",
   "bundle",
@@ -183,28 +187,36 @@
    "fieldname": "section_models",
    "fieldtype": "Section Break",
    "label": "Real animals and plants",
-   "description": "Free 3D models (CC0) used in place of the shapes made in code. Animals far away and anything past these limits stay made in code, so phones stay smooth."
+   "description": "Free 3D models (CC0) used in place of the shapes made in code. The shapes made in code are only the last choice: for animals with no model, or past these limits."
   },
   {
    "fieldname": "models_on",
    "fieldtype": "Check",
    "label": "Real 3D animals",
    "default": "1",
-   "description": "Sheep, donkeys, deer, dogs and birds walk, graze and fly as real models."
+   "description": "Sheep, goats, donkeys, oxen, cows, horses, deer, dogs, hens, birds, chicks and fish walk, graze, swim and fly as real models. Camels stay made in code (no free model exists)."
   },
   {
    "fieldname": "models_max",
    "fieldtype": "Int",
    "label": "Most real animals in one scene",
-   "default": "40",
+   "default": "150",
    "depends_on": "models_on"
   },
   {
    "fieldname": "models_each",
    "fieldtype": "Int",
    "label": "Most of one kind in one scene",
-   "default": "14",
+   "default": "70",
    "depends_on": "models_on"
+  },
+  {
+   "fieldname": "birds_max",
+   "fieldtype": "Int",
+   "label": "Most real birds and fish in one scene",
+   "default": "60",
+   "depends_on": "models_on",
+   "description": "Counted on their own, so big flocks on the ground never leave the sky empty."
   },
   {
    "fieldname": "column_break_models",
@@ -215,28 +227,36 @@
    "fieldtype": "Check",
    "label": "Real trees and rocks",
    "default": "1",
-   "description": "Olive trees, shade trees and rocks from the nature kit."
+   "description": "Olive trees, shade trees, pines, bushes, ferns, flowers, stones and field walls of piled stones from the nature kit."
   },
   {
    "fieldname": "trees_max",
    "fieldtype": "Int",
    "label": "Most real trees of each kind in one scene",
-   "default": "8",
+   "default": "24",
    "depends_on": "plants_on"
   },
   {
    "fieldname": "rocks_max",
    "fieldtype": "Int",
-   "label": "Most real rocks in one scene",
-   "default": "40",
+   "label": "Most real rocks and plants in one scene",
+   "default": "400",
    "depends_on": "plants_on"
+  },
+  {
+   "fieldname": "dress_pct",
+   "fieldtype": "Int",
+   "label": "Plants and stones on the land (%)",
+   "default": "100",
+   "depends_on": "plants_on",
+   "description": "How many bushes, flowers and stones are scattered over the roads, the map and the films. 0 = none, 100 = normal, 150 = more."
   },
   {
    "fieldname": "models_first",
    "fieldtype": "Data",
    "label": "Load these first",
-   "default": "sheep, donkey, deer, dog, bird, olive, tree, rock",
-   "description": "Loaded before the map or a level opens. Others: ox, cow, horse, whitehorse, stag, alpaca, husky, fox, wolf, dove, chick, fish, bush, bushf, flowers, plant, fern."
+   "default": "sheep, donkey, deer, goat, dog, bird, hen, ox, cow, horse, whitehorse, chick, fish, stag, fox, wolf, husky, alpaca, pine, olive, tree, rock",
+   "description": "Loaded before the map or a level opens. Others: dove, bush, bushf, flowers, plant, fern."
   },
   {
    "fieldname": "models_wait",
@@ -244,6 +264,20 @@
    "label": "Wait for them at most (seconds)",
    "default": "3",
    "description": "After this the scene opens anyway, with the shapes made in code for anything not loaded yet."
+  },
+  {
+   "fieldname": "forest_on",
+   "fieldtype": "Check",
+   "label": "Forest island",
+   "default": "1",
+   "description": "An island of its own out at sea with pines, shade trees and olives, and wild animals: a stag, deer, foxes, wolves, a husky and an alpaca."
+  },
+  {
+   "fieldname": "forest_trees",
+   "fieldtype": "Int",
+   "label": "Trees on the forest island",
+   "default": "24",
+   "depends_on": "forest_on"
   },
   {
    "fieldname": "section_bundle",
@@ -302,5 +336,5 @@
   }
  ],
  "links": [],
- "modified": "2026-12-25 19:30:00.000000"
+ "modified": "2026-12-26 11:00:00.000000"
 }
