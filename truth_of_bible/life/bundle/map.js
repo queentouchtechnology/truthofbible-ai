@@ -22,7 +22,7 @@ const MAP3D = (() => {
     const rk = L.MC('maprock', () => L.MT(0x8a8070, 'stone', [2, 2], { roughness: .95 })); for (let i = 0; i < 10; i++) { const q = pts[Math.floor(rnd() * (pts.length - 1))], a = pts[Math.min(pts.length - 1, pts.indexOf(q) + 1)], tx = a[0] - q[0], tz = a[1] - q[1], l = Math.hypot(tx, tz) || 1, x = q[0] + tz / l * (.5 + rnd() * .6), z = q[1] - tx / l * (.5 + rnd() * .6), r = add(S3, L.G('maprk' + (i % 3), () => L.lumpy(new T.SphereGeometry(1, 12, 9), .35, 1.6, i)), rk, x, SEA + .02, z, [.22 + rnd() * .2, .16 + rnd() * .14, .2 + rnd() * .2]); r.rotation.y = rnd() * 6; const sp = L.sprite(S3, x, SEA + .15, z, .5, .3, 0, 0xffffff); sp.material.blending = T.NormalBlending; TICK.push(t => { const u = Math.max(0, Math.sin(t * 1.1 + i)); sp.material.opacity = .7 * u * u; sp.scale.set(.4 + .4 * u, .2 + .3 * u, 1); sp.position.y = SEA + .1 + .15 * u }) }
   }
   function mount(el, onPick, opt) {
-    OPT = opt || {}; holder = el; holder.innerHTML = ''; cv2 = document.createElement('canvas'); holder.append(cv2);
+    OPT = opt || {}; holder = el; const ld = holder.querySelector('.m3load'); holder.innerHTML = ''; cv2 = document.createElement('canvas'); holder.append(cv2); if (ld) holder.append(ld);
     try { R2 = new T.WebGLRenderer({ canvas: cv2, antialias: true }) } catch (e) { R2 = null; holder.textContent = t('no3d'); return false }
     R2.setPixelRatio(Math.min(1.5, devicePixelRatio || 1)); R2.shadowMap.enabled = true; PF2 = L.perf(R2, 1.5); R2.shadowMap.type = T.PCFSoftShadowMap; R2.toneMapping = T.ACESFilmicToneMapping; R2.toneMappingExposure = 1.05;
     hint = document.createElement('div'); hint.className = 'm3h'; hint.textContent = t('drag'); holder.append(hint);
@@ -66,7 +66,11 @@ const MAP3D = (() => {
   function show(levels, focus) {
     if (!R2) return; const key = JSON.stringify(levels.map(l => [l.n, l.state, l.score, l.due, l.mark]));
     if (key === built && S3) { jump(focus); return }
-    clear(); built = key; L.reseed(7);
+    // Building the island takes a moment on a phone: show the loading card first, build on the next tick, then fade it out.
+    built = key; holder.classList.add('loading'); clearTimeout(show.t); show.t = setTimeout(() => { try { buildMap(levels, focus) } catch (e) { window.MAP_ERR = String(e && e.stack || e) } requestAnimationFrame(() => requestAnimationFrame(() => holder.classList.remove('loading'))) }, 60)
+  }
+  function buildMap(levels, focus) {
+    clear(); L.reseed(7);
     S3 = new T.Scene(); S3.environment = L.env(R2, 'day'); S3.background = new T.Color(0xcfe4f2); S3.fog = new T.Fog(0xcfe4f2, 30, 80); c3 = new T.PerspectiveCamera(46, 1, .1, 140);
     S3.add(new T.HemisphereLight(0xeaf3ff, 0x7a6a4a, 1.15)); sun = new T.DirectionalLight(0xfff1d6, 2.5); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -15, right: 15, top: 15, bottom: -15, near: 1, far: 60 }); sun.shadow.normalBias = .04; S3.add(sun, sun.target);
     const N = Math.max(2, levels.length); let MAINRS = null;
