@@ -105,7 +105,9 @@ def fill_levels(file_name: str) -> None:
 			continue
 		doc.update(level_fields(l))
 		doc.enabled = 1
-		doc.map_mark = l.get("mark") or doc.map_mark
+		marks = (doc.meta.get_field("map_mark").options or "").split("\n")
+		if l.get("mark") in marks:
+			doc.map_mark = l["mark"]
 		if l.get("look") and not doc.get("look"):
 			doc.look = LOOK_LABEL.get(l["look"], "")
 		ta = titles.get(name)

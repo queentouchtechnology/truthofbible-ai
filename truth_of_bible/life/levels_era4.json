@@ -2140,14 +2140,14 @@
   {
    "level": 73,
    "look": "day",
-   "mark": "road",
+   "mark": "tree",
    "road": {
     "kit": "road",
     "time": "day",
     "marks": [
      "village",
      "none",
-     "road",
+     "none",
      "none",
      "village"
     ],
@@ -2653,7 +2653,7 @@
      "none",
      "temple",
      "none",
-     "city"
+     "gate"
     ],
     "travelers": "none"
    },
@@ -5021,7 +5021,7 @@
      "none",
      "gate",
      "none",
-     "city"
+     "gate"
     ],
     "travelers": "none"
    },
@@ -7083,14 +7083,14 @@
   {
    "level": 93,
    "look": "day",
-   "mark": "road",
+   "mark": "tree",
    "road": {
     "kit": "road",
     "time": "day",
     "marks": [
      "village",
      "none",
-     "road",
+     "none",
      "none",
      "village"
     ],
@@ -7344,14 +7344,14 @@
   {
    "level": 94,
    "look": "day",
-   "mark": "city",
+   "mark": "gate",
    "road": {
     "kit": "road",
     "time": "day",
     "marks": [
      "village",
      "none",
-     "city",
+     "gate",
      "none",
      "village"
     ],
@@ -9130,14 +9130,14 @@
   {
    "level": 101,
    "look": "sorrow",
-   "mark": "road",
+   "mark": "tree",
    "road": {
     "kit": "road",
     "time": "sorrow",
     "marks": [
      "temple",
      "none",
-     "road",
+     "none",
      "none",
      "village"
     ],
@@ -9618,7 +9618,7 @@
     "kit": "road",
     "time": "day",
     "marks": [
-     "road",
+     "none",
      "none",
      "gate",
      "none",
@@ -9868,7 +9868,7 @@
     "kit": "road",
     "time": "day",
     "marks": [
-     "road",
+     "none",
      "none",
      "hill",
      "none",
