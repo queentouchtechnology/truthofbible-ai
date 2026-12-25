@@ -29,3 +29,5 @@ truth_of_bible.patches.v1_0.explore_tools
 truth_of_bible.patches.v1_0.activity_events
 truth_of_bible.patches.v1_0.walk_with_jesus
 truth_of_bible.patches.v1_0.life_map_routes
+truth_of_bible.patches.v1_0.life_map_talk
+truth_of_bible.patches.v1_0.life_era2

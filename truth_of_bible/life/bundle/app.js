@@ -28,7 +28,7 @@
     const E = eras[era] || {}, doneE = lv.filter(l => l.state === 'done'), soon = lv.length && lv.every(l => l.state === 'soon');
     $('#et').innerHTML = `<b>${esc(E.title || '')}</b>${esc(soon ? t('eraSoon') : (E.line || ''))}`;
     $('#ed').hidden = !doneE.length; if (doneE.length) $('#ed').textContent = t('eraDone', { a: doneE[0].n, b: doneE[doneE.length - 1].n });
-    if (mapOk === null) mapOk = MAP3D.mount($('#pth'), (n, a) => openLevel(n, a === 'rev'));
+    if (mapOk === null) mapOk = MAP3D.mount($('#pth'), (n, a) => openLevel(n, a === 'rev'), { verses: refs => call('verses', { refs }), openRef: ref => call('open_ref', { ref }), ret: () => ((HOME || {}).settings || {}).map_return || '' });
     const focus = (lv.find(l => l.state === 'now') || lv.find(l => l.due) || doneE[doneE.length - 1] || lv[0] || {}).n;
     if (mapOk) MAP3D.show(lv, focus);
   }
@@ -57,7 +57,7 @@
   const nm = k => { if (!k) return ''; const n = LV && LV.names ? LV.names[k] : null; if (n) return n; if (String(k).startsWith('ref:')) return (LV.refs || {})[k.slice(4)] || ((window.LIFE_LANG || 'en').startsWith('en') ? k.slice(4) : ''); return '' };
 
   function disposeLevel() {
-    running = false; FILMS.clearFlames(); if (S) L.forget(S); if (VS) L.forget(VS); for (const v of VIG) L.dispose(v.g); VIG = []; if (S) S.traverse(n => { if (n.geometry && !L.isShared(n.geometry)) n.geometry.dispose(); if (n.material) (Array.isArray(n.material) ? n.material : [n.material]).forEach(x => x.dispose()) }); S = null; VS = null; road = null; thumbs = [];
+    running = false; fadeAll(); fitD = 0; FILMS.clearFlames(); if (S) L.forget(S); if (VS) L.forget(VS); for (const v of VIG) L.dispose(v.g); VIG = []; if (S) S.traverse(n => { if (n.geometry && !L.isShared(n.geometry)) n.geometry.dispose(); if (n.material) (Array.isArray(n.material) ? n.material : [n.material]).forEach(x => x.dispose()) }); S = null; VS = null; road = null; thumbs = [];
     looking = false; camInit = false; OV.set(0, 0, 0); found = new Set(); bub = null; bubEl.classList.remove('on'); fdEl.classList.remove('on'); lf.classList.remove('look');
     sp.innerHTML = ''; spotEls = []; segs = []; actEls.forEach(a => a.remove()); tagEls.forEach(a => a.remove()); actEls = []; tagEls = []
   }
@@ -158,7 +158,7 @@
   function score() { const s = settings(), per = s.match / Math.max(1, LV.match.length); let m = 0; for (const x of mt) m += x === 1 ? per : x === 2 ? per * .43 : per * .14; const o = Math.max(0, s.order - s.order_slip * slips), r = Math.max(0, s.retell - s.retell_slip * rslips); m = Math.round(m); return { o, m, r, all: Math.min(100, o + m + r) } }
   function lifeReset() { lv = 0; seen = new Set(); vg = 0; picked = []; bad = -1; slips = 0; mi = 0; mtry = 0; mt = []; mmsg = ''; ri = 0; rslips = 0; playing = -1; review = false; weak = new Set(); result = null; for (const v of VIG) { v.st.t = []; v.done = false } }
   const MQ = () => review ? Math.min(LV.review_n || 3, LV.match.length) : LV.match.length;
-  const PINS = { east: [64, 9], jerusalem: [24, 15], bethlehem: [26, 23], nazareth: [30, 5], galilee: [32, 4], egypt: [4, 42], judea: [22, 20], wilderness: [34, 24], temple: [24, 15], babylon: [68, 4], heaven: [40, 2] };
+  const PINS = { east: [64, 9], jerusalem: [24, 15], bethlehem: [26, 23], nazareth: [30, 5], galilee: [32, 4], egypt: [4, 42], judea: [22, 20], wilderness: [34, 24], temple: [24, 15], babylon: [68, 4], heaven: [40, 2], jordan: [34, 15], cana: [29, 4], capernaum: [35, 2], samaria: [27, 10] };
   const mapSvg = pin => { const p = PINS[pin]; return `<svg class="mm" viewBox="0 0 70 46" aria-hidden="true"><path class="cst" d="M14 0C12 10 9 22 3 34L0 46"/><path class="rt" d="M33 3C33 10 29 20 30 28"/><circle class="lk" cx="33" cy="6" r="2.4"/><circle class="lk" cx="30" cy="30" r="2.6"/><circle cx="24" cy="15" r="2"/><circle cx="26" cy="23" r="1.6"/><circle cx="30" cy="5" r="1.6"/>${p ? `<circle class="pn" cx="${p[0]}" cy="${p[1]}" r="4.6"/>` : ''}</svg>` };
 
   function lifeRender() {
@@ -205,7 +205,7 @@
   function spotTap(b) {
     const i = +b.dataset.i, QN = MQ();
     if (lv === 0) { const nx = [...Array(N).keys()].find(k => !seen.has(k)); if (!seen.has(i) && i !== nx) { shake(b); const lab = nm(LV.moments[nx].name); mmsg = lab ? t('notYetN', { n: nx + 1, s: lab }) : t('notYet', { n: nx + 1 }); hintSpot(nx); lifeRender(); return } mmsg = ''; openFilm(i); return }
-    if (lv === 2 && mi < QN) { mtry++; if (i === LV.match[mi]) { b.classList.add('yes'); setTimeout(() => b.classList.remove('yes'), 900); mt.push(mtry); mtry = 0; mi++; mmsg = '' } else { shake(b); mmsg = t('notThat') } lifeRender(); return }
+    if (lv === 2 && mi < QN) { mtry++; if (i === LV.match[mi]) { b.classList.add('yes'); setTimeout(() => b.classList.remove('yes'), 900); mt.push(mtry); mtry = 0; mi++; mmsg = '' } else { shake(b); if (mtry >= 2) { hintSpot(LV.match[mi]); mmsg = t('thisOne') } else mmsg = t('notThat') } lifeRender(); return }
     if (lv === 3 && playing < 0 && ri < N) { if (i === ri) { const v = VIG[i]; v.st.t = v.acts.map((_, k) => vt + .6 + k * .8); v.auto = true; v.done = true; v.bi = 99; ri++; mmsg = ''; playing = i; swapTo(i + 1); setTimeout(() => swapTo(0, () => { playing = -1 }), (1.6 + v.acts.length * .8 + v.dur + 1.4) * 1000) } else { rslips++; shake(b); mmsg = t('retellNo'); lifeRender() } }
   }
   const shake = b => { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no') };
@@ -235,9 +235,31 @@
   window.lifeBack = () => { if (views.level.hidden && window.lifeMapFull && window.lifeMapFull()) return true; if (!views.level.hidden) { if (vg) { swapTo(0); return true } if (looking) { wholeRoad(); return true } backToMap(); return true } return false };
 
   // ---- Drawing ----
+  // Lights must always be easy to find: the camera backs off until every light sits between the header and the
+  // panel, lights too close together are pushed apart, a light off the screen waits at the edge with an arrow,
+  // and trees or roofs standing in front of a light turn see-through.
+  let fitD = 0, fadeT = 0; const FADED = new Map(), SP2 = [];
+  function spotBox(w, h) { const top = (lh.offsetHeight || 90) + 26, pb = lp.offsetHeight && !lf.classList.contains('look') ? lp.offsetTop - 24 : h - 30; return { l: 26, r: w - 26, t: top, b: Math.max(top + 120, Math.min(h - 30, pb)) } }
+  function unfade(root) { const list = FADED.get(root); if (!list) return; for (const [n, m0, m1, cs] of list) { n.material = m0; n.castShadow = cs; m1.dispose() } FADED.delete(root) }
+  function fadeAll() { for (const r of [...FADED.keys()]) unfade(r) }
+  function fadeOccluders() {
+    if (!S) return; const want = new Set(); cam.updateMatrixWorld();
+    for (const b of spotEls) { const at = spotAt(+b.dataset.i), dir = PV.copy(at).sub(cam.position), dist = dir.length(); RC.set(cam.position, dir.normalize()); RC.camera = cam; RC.far = dist - .7;
+      for (const hit of RC.intersectObject(S, true)) { const o = hit.object; if (!o.visible || o.isInstancedMesh || o.isSprite || o.isPoints || o.isLine) continue; if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); if (o.geometry.boundingSphere.radius * o.matrixWorld.getMaxScaleOnAxis() > 5) continue; let r = o; while (r.parent && r.parent !== S) r = r.parent; want.add(r) } }
+    RC.far = Infinity;
+    for (const r of [...FADED.keys()]) if (!want.has(r)) unfade(r);
+    for (const r of want) { if (FADED.has(r)) continue; const list = []; r.traverse(n => { if (!n.isMesh || !n.material || Array.isArray(n.material)) return; const m1 = n.material.clone(); m1.transparent = true; m1.opacity = .22; m1.depthWrite = false; list.push([n, n.material, m1, n.castShadow]); n.material = m1; n.castShadow = false }); FADED.set(r, list) }
+  }
   function placeSpots(w, h) {
     if (vg || fk > .02) { sp.style.opacity = 0; return } sp.style.opacity = 1; cam.updateMatrixWorld();
-    for (const b of spotEls) { PV.copy(spotAt(+b.dataset.i)).project(cam); b.style.visibility = PV.z > 1 || Math.abs(PV.x) > 1.3 || Math.abs(PV.y) > 1.3 ? 'hidden' : ''; b.style.left = ((PV.x + 1) / 2 * w) + 'px'; b.style.top = ((1 - PV.y) / 2 * h) + 'px' }
+    const live = lv === 0 || lv === 2 || lv === 3, B = spotBox(w, h); let out = false, room = 1e9;
+    spotEls.forEach((b, k) => { PV.copy(spotAt(+b.dataset.i)).project(cam); const back = PV.z > 1; let x = (PV.x + 1) / 2 * w, y = (1 - PV.y) / 2 * h; if (back) { x = w - x; y = B.b } SP2[k] = [x, y, back]; if (back || x < B.l || x > B.r || y < B.t || y > B.b) out = true; else room = Math.min(room, x - B.l, B.r - x, y - B.t, B.b - y) });
+    // Back the camera off (or come back in) so all the lights fit.
+    if (live && !looking) { if (out) fitD = Math.min(ovD * 1.1, fitD + ovD * .02); else if (room > 70 && fitD > 0) fitD = Math.max(0, fitD - ovD * .006) }
+    // Push apart lights that would sit on top of each other.
+    for (let it = 0; it < 4; it++) for (let a = 0; a < SP2.length; a++) for (let c = a + 1; c < SP2.length; c++) { const A = SP2[a], C = SP2[c], dx = C[0] - A[0], dy = C[1] - A[1], d = Math.hypot(dx, dy); if (d < 46) { const ux = d > .1 ? dx / d : 1, uy = d > .1 ? dy / d : 0, m = (46 - d) / 2; A[0] -= ux * m; A[1] -= uy * m; C[0] += ux * m; C[1] += uy * m } }
+    spotEls.forEach((b, k) => { let [x, y, back] = SP2[k]; const cx = Math.max(B.l, Math.min(B.r, x)), cy = Math.max(B.t, Math.min(B.b, y)), edge = live && (back || cx !== x || cy !== y); b.classList.toggle('edge', edge); if (edge) { b.style.setProperty('--ar', Math.atan2(y - cy, x - cx) + 'rad'); x = cx; y = cy } b.style.visibility = !live && (back || x < 0 || x > w || y < 0 || y > h) ? 'hidden' : ''; b.style.left = x + 'px'; b.style.top = y + 'px' });
+    if (live && (fadeT += lastDt) > .25) { fadeT = 0; fadeOccluders() } else if (!live && FADED.size) fadeAll();
     if (lv !== 0) return; const pts = spotEls.map(b => [parseFloat(b.style.left) || 0, parseFloat(b.style.top) || 0]), nx = [...Array(N).keys()].find(i => !seen.has(i));
     segs.forEach((p, k) => { const a = pts[k], c = pts[k + 1], mx = (a[0] + c[0]) / 2, my = Math.min(a[1], c[1]) - 28; p.setAttribute('d', `M${a[0].toFixed(1)} ${a[1].toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${c[0].toFixed(1)} ${c[1].toFixed(1)}`); p.setAttribute('class', seen.has(k) && seen.has(k + 1) ? 'dn' : seen.has(k) && k + 1 === nx ? 'nx' : 'lk') })
   }
@@ -266,7 +288,7 @@
     if (vg) { actEls.forEach(b => b); vigDraw(w, h); return }
     actEls.forEach(b => b.style.display = 'none'); tagEls.forEach(el => el.classList.remove('on'));
     road.tick(dt);
-    { const o = PV.copy(road.cam.p).sub(road.cam.l); ovD = o.length(); if (!looking) { CD.t.copy(road.cam.l).add(OV); CD.d = ovD; CD.y = Math.atan2(o.x, o.z); CD.p = Math.asin(o.y / ovD) } }
+    { const o = PV.copy(road.cam.p).sub(road.cam.l); ovD = o.length(); if (!looking) { CD.t.copy(road.cam.l).add(OV); CD.d = ovD + fitD; CD.y = Math.atan2(o.x, o.z); CD.p = Math.asin(o.y / ovD) } }
     if (!camInit) { CV.t.copy(CD.t); CV.d = CD.d; CV.y = CD.y; CV.p = CD.p; camInit = true }
     { const k1 = 1 - Math.exp(-dt * 3), k2 = 1 - Math.exp(-dt * 2.4); CV.t.lerp(CD.t, k1); CV.d += (CD.d - CV.d) * k2; let dy = CD.y - CV.y; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); CV.y += dy * k2; CV.p += (CD.p - CV.p) * k2 }
     Lk.copy(CV.t); P.set(Math.sin(CV.y) * Math.cos(CV.p), Math.sin(CV.p), Math.cos(CV.y) * Math.cos(CV.p)).multiplyScalar(CV.d).add(CV.t); P.x += Math.sin(tr * .25) * .3 * Math.min(1, CV.d / ovD);

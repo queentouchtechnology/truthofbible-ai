@@ -26,6 +26,7 @@
   "map_route",
   "map_way",
   "map_side",
+  "map_talk",
   "order_list",
   "match_list",
   "section_road",
@@ -104,6 +105,12 @@
    "description": "Which side of the main road the side road goes. Empty: chosen for you."
   },
   {
+   "fieldname": "map_talk",
+   "fieldtype": "Small Text",
+   "label": "Verses people talk about on the map",
+   "description": "Verse references, ; between, like Matthew 2:13-15; Hosea 11:1. When the map comes close to people standing together near this stop, they say these verses to each other, from the member's own Bible on the phone. Empty: the Gospel passages above."
+  },
+  {
    "fieldname": "order_list",
    "fieldtype": "Data",
    "label": "Order stage: lights in this order",
@@ -162,5 +169,5 @@
   }
  ],
  "links": [],
- "modified": "2026-12-25 11:00:00.000000"
+ "modified": "2026-12-25 16:00:00.000000"
 }

@@ -5,9 +5,10 @@ const MAP3D = (() => {
   const L = LIFE3D, { M, add, ball, box, V, limb, rnd, sheep, stable, gold } = L;
   let R2 = null, S3 = null, c3 = null, sun = null, holder = null, cv2 = null, ui3 = [], raf = 0, fz = 0, vz = 0, drag = null, zMin = 0, zMax = 1, RS = [], hint = null, built = '', TICK = [], mt = 0, lastF = 0, CD3 = { x: 0, y: 0, z: 0, yaw: 0, p: .75, d: 18.4 }, CC3 = null, vx = 0, bub = null, bubEl = null, mapHAt = null; const FP3 = V(0, 0), PT3 = new Map();
   const SP = 6, XS = [-2.4, 0, 2.4, 0];
+  let TALKS = [], TALK = null, OPT = {}, talkEl = null; const TCACHE = {};
   const G = { M: '#9E3B2F', K: '#B7862E', L: '#4E7A4A', J: '#2F5D8A' };
 
-  function clear() { TICK = []; CC3 = null; bub = null; if (S3) { L.forget(S3); S3.traverse(n => { if (n.geometry && n.geometry !== ball && n.geometry !== box && !L.isShared(n.geometry)) n.geometry.dispose(); if (n.material) (Array.isArray(n.material) ? n.material : [n.material]).forEach(x => x.dispose()) }); } S3 = null; ui3.forEach(u => { u.b.remove(); u.l.remove() }); ui3 = [] }
+  function clear() { TICK = []; CC3 = null; bub = null; hideTalk(); TALKS = []; if (S3) { L.forget(S3); S3.traverse(n => { if (n.geometry && n.geometry !== ball && n.geometry !== box && !L.isShared(n.geometry)) n.geometry.dispose(); if (n.material) (Array.isArray(n.material) ? n.material : [n.material]).forEach(x => x.dispose()) }); } S3 = null; ui3.forEach(u => { u.b.remove(); u.l.remove() }); ui3 = [] }
 
   // Little moving waves on the sea: a soft ripple pattern that tiles and slides slowly.
   let WV = null;
@@ -20,12 +21,14 @@ const MAP3D = (() => {
     const f1 = band(.12, .05, .75), f2 = band(.1, .45, .35); TICK.push(t => { f1.material.opacity = .55 + .25 * Math.sin(t * 1.1); f2.material.opacity = .3 * Math.max(0, Math.sin(t * 1.1 - 1.4)); const s2 = 1 + .012 * Math.sin(t * 1.1 - 1.4); f2.scale.set(s2, 1, 1) });
     const rk = L.MC('maprock', () => L.MT(0x8a8070, 'stone', [2, 2], { roughness: .95 })); for (let i = 0; i < 10; i++) { const q = pts[Math.floor(rnd() * (pts.length - 1))], a = pts[Math.min(pts.length - 1, pts.indexOf(q) + 1)], tx = a[0] - q[0], tz = a[1] - q[1], l = Math.hypot(tx, tz) || 1, x = q[0] + tz / l * (.5 + rnd() * .6), z = q[1] - tx / l * (.5 + rnd() * .6), r = add(S3, L.G('maprk' + (i % 3), () => L.lumpy(new T.SphereGeometry(1, 12, 9), .35, 1.6, i)), rk, x, SEA + .02, z, [.22 + rnd() * .2, .16 + rnd() * .14, .2 + rnd() * .2]); r.rotation.y = rnd() * 6; const sp = L.sprite(S3, x, SEA + .15, z, .5, .3, 0, 0xffffff); sp.material.blending = T.NormalBlending; TICK.push(t => { const u = Math.max(0, Math.sin(t * 1.1 + i)); sp.material.opacity = .7 * u * u; sp.scale.set(.4 + .4 * u, .2 + .3 * u, 1); sp.position.y = SEA + .1 + .15 * u }) }
   }
-  function mount(el, onPick) {
-    holder = el; holder.innerHTML = ''; cv2 = document.createElement('canvas'); holder.append(cv2);
+  function mount(el, onPick, opt) {
+    OPT = opt || {}; holder = el; holder.innerHTML = ''; cv2 = document.createElement('canvas'); holder.append(cv2);
     try { R2 = new T.WebGLRenderer({ canvas: cv2, antialias: true }) } catch (e) { R2 = null; holder.textContent = t('no3d'); return false }
     R2.setPixelRatio(Math.min(1.5, devicePixelRatio || 1)); R2.shadowMap.enabled = true; R2.shadowMap.type = T.PCFSoftShadowMap; R2.toneMapping = T.ACESFilmicToneMapping; R2.toneMappingExposure = 1.05;
     hint = document.createElement('div'); hint.className = 'm3h'; hint.textContent = t('drag'); holder.append(hint);
     bubEl = document.createElement('div'); bubEl.className = 'bub'; holder.append(bubEl);
+    // What people say to each other when you come close: a verse from the level, from the Bible on the phone. Tap to open it.
+    talkEl = document.createElement('button'); talkEl.className = 'vt'; holder.append(talkEl); talkEl.addEventListener('click', e => { e.stopPropagation(); const r = talkEl.dataset.ref; if (r && OPT.openRef) OPT.openRef(r) });
     // One button to see the map on the whole screen, and back.
     const EXP = '<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>', SHR = '<svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
     const fsb = document.createElement('button'); fsb.className = 'm3f'; holder.append(fsb);
@@ -47,7 +50,7 @@ const MAP3D = (() => {
     holder.addEventListener('click', e => { const b = e.target.closest('.m3n'); if (b && !b.disabled) onPick(+b.dataset.n, b.dataset.a) });
     new ResizeObserver(() => { size(); go() }).observe(holder); return true
   }
-  const cl = z => Math.min(zMax + 2, Math.max(zMin - 4, z)), clX = x => Math.max(-7.2, Math.min(7.2, x)), clD = d => Math.max(3.2, Math.min(30, d)), clP = p => Math.max(.32, Math.min(1.3, p));
+  const cl = z => Math.min(zMax + 2, Math.max(zMin - 4, z)), clX = x => Math.max(-14, Math.min(14, x)), clD = d => Math.max(3.2, Math.min(30, d)), clP = p => Math.max(.32, Math.min(1.3, p));
   function size() { if (!R2) return; const w = holder.clientWidth || 360, h = holder.clientHeight || 520; R2.setSize(w, h, false); c3.aspect = w / h; c3.updateProjectionMatrix() }
 
   // levels: [{n, title, state:'done'|'now'|'lock'|'soon', score, due, mark, g:'ML'}]; focus: the level to start at.
@@ -80,7 +83,14 @@ const MAP3D = (() => {
       br.look = br.ways.includes('desert') ? 'desert' : br.ways.includes('wilderness') ? 'wild' : br.ways.includes('hills') ? 'hills' : 'road';
     }
     function near(P, x, z) { let m = 1e9; for (let i = 0; i < P.length; i++) { const dx = x - P[i].x, dz = z - P[i].z, q = dx * dx + dz * dz; if (q < m) m = q } return Math.sqrt(m) }
-    const dRiver = (x, z) => { let m = 9; for (const br of BR) if (br.river && z > br.z0 - 3 && z < br.z1 + 3) m = Math.min(m, near(br.river, x, z)); return m };
+    // A stop marked "river" gets real water: a stream carved into the land from a spring by the stop to the
+    // nearest shore (the sea shows through wherever the land dips below it), or a pond beside a side road.
+    const LMR = []; levels.forEach((lv, i) => { if (lv.mark !== 'river') return; const p = NP[i];
+      if (OFF[i]) { const x = (p.x + MX(i)) / 2, z = p.z - .9; LMR.push({ i, pts: new T.CatmullRomCurve3([V(x - .5, 0, z + .3), V(x, 0, z - .1), V(x + .5, 0, z + .25)]).getSpacedPoints(30), z0: z - 3, z1: z + 3 }); return }
+      const sd = p.x > .5 ? -1 : p.x < -.5 ? 1 : (i % 2 ? 1 : -1), x = p.x + sd * 2.6, z = p.z - .6, o = Math.sign(x) || sd;
+      const pts = new T.CatmullRomCurve3([V(x - o * .7, 0, z + .9), V(x + o * .2, 0, z + .1), V(x + o * 1.6, 0, z + .5), V(o * 4.4, 0, z - .2), V(o * 6.4, 0, z + .4), V(o * 9, 0, z + .2)]).getSpacedPoints(120);
+      LMR.push({ i, pts, z0: Math.min(...pts.map(q => q.z)) - 2, z1: Math.max(...pts.map(q => q.z)) + 2 }) });
+    const dRiver = (x, z) => { let m = 9; for (const br of BR) if (br.river && z > br.z0 - 3 && z < br.z1 + 3) m = Math.min(m, near(br.river, x, z)); for (const r of LMR) if (z > r.z0 && z < r.z1) m = Math.min(m, near(r.pts, x, z)); return m };
     const dRoad = (x, z) => { let m = dMain(x, z); for (const br of BR) if (z > br.z0 && z < br.z1) m = Math.min(m, near(br.pts, x, z)); return m };
     const dMain = (x, z) => { let m = 1e9; const i0 = Math.max(0, Math.floor((-z + 5) / ((N - 1) * SP + 11) * RS.length) - 40), i1 = Math.min(RS.length, i0 + 80); for (let i = i0; i < i1; i++) { const dx = x - RS[i].x, dz = z - RS[i].z, q = dx * dx + dz * dz; if (q < m) m = q } return Math.sqrt(m) };
     const ZR = -(Math.floor(N / 2) * SP + 3), Z0 = 6.5, Z1 = -(N - 1) * SP - 8, edge = z => 6.2 + .45 * Math.sin(z * .7) + .3 * Math.sin(z * 1.9 + 1), SEA = -.35, coast = (x, z) => Math.min(edge(z) - Math.abs(x), z - (Z1 + .4 * Math.cos(x * .6)), (Z0 - .4 * Math.cos(x * .5)) - z);
@@ -110,7 +120,14 @@ const MAP3D = (() => {
     const houseOld = (x, z, r = 0, c = 0xeadcc0, s = 1) => { const g = grp(); add(g, box, M(c), 0, .3, 0, [.6, .6, .55]); add(g, box, M(0xc7a77a), 0, .62, 0, [.66, .05, .6]); add(g, box, M(0x6b4a2e), 0, .15, .28, [.14, .3, .02]); g.rotation.y = r; g.scale.setScalar(s); return P(g, x, z) };
     const st1 = M(0xd8c49a), st2 = M(0xcbb48a), wh = M(0xf6efe0), gd = M(0xe3c25e, { metalness: .6, roughness: .35 });
     const LM = {
-      temple(x, z) { const J = grp(); add(J, box, st1, 0, .4, 0, [2.2, .8, 1.8]); add(J, box, wh, .15, 1.3, 0, [.5, 1, .7]); add(J, box, wh, .45, 1.5, 0, [.12, 1.4, .95]); add(J, box, gd, .45, 2.22, 0, [.14, .06, 1]); for (let i = 0; i < 7; i++) add(J, new T.CylinderGeometry(.04, .04, .4, 6), wh, -.95 + i * .3, .98, .8); P(J, x, z, -.1); for (let i = 0; i < 6; i++) house2(x - 1.6 + rnd() * 3.2, z - 1.6 - rnd() * 1.2, rnd() * .4, [0xeadcc0, 0xe2d1b0][i % 2], .5 + rnd() * .3) },
+      // Herod's Temple: the great platform with porches of columns round it, the inner court, the tall white and gold
+      // sanctuary, the altar with smoke going up, broad steps, and houses round about.
+      temple(x, z) { const J = grp(), col = L.G('mtcol', () => new T.CylinderGeometry(.035, .04, .34, 8).translate(0, .17, 0)), smk = [];
+        add(J, box, st2, 0, .25, 0, [2.7, .5, 2.3]); for (const q of [-1, 1]) { for (let i = 0; i < 11; i++) add(J, col, wh, -1.25 + i * .25, .5, q * 1.05); add(J, box, st1, 0, .87, q * 1.05, [2.6, .05, .16]) } for (let i = 0; i < 9; i++) add(J, col, wh, -1.25, .5, -1 + i * .25); add(J, box, st1, -1.25, .87, 0, [.16, .05, 2.2]);
+        add(J, box, st1, .1, .62, 0, [1.4, .24, 1.15]); add(J, box, wh, .2, 1.15, 0, [.62, .85, .62]); add(J, box, wh, .55, 1.32, 0, [.12, 1.2, .84]); add(J, box, gd, .55, 1.95, 0, [.14, .06, .86]); add(J, box, gd, .615, 1.12, 0, [.01, .46, .26]); for (let i = 0; i < 7; i++) add(J, box, gd, .25 - .05, 1.6, -.27 + i * .09, [.02, .02, .02]);
+        add(J, box, st1, .95, .8, 0, [.24, .14, .24]); add(J, box, st1, 1.5, .12, 0, [.35, .24, 1.1]); P(J, x, z, -.1);
+        for (let i = 0; i < 4; i++) { const sp = L.sprite(S3, x + .95, 0, z, .3, .3, .5, 0xd8d4cc); sp.material.blending = T.NormalBlending; smk.push(sp) } const y0 = hAt(x, z) + .8; TICK.push(t => smk.forEach((sp, i) => { const q = (t * .2 + i / 4) % 1; sp.position.set(x + .95 + q * .3, y0 + q * 1.4, z); sp.scale.setScalar(.15 + q * .5); sp.material.opacity = .4 * (1 - q) * Math.min(1, q * 6) }));
+        for (let i = 0; i < 6; i++) house2(x - 1.6 + rnd() * 3.2, z - 1.6 - rnd() * 1.2, rnd() * .4, [0xeadcc0, 0xe2d1b0][i % 2], .5 + rnd() * .3) },
       palace(x, z) { const H = grp(); for (const [a, b, h] of [[0, 0, 1.6], [.55, .1, 1.3], [.25, .55, 1.1]]) { add(H, box, st2, a, h / 2, b, [.4, h, .4]); add(H, box, st1, a, h + .04, b, [.48, .08, .48]) } add(H, box, st1, .3, .35, .25, [1, .7, .8]); P(H, x, z) },
       gate(x, z) { const W = grp(); for (const q of [-1, 1]) { add(W, box, st2, q * .5, .5, 0, [.38, 1, .38]); add(W, box, st1, q * .5, 1.03, 0, [.46, .08, .46]) } add(W, box, st2, 0, .75, 0, [.7, .3, .3]); add(W, box, st2, -1.4, .35, 0, [1.6, .7, .2]); P(W, x, z) },
       stable(x, z) { const s = stable(S3, 0, 0, 0, .4, {}); s.rotation.y = -.5; P(s, x, z); for (let i = 0; i < 4; i++) { const g = grp(); add(g, ball, M(0xfbf6ec), 0, .14, 0, [.16, .11, .11]); add(g, ball, M(0x5a4236), .15, .17, 0, [.06, .05, .05]); g.rotation.y = rnd() * 6; P(g, x - 1.2 + rnd() * 2, z + .8 + rnd() * 1.2) } },
@@ -119,14 +136,17 @@ const MAP3D = (() => {
       house(x, z) { house2(x, z, .2, 0xeadcc0, 1.3); olive(x + .9, z - .4, .8) },
       hill(x, z) { const g = grp(); add(g, ball, fl(0x7f9a5a), 0, -.2, 0, [1.4, .9, 1.2]); P(g, x, z); olive(x - .3, z, .8).position.y += .6; olive(x + .4, z + .3, .7).position.y += .5 },
       pyramid(x, z) { for (const [a, b, s] of [[0, 0, 1.1], [1.2, -1, .8], [-.9, -1.3, .7]]) { const g = grp(); add(g, new T.ConeGeometry(1, 1.1, 4), fl(0xd8b06c), 0, .55, 0).rotation.y = .785; g.scale.setScalar(s); P(g, x + a, z + b, -.05) } palm2(x + 1.4, z + .8, .8) },
-      river(x, z) { const rv = add(S3, new T.PlaneGeometry(4, 1.3), new T.MeshStandardMaterial({ color: 0x4b9fd0, roughness: .2, metalness: .1 }), x, hAt(x, z) + .06, z); rv.rotation.x = -Math.PI / 2; rv.castShadow = false },
+      // The water itself is carved into the land (LMR above); here only reeds, palms, stones and a washing woman.
+      river(x, z) { const rd = M(0x6f8a3e, { roughness: 1 }), st = M(0x9a8f80, { roughness: 1 }), r = LMR.find(q => Math.hypot(q.pts[0].x - x, q.pts[0].z - z) < 3); if (!r) return; r.pts.forEach((q, k) => { if (k % 3 || hAt(q.x, q.z) < -1) return; for (const o of [-.5, .5]) { const a = q.x + (rnd() - .5) * .3, b = q.z + o * (k % 2 ? 1 : .8); if (hAt(a, b) > SEA - .08 && dRoad(a, b) > .9) add(S3, L.G('mreed', () => new T.ConeGeometry(.025, .5, 4)), rd, a, hAt(a, b) + .22, b).castShadow = false } if (k % 7 === 3) { const a = q.x + (rnd() - .5) * .9, b = q.z + (rnd() > .5 ? .55 : -.55); if (hAt(a, b) > SEA) add(S3, ball, st, a, hAt(a, b) + .03, b, [.09, .05, .07]) } }); for (const k of [8, 30]) { const q = r.pts[Math.min(r.pts.length - 1, k)], a = q.x, b = q.z - .9; if (dRoad(a, b) > 1 && hAt(a, b) > SEA + .05) palm2(a, b, .7) } },
       scroll(x, z) { const g = grp(); add(g, box, M(0x7a5236), 0, .25, 0, [.8, .5, .4]); add(g, box, M(0xead9b2), 0, .52, 0, [.7, .03, .34]); for (const q of [-1, 1]) add(g, new T.CylinderGeometry(.05, .05, .42, 10), M(0xd8c39a), q * .36, .55, 0).rotation.x = Math.PI / 2; P(g, x, z) },
       light(x, z) { const g = grp(); L.sprite(g, 0, 1.2, 0, 1.6, 3, .7, 0xfff0c0); L.sprite(g, 0, 1.2, 0, .5, 2.4, .9, 0xffffff); P(g, x, z) },
       tree(x, z) { const g = grp(); add(g, new T.CylinderGeometry(.1, .16, .9, 7), M(0x6b4a2e), 0, .45, 0); add(g, new T.IcosahedronGeometry(.8, 1), fl(0x4f8a3e), 0, 1.4, 0); for (let i = 0; i < 6; i++) add(g, ball, M(0xffd36a, { emissive: 0xffc04a, emissiveIntensity: .6 }), -.5 + rnd(), 1.1 + rnd() * .7, -.4 + rnd() * .8, [.08, .08, .08]); P(g, x, z) },
       tent(x, z) { const g = grp(); add(g, new T.ConeGeometry(.6, .8, 6), fl(0x8a6a4a), 0, .4, 0); P(g, x, z) },
       desk(x, z) { house2(x, z, -.2, 0xe2d1b0, 1.1) }, garden(x, z) { for (let i = 0; i < 4; i++) tree(x - 1 + rnd() * 2, z - 1 + rnd() * 2, .8) }, well(x, z) { const g = grp(); add(g, new T.CylinderGeometry(.3, .32, .3, 12), M(0xa8987e), 0, .15, 0); P(g, x, z) },
     };
-    levels.forEach((lv, i) => { const p = NP[i], f = LM[lv.mark]; if (!f) return; if (OFF[i]) { f((p.x + MX(i)) / 2, p.z - .9); return } const side = p.x > .5 ? -1 : p.x < -.5 ? 1 : (i % 2 ? 1 : -1); f(p.x + side * 2.6, p.z - .6) });
+    // Where each landmark stands (and which side of the road), kept so new scenes and trees leave room for it.
+    const LMP = [], USED = [];
+    levels.forEach((lv, i) => { const p = NP[i], f = LM[lv.mark]; let x, z, sd; if (OFF[i]) { x = (p.x + MX(i)) / 2; z = p.z - .9; sd = Math.sign(MX(i) - p.x) || 1 } else { sd = p.x > .5 ? -1 : p.x < -.5 ? 1 : (i % 2 ? 1 : -1); x = p.x + sd * 2.6; z = p.z - .6 } LMP[i] = [x, z, sd]; if (!f) return; USED.push([x, z, lv.mark === 'temple' ? 3.1 : 1.5]); f(x, z) });
     // Where the river crosses the side road: a little wooden bridge.
     for (const br of BR) if (br.ford) { const k = br.pts.reduce((b, q, i) => q.distanceTo(br.ford) < br.pts[b].distanceTo(br.ford) ? i : b, 0), q = br.pts[k], q2 = br.pts[Math.min(br.pts.length - 1, k + 1)], b2 = grp(), wd = M(0x7a5636), wd2 = M(0x5a3a24); add(b2, box, wd, 0, .1, 0, [1, .1, 2.6]); for (const o of [-1, 1]) { add(b2, box, wd2, o * .48, .3, 0, [.06, .06, 2.6]); for (let i = 0; i < 4; i++) add(b2, box, wd2, o * .48, .2, -1.2 + i * .8, [.06, .28, .06]) } b2.position.set(q.x, 0, q.z); b2.rotation.y = Math.atan2(q2.x - q.x, q2.z - q.z); S3.add(b2) }
     // Along a river: reeds and palms on its banks.
@@ -135,10 +155,13 @@ const MAP3D = (() => {
     { 
       const bi = RS.reduce((b, q, i) => Math.abs(q.z - ZR) < Math.abs(RS[b].z - ZR) ? i : b, 0), bq = RS[bi], bn = RS[Math.min(RS.length - 1, bi + 1)], br = grp(), wd = M(0x7a5636), wd2 = M(0x5a3a24); add(br, box, wd, 0, .08, 0, [1.5, .12, 3.1]); for (const q of [-1, 1]) { add(br, box, wd2, q * .72, .32, 0, [.08, .08, 3.1]); for (let i = 0; i < 5; i++) add(br, box, wd2, q * .72, .2, -1.45 + i * .72, [.08, .32, .08]) } br.position.set(bq.x, 0, bq.z); br.rotation.y = Math.atan2(bn.x - bq.x, bn.z - bq.z); S3.add(br) }
     for (const br of BR) if (ZR > br.z0 + 3 && ZR < br.z1 - 3) { const bi = br.pts.reduce((b, q, i) => Math.abs(q.z - ZR) < Math.abs(br.pts[b].z - ZR) ? i : b, 0), bq = br.pts[bi], bn = br.pts[Math.min(br.pts.length - 1, bi + 1)], b2 = grp(); add(b2, box, M(0x7a5636), 0, .08, 0, [1.1, .12, 3.1]); b2.position.set(bq.x, 0, bq.z); b2.rotation.y = Math.atan2(bn.x - bq.x, bn.z - bq.z); S3.add(b2) }
-    for (let i = 0; i < N * 5; i++) { const x = -5.6 + rnd() * 11.2, z = 4 - rnd() * ((N - 1) * SP + 10); if (dRoad(x, z) > 1.8 && dRiver(x, z) > 1.4 && Math.abs(x) < edge(z) - .4) { const land = LAND[(levels[Math.min(levels.length - 1, Math.max(0, Math.round(-z / SP)))] || {}).mark]; if (land === 0xe6c58c || land === 0xe0bf86) palm2(x, z, .7 + rnd() * .4); else if (i % 5 === 0) cyp(x, z); else if (i % 3 === 0) olive(x, z, .8 + rnd() * .3); else tree(x, z, .7 + rnd() * .45) } }
-    for (let i = 0; i < Math.ceil(N * 1.2); i++) { const g = grp(), m = new T.MeshStandardMaterial({ color: 0xffffff, roughness: 1, emissive: 0xffffff, emissiveIntensity: .25 }); for (let j = 0; j < 4; j++) add(g, L.G('mcloud' + (j % 2), () => L.lumpy(new T.SphereGeometry(1, 14, 10), .2, 1.3, j)), m, (j - 1.5) * .5, (j % 2) * .15, rnd() * .3, [.45, .32, .35]).castShadow = false; const x0 = (i % 2 ? 1 : -1) * (6 + rnd() * 5); g.position.set(x0, 6 + rnd() * 2.5, 4 - i * 5.2); g.scale.setScalar(1.3 + rnd() * .6); m.transparent = true; m.opacity = .8; S3.add(g); TICK.push(t => { g.position.x = x0 + 1.2 * Math.sin(t * .05 + i) }) }
+    // Everyday life: fields, builders, markets, wells, synagogues, camps, riders, islands and lighthouses (town.js).
+    TALKS = []; if (typeof TOWN !== 'undefined') try { const tw = TOWN.build({ S3, hAt, dRoad, dRiver, edge, levels, LMP, curve, BR, TICK, USED, SP, SEA, Z0, Z1, olive, palm2, cam: () => ({ x: CT.x, z: CT.z, r: 6 + (CC3 ? CC3.d : 18) * .85, d: CC3 ? CC3.d : 18, px: CP.x, py: CP.y, pz: CP.z }) }); TALKS = tw.TALKS.map(g => { const i = Math.min(levels.length - 1, Math.max(0, Math.round(-g.v.z / SP))); return Object.assign(g, { refs: g.ret && OPT.ret ? (OPT.ret() || levels[i].talk || '') : (levels[i].talk || '') }) }) } catch (e) { window.MAP_ERR = String(e && e.stack || e) }
+    const roomy = (x, z) => USED.every(u => Math.hypot(x - u[0], z - u[1]) > u[2] + .6);
+    for (let i = 0; i < N * 5; i++) { const x = -5.6 + rnd() * 11.2, z = 4 - rnd() * ((N - 1) * SP + 10); if (dRoad(x, z) > 1.8 && dRiver(x, z) > 1.4 && Math.abs(x) < edge(z) - .4 && roomy(x, z)) { const land = LAND[(levels[Math.min(levels.length - 1, Math.max(0, Math.round(-z / SP)))] || {}).mark]; if (land === 0xe6c58c || land === 0xe0bf86) palm2(x, z, .7 + rnd() * .4); else if (i % 5 === 0) cyp(x, z); else if (i % 3 === 0) olive(x, z, .8 + rnd() * .3); else tree(x, z, .7 + rnd() * .45) } }
+    for (let i = 0; i < Math.ceil(N * 1.2); i++) { const g = grp(), m = new T.MeshStandardMaterial({ color: 0xffffff, roughness: 1, emissive: 0xffffff, emissiveIntensity: .25 }); for (let j = 0; j < 4; j++) add(g, L.G('mcloud' + (j % 2), () => L.lumpy(new T.SphereGeometry(1, 14, 10), .2, 1.3, j)), m, (j - 1.5) * .5, (j % 2) * .15, rnd() * .3, [.45, .32, .35]).castShadow = false; const x0 = (i % 2 ? 1 : -1) * (6 + rnd() * 5); g.position.set(x0, 6 + rnd() * 2.5, 4 - i * 5.2); g.scale.setScalar(1.3 + rnd() * .6); m.transparent = true; m.opacity = .8; m.depthWrite = false; S3.add(g); TICK.push(t => { g.position.x = x0 + 1.2 * Math.sin(t * .05 + i); const d = g.position.distanceTo(CP), dt2 = Math.hypot(g.position.x - CT.x, g.position.z - CT.z); m.opacity = .8 * Math.min(1, Math.max(0, (d - 6) / 8)) * Math.min(1, Math.max(.15, (dt2 - 2) / 6)); g.visible = m.opacity > .02 }) }
     for (const p of NP) add(S3, new T.CylinderGeometry(.6, .64, .08, 24), M(0xf7f0e0), p.x, .1, p.z).castShadow = false;
-    try { life(levels, curve, hAt, dRoad, edge, N, LAND, tree, BR) } catch (e) { window.MAP_ERR = String(e && e.stack || e) }
+    try { life(levels, curve, hAt, (x, z) => roomy(x, z) ? dRoad(x, z) : 0, edge, N, LAND, tree, BR) } catch (e) { window.MAP_ERR = String(e && e.stack || e) }
     // Level markers and names ride on the road.
     ui3 = levels.map((lv, i) => {
       const b = document.createElement('button'); b.className = 'm3n ' + (lv.state === 'done' ? 'dn' : lv.state === 'now' ? 'now' : 'lock'); b.dataset.n = lv.n;
@@ -162,7 +185,19 @@ const MAP3D = (() => {
     c3.position.copy(CP); c3.lookAt(CT); L.camAt(CP); sun.position.set(CT.x + 6, 15, CT.z + 7); sun.target.position.copy(CT); R2.render(S3, c3); c3.updateMatrixWorld();
     for (const u of ui3) { PV3.copy(u.p).project(c3); const vis = PV3.z < 1 && PV3.y > -1.2 && PV3.y < 1.15, x = (PV3.x + 1) / 2 * w, y = (1 - PV3.y) / 2 * h, s = Math.min(1.1, Math.max(.62, 17 / c3.position.distanceTo(u.p))); for (const e of [u.b, u.l]) { e.style.display = vis ? '' : 'none'; e.style.left = x + 'px'; e.style.top = y + 'px'; e.style.setProperty('--s', s.toFixed(3)) } }
     if (bub) { if (mt > bub.until) { bub = null; bubEl.classList.remove('on') } else { const a = bub.e.o.localToWorld(PV3.set(0, bub.e.by != null ? bub.e.by : bub.e.y + .8, 0)); a.project(c3); bubEl.style.left = Math.max(70, Math.min(w - 70, (a.x + 1) / 2 * w)) + 'px'; bubEl.style.top = Math.max(60, (1 - a.y) / 2 * h) + 'px' } }
-    raf = requestAnimationFrame(frame)
+    talkTick(w, h); raf = requestAnimationFrame(frame)
+  }
+  // People who stand or walk together talk about the level's verses when the camera is close to them.
+  function hideTalk() { if (TALK) TALK.g.ps.forEach((p, j) => L.doing(p, TALK.g.base[j])); TALK = null; if (talkEl) talkEl.classList.remove('on') }
+  function talkTick(w, h) {
+    if (!TALKS.length || !OPT.verses || !CC3 || CC3.d > 7.5) { hideTalk(); return }
+    let best = null, bd = 2.8; for (const g of TALKS) { if (!g.v.R.visible || !g.refs) continue; const d = Math.hypot(g.v.x - CT.x, g.v.z - CT.z); if (d < bd) { bd = d; best = g } }
+    if (!best) { hideTalk(); return }
+    const vs = TCACHE[best.refs]; if (vs === undefined) { TCACHE[best.refs] = null; Promise.resolve(OPT.verses(best.refs)).then(r => { TCACHE[best.refs] = Array.isArray(r) ? r.filter(x => x && x.text) : [] }, () => { TCACHE[best.refs] = [] }); return } if (!vs || !vs.length) { hideTalk(); return }
+    if (!TALK || TALK.g !== best) { hideTalk(); TALK = { g: best, t0: mt, k: -1 } }
+    const k = Math.floor((mt - TALK.t0) / 7), sp = best.ps[k % best.ps.length];
+    if (k !== TALK.k) { TALK.k = k; const vv = vs[(k + best.off) % vs.length], tx = String(vv.text).trim(); best.ps.forEach((p, j) => L.doing(p, p === sp ? 'speak' : (best.base[j] === 'walktalk' ? 'walktalk' : best.base[j] === 'walk' ? 'walk' : 'listen'))); talkEl.innerHTML = `<p>${esc(tx.length > 190 ? tx.slice(0, 187).replace(/\s+\S*$/, '') + '…' : tx)}</p><small>${esc(vv.ref || '')}</small>`; talkEl.dataset.ref = vv.ref || ''; talkEl.classList.remove('on'); void talkEl.offsetWidth; talkEl.classList.add('on') }
+    const a = sp.localToWorld(PV3.set(0, 1.75, 0)); a.project(c3); if (a.z > 1) { talkEl.style.opacity = 0; return } talkEl.style.opacity = ''; talkEl.style.left = Math.max(120, Math.min(w - 120, (a.x + 1) / 2 * w)) + 'px'; talkEl.style.top = Math.max(talkEl.offsetHeight + 24, (1 - a.y) / 2 * h) + 'px';
   }
   // Touching the map: the thing under the finger answers, and the camera comes down close to it.
   const RC3 = new T.Raycaster(), N3 = new T.Vector2(), rootOf = o => { while (o.parent) o = o.parent; return o };
@@ -208,8 +243,9 @@ const MAP3D = (() => {
       const de = L.touch(anc, 'dolphin', { y: 0, by: .8, r: 1.2 }); TICK.push(t => { const big = L.since(de) < 3 ? 1.8 : 1; anc.position.set(side * 9.4, SEA, zc + 2 * Math.sin(t * .03 + k)); pod.forEach((g, j) => { const P = 2.6, q = ((t + j * .45 + k) % P) / P, x = anc.position.x + side * (.4 * j) + Math.sin(t * .05 + j) * .5, z = anc.position.z - 2 + q * 4 + j * .5, y = SEA - .25 + Math.sin(Math.PI * Math.min(1, q * 1.6)) * .6 * big * (q < .62 ? 1 : 0); g.position.set(x, y, z); g.rotation.set(0, -Math.PI / 2, (q < .62 ? Math.cos(Math.PI * q * 1.6) * .9 : -.4)); g.visible = y > SEA - .2; if (q > .6 && q < .63) L.burst(S3, V(x, SEA + .02, z), 'splash', 5) }) }) }
     // Seagulls circling over the beaches.
     for (let k = 0; k < 4; k++) { const side = k % 2 ? 1 : -1, cz = -k * len / 4 - 1; for (let j = 0; j < 3; j++) { const b = SC.bird(S3, 0xf6f6f2, .8); L.touch(b, 'bird', { y: 0, by: .35, r: .3 }); TICK.push(t => { const a = t * (.35 + j * .05) + j * 2 + k, r = 1.2 + j * .4; b.position.set(side * (edge(cz) + .4) + Math.cos(a) * r, 1.8 + .3 * Math.sin(t * .8 + j), cz + Math.sin(a) * r); b.rotation.y = -a - Math.PI / 2; SC.flap(b, t + j, Math.sin(t * .9 + j) > .2 ? 0 : 9, .7) }) } }
-    // Birds wheeling over wherever you are looking.
-    for (let f = 0; f < 2; f++) for (let i = 0; i < 6; i++) { const b = SC.bird(S3, f ? 0xf2f0ea : 0x3a3028, .9), be = L.touch(b, 'bird', { y: 0, by: .4, r: .3 }), row = Math.ceil(i / 2), sd = i % 2 ? 1 : -1; TICK.push(t => { const a = t * (.14 + f * .03) * (f ? 1 : -1) - row * .08, r = 3.4 + f * 1.4 + sd * row * .25, sc = L.since(be) < 3 ? 1.8 : 1; b.position.set(CT.x + Math.cos(a) * r * sc + (f ? 1.5 : -1.5), 3.4 + f * .8 + .2 * Math.sin(t + i), CT.z + Math.sin(a) * r * sc); b.rotation.y = -a - Math.PI / 2 + (f ? 0 : Math.PI); SC.flap(b, t + i * .3, Math.sin(t * .7 + i) > .4 ? 0 : 11, .8) }) }
+    // Flocks wheeling over the land. Each has its own fixed home along the road (never tied to the camera), and drifts a little.
+    const NF = Math.max(2, Math.round(len / 12));
+    for (let f = 0; f < NF; f++) { const hx = (f % 2 ? 1.8 : -1.8), hz = -(f + .5) * len / NF, wh = f % 2 ? 1 : -1, white = f % 3 === 1; for (let i = 0; i < 6; i++) { const b = SC.bird(S3, white ? 0xf2f0ea : 0x3a3028, .9), be = L.touch(b, 'bird', { y: 0, by: .4, r: .3 }), row = Math.ceil(i / 2), sd = i % 2 ? 1 : -1; TICK.push(t => { const a = t * (.14 + (f % 3) * .03) * wh - row * .08 * wh, r = 3 + (f % 2) * 1.2 + sd * row * .25, sc = L.since(be) < 3 ? 1.8 : 1, cx = hx + 1.2 * Math.sin(t * .05 + f * 1.7), cz = hz + 1.5 * Math.cos(t * .04 + f); b.position.set(cx + Math.cos(a) * r * sc, 3.4 + (f % 2) * .8 + .2 * Math.sin(t + i), cz + Math.sin(a) * r * sc); b.rotation.y = -a - Math.PI / 2 + (wh > 0 ? 0 : Math.PI); SC.flap(b, t + i * .3, Math.sin(t * .7 + i) > .4 ? 0 : 11, .8) }) } }
   }
   const go = () => { if (!raf) { lastF = 0; raf = requestAnimationFrame(frame) } };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

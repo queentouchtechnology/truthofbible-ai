@@ -61,6 +61,7 @@ def settings() -> dict:
 			"order_slip": cint(s.order_slip), "match": cint(s.match_points), "retell": cint(s.retell_points),
 			"retell_slip": cint(s.retell_slip), "review_days": days, "review_n": cint(s.review_questions) or 3,
 			"bundle_url": s.bundle_url or "", "bundle_version": s.bundle_version or "", "bundle_size": cint(s.bundle_size),
+			"map_talks": cint(s.get("map_talks")), "map_return": (s.get("map_return") or "").strip(),
 		}
 	s = _cached("settings", make)
 	if not (s["order"] or s["match"] or s["retell"]):
@@ -80,14 +81,14 @@ def app_settings() -> dict:
 
 def _events() -> list[dict]:
 	def make():
-		rows = frappe.get_all("TOB Life Event", fields=["level", "title", "enabled", "map_mark", "map_route", "map_way", "map_side"], order_by="level asc")
+		rows = frappe.get_all("TOB Life Event", fields=["level", "title", "refs", "enabled", "map_mark", "map_route", "map_way", "map_side", "map_talk"], order_by="level asc")
 		with_moments = set(frappe.get_all("TOB Life Moment", filters={"parenttype": "TOB Life Event"}, pluck="parent", distinct=True))
 		tr = {}
 		for t in frappe.get_all("TOB Life Translation", filters={"parenttype": "TOB Life Event"},
 								fields=["parent", "language", "field", "text"]):
 			tr.setdefault(t.parent, []).append(t)
 		return [{"n": cint(r.level), "title": r.title, "mark": r.map_mark or "", "route": r.map_route or "", "way": r.map_way or "", "side": r.map_side or "",
-				 "playable": bool(cint(r.enabled) and str(r.level) in with_moments), "tr": tr.get(str(r.level), [])}
+				 "talk": (r.map_talk or r.refs or "").strip(), "playable": bool(cint(r.enabled) and str(r.level) in with_moments), "tr": tr.get(str(r.level), [])}
 				for r in rows]
 	return _cached("events", make)
 
@@ -155,7 +156,7 @@ def home(user: str | None, language: str | None = None) -> dict:
 		due = bool(done and p.next_review and getdate(p.next_review) <= today)
 		levels.append({"n": e["n"], "title": _tr(e["tr"], "title", lang, e["title"]), "era": _era_of(e["n"], eras),
 					   "state": state, "score": cint(p.best_score) if p else None, "due": due, "mark": e["mark"],
-					   "route": e["route"], "way": e["way"], "side": e["side"]})
+					   "route": e["route"], "way": e["way"], "side": e["side"], "talk": e["talk"] if s["map_talks"] else ""})
 	xp = 0
 	if user:
 		xp = cint(frappe.db.sql("select coalesce(sum(xp), 0) from `tabTOB Game XP Ledger` where user=%s and category=%s",
@@ -167,7 +168,7 @@ def home(user: str | None, language: str | None = None) -> dict:
 		"levels": levels,
 		"stats": {"done": sum(1 for l in levels if l["state"] == "done"), "playable": sum(1 for e in _events() if e["playable"]),
 				  "xp": xp, "due": sum(1 for l in levels if l["due"])},
-		"settings": {**{k: s[k] for k in DEFAULTS}, "review_days": s["review_days"]},
+		"settings": {**{k: s[k] for k in DEFAULTS}, "review_days": s["review_days"], "map_return": s["map_return"] if s["map_talks"] else ""},
 	}
 
 
@@ -308,8 +309,10 @@ def sync_bundle() -> None:
 		if not frappe.db.exists("DocType", "TOB Life Settings") or not BUNDLE.exists():
 			return
 		s = frappe.get_doc("TOB Life Settings")
-		if not cint(s.use_built_in):
-			url = s.bundle or ""
+		# Own zip only when one is uploaded: with the box off and no zip, phones got no scenes at all
+		# ("Could not get the scenes"), so the built-in files are used instead.
+		if not cint(s.use_built_in) and s.bundle:
+			url = s.bundle
 			if url != (s.bundle_url or ""):
 				size = cint(frappe.db.get_value("File", {"file_url": url}, "file_size")) if url else 0
 				frappe.db.set_value("TOB Life Settings", None, {

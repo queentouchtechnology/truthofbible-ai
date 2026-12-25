@@ -61,14 +61,35 @@ def _film(f: dict) -> str:
 	return json.dumps(f, ensure_ascii=False, separators=(",", ":"))
 
 
-def run() -> None:
-	era1 = json.loads((HERE / "levels_era1.json").read_text(encoding="utf-8"))
-	harmony = json.loads((HERE / "harmony.json").read_text(encoding="utf-8"))
+def level_fields(l: dict) -> dict:
+	"""What a playable level stores on its TOB Life Event: the road, the order and match games, the moments with films."""
+	return {
+		"road": _film(l["road"]), "order_list": _ids(l["order"]), "match_list": _ids(l["match"]),
+		"moments": [{"reference": m["ref"], "name_key": m.get("name") or None, "place_key": m.get("place") or None,
+					 "pin": m.get("pin") or "", "fly": m.get("fly") or "", "read_also": m.get("also") or "",
+					 "at": ",".join(str(x) for x in m["at"]) if isinstance(m.get("at"), list) else (m.get("at") or ""),
+					 "film": _film(m["film"])} for m in l["moments"]],
+	}
 
-	for key, (kind, en, ta) in era1["names"].items():
+
+def level_files() -> list[dict]:
+	return [json.loads(p.read_text(encoding="utf-8")) for p in sorted(HERE.glob("levels_era*.json"))]
+
+
+def add_names(names: dict) -> None:
+	for key, (kind, en, ta) in names.items():
 		if not frappe.db.exists("TOB Bible Name", key):
 			frappe.get_doc({"doctype": "TOB Bible Name", "key": key, "label": en, "kind": kind,
 							"translations": [{"language": "ta", "field": "name", "text": ta}]}).insert(ignore_permissions=True)
+
+
+def run() -> None:
+	files = level_files()
+	harmony = json.loads((HERE / "harmony.json").read_text(encoding="utf-8"))
+	titles_ta = dict(TITLES_TA)
+	for f in files:
+		add_names(f["names"])
+		titles_ta.update({int(k): v for k, v in (f.get("titles_ta") or {}).items()})
 
 	for era, numeral, first, last, title, line, title_ta, line_ta in ERAS:
 		if not frappe.db.exists("TOB Life Era", str(era)):
@@ -77,7 +98,7 @@ def run() -> None:
 							"translations": [{"language": "ta", "field": "title", "text": title_ta},
 											 {"language": "ta", "field": "line", "text": line_ta}]}).insert(ignore_permissions=True)
 
-	playable = {l["level"]: l for l in era1["levels"]}
+	playable = {l["level"]: l for f in files for l in f["levels"]}
 	for n, title, refs, group in harmony:
 		if frappe.db.exists("TOB Life Event", str(n)):
 			continue
@@ -85,13 +106,7 @@ def run() -> None:
 		doc = {"doctype": "TOB Life Event", "level": n, "title": title, "refs": refs, "harmony_group": group,
 			   "enabled": 1 if l else 0, "map_mark": (l or {}).get("mark") or _mark(group),
 			   "map_route": (l or {}).get("route") or "", "map_way": (l or {}).get("way") or "", "map_side": (l or {}).get("side") or "",
-			   "translations": [{"language": "ta", "field": "title", "text": TITLES_TA[n]}] if n in TITLES_TA else []}
+			   "translations": [{"language": "ta", "field": "title", "text": titles_ta[n]}] if n in titles_ta else []}
 		if l:
-			doc.update({
-				"road": _film(l["road"]), "order_list": _ids(l["order"]), "match_list": _ids(l["match"]),
-				"moments": [{"reference": m["ref"], "name_key": m.get("name") or None, "place_key": m.get("place") or None,
-							 "pin": m.get("pin") or "", "fly": m.get("fly") or "", "read_also": m.get("also") or "",
-							 "at": ",".join(str(x) for x in m["at"]) if isinstance(m.get("at"), list) else (m.get("at") or ""),
-							 "film": _film(m["film"])} for m in l["moments"]],
-			})
+			doc.update(level_fields(l))
 		frappe.get_doc(doc).insert(ignore_permissions=True)

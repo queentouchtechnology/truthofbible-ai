@@ -83,7 +83,7 @@ const ROAD = (() => {
     ribbon(1.35, .05, 0x9a7650); ribbon(1.1, .08, 0xe6cc98);
     // Landmarks.
     const marks = road.marks || [], tops = [];
-    STATIONS.forEach(([x, z], i) => { const m = marks[i] || 'none', g = new T.Group(); g.position.set(x, hAt(x, z), z); S.add(g); const top = MARK[m] ? MARK[m](g, time) : 1.2; tops.push(V(x, g.position.y + top + .7, z)) });
+    MARK.h = hAt; STATIONS.forEach(([x, z], i) => { const m = marks[i] || 'none', g = new T.Group(); g.position.set(x, hAt(x, z), z); S.add(g); const top = MARK[m] ? MARK[m](g, time) : 1.2; tops.push(V(x, g.position.y + top + .7, z)) });
     // Trees, palms and stones off the road.
     for (let i = 0; i < 46; i++) { const x = -13 + rnd() * 26, z = 12 - rnd() * 44; if (dRoad(x, z) < 2.2 || wet(x, z) || STATIONS.some(([a, b]) => Math.hypot(a - x, b - z) < 2.6)) continue; const s = .7 + rnd() * .5; if (desert || (time !== 'day' && i % 3 === 0)) palm(S, x, hAt(x, z), z, s * .7, rnd() > .5 ? 1 : -1); else tree(S, x, z, s, [0x4f8a3e, 0x5a9a48, 0x6f9a4a][i % 3]).position.y = hAt(x, z) }
     // People on the road (optional): the family, or travellers.
@@ -139,7 +139,16 @@ const ROAD = (() => {
     light(g) { const p = FILMS.prop(g, ['light', 0, 0]); p.scale.setScalar(.9); return 3.6 },
     tree(g) { const t2 = tree(g, 0, 0, 2.2, 0x4f8a3e); for (let i = 0; i < 9; i++) sprite(t2, -.6 + rnd() * 1.2, 1 + rnd() * .8, -.4 + rnd() * .8, .4, .4, .9, 0xffe7a0); return 4.2 },
     pyramid(g) { for (const [x, z, s] of [[0, 0, 1.6], [1.6, -1, 1.1], [-1.4, -1.3, 1]]) { const m = add(g, new T.ConeGeometry(1, 1.1, 4), M(0xd8b06c, { flatShading: true }), x, .55 * s, z, [s, s, s]); m.rotation.y = .785 } palm(g, 1.8, 0, 1, .5, 1); return 1.9 },
-    river(g) { const r = add(g, new T.PlaneGeometry(5, 1.4), M(0x4b9fd0, { roughness: .2, metalness: .1 }), 0, .04, 0); r.rotation.x = -Math.PI / 2; r.castShadow = false; for (let i = 0; i < 9; i++) add(g, new T.ConeGeometry(.04, .6, 5), M(0x6f8a4a), -2.2 + rnd() * 4.4, .3, -.8 - rnd() * .3); return .8 },
+    // A stream that lies on the ground: it bends, narrows to nothing at both ends and follows every dip,
+    // with muddy banks, reeds and stones (a flat blue plate floated over the hills before).
+    river(g) { const h = MARK.h || (() => g.position.y), gx = g.position.x, gz = g.position.z, gy = g.position.y, ry = rnd() * .6 - .3;
+      const strip = (W, lift, mat) => { const geo = new T.PlaneGeometry(5.4, W, 48, 6); geo.rotateX(-Math.PI / 2); const pa = geo.attributes.position, c = Math.cos(ry), sn = Math.sin(ry);
+        for (let i = 0; i < pa.count; i++) { const u = pa.getX(i) / 2.7, taper = Math.sqrt(Math.max(0, 1 - u * u)), x = pa.getX(i), z = pa.getZ(i) * taper + .35 * Math.sin(u * 2.6), wx = gx + x * c + z * sn, wz = gz - x * sn + z * c; pa.setZ(i, z); pa.setY(i, h(wx, wz) - gy + lift) }
+        geo.computeVertexNormals(); const m = add(g, geo, mat, 0, 0, 0); m.rotation.y = ry; m.castShadow = false; m.receiveShadow = true; return m };
+      strip(1.9, .025, M(0x8a7a52, { roughness: 1 })); strip(1.15, .05, M(0x4b9fd0, { roughness: .15, metalness: .15 }));
+      const rd = M(0x6f8a4a, { roughness: 1 }), st = M(0x9a8f80, { roughness: 1 });
+      for (let i = 0; i < 16; i++) { const x = -2.3 + rnd() * 4.6, u = x / 2.7, side = i % 2 ? 1 : -1, z = (.62 + rnd() * .2) * side * Math.sqrt(Math.max(0, 1 - u * u)) + .35 * Math.sin(u * 2.6), c = Math.cos(ry), sn = Math.sin(ry), lx = x * c + z * sn, lz = -x * sn + z * c; const o = add(g, i % 3 ? new T.ConeGeometry(.04, .6, 5) : ball, i % 3 ? rd : st, lx, h(gx + lx, gz + lz) - gy + (i % 3 ? .3 : .04), lz); if (!(i % 3)) o.scale.set(.12, .07, .1) }
+      return .8 },
     tent(g) { add(g, new T.ConeGeometry(1.1, 1.4, 6), M(0x8a6a4a, { flatShading: true }), 0, .7, 0); add(g, box, M(0x3a2a20), .7, .4, .55, [.3, .8, .04]); return 1.6 },
     garden(g) { for (let i = 0; i < 5; i++) tree(g, -1.2 + rnd() * 2.4, -1 + rnd() * 2, .7 + rnd() * .3, 0x5a9a48); return 2 },
     well(g) { FILMS.prop(g, ['well', 0, 0]); return 1 },

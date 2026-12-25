@@ -21,6 +21,9 @@
   "section_review",
   "review_days",
   "review_questions",
+  "section_map",
+  "map_talks",
+  "map_return",
   "section_bundle",
   "use_built_in",
   "bundle",
@@ -102,6 +105,25 @@
    "default": "3"
   },
   {
+   "fieldname": "section_map",
+   "fieldtype": "Section Break",
+   "label": "Journey map"
+  },
+  {
+   "fieldname": "map_talks",
+   "fieldtype": "Check",
+   "default": "1",
+   "label": "People on the map talk about the verses",
+   "description": "When on, people standing together on the journey map say the verses of their stop (Verses people talk about on the map, in each Life Event) when the member comes close. Needs app 1.4.2 build 40 or later."
+  },
+  {
+   "fieldname": "map_return",
+   "fieldtype": "Small Text",
+   "label": "Verses about Jesus coming back",
+   "default": "Acts 1:11; John 14:3; Matthew 24:30-31; 1 Thessalonians 4:16-17; Revelation 22:12; Revelation 22:20; Titus 2:13",
+   "description": "Some groups on the journey map (and the people watching the sky on the Mount of Olives) talk about these verses, ; between. Empty: they talk about their stop's verses like everyone else."
+  },
+  {
    "fieldname": "section_bundle",
    "fieldtype": "Section Break",
    "label": "Scene files",
@@ -158,5 +180,5 @@
   }
  ],
  "links": [],
- "modified": "2026-12-24 12:00:00.000000"
+ "modified": "2026-12-25 17:00:00.000000"
 }

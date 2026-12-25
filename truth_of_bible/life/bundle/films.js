@@ -22,10 +22,15 @@ const FILMS = (() => {
     woman: [0x9a5a4a, { veil: 0xd8b48a }, .86], woman2: [0x6a7a52, { veil: 0xc8b89a }, .85], messenger: [0x8a7a5a, { turban: 0xd9913a }, .9],
     abraham: [0x7a5a3a, { beard: '#f2ede4', turban: 0xe8dcc2, staff: 1 }, .97], david: [0x2f4f8a, { crown: 1, beard: '#6a4a32', cape: 0x9c2233 }, .98],
     adam: [0xc9a27a, { beard: '#4a3021' }, .96], eve: [0xb98a6a, { veil: 0x8a5a3c }, .88], john: [0x8a6a3a, { beard: '#2a1c17' }, .97],
+    // Era II. Jesus as a man: a plain white robe with a red sash, brown hair and beard. The tempter is a figure in dark robes.
+    jesus: [0xf4efe4, { sash: 0x9c2233, beard: '#4a3021' }, .98], tempter: [0x2a2430, { cape: 0x1a1420, turban: 0x1a1420 }, .98],
+    peter: [0x5a6a7a, { turban: 0xd8c8a8, beard: '#5a3a24' }, .96], andrew: [0x7a6a42, { turban: 0xe8dcc2, beard: '#3a251b' }, .94], philip: [0x4f6b8a, { beard: '#2a1c17' }, .94],
+    nathanael: [0x8a5a3a, { turban: 0xd9c39a, beard: '#2a1c17' }, .94], nicodemus: [0x3e4f7a, { turban: 0xe8e2d4, beard: '#d8d2c4', cape: 0x6a2a4a }, .96],
+    samaritan: [0x8a4a5a, { veil: 0xe0c89a }, .86], nobleman: [0x5a3a6a, { cape: 0x8a6a2a, turban: 0xe8dcc2, beard: '#2a1c17' }, .97], servant: [0x9a8a6a, { turban: 0xc8b890 }, .9],
     wise1: [0x9c2233, { cape: 0xb5303f, crown: 1, beard: '#e9e2d6' }, 1], wise2: [0x4a2f86, { cape: 0x5d3da3, turban: 0xf0e2c4, beard: '#2a1c17' }, 1], wise3: [0x116a5e, { cape: 0x168374, turban: 0xd9913a, beard: '#4a3021' }, 1],
   };
   // Tags shown without being listed: roles that are always the same person.
-  const AUTO = { mary: 'mary', joseph: 'joseph', zechariah: 'zechariah', elizabeth: 'elizabeth', herod: 'herod', simeon: 'simeon', anna: 'anna', jesus12: 'jesus', luke: 'luke', david: 'david', abraham: 'abraham', adam: 'adam', john: 'john' };
+  const AUTO = { jesus: 'jesus', peter: 'peter', andrew: 'andrew', philip: 'philip', nathanael: 'nathanael', nicodemus: 'nicodemus', samaritan: 'samaritan_woman', nobleman: 'nobleman', tempter: 'the_tempter', mary: 'mary', joseph: 'joseph', zechariah: 'zechariah', elizabeth: 'elizabeth', herod: 'herod', simeon: 'simeon', anna: 'anna', jesus12: 'jesus', luke: 'luke', david: 'david', abraham: 'abraham', adam: 'adam', john: 'john' };
   const opts = o => { const r = { ...o }; if (typeof r.beard === 'string') r.beard = bm(r.beard); return r };
 
   // Places. Each returns {sky:'night'|..., fog}. `time` changes the sky outside.
