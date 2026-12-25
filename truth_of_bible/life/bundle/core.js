@@ -112,6 +112,15 @@ const LIFE3D = (() => {
       case 'read': up(.42 + .03 * Math.sin(t * 1.1 + p)); H.rotation.z = -.3; H.rotation.y = .14 * Math.sin(t * .5 + p); break;
       case 'speak': { const s1 = Math.max(0, Math.sin(t * 2.1 + p)), s2 = Math.max(0, Math.sin(t * 1.6 + p + 2)); if (Rt) Rt.rotation.z = .2 + .8 * s1; if (Lf) Lf.rotation.z = .12 + .5 * s2; H.rotation.z = .07 * Math.sin(t * 4.1 + p); break }
       case 'greet': if (Rt) Rt.rotation.z = .55 + .45 * (.5 + .5 * Math.sin(t * 1.4 + p)); if (Lf) Lf.rotation.z = .3; break;
+      // Moods for people talking on the map: amazed, glad (clapping), thinking (hand at the chin), unsure (shrug), sad,
+      // nodding along, and telling a story with big hands.
+      case 'wow': { const s2 = .5 + .5 * Math.sin(t * 2.6 + p); up(.95 + .25 * s2); H.rotation.z = .2; B.rotation.z = .08; B.position.y = .02 * s2; break }
+      case 'joy': { const s2 = Math.sin(t * 9 + p); if (Rt) Rt.rotation.z = .9 + .18 * s2; if (Lf) Lf.rotation.z = .9 - .18 * s2; B.position.y = .035 * Math.abs(Math.sin(t * 4.5 + p)); H.rotation.z = .12; break }
+      case 'think': if (Rt) Rt.rotation.z = 1.05 + .05 * Math.sin(t * .9 + p); if (Lf) Lf.rotation.z = .35; H.rotation.z = -.16; H.rotation.y = .18 * Math.sin(t * .5 + p); break;
+      case 'doubt': { const s2 = .5 + .5 * Math.sin(t * 1.7 + p); up(.5 + .25 * s2); H.rotation.y = .3 * Math.sin(t * 1.1 + p); H.rotation.z = .1 * s2; break }
+      case 'sad': up(.08); H.rotation.z = -.3; B.rotation.z = -.08; break;
+      case 'nod': H.rotation.z = -.05 + .16 * Math.max(0, Math.sin(t * 3.2 + p)); up(.15); break;
+      case 'tell': { const s1 = Math.max(0, Math.sin(t * 2.4 + p)), s2 = Math.max(0, Math.sin(t * 1.9 + p + 2)); if (Rt) Rt.rotation.z = .3 + 1.1 * s1; if (Lf) Lf.rotation.z = .2 + .8 * s2; H.rotation.z = .1 * Math.sin(t * 3.3 + p); B.rotation.z = .05 * s1; break }
       case 'listen': H.rotation.z = -.04 + .09 * Math.max(0, Math.sin(t * 1.5 + p)); up(.12); break;
       case 'bow': case 'pray': { const b = .5 + .5 * Math.sin(t * .8 + p); B.rotation.z = -(a.act === 'bow' ? .26 : .1) * b; up(.38 + .14 * b); H.rotation.z = -.22 * b; break }
       case 'kneel': B.rotation.z = -.16 - .1 * (.5 + .5 * Math.sin(t * .7 + p)); up(.5); H.rotation.z = -.15; break;

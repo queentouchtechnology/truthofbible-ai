@@ -121,6 +121,17 @@ svg{width:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round
 .m3list .lk i{background:#ffffff1f;color:#ffffffaa}.m3list .lk b{color:#ffffffaa}.m3list span{flex:1;display:flex;flex-direction:column;gap:2px}.m3list span b{font:600 14px/1.25 Poppins,sans-serif}.m3list small{font:400 12px Poppins,sans-serif;color:#ffffffa0}.m3list small em{font-style:normal;color:#FFD27A;font-weight:600}
 .m3list u{display:block;height:4px;border-radius:2px;background:#ffffff1a;overflow:hidden;margin-top:3px}.m3list u s{display:block;height:100%;background:#E2B24C;border-radius:2px}
 .m3list q{flex:none;font:600 11px Poppins,sans-serif;color:#1C1405;background:#E2B24C;border-radius:99px;padding:3px 10px}.m3list q::before,.m3list q::after{content:none}.m3list .lock{flex:none;width:18px;color:#ffffff80}
+
+/* Map conversation v2: the speaker's own words in a dark speech bubble, the verse apart on a parchment card; faces as emoji */
+.vt.vq{background:none;box-shadow:none;padding:0;width:min(260px,74vw)}.vt.vq::after{display:none}
+.vt.vq .ld{display:inline-block;max-width:92%;margin:0 0 6px 4px;padding:6px 11px;border-radius:14px 14px 14px 4px;background:#1F2A44;color:#fff;font:italic 500 12px/1.35 Poppins,sans-serif;box-shadow:0 4px 12px #0005}
+.vt.vq .cd{position:relative;padding:10px 13px 8px 16px;border-radius:16px;background:#FBF3DF;color:#2a2014;box-shadow:0 8px 22px #0006;border-left:4px solid #C9962E}
+.vt.vq .cd::before{content:"\201C";position:absolute;right:10px;top:-6px;font:700 40px/1 Georgia,serif;color:#C9962E55}
+.vt.vq .cd::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:#FBF3DF}
+.vt.vq small{display:flex;align-items:center;gap:5px}.vt.vq small svg{width:13px;height:13px;stroke:#9a6a12}
+.vt.rp{display:flex;align-items:center;gap:7px}.vt.rp i{font-style:normal;font-size:20px;line-height:1}
+.emo{position:absolute;left:0;top:0;z-index:2;transform:translate(-50%,-100%) scale(0);font-size:22px;line-height:1;pointer-events:none;filter:drop-shadow(0 2px 3px #0006);opacity:0}.emo.on{animation:emo 2.6s ease-out forwards}
+@keyframes emo{0%{opacity:0;transform:translate(-50%,-60%) scale(.3)}15%{opacity:1;transform:translate(-50%,-110%) scale(1.15)}25%{transform:translate(-50%,-105%) scale(1)}80%{opacity:1;transform:translate(-50%,-125%) scale(1)}100%{opacity:0;transform:translate(-50%,-140%) scale(.9)}}
 </style></head><body>
 <section id="map">
  <div class="mh"><button id="mb" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button><div><b id="mt">Walk with Jesus</b><small id="ms"></small></div></div>

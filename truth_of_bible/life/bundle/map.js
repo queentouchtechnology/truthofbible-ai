@@ -5,7 +5,7 @@ const MAP3D = (() => {
   const L = LIFE3D, { M, add, ball, box, V, limb, rnd, sheep, stable, gold } = L;
   let R2 = null, S3 = null, c3 = null, sun = null, holder = null, cv2 = null, ui3 = [], raf = 0, fz = 0, vz = 0, drag = null, zMin = 0, zMax = 1, RS = [], hint = null, built = '', TICK = [], mt = 0, lastF = 0, CD3 = { x: 0, y: 0, z: 0, yaw: 0, p: .75, d: 18.4 }, CC3 = null, vx = 0, bub = null, bubEl = null, mapHAt = null; const FP3 = V(0, 0), PT3 = new Map();
   const SP = 6, XS = [-2.4, 0, 2.4, 0];
-  let TALKS = [], TALK = null, OPT = {}, talkEl = null; const TCACHE = {};
+  let TALKS = [], TALK = null, OPT = {}, talkEl = null, emoEl = null; const TCACHE = {};
   const G = { M: '#9E3B2F', K: '#B7862E', L: '#4E7A4A', J: '#2F5D8A' };
 
   function clear() { TICK = []; CC3 = null; if (EV) EV.hidden = true; UX.forEach(u => u.b.remove()); UX = []; bub = null; hideTalk(); TALKS = []; if (S3) { L.forget(S3); S3.traverse(n => { if (n.geometry && n.geometry !== ball && n.geometry !== box && !L.isShared(n.geometry)) n.geometry.dispose(); if (n.material) (Array.isArray(n.material) ? n.material : [n.material]).forEach(x => x.dispose()) }); } S3 = null; ui3.forEach(u => { u.b.remove(); u.l.remove() }); ui3 = [] }
@@ -28,7 +28,7 @@ const MAP3D = (() => {
     hint = document.createElement('div'); hint.className = 'm3h'; hint.textContent = t('drag'); holder.append(hint);
     bubEl = document.createElement('div'); bubEl.className = 'bub'; holder.append(bubEl);
     // What people say to each other when you come close: a verse from the level, from the Bible on the phone. Tap to open it.
-    talkEl = document.createElement('button'); talkEl.className = 'vt'; holder.append(talkEl); talkEl.addEventListener('click', e => { e.stopPropagation(); const r = talkEl.dataset.ref; if (r && OPT.openRef) OPT.openRef(r) });
+    talkEl = document.createElement('button'); talkEl.className = 'vt'; holder.append(talkEl); emoEl = document.createElement('div'); emoEl.className = 'emo'; holder.append(emoEl); talkEl.addEventListener('click', e => { e.stopPropagation(); const r = talkEl.dataset.ref; if (r && OPT.openRef) OPT.openRef(r) });
     // One button to see the map on the whole screen, and back.
     const EXP = '<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>', SHR = '<svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
     const fsb = document.createElement('button'); fsb.className = 'm3f'; holder.append(fsb); const sb = document.createElement('button'); sb.className = 'snd m3s'; sb.hidden = true; holder.append(sb); if (window.lifeSndBtns) window.lifeSndBtns();
@@ -182,7 +182,11 @@ const MAP3D = (() => {
       const bi = RS.reduce((b, q, i) => Math.abs(q.z - ZR) < Math.abs(RS[b].z - ZR) ? i : b, 0), bq = RS[bi], bn = RS[Math.min(RS.length - 1, bi + 1)], br = grp(), wd = M(0x7a5636), wd2 = M(0x5a3a24); add(br, box, wd, 0, .08, 0, [1.5, .12, 3.1]); for (const q of [-1, 1]) { add(br, box, wd2, q * .72, .32, 0, [.08, .08, 3.1]); for (let i = 0; i < 5; i++) add(br, box, wd2, q * .72, .2, -1.45 + i * .72, [.08, .32, .08]) } br.position.set(bq.x, 0, bq.z); br.rotation.y = Math.atan2(bn.x - bq.x, bn.z - bq.z); S3.add(br) }
     for (const br of BR) if (ZR > br.z0 + 3 && ZR < br.z1 - 3) { const bi = br.pts.reduce((b, q, i) => Math.abs(q.z - ZR) < Math.abs(br.pts[b].z - ZR) ? i : b, 0), bq = br.pts[bi], bn = br.pts[Math.min(br.pts.length - 1, bi + 1)], b2 = grp(); add(b2, box, M(0x7a5636), 0, .08, 0, [1.1, .12, 3.1]); b2.position.set(bq.x, 0, bq.z); b2.rotation.y = Math.atan2(bn.x - bq.x, bn.z - bq.z); S3.add(b2) }
     // Everyday life: fields, builders, markets, wells, synagogues, camps, riders, islands and lighthouses (town.js).
-    TALKS = []; if (typeof TOWN !== 'undefined') try { const tw = TOWN.build({ welcome: (OPT.welcome && OPT.welcome()) || t('welcome'), S3, hAt, dRoad, dRiver, edge, levels, LMP, curve, BR, TICK, USED, SP, SEA, Z0, Z1, olive, palm2, cam: () => ({ x: CT.x, z: CT.z, r: 6 + (CC3 ? CC3.d : 18) * .85, d: CC3 ? CC3.d : 18, px: CP.x, py: CP.y, pz: CP.z }) }); TALKS = tw.TALKS.map(g => { const i = Math.min(levels.length - 1, Math.max(0, Math.round(-g.v.z / SP))); return Object.assign(g, { refs: g.ret && OPT.ret ? (OPT.ret() || levels[i].talk || '') : (levels[i].talk || '') }) }) } catch (e) { window.MAP_ERR = String(e && e.stack || e) }
+    TALKS = []; if (typeof TOWN !== 'undefined') try { const tw = TOWN.build({ welcome: (OPT.welcome && OPT.welcome()) || t('welcome'), S3, hAt, dRoad, dRiver, edge, levels, LMP, curve, BR, TICK, USED, SP, SEA, Z0, Z1, olive, palm2, cam: () => ({ x: CT.x, z: CT.z, r: 6 + (CC3 ? CC3.d : 18) * .85, d: CC3 ? CC3.d : 18, px: CP.x, py: CP.y, pz: CP.z }) }); TALKS = tw.TALKS.map(g => { const i = Math.min(levels.length - 1, Math.max(0, Math.round(-g.v.z / SP))); return Object.assign(g, { stop: i, refs: g.ret && OPT.ret ? (OPT.ret() || levels[i].talk || '') : (levels[i].talk || ''), angle: g.ret && OPT.ret && OPT.ret() ? 'ret' : 'now', part: 0 }) });
+      // Groups at the same stop never repeat each other: the first tells the start of the event, the second the rest of it,
+      // the third looks back at the stop before, the next ones talk about Jesus coming again.
+      const seen = {}; TALKS.forEach(g => { if (g.angle !== 'now') return; const r = seen[g.stop] = (seen[g.stop] || 0) + 1, prev = levels[g.stop - 1];
+        if (r === 2) g.part = 1; else if (r === 3 && prev && prev.talk) Object.assign(g, { angle: 'back', refs: prev.talk }); else if (r >= 3 && OPT.ret && OPT.ret()) Object.assign(g, { angle: 'ret', refs: OPT.ret() }); else if (r >= 3) g.part = r % 2 }) } catch (e) { window.MAP_ERR = String(e && e.stack || e) }
     const roomy = (x, z) => USED.every(u => Math.hypot(x - u[0], z - u[1]) > u[2] + .6);
     for (let i = 0; i < N * 5; i++) { const x = -5.6 + rnd() * 11.2, z = 4 - rnd() * ((N - 1) * SP + 10); if (dRoad(x, z) > 1.8 && dRiver(x, z) > 1.4 && Math.abs(x) < edge(z) - .4 && roomy(x, z)) { const land = LAND[(levels[Math.min(levels.length - 1, Math.max(0, Math.round(-z / SP)))] || {}).mark]; if (land === 0xe6c58c || land === 0xe0bf86) palm2(x, z, .7 + rnd() * .4); else if (i % 5 === 0) cyp(x, z); else if (i % 3 === 0) olive(x, z, .8 + rnd() * .3); else tree(x, z, .7 + rnd() * .45) } }
     for (let i = 0; i < Math.ceil(N * 1.2); i++) { const g = grp(), m = new T.MeshStandardMaterial({ color: 0xffffff, roughness: 1, emissive: 0xffffff, emissiveIntensity: .25 }); for (let j = 0; j < 4; j++) add(g, L.G('mcloud' + (j % 2), () => L.lumpy(new T.SphereGeometry(1, 14, 10), .2, 1.3, j)), m, (j - 1.5) * .5, (j % 2) * .15, rnd() * .3, [.45, .32, .35]).castShadow = false; const x0 = (i % 2 ? 1 : -1) * (6 + rnd() * 5); g.position.set(x0, 6 + rnd() * 2.5, 4 - i * 5.2); g.scale.setScalar(1.3 + rnd() * .6); m.transparent = true; m.opacity = .8; m.depthWrite = false; S3.add(g); TICK.push(t => { g.position.x = x0 + 1.2 * Math.sin(t * .05 + i); const d = g.position.distanceTo(CP), dt2 = Math.hypot(g.position.x - CT.x, g.position.z - CT.z); m.opacity = .8 * Math.min(1, Math.max(0, (d - 6) / 8)) * Math.min(1, Math.max(.15, (dt2 - 2) / 6)); g.visible = m.opacity > .02 }) }
@@ -244,23 +248,32 @@ const MAP3D = (() => {
   }
   // People who stand or walk together talk about the level's verses when the camera is close to them.
   // The lines people say around the verses. Frappe's list wins ("first: …", "next: …", "reply: …", "end: …", one per line).
+  // The lines people say around the verses. Frappe's list wins: one per line, "first: …", "next: …", "reply: …", "end: …",
+  // "back: …" (a group remembering the stop before) or "ret: …" (Jesus coming again). A mood in brackets after the colon,
+  // like "reply: [wow] Really?", sets the face and the body: wow, joy, think, doubt, sad, praise, tell.
+  const MOOD = { wow: ['😮', 'wow'], joy: ['😊', 'joy'], think: ['🤔', 'think'], doubt: ['🤨', 'doubt'], sad: ['😢', 'sad'], praise: ['🙌', 'praise'], tell: ['', 'tell'] };
   function talkLines() {
-    const L0 = { first: t('talk_first'), next: t('talk_next'), reply: t('talk_reply'), end: t('talk_end') }, out = {};
-    for (const k in L0) out[k] = String(L0[k] || '').split('|').map(x => x.trim()).filter(x => x && x.indexOf('talk_') !== 0);
+    const K = ['first', 'next', 'reply', 'end', 'back', 'ret'], out = {};
+    for (const k of K) out[k] = String(t('talk_' + k) || '').split('|').map(x => x.trim()).filter(x => x && x.indexOf('talk_') !== 0);
     const fr = String((OPT.talkLines && OPT.talkLines()) || '').trim();
-    if (fr) { const got = {}; fr.split(/\n+/).forEach(l => { const m = l.match(/^\s*(first|next|reply|end)\s*:\s*(.+)$/i); if (m) (got[m[1].toLowerCase()] = got[m[1].toLowerCase()] || []).push(m[2].trim()) }); Object.assign(out, got) }
+    if (fr) { const got = {}; fr.split(/\n+/).forEach(l => { const m = l.match(/^\s*(first|next|reply|end|back|ret)\s*:\s*(.+)$/i); if (m) (got[m[1].toLowerCase()] = got[m[1].toLowerCase()] || []).push(m[2].trim()) }); Object.assign(out, got) }
+    for (const k of K) out[k] = out[k].map(x => { const m = x.match(/^\[(\w+)\]\s*(.*)$/); return m && MOOD[m[1].toLowerCase()] ? { s: m[2], m: m[1].toLowerCase() } : { s: x, m: '' } });
     return out
   }
   function talkScript(g, vs) {
-    const W = talkLines(), n = g.ps.length, pick = (a, i) => a.length ? a[(i + g.off) % a.length] : '', S = []; let who = g.off % n;
-    const secs = tx => Math.min(11, 5 + String(tx).length / 45);
-    vs.slice(0, 6).forEach((v, i) => {
-      S.push({ who, v, lead: pick(i ? W.next : W.first, i), secs: secs(v.text) });
-      if (n > 1) { const r = (who + 1 + (i % Math.max(1, n - 1))) % n; const line = pick(i === Math.min(vs.length, 6) - 1 ? W.end : W.reply, i); if (line) S.push({ who: r === who ? (who + 1) % n : r, line, secs: 2.8 }); who = (who + 1 + (i % 2)) % n }
+    const W = talkLines(), n = g.ps.length, pick = (a, i) => a.length ? a[(i + g.off) % a.length] : { s: '', m: '' }, S = []; let who = g.off % n;
+    const secs = tx => Math.min(11, 5 + String(tx).length / 45), h = Math.ceil(vs.length / 2);
+    let use = vs.length >= 4 ? (g.part ? vs.slice(h) : vs.slice(0, h)) : vs; if (g.part && vs.length < 4) use = vs.slice(Math.min(vs.length - 1, 1)).concat(vs.slice(0, 1));
+    use = use.slice(0, 5);
+    use.forEach((v, i) => {
+      const lead = i === 0 ? pick(g.angle === 'back' ? W.back : g.angle === 'ret' ? W.ret : g.part ? W.next : W.first, 0) : pick(W.next, i);
+      S.push({ who, v, lead: lead.s, mood: lead.m || 'tell', secs: secs(v.text) });
+      if (n > 1) { const r = (who + 1 + (i % Math.max(1, n - 1))) % n, ln = pick(i === use.length - 1 ? W.end : W.reply, i); if (ln.s) S.push({ who: r === who ? (who + 1) % n : r, line: ln.s, mood: ln.m || (i === use.length - 1 ? 'joy' : 'wow'), secs: 3 }); who = (who + 1 + (i % 2)) % n }
     });
     return S
   }
-  function hideTalk() { if (TALK) TALK.g.ps.forEach((p, j) => L.doing(p, TALK.g.base[j])); TALK = null; if (talkEl) talkEl.classList.remove('on') }
+  const g0 = g => Math.abs(Math.round(g.v.x * 7 + g.v.z * 3));
+  function hideTalk() { if (TALK) TALK.g.ps.forEach((p, j) => L.doing(p, TALK.g.base[j])); TALK = null; if (talkEl) talkEl.classList.remove('on'); if (emoEl) emoEl.classList.remove('on') }
   function talkTick(w, h) {
     if (!TALKS.length || !OPT.verses || !CC3 || CC3.d > 7.5) { hideTalk(); return }
     let best = null, bd = 2.8; for (const g of TALKS) { if (!g.v.R.visible || !g.refs) continue; const d = Math.hypot(g.v.x - CT.x, g.v.z - CT.z); if (d < bd) { bd = d; best = g } }
@@ -271,11 +284,18 @@ const MAP3D = (() => {
     // → Map talk lines), or the app's own words; they follow the English-only switch like every other word.
     if (!TALK || TALK.g !== best) { hideTalk(); TALK = { g: best, t0: mt, k: -1, s: talkScript(best, vs), at: 0, end: 0 } }
     if (mt >= TALK.end) { TALK.k++; const tn = TALK.s[TALK.k % TALK.s.length], sp0 = best.ps[tn.who % best.ps.length]; TALK.sp = sp0; TALK.end = mt + tn.secs;
-      best.ps.forEach((p, j) => L.doing(p, p === sp0 ? 'speak' : (best.base[j] === 'walktalk' ? 'walktalk' : best.base[j] === 'walk' ? 'walk' : 'listen')));
-      if (tn.v) { const tx = String(tn.v.text).trim(); talkEl.className = 'vt'; talkEl.innerHTML = `${tn.lead ? `<em>${esc(tn.lead)}</em>` : ''}<p>${esc(tx.length > 190 ? tx.slice(0, 187).replace(/\s+\S*$/, '') + '…' : tx)}</p><small>${esc(tn.v.ref || '')}</small>`; talkEl.dataset.ref = tn.v.ref || '' }
-      else { talkEl.className = 'vt rp'; talkEl.innerHTML = `<p>${esc(tn.line)}</p>`; talkEl.dataset.ref = '' }
+      // The one talking acts out the mood (telling, amazed, glad, unsure…); the others listen in their own way: nodding,
+      // thinking, amazed. Faces are small emoji over the heads, as the figures have none of their own.
+      const RE = ['listen', 'think', 'nod', 'wow'], mo = MOOD[tn.mood] || MOOD.tell;
+      best.ps.forEach((p, j) => L.doing(p, p === sp0 ? mo[1] : (best.base[j] === 'walktalk' ? 'walktalk' : best.base[j] === 'walk' ? 'walk' : tn.v ? RE[(j + TALK.k) % RE.length] : 'nod')));
+      if (tn.v) { const tx = String(tn.v.text).trim(); talkEl.className = 'vt vq'; talkEl.innerHTML = `${tn.lead ? `<span class="ld">${esc(tn.lead)}</span>` : ''}<div class="cd"><p>${esc(tx.length > 190 ? tx.slice(0, 187).replace(/\s+\S*$/, '') + '…' : tx)}</p><small>${esc(tn.v.ref || '')}</small></div>`; talkEl.dataset.ref = tn.v.ref || '' }
+      else { talkEl.className = 'vt rp'; talkEl.innerHTML = `${mo[0] ? `<i>${mo[0]}</i>` : ''}<p>${esc(tn.line)}</p>`; talkEl.dataset.ref = '' }
+      // One listener shows a face while a verse is told.
+      TALK.emo = null; if (tn.v && best.ps.length > 1 && TALK.k % 2 === 0) { const j = (tn.who + 1 + TALK.k) % best.ps.length, f = ['🙂', '🤔', '😮', '🙏'][(TALK.k / 2 + g0(best)) % 4 | 0]; if (best.ps[j] !== sp0) { TALK.emo = best.ps[j]; emoEl.textContent = f; emoEl.classList.remove('on'); void emoEl.offsetWidth; emoEl.classList.add('on') } }
+      if (!TALK.emo) emoEl.classList.remove('on')
       void talkEl.offsetWidth; talkEl.classList.add('on') }
     const sp = TALK.sp;
+    if (TALK.emo) { const b = TALK.emo.localToWorld(PV3.set(0, 1.55, 0)); b.project(c3); emoEl.style.left = (b.x + 1) / 2 * w + 'px'; emoEl.style.top = (1 - b.y) / 2 * h + 'px' }
     const a = sp.localToWorld(PV3.set(0, 1.75, 0)); a.project(c3); if (a.z > 1) { talkEl.style.opacity = 0; return } talkEl.style.opacity = ''; talkEl.style.left = Math.max(120, Math.min(w - 176, (a.x + 1) / 2 * w)) + 'px'; talkEl.style.top = Math.max(talkEl.offsetHeight + 24, (1 - a.y) / 2 * h) + 'px';
   }
   // Touching the map: the thing under the finger answers, and the camera comes down close to it.
