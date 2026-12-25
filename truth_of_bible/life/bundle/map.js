@@ -29,8 +29,6 @@ const MAP3D = (() => {
     bubEl = document.createElement('div'); bubEl.className = 'bub'; holder.append(bubEl);
     // What people say to each other when you come close: a verse from the level, from the Bible on the phone. Tap to open it.
     talkEl = document.createElement('button'); talkEl.className = 'vt'; holder.append(talkEl); emoEl = document.createElement('div'); emoEl.className = 'emo'; holder.append(emoEl); vcard = document.createElement('button'); vcard.className = 'vcard'; holder.append(vcard); vcard.addEventListener('click', e => { e.stopPropagation(); const r = vcard.dataset.ref; if (r && OPT.openRef) OPT.openRef(r) }); talkEl.addEventListener('click', e => { e.stopPropagation(); const r = talkEl.dataset.ref; if (r && OPT.openRef) OPT.openRef(r) });
-    // One button to see the map on the whole screen, and back.
-    const EXP = '<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>', SHR = '<svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
     const fsb = document.createElement('button'); fsb.className = 'm3f'; holder.append(fsb); const sb = document.createElement('button'); sb.className = 'snd m3s'; sb.hidden = true; holder.append(sb); if (window.lifeSndBtns) window.lifeSndBtns();
     // For anyone who gets lost: back to the start view (the needle shows how far the map is turned), and fly to the level
     // to play now (it glows). The way to other eras is the sign at each end of the road.
@@ -42,9 +40,13 @@ const MAP3D = (() => {
     nav.querySelector('.m3v').addEventListener('click', e => { e.stopPropagation(); eraList(EV.hidden) });
     EV.addEventListener('click', e => { e.stopPropagation(); const r = e.target.closest('[data-e]'); if (r) { eraList(false); if (OPT.toEra) OPT.toEra(+r.dataset.e) } else if (e.target.closest('.x') || e.target === EV) eraList(false) }); NAVR = nav.querySelector('.m3r'); NAVC = nav.querySelector('.m3c');
     NAVR.addEventListener('click', e => { e.stopPropagation(); recenter() }); NAVC.addEventListener('click', e => { e.stopPropagation(); toCurrent() });
-    const setFull = on => { holder.classList.toggle('full', on); fsb.innerHTML = on ? SHR : EXP; fsb.setAttribute('aria-label', t(on ? 'smallMap' : 'fullMap')); if (c3) { size(); go() } };
-    fsb.addEventListener('click', e => { e.stopPropagation(); setFull(!holder.classList.contains('full')) }); setFull(false);
-    window.lifeMapFull = () => { if (EV && !EV.hidden) { EV.hidden = true; return true } if (holder.classList.contains('full')) { setFull(false); return true } return false }; cv2.style.touchAction = 'none';
+    // The map always fills the screen. The top button is My walk: a ring that fills as levels are done, with the
+    // number of verses waiting to be remembered; it opens a short sheet with the details and the way out.
+    holder.classList.add('full'); FSB = fsb; fsb.className = 'm3f m3p'; fsb.setAttribute('aria-label', t('myWalk'));
+    fsb.addEventListener('click', e => { e.stopPropagation(); walkSheet(MW.hidden) });
+    MW = document.createElement('div'); MW.className = 'm3list mw'; MW.hidden = true; holder.append(MW);
+    MW.addEventListener('click', e => { e.stopPropagation(); const a = e.target.closest('[data-w]'); if (a) { walkSheet(false); if (OPT.walkDo) OPT.walkDo(a.dataset.w) } else if (e.target.closest('.x') || e.target === MW) walkSheet(false) });
+    window.lifeMapFull = () => { if (EV && !EV.hidden) { EV.hidden = true; return true } if (MW && !MW.hidden) { MW.hidden = true; return true } return false }; cv2.style.touchAction = 'none';
     // Free camera: one finger moves anywhere, two fingers pinch to zoom, twist to turn and slide up or down to tilt.
     // With a mouse: drag to move, right-drag or Shift-drag to turn and tilt, wheel to zoom.
     cv2.addEventListener('contextmenu', e => e.preventDefault());
@@ -209,7 +211,21 @@ const MAP3D = (() => {
     START = focus; zMin = -(N - 1) * SP - (ei && ei.next ? 5 : 1); zMax = ei && ei.prev ? 4.5 : 1; size(); jump(focus); navState()
   }
   // The buttons that help people find their way (see mount).
-  let NAVR = null, NAVC = null, EV = null, UX = [], START = 0, GLOW = null, tipT = 0;
+  let NAVR = null, NAVC = null, EV = null, MW = null, FSB = null, UX = [], START = 0, GLOW = null, tipT = 0;
+  function ringState() {
+    const w = OPT.walk && OPT.walk(); if (!FSB || !w) return; const C = 2 * Math.PI * 17, f = Math.max(0, Math.min(1, w.pct || 0));
+    FSB.innerHTML = `<svg class="rg" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"/><circle class="on" cx="20" cy="20" r="17" stroke-dasharray="${(C * f).toFixed(1)} ${C.toFixed(1)}"/></svg><span>${w.done}</span>${w.due ? `<b>${w.due}</b>` : ''}`
+  }
+  function walkSheet(on) {
+    if (!MW) return; if (!on) { MW.hidden = true; return } if (EV) EV.hidden = true;
+    const w = (OPT.walk && OPT.walk()) || {};
+    MW.innerHTML = `<div class="sh"><div class="hd"><b>${esc(t('myWalk'))}</b><button class="x" aria-label="close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="mwb"><div class="n">${esc(t('level', { n: w.cur || w.done || 0 }))} <small>${esc(t('of', { n: w.of || 0 }))}</small></div><u><s style="width:${Math.round((w.pct || 0) * 100)}%"></s></u></div>
+<div class="mws"><div><b>${w.done || 0}</b><small>${esc(t('done'))}</small></div><div><b>${w.xp || 0}</b><small>${esc(t('xpEarned'))}</small></div><div><b>${w.due || 0}</b><small>${esc(t('remember'))}</small></div></div>
+<div class="mwa">${w.due ? `<button data-w="review">${esc(t(w.due === 1 ? 'remember1' : 'rememberN', { n: w.due }))}</button>` : ''}${w.cur ? `<button class="p" data-w="play">${esc(t('playN', { n: w.cur }))}</button>` : ''}</div>
+<button class="mwx" data-w="close"><svg viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></svg>${esc(t('backTimeline'))}</button></div>`;
+    MW.hidden = false
+  }
   function eraList(on) {
     if (!EV) return; if (!on) { EV.hidden = true; return }
     const L0 = (OPT.eraList && OPT.eraList()) || []; if (!L0.length) return;
@@ -218,6 +234,7 @@ const MAP3D = (() => {
   }
   function tip(s) { hint.textContent = s; hint.style.opacity = 1; clearTimeout(tipT); tipT = setTimeout(() => { hint.style.opacity = 0 }, 3200) }
   function navState() {
+    ringState();
     const cur = OPT.current && OPT.current();
     if (NAVC) { NAVC.hidden = !cur; NAVC.querySelector('b').textContent = cur ? cur.n : '' }
   }

@@ -29,6 +29,9 @@
     $('#et').innerHTML = `<b>${esc(E.title || '')}</b>${esc(soon ? t('eraSoon') : (E.line || ''))}`;
     $('#ed').hidden = !doneE.length; if (doneE.length) $('#ed').textContent = t('eraDone', { a: doneE[0].n, b: doneE[doneE.length - 1].n });
     if (mapOk === null) mapOk = MAP3D.mount($('#pth'), (n, a) => openLevel(n, a === 'rev'), { verses: refs => call('verses', { refs }), openRef: ref => call('open_ref', { ref }), ret: () => ((HOME || {}).settings || {}).map_return || '', welcome: () => ((HOME || {}).settings || {}).map_welcome || '',
+      // My walk (the ring button on the map): where you are, and the ways on from there.
+      walk: () => { const h = HOME || {}, s = h.stats || {}, L = h.levels || [], c = L.find(l => l.state === 'now'), of = s.playable || L.length; return { cur: c ? c.n : 0, of, done: s.done || 0, xp: s.xp || 0, due: s.due || 0, pct: of ? (s.done || 0) / of : 0 } },
+      walkDo: a => { const L = (HOME || {}).levels || []; if (a === 'close') call('close'); else if (a === 'review') { const d = L.find(l => l.due); if (d) openLevel(d.n, true) } else if (a === 'play') { const c = L.find(l => l.state === 'now'); if (c) openLevel(c.n, false) } },
       talkMode: () => ((HOME || {}).settings || {}).talk_mode || 'bible',
       versesEn: refs => ((HOME || {}).talk_en || {})[refs] || null,
       sayLines: refs => ((HOME || {}).say || {})[refs] || null,
@@ -354,7 +357,7 @@
 
   // ---- Start ----
   (async () => {
-    const h = await call('home'); if (!h) { $('#mc').textContent = t('offline'); return }
+    const h = await call('home'); if (!h) { $('#mc').textContent = t('offline'); const ml = $('#mlt'); if (ml) ml.textContent = t('offline'); return }
     HOME = h; SOUND.config(h.settings); if (window.MODELS) MODELS.config((h.settings || {}).models); sndBtns(); window.LIFE_LANG = (h.settings || {}).english_only ? 'en' : (h.lang || 'en'); document.documentElement.lang = window.LIFE_LANG; theme(h.theme);
     const cur = (h.levels || []).find(l => l.state === 'now') || (h.levels || [])[0]; era = cur ? cur.era : 0;
     showView('map'); renderMap(); if (h.open) openLevel(h.open, false)

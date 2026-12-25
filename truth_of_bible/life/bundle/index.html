@@ -141,6 +141,16 @@ svg{width:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round
 .vcard.on{opacity:1;transform:none;pointer-events:auto}.vcard .h{display:flex;align-items:center;gap:7px;font:600 11px Poppins,sans-serif;color:#ffffffa8;margin-bottom:4px}.vcard .h i{width:10px;height:10px;border-radius:99px;background:var(--sc,#E2B24C);box-shadow:0 0 0 3px color-mix(in srgb,var(--sc,#E2B24C) 35%,transparent)}
 .vcard p{margin:0;font:400 14px/1.5 Poppins,"Noto Sans Tamil",sans-serif;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.vcard small{display:block;margin-top:4px;font:700 12px Poppins,"Noto Sans Tamil",sans-serif;color:#E2B24C}
 .map3d:not(.full) .vcard{bottom:44px;padding:8px 12px}.map3d:not(.full) .vcard p{-webkit-line-clamp:2;font-size:13px}
+/* The map fills the screen: the old header, level card, era chips and review row stay out of sight. */
+#map>.mh,#map>.mc,#map>.rv,#map>.eras,#map>.et,#map>.d8{display:none!important}
+.m3p{width:46px!important;height:46px!important;top:calc(8px + env(safe-area-inset-top))!important;right:9px!important;padding:0}.m3p .rg{position:absolute;inset:2px;width:40px!important;height:40px!important;transform:rotate(-90deg);stroke-width:3.2!important}
+.m3p .rg circle{fill:none;stroke:#ffffff26}.m3p .rg circle.on{stroke:#E2B24C;stroke-linecap:round;transition:stroke-dasharray .6s}.m3p span{font:700 14px Poppins,sans-serif;color:#fff}
+.m3p b{position:absolute;right:-5px;bottom:-5px;min-width:18px;height:18px;border-radius:99px;background:#E57F93;color:#fff;font:700 10px/18px Poppins,sans-serif;padding:0 4px;text-align:center}
+.mw .mwb{padding:2px 18px 10px}.mw .mwb .n{font:600 22px Poppins,sans-serif}.mw .mwb .n small{font:500 13px Poppins,sans-serif;color:#ffffff90}.mw .mwb u{height:6px;margin-top:8px}
+.mw .mws{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:4px 16px}.mw .mws div{background:#ffffff0f;border-radius:16px;padding:10px 6px;text-align:center}
+.mw .mws b{display:block;font:700 18px Poppins,sans-serif}.mw .mws small{font:500 11px Poppins,sans-serif}
+.mw .mwa{display:flex;gap:8px;padding:12px 16px 4px}.mw .mwa:empty{display:none}.mw .mwa button{flex:1;padding:12px 8px;border-radius:99px;font:600 13px Poppins,sans-serif;background:#ffffff14;color:#fff}.mw .mwa button.p{background:#E2B24C;color:#1C1405}
+.mw .mwx{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px auto 2px;padding:10px 16px;border-radius:99px;font:500 13px Poppins,sans-serif;color:#ffffffb8;background:none}.mw .mwx svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style></head><body>
 <section id="map">
  <div class="mh"><button id="mb" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button><div><b id="mt">Walk with Jesus</b><small id="ms"></small></div></div>
@@ -149,7 +159,7 @@ svg{width:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round
  <div class="eras" id="eras"></div>
  <div class="et" id="et"></div>
  <span class="d8" id="ed" hidden></span>
- <div class="map3d loading" id="pth"><div class="m3load"><div class="isl"><i></i><b></b><span></span></div><p id="mlt"></p></div></div>
+ <div class="map3d loading full" id="pth"><div class="m3load"><div class="isl"><i></i><b></b><span></span></div><p id="mlt"></p></div></div>
 </section>
 <section id="level" hidden>
  <canvas id="cv"></canvas><div class="vig"></div>
