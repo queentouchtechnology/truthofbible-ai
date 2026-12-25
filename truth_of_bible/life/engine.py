@@ -178,7 +178,7 @@ def home(user: str | None, language: str | None = None) -> dict:
 		"stats": {"done": sum(1 for l in levels if l["state"] == "done"), "playable": sum(1 for e in _events() if e["playable"]),
 				  "xp": xp, "due": sum(1 for l in levels if l["due"])},
 		"settings": {**{k: s[k] for k in DEFAULTS}, "review_days": s["review_days"], "map_return": s["map_return"] if s["map_talks"] else "",
-			"sound_on": s["sound_on"], "music_on": s["music_on"], "sound_volume": s["sound_volume"],
+			"sound_on": s["sound_on"], "music_on": s["music_on"], "sound_volume": s["sound_volume"], "english_only": s["english_only"],
 			"map_welcome": s["map_welcome"] if (lang == "en" or s["map_welcome"] != "Welcome to Jerusalem") else ""},
 	}
 

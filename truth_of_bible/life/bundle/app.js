@@ -315,12 +315,12 @@
   function placeBub(w, h) { if (!bub) return; if (vt > bub.until || vg) { bub = null; bubEl.classList.remove('on'); return } cam.updateMatrixWorld(); const o = onScreen(bub.e, w, h, bub.e.by != null ? bub.e.by : bub.e.y + .8); if (!o) { bubEl.style.opacity = 0; return } bubEl.style.opacity = ''; bubEl.style.left = Math.max(70, Math.min(w - 70, o.x)) + 'px'; bubEl.style.top = Math.max(110, o.y) + 'px' }
   function loop(n) { if (!running) return; const dt = Math.min(.05, last ? (n - last) / 1000 : 0); last = n; if (!document.hidden) draw(dt); requestAnimationFrame(loop) }
 
-  function toast(s) { const d = $('#toast'); d.textContent = s; d.classList.add('on'); clearTimeout(d._t); d._t = setTimeout(() => d.classList.remove('on'), 3200) }
+  function toast(s) { const d = $('#toast'); d.textContent = s; d.style.bottom = !views.level.hidden && lp.offsetHeight && !lf.classList.contains('look') ? (lp.offsetHeight + 28) + 'px' : ''; d.classList.add('on'); clearTimeout(d._t); d._t = setTimeout(() => d.classList.remove('on'), 3200) }
 
   // ---- Start ----
   (async () => {
     const h = await call('home'); if (!h) { $('#mc').textContent = t('offline'); return }
-    HOME = h; SOUND.config(h.settings); sndBtns(); window.LIFE_LANG = h.lang || 'en'; document.documentElement.lang = window.LIFE_LANG; theme(h.theme);
+    HOME = h; SOUND.config(h.settings); sndBtns(); window.LIFE_LANG = (h.settings || {}).english_only ? 'en' : (h.lang || 'en'); document.documentElement.lang = window.LIFE_LANG; theme(h.theme);
     const cur = (h.levels || []).find(l => l.state === 'now') || (h.levels || [])[0]; era = cur ? cur.era : 0;
     showView('map'); renderMap(); if (h.open) openLevel(h.open, false)
   })();
