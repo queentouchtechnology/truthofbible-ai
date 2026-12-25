@@ -10,6 +10,7 @@
  "description": "Walk with Jesus in Life of Jesus: scores, reviews and the 3D scene files.",
  "field_order": [
   "enabled",
+  "english_only",
   "section_score",
   "unlock_score",
   "order_points",
@@ -40,6 +41,13 @@
    "label": "Walk with Jesus is on",
    "default": "1",
    "description": "Off: the Walk with Jesus card is hidden in Life of Jesus."
+  },
+  {
+   "fieldname": "english_only",
+   "fieldtype": "Check",
+   "default": "1",
+   "label": "English only",
+   "description": "On: every scene, title, name tag and button in Walk with Jesus is in English, whatever the phone's language (the verses still come from the member's own Bible). Off: Tamil and other languages are used where a translation exists."
   },
   {
    "fieldname": "section_score",
@@ -180,5 +188,5 @@
   }
  ],
  "links": [],
- "modified": "2026-12-25 17:00:00.000000"
+ "modified": "2026-12-25 14:00:00.000000"
 }

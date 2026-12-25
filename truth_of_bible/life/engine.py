@@ -40,6 +40,11 @@ def _lang(language: str | None) -> str:
 	return ((language or "en").replace("_", "-").split("-")[0] or "en").lower()
 
 
+def _ui_lang(language: str | None) -> str:
+	"""The member's language for scenes and titles, or English for everyone when TOB Life Settings says English only."""
+	return "en" if settings().get("english_only") else _lang(language)
+
+
 def _tr(rows, field: str, lang: str, english: str | None, fallback: bool = True) -> str:
 	if lang == "en":
 		return english or ""
@@ -62,6 +67,7 @@ def settings() -> dict:
 			"retell_slip": cint(s.retell_slip), "review_days": days, "review_n": cint(s.review_questions) or 3,
 			"bundle_url": s.bundle_url or "", "bundle_version": s.bundle_version or "", "bundle_size": cint(s.bundle_size),
 			"map_talks": cint(s.get("map_talks")), "map_return": (s.get("map_return") or "").strip(),
+			"english_only": cint(s.get("english_only")),
 		}
 	s = _cached("settings", make)
 	if not (s["order"] or s["match"] or s["retell"]):
@@ -107,7 +113,7 @@ def _eras() -> list[dict]:
 
 def names(language: str | None) -> dict:
 	"""Name tags in one language. English always has one; another language only where a row exists."""
-	lang = _lang(language)
+	lang = _ui_lang(language)
 
 	def make():
 		rows = frappe.get_all("TOB Bible Name", fields=["name", "label"])
@@ -139,7 +145,7 @@ def _progress(user: str) -> dict:
 
 
 def home(user: str | None, language: str | None = None) -> dict:
-	lang, s, eras = _lang(language), settings(), _eras()
+	lang, s, eras = _ui_lang(language), settings(), _eras()
 	prog = _progress(user) if user else {}
 	today, levels, open_found = getdate(nowdate()), [], False
 	for e in _events():
@@ -200,7 +206,7 @@ def _at(text: str | None):
 
 
 def level(user: str | None, n: int, language: str | None = None, review: bool = False) -> dict:
-	lang, s, n = _lang(language), settings(), cint(n)
+	lang, s, n = _ui_lang(language), settings(), cint(n)
 
 	def make():
 		if not frappe.db.exists("TOB Life Event", str(n)):

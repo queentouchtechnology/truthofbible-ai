@@ -37,9 +37,12 @@
   $('#mb').addEventListener('click', () => call('close'));
 
   // ---- The level ----
+  let PF = null;
+  // A long press anywhere must not select text or open a menu (both make the phone buzz).
+  document.addEventListener('contextmenu', e => { if (!e.target.closest('input,textarea')) e.preventDefault() }); document.addEventListener('selectstart', e => { if (!e.target.closest('input,textarea')) e.preventDefault() });
   const cv = $('#cv'), lf = $('#lf'), lp = $('#lp'), sp = $('#spots'), stgEl = $('#stg'), fdv = $('#fdv'), tcEl = $('#tc'), lh = $('#lh');
   let R = null;
-  try { R = new T.WebGLRenderer({ canvas: cv, antialias: true }); R.setPixelRatio(Math.min(1.75, devicePixelRatio || 1)); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.08 } catch (e) { R = null }
+  try { R = new T.WebGLRenderer({ canvas: cv, antialias: true }); R.setPixelRatio(Math.min(1.75, devicePixelRatio || 1)); R.shadowMap.enabled = true; PF = L.perf(R, 1.75); R.shadowMap.type = T.PCFSoftShadowMap; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.08 } catch (e) { R = null }
   let S = null, VS = null, road = null, VIG = [], cam = new T.PerspectiveCamera(50, 1, .1, 140), vcam = new T.PerspectiveCamera(55, 1, .1, 140);
   const P = V(0, 0), Lk = V(0, 0), FP = V(0, 0), FL = V(0, 0), PV = V(0, 0), YAX = V(0, 1, 0), FL2 = FILMS.FL2;
   let CP = V(0, 0), CT = V(0, 0), TMP = V(0, 0), camV = null, lastDt = .016, flySide = 1;
@@ -103,31 +106,29 @@
   function tapRing(x, y) { const d = document.createElement('i'); d.className = 'tapr'; d.style.left = x + 'px'; d.style.top = y + 'px'; lf.append(d); setTimeout(() => d.remove(), 600) }
   function touchAt(x, y) {
     tapRing(x, y); const { e, pt } = pick(x, y);
-    if (!e) { if (pt) lookAt(pt, Math.min(7, CV.d * .6)); else if (looking) wholeRoad(); return }
+    // A tap only touches: the camera stays where the fingers put it (pinch to come close).
+    if (!e) return;
     L.poke(e, pt); say(e); const w = cv.clientWidth, h = cv.clientHeight, o = onScreen(e, w, h, e.by); if (o && POPS[e.kind]) pops(o.x, o.y - 10, POPS[e.kind], 3);
     if (e.light != null) hintSpot(e.light);
-    lookAt(e.kind === 'water' && pt ? pt : e.o.localToWorld(V(0, e.y, 0)), DIST[e.kind] || 4);
-    // Come round to see a person's face, or an animal from the side, without swinging more than needed.
-    if (e.a || SIDE.has(e.kind)) { const f = e.o.localToWorld(V(1, 0, 0)).sub(e.o.localToWorld(V(0, 0, 0))); let want = Math.atan2(f.x, f.z); if (SIDE.has(e.kind)) { const a1 = want + Math.PI / 2, a2 = want - Math.PI / 2, d1 = Math.abs(Math.atan2(Math.sin(a1 - CV.y), Math.cos(a1 - CV.y))), d2 = Math.abs(Math.atan2(Math.sin(a2 - CV.y), Math.cos(a2 - CV.y))); want = d1 < d2 ? a1 : a2 } else want += (Math.random() - .5) * .6; let dy = Math.atan2(Math.sin(want - CV.y), Math.cos(want - CV.y)); dy = Math.max(-1.6, Math.min(1.6, dy)); CD.y = CV.y + dy }
     if (!found.has(e.kind)) { found.add(e.kind); fdEl.innerHTML = `✨ ${esc(t('found', { n: found.size, t: kinds }))}`; fdEl.classList.remove('on'); void fdEl.offsetWidth; fdEl.classList.add('on', 'new'); clearTimeout(fdEl._t); fdEl._t = setTimeout(() => fdEl.classList.remove('new'), 2400) }
   }
   // Fingers on the road: tap to touch and fly there, pinch to come close or go back, drag to look around.
-  const PT = new Map(); let g0 = null;
+  const PT = new Map(); let g0 = null, fvx = 0, fvy = 0;
   const canTouch = () => LV && road && !vg && fk < .02 && !lf.classList.contains('dim');
   cv.style.touchAction = 'none';
-  cv.addEventListener('pointerdown', ev => { if (!canTouch()) return; cv.setPointerCapture(ev.pointerId); PT.set(ev.pointerId, { x: ev.clientX, y: ev.clientY }); if (PT.size === 1) g0 = { x: ev.clientX, y: ev.clientY, t: performance.now(), moved: false, px: ev.clientX, py: ev.clientY }; else if (PT.size === 2) { const [a, b] = [...PT.values()]; g0 = Object.assign(g0 || {}, { pinch: Math.hypot(a.x - b.x, a.y - b.y), moved: true }) } });
+  cv.addEventListener('pointerdown', ev => { if (!canTouch()) return; cv.setPointerCapture(ev.pointerId); PT.set(ev.pointerId, { x: ev.clientX, y: ev.clientY }); if (PT.size === 1) g0 = { x: ev.clientX, y: ev.clientY, t: performance.now(), moved: false, px: ev.clientX, py: ev.clientY }; else if (PT.size === 2) { const [a, b] = [...PT.values()]; g0 = Object.assign(g0 || {}, { pinch: Math.hypot(a.x - b.x, a.y - b.y), mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2, moved: true }) } fvx = fvy = 0 });
   cv.addEventListener('pointermove', ev => {
     if (!PT.has(ev.pointerId) || !g0) return; PT.set(ev.pointerId, { x: ev.clientX, y: ev.clientY }); const r = cv.getBoundingClientRect();
-    if (PT.size >= 2) { const [a, b] = [...PT.values()], d = Math.hypot(a.x - b.x, a.y - b.y); if (g0.pinch) zoomBy(d / g0.pinch, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top); g0.pinch = d; return }
-    const dx = ev.clientX - g0.px, dy = ev.clientY - g0.py; g0.px = ev.clientX; g0.py = ev.clientY; if (Math.hypot(ev.clientX - g0.x, ev.clientY - g0.y) > 9) g0.moved = true; if (!g0.moved) return;
-    if (looking) { CD.y -= dx * .008; CD.p = Math.min(1.25, Math.max(.12, CD.p + dy * .005)) }
-    else { const k = CV.d * .0024, cy = Math.cos(CV.y), sy = Math.sin(CV.y); OV.x = Math.max(-7, Math.min(7, OV.x - (cy * dx - sy * dy) * k)); OV.z = Math.max(-24, Math.min(5, OV.z - (-sy * dx - cy * dy) * k)) }
+    if (PT.size >= 2) { const [a, b] = [...PT.values()], d = Math.hypot(a.x - b.x, a.y - b.y), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2; if (g0.pinch) zoomBy(d / g0.pinch, mx - r.left, my - r.top); if (g0.mx != null) panBy(mx - g0.mx, my - g0.my); g0.pinch = d; g0.mx = mx; g0.my = my; return }
+    const dx = ev.clientX - g0.px, dy = ev.clientY - g0.py; g0.px = ev.clientX; g0.py = ev.clientY; g0.lt = performance.now(); if (Math.hypot(ev.clientX - g0.x, ev.clientY - g0.y) > 9) g0.moved = true; if (!g0.moved) return;
+    if (looking) { CD.y -= dx * .008; CD.p = Math.min(1.25, Math.max(.12, CD.p + dy * .005)) } else panBy(dx, dy); fvx = dx; fvy = dy;
   });
-  const up = ev => { if (!PT.has(ev.pointerId)) return; PT.delete(ev.pointerId); if (PT.size === 0 && g0) { const r = cv.getBoundingClientRect(); if (!g0.moved && performance.now() - g0.t < 450 && canTouch()) touchAt(g0.x - r.left, g0.y - r.top); g0 = null } };
+  const up = ev => { if (!PT.has(ev.pointerId)) return; PT.delete(ev.pointerId); if (PT.size && g0) { const q = [...PT.values()][0]; g0.px = q.x; g0.py = q.y; g0.pinch = 0; g0.mx = null; if (PT.size >= 2) { const [a, b] = [...PT.values()]; g0.pinch = Math.hypot(a.x - b.x, a.y - b.y); g0.mx = (a.x + b.x) / 2; g0.my = (a.y + b.y) / 2 } } if (PT.size === 0 && g0) { if (!g0.moved || g0.pinch || performance.now() - (g0.lt || 0) > 90) fvx = fvy = 0; const r = cv.getBoundingClientRect(); if (!g0.moved && performance.now() - g0.t < 450 && canTouch()) touchAt(g0.x - r.left, g0.y - r.top); g0 = null } };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   cv.addEventListener('wheel', ev => { if (!canTouch()) return; ev.preventDefault(); const r = cv.getBoundingClientRect(); zoomBy(Math.exp(-ev.deltaY * .0016), ev.clientX - r.left, ev.clientY - r.top) }, { passive: false });
+  function panBy(dx, dy) { const k = CV.d * .0024, cy = Math.cos(CV.y), sy = Math.sin(CV.y), mx = -(cy * dx - sy * dy) * k, mz = -(-sy * dx - cy * dy) * k; if (looking) { CD.t.x = Math.max(-12, Math.min(12, CD.t.x + mx)); CD.t.z = Math.max(-34, Math.min(12, CD.t.z + mz)) } else { OV.x = Math.max(-7, Math.min(7, OV.x + mx)); OV.z = Math.max(-24, Math.min(5, OV.z + mz)) } }
   function zoomBy(f, x, y) {
-    if (!looking) { if (f <= 1) return; const { pt } = pick(x, y); if (!pt) return; looking = true; lf.classList.add('look'); const o = PV.copy(cam.position).sub(pt), d = o.length(); CV.t.copy(pt); CV.d = d; CV.y = Math.atan2(o.x, o.z); CV.p = Math.asin(o.y / d); CD.t.copy(pt); CD.d = d; CD.y = CV.y; CD.p = CV.p }
+    if (!looking) { if (f <= 1) return; let { pt } = pick(x, y); if (!pt) pt = CV.t.clone(); looking = true; lf.classList.add('look'); const o = PV.copy(cam.position).sub(pt), d = o.length(); CV.t.copy(pt); CV.d = d; CV.y = Math.atan2(o.x, o.z); CV.p = Math.asin(o.y / d); CD.t.copy(pt); CD.d = d; CD.y = CV.y; CD.p = CV.p }
     CD.d = Math.max(1.3, Math.min(ovD * 1.02, CD.d / f)); if (f < 1 && CD.d >= ovD * .98) wholeRoad()
   }
   function backToMap() { try { call('stop_speaking') } catch (_) { } disposeLevel(); LV = null; showView('map'); refreshHome() }
@@ -290,12 +291,13 @@
     road.tick(dt);
     { const o = PV.copy(road.cam.p).sub(road.cam.l); ovD = o.length(); if (!looking) { CD.t.copy(road.cam.l).add(OV); CD.d = ovD + fitD; CD.y = Math.atan2(o.x, o.z); CD.p = Math.asin(o.y / ovD) } }
     if (!camInit) { CV.t.copy(CD.t); CV.d = CD.d; CV.y = CD.y; CV.p = CD.p; camInit = true }
-    { const k1 = 1 - Math.exp(-dt * 3), k2 = 1 - Math.exp(-dt * 2.4); CV.t.lerp(CD.t, k1); CV.d += (CD.d - CV.d) * k2; let dy = CD.y - CV.y; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); CV.y += dy * k2; CV.p += (CD.p - CV.p) * k2 }
+    if (!PT.size && (Math.abs(fvx) > .3 || Math.abs(fvy) > .3)) { if (looking) CD.y -= fvx * .008; else panBy(fvx, fvy); fvx *= .9; fvy *= .9 }
+    { const held = PT.size > 0, k1 = 1 - Math.exp(-dt * (held ? 12 : 3)), k2 = 1 - Math.exp(-dt * (held ? 11 : 2.4)); CV.t.lerp(CD.t, k1); CV.d += (CD.d - CV.d) * k2; let dy = CD.y - CV.y; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); CV.y += dy * k2; CV.p += (CD.p - CV.p) * k2 }
     Lk.copy(CV.t); P.set(Math.sin(CV.y) * Math.cos(CV.p), Math.sin(CV.p), Math.cos(CV.y) * Math.cos(CV.p)).multiplyScalar(CV.d).add(CV.t); P.x += Math.sin(tr * .25) * .3 * Math.min(1, CV.d / ovD);
     fk += ((focus ? 1 : 0) - fk > 0 ? 1 : -1) * Math.min(Math.abs((focus ? 1 : 0) - fk), dt / 1.2);
     cam.up.set(0, 1, 0); if (fk > 0 && fcam) { const fe = ez(fk), arc = Math.sin(Math.PI * fe); FP.copy(fcam.p); FL.copy(fcam.t); FL.y -= .24 * FP.distanceTo(FL); flySide = Math.sign(FP.x - road.cam.p.x) || flySide; const d = P.distanceTo(FP); P.lerp(FP, fe); P.y += arc * Math.min(2.2, d * .16); Lk.lerp(FL, ez(Math.min(1, fk * 1.3))); cam.up.set(-flySide * .07 * arc, 1, 0).normalize() }
     cam.aspect = w / h; cam.fov = (road.fov || 50) * (w < h ? 1.12 : .9); cam.updateProjectionMatrix(); cam.position.copy(P); cam.lookAt(Lk);
-    L.camAt(cam.position); placeSpots(w, h); placeBub(w, h); R.render(S, cam)
+    L.camAt(cam.position); placeSpots(w, h); placeBub(w, h); if (PF) PF.tick(); R.render(S, cam)
   }
   function placeBub(w, h) { if (!bub) return; if (vt > bub.until || vg) { bub = null; bubEl.classList.remove('on'); return } cam.updateMatrixWorld(); const o = onScreen(bub.e, w, h, bub.e.by != null ? bub.e.by : bub.e.y + .8); if (!o) { bubEl.style.opacity = 0; return } bubEl.style.opacity = ''; bubEl.style.left = Math.max(70, Math.min(w - 70, o.x)) + 'px'; bubEl.style.top = Math.max(110, o.y) + 'px' }
   function loop(n) { if (!running) return; const dt = Math.min(.05, last ? (n - last) / 1000 : 0); last = n; if (!document.hidden) draw(dt); requestAnimationFrame(loop) }

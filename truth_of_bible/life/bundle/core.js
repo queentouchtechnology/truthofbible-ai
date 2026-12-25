@@ -295,5 +295,14 @@ const LIFE3D = (() => {
   }
   // a: the angle that turns a figure (looking along +x) towards (dx, dz).
   const faceTo = (dx, dz) => Math.atan2(-dz, dx);
-  return { touch, poke, since, burst, touches: () => TK, camAt: v => CAM.copy(v), live: o => LIVE.find(x => x.g === o), wave: o => { const a = LIVE.find(x => x.g === o); if (a) a.pk = NOW }, doing, headOf, MT, MC, G, tex, lumpy, fbm, n3, env, blob, idle, forget, merge, isShared: g => SHARED.has(g), T, M, add, ball, box, V, limb, lathe, glowTex, soft, sprite, rnd, reseed, ez, clamp01, seg, skin, gold, dark, wood, person, baby, camel, donkey, sheep, palm, tree, stable, star, twinkle, sky, lights, dispose, faceTo }
+  // Keeps fingers feeling light on slower phones: when frames get slow the picture drops to fewer pixels (and comes
+  // back when there is room), and shadows are redrawn every second or fourth frame instead of every frame.
+  function perf(R, maxPR) {
+    const top = Math.min(maxPR, devicePixelRatio || 1), SZ = new T.Vector2(); let pr = top, avg = 16, n = 0, f = 0, last = 0;
+    R.shadowMap.autoUpdate = false; R.shadowMap.needsUpdate = true;
+    return { tick() { const now = performance.now(), ms = last ? Math.min(100, now - last) : 16; last = now; avg += (ms - avg) * .08;
+      if (++n > 45) { n = 0; const was = pr; if (avg > 27 && pr > .75) pr = Math.max(.75, pr - .2); else if (avg < 17.5 && pr < top) pr = Math.min(top, pr + .1); if (pr !== was) { R.getSize(SZ); R.setPixelRatio(pr); R.setSize(SZ.x, SZ.y, false) } }
+      R.shadowMap.needsUpdate = f++ % (avg > 22 ? 4 : 2) === 0 }, reset() { last = 0 } };
+  }
+  return { perf, touch, poke, since, burst, touches: () => TK, camAt: v => CAM.copy(v), live: o => LIVE.find(x => x.g === o), wave: o => { const a = LIVE.find(x => x.g === o); if (a) a.pk = NOW }, doing, headOf, MT, MC, G, tex, lumpy, fbm, n3, env, blob, idle, forget, merge, isShared: g => SHARED.has(g), T, M, add, ball, box, V, limb, lathe, glowTex, soft, sprite, rnd, reseed, ez, clamp01, seg, skin, gold, dark, wood, person, baby, camel, donkey, sheep, palm, tree, stable, star, twinkle, sky, lights, dispose, faceTo }
 })();
