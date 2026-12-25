@@ -51,6 +51,7 @@
   try { R = new T.WebGLRenderer({ canvas: cv, antialias: true }); R.setPixelRatio(Math.min(1.75, devicePixelRatio || 1)); R.shadowMap.enabled = true; PF = L.perf(R, 1.75); R.shadowMap.type = T.PCFSoftShadowMap; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.08 } catch (e) { R = null }
   let S = null, VS = null, road = null, VIG = [], cam = new T.PerspectiveCamera(50, 1, .1, 140), vcam = new T.PerspectiveCamera(55, 1, .1, 140);
   const P = V(0, 0), Lk = V(0, 0), FP = V(0, 0), FL = V(0, 0), PV = V(0, 0), YAX = V(0, 1, 0), FL2 = FILMS.FL2;
+  const SH = V(0, 0), SHP = V(0, 0), UP35 = V(0, .35, 0);
   let CP = V(0, 0), CT = V(0, 0), TMP = V(0, 0), camV = null, lastDt = .016, flySide = 1;
   let W = 0, Hh = 0, last = 0, vt = 0, tr = 0, focus = false, fcam = null, fk = 0, running = false;
   let N = 5, lv = 0, seen = new Set(), vg = 0, picked = [], bad = -1, slips = 0, mi = 0, mtry = 0, mt = [], mmsg = '', ri = 0, rslips = 0, playing = -1, review = false, weak = new Set(), thumbs = [], result = null;
@@ -144,12 +145,23 @@
   function spotAt(i) { const m = LV.moments[i], a = m.at; if (Array.isArray(a)) return FL2.set(a[0], a[1], a[2]); const f = road.spots[a] || road.spots['s' + i]; return f ? f() : FL2.set(0, 2, -i * 6) }
   function nearLight(i) { const m = LV.moments[i], fg = road.figs && road.figs[i]; if (fg && m.fly !== 'stable') { const c = fg.c.clone(); return { p: c.clone().add(fg.d.clone().multiplyScalar(2.7)).add(V(0, .45, 0)), t: c.clone().add(V(0, .24 * 2.74, 0)) } } if (m.fly === 'stable' && road.flyStable) { const B = road.flyStable, d = B.p.distanceTo(B.l); return { p: B.p.clone(), t: B.l.clone().add(V(0, .24 * d, 0)) } } const T2 = spotAt(i).clone(); return { p: T2.clone().add(road.cam.p.clone().sub(T2).setLength(4)), t: T2.clone().add(V(0, .96, 0)) } }
   // The warm glow that covers a change of scene, like flying into the light.
+  // Iris: warm light grows out of a point (the light you tapped) until it fills the screen, the scene changes behind
+  // it, then a hole opens from the same point and the new scene shows through. Driven by frames, so it never jumps.
+  const ezIn = q => q * q * q, ezOut = q => 1 - Math.pow(1 - q, 3);
+  function tween(sec, f, done) { const t0 = performance.now(); const st = n => { const q = Math.min(1, (n - t0) / 1000 / sec); f(q); if (q < 1) requestAnimationFrame(st); else if (done) done() }; requestAnimationFrame(st) }
+  function iris(fn, s, at) {
+    const w = lf.clientWidth || innerWidth, h = lf.clientHeight || innerHeight, x = at ? at[0] : w / 2, y = at ? at[1] : h * .45, R = Math.hypot(Math.max(x, w - x), Math.max(y, h - y)) + 90;
+    const set = (r, open) => { const m = open ? `radial-gradient(circle at ${x}px ${y}px,#0000 ${r}px,#000 ${r + 80}px)` : `radial-gradient(circle at ${x}px ${y}px,#000 ${r}px,#0000 ${r + 80}px)`; fdv.style.webkitMaskImage = m; fdv.style.maskImage = m };
+    fdv.style.transition = 'none'; fdv.style.background = `radial-gradient(circle at ${x}px ${y}px,#fffaf0,#ffe2a0 22%,#e0a060 60%,#5a3040)`; set(-80, false); fdv.style.opacity = 1;
+    tween(.42, q => set(-80 + (R + 80) * ezIn(q), false), () => { set(R + 200, false); fn(); requestAnimationFrame(() => requestAnimationFrame(() => tween(s + .15, q => set(-80 + (R + 80) * ezOut(q), true), () => { fdv.style.opacity = 0; fdv.style.webkitMaskImage = fdv.style.maskImage = '' }))) })
+  }
+  const lightPt = i => { cam.updateMatrixWorld(); PV.copy(spotAt(i)).project(cam); if (PV.z > 1 || Math.abs(PV.x) > 1.2 || Math.abs(PV.y) > 1.2) return null; return [(PV.x + 1) / 2 * cv.clientWidth, (1 - PV.y) / 2 * cv.clientHeight] };
   function melt(fn, s) { fdv.style.transition = 'opacity .3s ease-in'; fdv.style.opacity = 1; setTimeout(() => { fn(); requestAnimationFrame(() => { fdv.style.transition = `opacity ${s}s ease-out`; fdv.style.opacity = 0 }) }, 300) }
   function swapTo(n, then) {
     const go = () => { vg = n; SOUND.music(n > 0); if (n) VIG[n - 1].in0 = vt; if (then) then(); lifeRender() };
-    if (n > 0 && vg === 0) { fcam = nearLight(n - 1); focus = true; setTimeout(() => melt(() => { go(); focus = false; fk = 0 }, .6), LV.moments[n - 1].fly === 'stable' ? 1350 : (road.figs && road.figs[n - 1] ? 1900 : 800)); return }
-    if (n === 0 && vg > 0) { fcam = nearLight(vg - 1); focus = false; melt(() => { go(); fk = 1 }, .6); return }
-    melt(go, .5)
+    if (n > 0 && vg === 0) { fcam = nearLight(n - 1); focus = true; setTimeout(() => iris(() => { go(); focus = false; fk = 0 }, .6, lightPt(n - 1)), LV.moments[n - 1].fly === 'stable' ? 1350 : (road.figs && road.figs[n - 1] ? 1900 : 800)); return }
+    if (n === 0 && vg > 0) { fcam = nearLight(vg - 1); focus = false; iris(() => { go(); fk = 1 }, .7); return }
+    iris(go, .5)
   }
   const pr = (v, i) => { const s = v.st.t[i]; return s == null ? 0 : Math.min(1, Math.max(0, (vt - s) / v.dur)) };
   const allDone = v => v.acts.every((_, i) => v.st.t[i] != null);
@@ -168,6 +180,15 @@
   const PINS = { east: [64, 9], jerusalem: [24, 15], bethlehem: [26, 23], nazareth: [30, 5], galilee: [32, 4], egypt: [4, 42], judea: [22, 20], wilderness: [34, 24], temple: [24, 15], babylon: [68, 4], heaven: [40, 2], jordan: [34, 15], cana: [29, 4], capernaum: [35, 2], samaria: [27, 10] };
   const mapSvg = pin => { const p = PINS[pin]; return `<svg class="mm" viewBox="0 0 70 46" aria-hidden="true"><path class="cst" d="M14 0C12 10 9 22 3 34L0 46"/><path class="rt" d="M33 3C33 10 29 20 30 28"/><circle class="lk" cx="33" cy="6" r="2.4"/><circle class="lk" cx="30" cy="30" r="2.6"/><circle cx="24" cy="15" r="2"/><circle cx="26" cy="23" r="1.6"/><circle cx="30" cy="5" r="1.6"/>${p ? `<circle class="pn" cx="${p[0]}" cy="${p[1]}" r="4.6"/>` : ''}</svg>` };
 
+  let lpKey = '';
+  // A spark flies from the verse to the light you matched; the light bursts when it lands.
+  function spark(b) {
+    const q = lp.querySelector('q') || lp, r0 = lf.getBoundingClientRect(), r1 = q.getBoundingClientRect(), r2 = b.getBoundingClientRect(), d = document.createElement('i'); d.className = 'spark'; lf.append(d);
+    const x0 = r1.left + r1.width / 2 - r0.left, y0 = r1.top + 12 - r0.top, x1 = r2.left + r2.width / 2 - r0.left, y1 = r2.top + r2.height / 2 - r0.top;
+    const an = d.animate([{ transform: `translate(${x0}px,${y0}px) scale(.5)`, opacity: 0 }, { transform: `translate(${(x0 + x1) / 2}px,${Math.min(y0, y1) - 70}px) scale(1.3)`, opacity: 1, offset: .5 }, { transform: `translate(${x1}px,${y1}px) scale(.8)`, opacity: 1 }], { duration: 700, easing: 'cubic-bezier(.45,0,.2,1)' });
+    an.onfinish = () => { d.remove(); burst(b) }
+  }
+  const burst = b => { b.classList.remove('burst'); void b.offsetWidth; b.classList.add('burst'); setTimeout(() => b.classList.remove('burst'), 900) };
   function lifeRender() {
     if (!LV) return; const M = LV.moments;
     stgEl.innerHTML = [0, 1, 2, 3].map(i => `<span class="${i < lv ? 'ok' : i === lv ? 'on' : ''}">${i < lv ? '✓ ' : ''}${esc(t('st' + i))}</span>`).join('');
@@ -188,7 +209,9 @@
     else if (lv === 2) { const d = mi >= QN, s = M[LV.match[Math.min(mi, QN - 1)]]; h = d ? `<small class="k">${esc(review ? t('rq') : t('stage', { i: 3, s: t('st2') }))}</small><h3>${esc(t('matched', { n: QN }))}</h3><p>${esc(review ? t('still') : t('matchDone'))}</p><div class="row"><button class="pb" data-a="next">${esc(review ? t('finish') : t('toRetell'))}</button></div>` : `<small class="k">${esc(review ? t('rq') : t('stage', { i: 3, s: t('st2') }))} · ${esc(t('ofN', { i: mi + 1, n: QN }))}</small><q>${esc(s.text)}</q><small>${esc(s.show || s.ref)}</small><p class="mh">${esc(mmsg || t('matchHint'))}</p><div class="bar"><i style="width:${mi / QN * 100}%"></i></div>` }
     else if (lv === 3) { h = ri >= N ? `<small class="k">${esc(t('stage', { i: 4, s: t('st3') }))}</small><h3>${esc(t('told'))}</h3><div class="d5">${'<i class="on"></i>'.repeat(N)}</div><div class="row"><button class="pb" data-a="next">${esc(t('seeScore'))}</button></div>` : `<small class="k">${esc(t('stage', { i: 4, s: t('st3') }))}</small><h3>${esc(t('retellT'))}</h3><p>${esc(mmsg || t('retellHint'))}</p><div class="d5">${[...Array(N).keys()].map(i => `<i class="${i < ri ? 'on' : ''}"></i>`).join('')}</div>` }
     else h = donePanel();
-    lp.innerHTML = h
+    lp.innerHTML = h;
+    const key = lv + '|' + vg + '|' + (vg && VIG[vg - 1] ? (VIG[vg - 1].done ? 1 : 0) + (VIG[vg - 1].bi >= (VIG[vg - 1].chunks || []).length ? 2 : 0) : 0) + '|' + (playing >= 0);
+    if (key !== lpKey && lp.animate) { lpKey = key; lp.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' }) }
   }
   function donePanel() {
     const s = settings(), r = result;
@@ -211,9 +234,9 @@
   // ---- Taps ----
   function spotTap(b) {
     const i = +b.dataset.i, QN = MQ();
-    if (lv === 0) { const nx = [...Array(N).keys()].find(k => !seen.has(k)); if (!seen.has(i) && i !== nx) { shake(b); const lab = nm(LV.moments[nx].name); mmsg = lab ? t('notYetN', { n: nx + 1, s: lab }) : t('notYet', { n: nx + 1 }); hintSpot(nx); lifeRender(); return } mmsg = ''; openFilm(i); return }
-    if (lv === 2 && mi < QN) { mtry++; if (i === LV.match[mi]) { b.classList.add('yes'); setTimeout(() => b.classList.remove('yes'), 900); mt.push(mtry); mtry = 0; mi++; mmsg = '' } else { shake(b); if (mtry >= 2) { hintSpot(LV.match[mi]); mmsg = t('thisOne') } else mmsg = t('notThat') } lifeRender(); return }
-    if (lv === 3 && playing < 0 && ri < N) { if (i === ri) { const v = VIG[i]; v.st.t = v.acts.map((_, k) => vt + .6 + k * .8); v.auto = true; v.done = true; v.bi = 99; ri++; mmsg = ''; playing = i; swapTo(i + 1); setTimeout(() => swapTo(0, () => { playing = -1 }), (1.6 + v.acts.length * .8 + v.dur + 1.4) * 1000) } else { rslips++; shake(b); mmsg = t('retellNo'); lifeRender() } }
+    if (lv === 0) { const nx = [...Array(N).keys()].find(k => !seen.has(k)); if (!seen.has(i) && i !== nx) { shake(b); const lab = nm(LV.moments[nx].name); mmsg = lab ? t('notYetN', { n: nx + 1, s: lab }) : t('notYet', { n: nx + 1 }); hintSpot(nx); lifeRender(); return } mmsg = ''; burst(b); openFilm(i); return }
+    if (lv === 2 && mi < QN) { mtry++; if (i === LV.match[mi]) { if (lp.animate) spark(b); b.classList.add('yes'); setTimeout(() => b.classList.remove('yes'), 900); mt.push(mtry); mtry = 0; mi++; mmsg = '' } else { shake(b); if (mtry >= 2) { hintSpot(LV.match[mi]); mmsg = t('thisOne') } else mmsg = t('notThat') } lifeRender(); return }
+    if (lv === 3 && playing < 0 && ri < N) { if (i === ri) { burst(b); const v = VIG[i]; v.st.t = v.acts.map((_, k) => vt + .6 + k * .8); v.auto = true; v.done = true; v.bi = 99; ri++; mmsg = ''; playing = i; swapTo(i + 1); setTimeout(() => swapTo(0, () => { playing = -1 }), (1.6 + v.acts.length * .8 + v.dur + 1.4) * 1000) } else { rslips++; shake(b); mmsg = t('retellNo'); lifeRender() } }
   }
   const shake = b => { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no') };
   const hintSpot = i => { const s = spotEls[i]; if (!s) return; s.classList.add('hint'); setTimeout(() => s.classList.remove('hint'), 2700) };
@@ -235,7 +258,7 @@
     if (a === 'again') { const rv = review; lifeReset(); review = rv; if (rv) { lv = 2; for (let i = 0; i < N; i++) seen.add(i) } lifeRender(); return }
     if (a === 'study') { const w = LV.match.filter((m, k) => mt[k] > 1); lifeReset(); weak = new Set(w); lifeRender(); return }
     if (a === 'next') { const QN = MQ(); if ((lv === 0 && seen.size < N) || (lv === 1 && picked.length < N) || (lv === 2 && mi < QN) || (lv === 3 && ri < N)) return; if (lv === 0) makeThumbs(); lv = lv === 2 && review ? 4 : lv + 1; mmsg = ''; if (lv === 4) { finishLevel(); return } }
-    else if (a === 'pick') { const i = +b.dataset.i; if (picked.includes(i)) return; if (i === picked.length) { picked.push(i); bad = -1 } else { bad = i; slips++; setTimeout(() => { bad = -1; if (lv === 1) lifeRender() }, 500) } }
+    else if (a === 'pick') { const i = +b.dataset.i; if (picked.includes(i)) return; if (i === picked.length) { picked.push(i); bad = -1; if (picked.length === N) setTimeout(() => lp.querySelectorAll('.og button').forEach(el => { const k = picked.indexOf(+el.dataset.i); setTimeout(() => { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash') }, 120 + k * 260) }), 60) } else { bad = i; slips++; setTimeout(() => { bad = -1; if (lv === 1) lifeRender() }, 500) } }
     lifeRender()
   });
   // The phone's back button: a film goes back to the road, a level to the map, the map closes.
@@ -274,8 +297,9 @@
     const v = VIG[vg - 1]; show(v); v.upd(vt, k => pr(v, k), doneP(v)); FILMS.flicker(vt);
     const e = ez(doneP(v)); FP.lerpVectors(v.s0.p, v.s1.p, e); FL.lerpVectors(v.s0.t, v.s1.t, e);
     // The camera leans towards whatever is happening now, then settles back.
-    let ws = 0; TMP.set(0, 0, 0); v.acts.forEach((a, k) => { if (v.st.t[k] == null || v.auto) return; const q = Math.sin(Math.PI * pr(v, k)); if (q > 0) { TMP.addScaledVector(a, q); ws += q } });
-    if (ws > 0) { TMP.divideScalar(ws); const k = Math.min(1, ws) * .3; FL.lerp(TMP, k); FP.lerp(TMP, k * .2) }
+    let kk = -1, tk = -1e9; v.st.t.forEach((t0, k) => { if (t0 != null && t0 <= vt && t0 > tk) { tk = t0; kk = k } });
+    if (kk >= 0) { const ts = vt - tk, cl = q => Math.min(1, Math.max(0, q)), wv = ez(cl(ts / 1.1)) * (1 - ez(cl((ts - v.dur - (v.auto ? .2 : .9)) / 1.4))), a = v.acts[kk];
+      if (wv > 0) { SH.copy(FP).sub(FL); SH.y = 0; const who = (v.ak || [])[kk] === 'c'; SH.normalize().applyAxisAngle(YAX, who ? (kk % 2 ? .42 : -.42) : 0); SHP.copy(a).addScaledVector(SH, who ? 2.3 : 3.6).add(UP35); FP.lerp(SHP, wv * .62); FL.lerp(a, wv * .7) } }
     // A crane shot to begin: high, wide and to one side, sweeping down in an arc into the scene.
     let fovAdd = 0;
     if (v.in0 != null) { const q = Math.min(1, (vt - v.in0) / 2.6), sq = 1 - q * q * q * (q * (q * 6 - 15) + 10); if (sq > 0) { TMP.copy(FP).sub(FL).applyAxisAngle(YAX, .6 * sq).multiplyScalar(1 + 1.2 * sq); FP.copy(FL).add(TMP); FP.y += 2.4 * sq * sq; FL.y += .5 * sq; fovAdd = 9 * sq } }

@@ -27,10 +27,15 @@ const FILMS = (() => {
     peter: [0x5a6a7a, { turban: 0xd8c8a8, beard: '#5a3a24' }, .96], andrew: [0x7a6a42, { turban: 0xe8dcc2, beard: '#3a251b' }, .94], philip: [0x4f6b8a, { beard: '#2a1c17' }, .94],
     nathanael: [0x8a5a3a, { turban: 0xd9c39a, beard: '#2a1c17' }, .94], nicodemus: [0x3e4f7a, { turban: 0xe8e2d4, beard: '#d8d2c4', cape: 0x6a2a4a }, .96],
     samaritan: [0x8a4a5a, { veil: 0xe0c89a }, .86], nobleman: [0x5a3a6a, { cape: 0x8a6a2a, turban: 0xe8dcc2, beard: '#2a1c17' }, .97], servant: [0x9a8a6a, { turban: 0xc8b890 }, .9],
+    // Era III. James and John (sons of Zebedee), their father, Matthew at the tax table, Pharisees, the sick and the healed.
+    james: [0x6a4a3a, { turban: 0xc8b890, beard: '#2a1c17' }, .95], johnz: [0x4a6a5a, { beard: '#5a3a24' }, .92], zebedee: [0x7a6a52, { turban: 0xe8dcc2, beard: '#d8d2c4' }, .95],
+    matthew: [0x6a3a5a, { turban: 0xd9c39a, beard: '#3a251b', cape: 0x8a6a2a }, .94], pharisee: [0x2f4a6a, { turban: 0xf2ece0, beard: '#2a1c17', cape: 0x5a6a8a, sash: 0x1e2f4a }, .96],
+    pharisee2: [0x4a3a5a, { turban: 0xe8e2d4, beard: '#d8d2c4', cape: 0x2f2a4a }, .95], leper: [0x9a917c, { veil: 0x8a826e }, .9], sick: [0xd8ccb4, { beard: '#4a3021' }, .92],
+    mil: [0x7a5a6a, { veil: 0xb8a890 }, .84], demon: [0x4a3e34, { beard: '#2a1c17' }, .93], fisher: [0x8a7a5a, { turban: 0xa89870, beard: '#3a251b' }, .93],
     wise1: [0x9c2233, { cape: 0xb5303f, crown: 1, beard: '#e9e2d6' }, 1], wise2: [0x4a2f86, { cape: 0x5d3da3, turban: 0xf0e2c4, beard: '#2a1c17' }, 1], wise3: [0x116a5e, { cape: 0x168374, turban: 0xd9913a, beard: '#4a3021' }, 1],
   };
   // Tags shown without being listed: roles that are always the same person.
-  const AUTO = { jesus: 'jesus', peter: 'peter', andrew: 'andrew', philip: 'philip', nathanael: 'nathanael', nicodemus: 'nicodemus', samaritan: 'samaritan_woman', nobleman: 'nobleman', tempter: 'the_tempter', mary: 'mary', joseph: 'joseph', zechariah: 'zechariah', elizabeth: 'elizabeth', herod: 'herod', simeon: 'simeon', anna: 'anna', jesus12: 'jesus', luke: 'luke', david: 'david', abraham: 'abraham', adam: 'adam', john: 'john' };
+  const AUTO = { james: 'james', johnz: 'john_z', matthew: 'matthew', jesus: 'jesus', peter: 'peter', andrew: 'andrew', philip: 'philip', nathanael: 'nathanael', nicodemus: 'nicodemus', samaritan: 'samaritan_woman', nobleman: 'nobleman', tempter: 'the_tempter', mary: 'mary', joseph: 'joseph', zechariah: 'zechariah', elizabeth: 'elizabeth', herod: 'herod', simeon: 'simeon', anna: 'anna', jesus12: 'jesus', luke: 'luke', david: 'david', abraham: 'abraham', adam: 'adam', john: 'john' };
   const opts = o => { const r = { ...o }; if (typeof r.beard === 'string') r.beard = bm(r.beard); return r };
 
   // Places. Each returns {sky:'night'|..., fog}. `time` changes the sky outside.
@@ -98,10 +103,59 @@ const FILMS = (() => {
     garden(p, o) { ground(p, 0x6f9f52); for (let i = 0; i < 10; i++) { const a = rnd() * 6.3, r = 3 + rnd() * 5; tree(p, Math.cos(a) * r, -Math.abs(Math.sin(a) * r) - 1, .8 + rnd() * .6, [0x4f8a3e, 0x5a9a48, 0x3f7a3a][i % 3]) } const rv = add(p, new T.PlaneGeometry(14, 1.2), M(0x2f7fb0, { roughness: .06, metalness: .35, envMapIntensity: 1.6 }), 0, .02, -4.5); rv.rotation.x = -Math.PI / 2; rv.castShadow = false; return { sky: o.time || 'heaven', light: 'heaven' } },
     sky(p, o) { const n = 160, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set([-12 + rnd() * 24, rnd() * 10, -14 + rnd() * 10], i * 3); const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(a, 3)); p.add(new T.Points(g, new T.PointsMaterial({ map: L.soft, size: .35, color: 0xffe7b0, transparent: true, opacity: .8, depthWrite: false, blending: T.AdditiveBlending }))); return { sky: 'heaven', light: 'heaven', noGround: true } },
     river(p, o) { ground(p, 0xb8a26a); const rv = add(p, new T.PlaneGeometry(16, 3), M(0x2f7fb0, { roughness: .06, metalness: .35, envMapIntensity: 1.6 }), 0, .02, -2.6); rv.rotation.x = -Math.PI / 2; rv.castShadow = false; for (let i = 0; i < 14; i++) add(p, new T.ConeGeometry(.05, .8 + rnd() * .5, 5), M(0x6f8a4a), -6 + rnd() * 12, .4, -1.1 - rnd() * .3); hills(p, 0xa08a6a); return { sky: o.time || 'day', light: o.time || 'day' } },
+    // Era III places. The lake: a sandy shore, the Sea of Galilee to the far hills, drying nets and moored boats.
+    lake(p, o) {
+      const sand = add(p, new T.PlaneGeometry(60, 24, 40, 12), MT(0xd2bc8a, 'sand', [20, 8], { roughness: 1 }), 0, 0, 10); sand.rotation.x = -Math.PI / 2; sand.castShadow = false; { const q = sand.geometry.attributes.position; for (let i = 0; i < q.count; i++) { const y = q.getY(i); q.setZ(i, .04 * Math.sin(q.getX(i) * 1.7) * Math.max(0, (y + 9) / 18)) } sand.geometry.computeVertexNormals() }
+      const wet = add(p, new T.PlaneGeometry(60, 1.6), M(0x9c8a62, { roughness: .4 }), 0, .012, -1.6); wet.rotation.x = -Math.PI / 2; wet.castShadow = false;
+      const wm = M(o.time === 'night' ? 0x1e3a5a : 0x3f88b0, { roughness: .08, metalness: .3, envMapIntensity: 1.5, transparent: true, opacity: .94 }), w = add(p, new T.PlaneGeometry(90, 60, 60, 30), wm, 0, .02, -32); w.rotation.x = -Math.PI / 2; w.castShadow = false; w.receiveShadow = true; WATER.push(w);
+      for (let i = 0; i < 18; i++) { const x = -9 + rnd() * 18, z = -2.2 - rnd() * 9, f = sprite(p, x, .05, z, .9 + rnd() * 1.4, .08, .5, 0xffffff); f.material.opacity = .25; WAVES.push({ s: f, o: rnd() * 9, x }) }
+      hills(p, isGreen(o.far || 0x6f8a4a) ? 0x6f8a4a : 0x8a7a5a, 8, 30); stones(p, 12, -7, 7, -1.2, 3, 0x8a7a66);
+      for (const q of [-1, 1]) { for (const dx of [0, 1.6]) add(p, new T.CylinderGeometry(.04, .05, 1.6, 6), wood, q * 5.2 + dx, .8, .6); const n = add(p, new T.PlaneGeometry(1.6, 1.1), NETM(), q * 5.2 + .8, 1, .6); n.castShadow = false }
+      if (o.boats !== false) for (const [x, z, r] of [[-4.6, -3.6, .3], [5, -4.4, -.5]]) prop(p, ['boat', x, z, 0, .9, r]);
+      return { sky: o.time || 'day', light: o.time || 'day' }
+    },
+    // A synagogue: stone walls, benches round the sides, a raised reading place, the cupboard of scrolls and lamps.
+    synagogue(p, o) {
+      room(p, 0xc9b08a, 0x8a7a62, o.time === 'night' ? 0x1d2a5a : 0xcfe3f5); const st = MT(0xd8c49a, 'stone', [3, 1]);
+      for (const q of [-1, 1]) for (let i = 0; i < 3; i++) add(p, box, st, q * 3.9, .25 + i * .0, -1.8 + i * 1.5, [.7, .5, 1.3]);
+      add(p, box, st, 0, .2, -2.3, [2.4, .4, 1.1]); add(p, box, wood, 0, .9, -2.15, [.8, .1, .5]).rotation.x = -.3; add(p, box, wood, 0, .6, -2.15, [.12, .6, .12]);
+      add(p, box, MT(0x6b4a30, 'wood', [1, 1]), 0, 1.9, -2.84, [1.4, 1.8, .1]); for (let i = 0; i < 3; i++) add(p, new T.CylinderGeometry(.07, .07, .55, 10), M(0xefe2c0), -.4 + i * .4, 1.75, -2.74).rotation.z = 1.57;
+      add(p, box, M(0x9c2233), 0, 2.95, -2.82, [1.6, .16, .06]); prop(p, ['lampoil', -1.6, -2.3, .45]); prop(p, ['lampoil', 1.6, -2.3, .45]);
+      if (o.time !== 'night') { const sh = sprite(p, 1.4, 2.2, -1.2, 1.8, 4.4, .16, 0xfff2cc); sh.material.rotation = .35 }
+      return { sky: false, bg: 0x140d0a, fog: 'indoor', light: 'indoor' }
+    },
+    // A house full of people with the roof broken open: daylight pours in where the mat comes down.
+    roofroom(p, o) {
+      room(p, 0xb48a63, 0x7a5a3c, 0xcfe3f5); const hole = add(p, box, new T.MeshBasicMaterial({ color: 0xdfeefc, fog: false }), 0, 4.13, -.2, [1.4, .02, 1.1]); hole.castShadow = false;
+      sprite(p, 0, 2.4, -.2, 2.2, 4.4, .22, 0xfff4d8); const l = new T.SpotLight(0xfff1d6, 30, 9, .5, .6, 1.4); l.position.set(0, 5, -.2); l.target.position.set(0, 0, -.2); p.add(l, l.target);
+      for (let i = 0; i < 9; i++) add(p, ROCK(i % 4), MT(0x9a7a5a, 'plaster', [1, 1]), -.6 + rnd() * 1.2, .04, -.8 + rnd() * 1.2, [.06, .04, .05]);
+      return { sky: false, bg: 0x140d0a, fog: 'indoor', light: 'indoor' }
+    },
+    // The pool of Bethesda: five porches of columns round green water; the sick lie on mats in the shade.
+    pool(p, o) {
+      add(p, box, MT(0xd8c49a, 'stone', [10, 8], { roughness: .9 }), 0, -.05, 0, [18, .1, 14]).castShadow = false; const wh = MT(0xf2ead8, 'plaster', [1, 3], { roughness: .7 });
+      for (const q of [-1, 1]) for (let i = 0; i < 6; i++) add(p, new T.CylinderGeometry(.2, .22, 3.2, 14), wh, q * 3.8, 1.6, 1.2 - i * 1.3);
+      for (const q of [-1, 1]) { add(p, box, M(0xe8dcc0), q * 3.8, 3.3, -2, [.9, .25, 8.2]); add(p, box, MT(0xa8743c, 'wood', [4, 1]), q * 4.6, 3.6, -2, [2.2, .1, 8.2]) }
+      prop(p, ['pool', 0, -2.4]); for (const [x, z, r] of [[-3, .6, .2], [3.1, -.6, -.1], [-3.2, -3.4, 0]]) prop(p, ['bed', x, z, 0, .8, 1.57 + r]);
+      return { sky: o.time || 'day', light: o.time || 'day' }
+    },
+    // The mountain: a grassy slope above the lake. Jesus sits on a rock; the crowd sits on the grass below, all facing him.
+    mount(p, o) {
+      ground(p, 0x8aa25a); hills(p, 0x6f8a4a, 7, 18); const lk = add(p, new T.PlaneGeometry(80, 30), M(0x4f98c0, { roughness: .1, metalness: .3, envMapIntensity: 1.3 }), 0, -1.2, 26); lk.rotation.x = -Math.PI / 2; lk.castShadow = false;
+      const rk = add(p, ROCK(1), MT(0x9a8a72, 'plaster', [1, 1]), 0, .12, -1.9, [.55, .32, .45]); rk.castShadow = true;
+      if (o.crowd !== false) { const rs = ['man', 'woman', 'man2', 'woman2', 'elder', 'boy', 'man', 'woman']; for (let i = 0; i < 16; i++) { const row = Math.floor(i / 6), a = -.9 + (i % 6) * .36 + row * .15, r = 3.2 + row * 1.1, x = Math.sin(a) * r, z = -1.9 + Math.cos(a) * r; if (Math.abs(x) < 1.1 && z < 1.4) continue; const role = rs[i % rs.length], rr = ROLES[role], f = person(p, x, -.3 * rr[2], z, rr[2] * .95, rr[0], opts(rr[1])); f.rotation.y = faceTo(-x, -1.9 - z); f.userData.pose = 'sit' } }
+      for (const [x, z] of [[-5, -4], [5.4, -3], [-6.5, 2], [6.8, 1.5]]) tree(p, x, z, .9 + rnd() * .3, 0x8a9a5e);
+      return { sky: o.time || 'day', light: o.time || 'day' }
+    },
+    // A path through ripe wheat, gold to the knees.
+    wheat(p, o) { ground(p, 0xa89a5a); hills(p, 0x8a8a4a); prop(p, ['wheat', 0, 0]); tree(p, -5.5, -4, 1.1, 0x5a8a3e); tree(p, 6, -5, 1); return { sky: o.time || 'day', light: o.time || 'day' } },
     hall(p, o) { room(p, 0x7d6248, 0x8a7a66); const gd = M(0xffc24a, { metalness: .6, roughness: .35 }); add(p, box, M(0x5a2a5e), 0, 2.4, -2.88, [3.4, 3.4, .05]); for (const q of [-1, 1]) { add(p, new T.CylinderGeometry(.25, .28, 3.8, 24), MT(0xe8dcc6, 'plaster', [1, 3], { roughness: .6 }), q * 2.6, 1.9, -1.8); add(p, box, gd, q * 2.6, 3.85, -1.8, [.7, .15, .7]); torch(p, q * 3.6, 2.4, -2.7) } add(p, box, M(0x6b2a2a), 0, .9, -2.45, [1.4, 1.8, .25]); add(p, box, gd, 0, .35, -1.9, [1.4, .7, 1]); return { sky: false, bg: 0x120c0a, fog: 'indoor', light: 'indoor' } },
   };
   // Small things to place and act on.
-  const flames = [];
+  const BIRDS = [], flames = [], WATER = [], WAVES = [], FLOATS = [], SWAY = [], DUST = [];
+  let netTex = null; const NETM = () => MC('netm', () => { if (!netTex) { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); x.strokeStyle = '#d8ccb0'; x.lineWidth = 2; for (let i = 0; i <= 128; i += 12) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, 128); x.stroke(); x.beginPath(); x.moveTo(0, i); x.lineTo(128, i); x.stroke() } netTex = new T.CanvasTexture(c); netTex.wrapS = netTex.wrapT = T.RepeatWrapping; netTex.repeat.set(3, 2) } return new T.MeshStandardMaterial({ map: netTex, transparent: true, alphaTest: .3, side: T.DoubleSide, roughness: 1 }) });
+  // Dust in the light: a few slow motes drifting in each film, so the air feels real.
+  function dust(g, warm) { const n = 90, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set([-3 + rnd() * 6, .2 + rnd() * 3, -2.6 + rnd() * 4.6], i * 3); const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(a, 3)); const pt = new T.Points(geo, new T.PointsMaterial({ color: warm ? 0xfff0c8 : 0xe8eef8, size: .028, transparent: true, opacity: .55, depthWrite: false })); g.add(pt); DUST.push(pt) }
   function torch(p, x, y, z) { add(p, new T.CylinderGeometry(.05, .07, .5, 8), wood, x, y - .3, z); const s = sprite(p, x, y, z, .9, 1.2, .9, 0xffb35c), l = new T.PointLight(0xffa04a, 6, 7, 1.6); l.position.set(x, y + .1, z + .25); p.add(l); flames.push({ s, l, o: rnd() * 9, b: 6, w: .9, h: 1.2 }) }
   function lamp(p, x, z, y = 1.1) { const g = new T.Group(); g.position.set(x, 0, z); p.add(g); add(g, new T.CylinderGeometry(.04, .12, y, 10), M(0x6f4c36), 0, y / 2, 0); add(g, ball, M(0xb07a4a), 0, y + .05, 0, [.12, .06, .08]); const s = sprite(g, 0, y + .2, 0, .5, .7, .9, 0xffb35c), l = new T.PointLight(0xffa04a, 5, 6, 1.6); l.position.set(0, y + .3, .2); g.add(l); flames.push({ s, l, o: rnd() * 9, b: 5, w: .5, h: .7 }); return g }
   function starOver(p, z) { const s = new T.Group(); s.position.set(.3, 6.6, z); p.add(s); sprite(s, 0, 0, 0, 6, 6, .55, 0xffdca0); sprite(s, 0, 0, .1, .5, 9, 1); sprite(s, 0, 0, .1, 6, .45, 1); sprite(s, 0, 0, .1, 2, 2, 1); sprite(p, .2, 5, z + 1.1, 2, 4.5, .18, 0xffdf9f); return s }
@@ -146,6 +200,46 @@ const FILMS = (() => {
     else if (k === 'angels') { u.host = []; for (let i = 0; i < 18; i++) { const a = person(g, -7 + rnd() * 14, 3 + rnd() * 4, -5 - rnd() * 6, .5 + rnd() * .3, 0xfdf8ee, { wings: 1 }); a.rotation.y = -Math.PI / 2; a.visible = false; const h = sprite(g, a.position.x, a.position.y + .7, a.position.z, 1.6, 1.6, 0, 0xfff0c0); u.host.push([a, h, rnd()]) } u.top = 5 }
     else if (k === 'donkey') { const dk = donkey(g, 0, 0, 1, d[6] === 'mary'); u.walker = dk; u.top = 1.6 }
     else if (k === 'camel') { const c = camel(g, 0, 0, .8, 0xd6a873, { robe: 0x9c2233, c1: 0x7c1728, c2: 0xd98a2b, cape: 0xb5303f, crown: 1, beard: bm('#e9e2d6') }, -1, 0); u.walker = c; u.top = 2.6 }
+    else if (k === 'boat') {
+      // A Galilee fishing boat: a wooden hull, ribs, seats and two oars; it rocks on the water.
+      const hm = MT(0x6b4a30, 'wood', [3, 1], { roughness: .8 }), hull = add(g, G('hull', () => { const q = new T.CylinderGeometry(.55, .55, 2.8, 18, 1, true, Math.PI / 2, Math.PI); q.rotateZ(Math.PI / 2); q.scale(1, .62, 1); return q }), hm, 0, .36, 0); hull.material.side = T.DoubleSide;
+      for (const q of [-1, 1]) add(g, box, MT(0x4a3220, 'wood', [3, 1]), 0, .36, q * .54, [2.9, .07, .06]); for (let i = 0; i < 3; i++) add(g, box, wood, -.8 + i * .8, .26, 0, [.14, .05, 1.02]);
+      for (const q of [-1, 1]) { const oar = add(g, box, wood, .2, .38, q * .9, [.05, .05, 1.3]); oar.rotation.x = q * .25; oar.rotation.y = .5 * q }
+      add(g, new T.CylinderGeometry(.03, .035, 2.6, 8), wood, .5, 1.5, 0); u.top = .9; u.y0 = y; FLOATS.push(g);
+    }
+    else if (k === 'net') {
+      // A cast net in the water; 'haul' fills it with fish and lifts it.
+      u.n = add(g, new T.PlaneGeometry(1.8, 1.2, 8, 6), NETM(), 0, .1, 0); u.n.rotation.x = -Math.PI / 2 + .2; u.n.castShadow = false; u.fish = new T.Group(); g.add(u.fish);
+      const fm = M(0xc8d0d8, { metalness: .6, roughness: .3 }); for (let i = 0; i < 40; i++) { const f = add(u.fish, ball, fm, -.7 + rnd() * 1.4, .05 + rnd() * .25, -.45 + rnd() * .9, [.09, .035, .03]); f.rotation.y = rnd() * 6 } u.fish.scale.setScalar(.01); u.top = .5;
+    }
+    else if (k === 'mat') {
+      // A sick man's mat on four ropes, let down through the roof.
+      add(g, box, MT(0xb89a6a, 'cloth', [2, 1]), 0, 0, 0, [1.6, .06, .6]); u.ropes = [-1, 1].flatMap(a => [-1, 1].map(b => add(g, new T.CylinderGeometry(.012, .012, 1, 5), M(0xc8b088), a * .72, .5, b * .26)));
+      u.y0 = y; u.top = .3;
+    }
+    else if (k === 'taxtable') { add(g, box, wood, 0, .7, 0, [1.3, .08, .7]); for (const a of [-1, 1]) add(g, box, wood, a * .55, .35, 0, [.08, .7, .6]); const cm = M(0xd8b04a, { metalness: .8, roughness: .3 }); for (let i = 0; i < 6; i++) add(g, new T.CylinderGeometry(.06, .06, .03 + (i % 3) * .04, 12), cm, -.4 + i * .14, .76 + (i % 3) * .02, -.1 + (i % 2) * .15); add(g, box, M(0x5a3a24), .35, .78, .05, [.3, .06, .2]); u.shine = sprite(g, 0, 1, 0, 1.2, 1.2, 0, 0xffe7b0); u.top = .9 }
+    else if (k === 'pool') {
+      // Steps down into green water; 'stir' sends rings across it.
+      const st = MT(0xcbb894, 'stone', [3, 2]); for (let i = 0; i < 3; i++) add(g, box, st, 0, -.05 - i * .12, 0, [5.2 - i * .4, .12, 3.2 - i * .4]);
+      u.wm = M(0x2f7a72, { roughness: .06, metalness: .3, envMapIntensity: 1.4 }); const w = add(g, new T.PlaneGeometry(4.2, 2.2), u.wm, 0, -.3, 0); w.rotation.x = -Math.PI / 2; w.castShadow = false;
+      u.rings = [0, 1, 2].map(() => { const r = add(g, new T.RingGeometry(.3, .36, 32), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false }), 0, -.28, 0); r.rotation.x = -Math.PI / 2; return r }); u.top = .2;
+    }
+    else if (k === 'wheat') {
+      // Hundreds of wheat stalks either side of a path; they sway in the wind.
+      const geo = G('wheat', () => { const b = []; for (let i = 0; i < 5; i++) { const c = new T.CylinderGeometry(.006, .009, .8, 3); c.translate(0, .4, 0); const h = new T.SphereGeometry(.03, 5, 4); h.scale(.7, 2.2, .7); h.translate(0, .84, 0); for (const q of [c, h]) { q.rotateZ((i - 2) * .06); q.translate((i - 2) * .05, 0, (i % 2) * .05); b.push(q) } } return merge(b) });
+      const n = 700, im = new T.InstancedMesh(geo, MC('wheatm', () => MT(0xd8b45a, 'leaf', [1, 1], { roughness: .9 })), n), q = new T.Object3D(); let k2 = 0;
+      for (let i = 0; i < n * 3 && k2 < n; i++) { const x = -7 + rnd() * 14, z = -7 + rnd() * 10; if (Math.abs(x) < .9 && z > -6) continue; q.position.set(x, 0, z); q.rotation.set(0, rnd() * 6, 0); q.scale.setScalar(.8 + rnd() * .5); q.updateMatrix(); im.setMatrixAt(k2++, q.matrix) }
+      im.count = k2; im.castShadow = false; im.receiveShadow = true; g.add(im); u.sway = im; SWAY.push(g); u.top = 1;
+    }
+    else if (k === 'salt') { add(g, lathe([[0, 0], [.2, 0], [.26, .12], [.24, .16], [0, .16]]), M(0x8a5a3a), 0, 0, 0); add(g, ball, M(0xf6f6f2, { roughness: .9 }), 0, .15, 0, [.21, .07, .21]); u.shine = sprite(g, 0, .35, 0, .9, .9, 0, 0xffffff); u.top = .3 }
+    else if (k === 'lampstand') { add(g, new T.CylinderGeometry(.04, .14, 1.1, 10), wood, 0, .55, 0); add(g, box, wood, 0, 1.12, 0, [.3, .04, .3]); add(g, ball, M(0xb07a4a), 0, 1.18, 0, [.12, .06, .08]); u.fl = sprite(g, .08, 1.3, 0, .35, .5, .9, 0xffb35c); u.l = new T.PointLight(0xffa04a, 5, 6, 1.6); u.l.position.set(0, 1.4, .1); g.add(u.l); flames.push({ s: u.fl, l: u.l, o: rnd() * 9, b: 5, w: .35, h: .5 }); u.top = 1.4 }
+    else if (k === 'city') { for (let i = 0; i < 7; i++) house(g, -2.4 + i * .8 + rnd() * .3, -(i % 3) * .7, rnd() - .5, [0xeadcc0, 0xe2d1b0, 0xd9c6a2][i % 3], .6 + rnd() * .2, true); add(g, HILL(2), MT(0x8a9a5a, 'grass', [3, 2]), 0, -1.2, -.5, [4.2, 1.4, 2.6]); u.top = 1.6 }
+    else if (k === 'birds') { u.birds = []; const bm3 = M(0x3a3a44, { side: T.DoubleSide }); for (let i = 0; i < 6; i++) { const b2 = new T.Group(); for (const q of [-1, 1]) { const w2 = add(b2, new T.PlaneGeometry(.22, .07), bm3, q * .1, 0, 0); w2.castShadow = false; w2.userData.q = q } g.add(b2); b2.scale.setScalar(.55); u.birds.push([b2, rnd() * 6, 2 + rnd() * 1.6, 3.2 + rnd() * 1.2]) } BIRDS.push(g); u.top = 2.6 }
+    else if (k === 'lilies') { const st2 = M(0x4a7a3a), pt = [0xf6f0f8, 0xe8c8e8, 0xf8e8a8]; u.fl = []; for (let i = 0; i < 26; i++) { const x = -1.2 + rnd() * 2.4, z = -.8 + rnd() * 1.6, f = new T.Group(); f.position.set(x, 0, z); g.add(f); add(f, new T.CylinderGeometry(.008, .01, .35, 4), st2, 0, .17, 0); for (let j = 0; j < 5; j++) { const pe = add(f, ball, M(pt[i % 3]), Math.cos(j * 1.26) * .04, .37, Math.sin(j * 1.26) * .04, [.04, .02, .03]); pe.rotation.y = j * 1.26 } } u.top = .5 }
+    else if (k === 'rockhouse' || k === 'sandhouse') { const rock = k === 'rockhouse'; add(g, rock ? ROCK(2) : HILL(1), rock ? MT(0x8a7a66, 'plaster', [1, 1]) : MT(0xd8c08a, 'sand', [2, 2]), 0, rock ? .1 : -.25, 0, rock ? [1.6, .5, 1.3] : [1.8, .4, 1.4]); u.h2 = house(g, 0, 0, 0, rock ? 0xe2d1b0 : 0xd9c6a2, .7, false); u.h2.position.y = rock ? .45 : .12; u.top = 2 }
+    else if (k === 'fruittree') { tree(g, 0, 0, 1, d[6] === 'bad' ? 0x6a6a3a : 0x4f8a3e); const fm2 = M(d[6] === 'bad' ? 0x6a4a2a : 0xc8322a, { roughness: .5 }); for (let i = 0; i < 14; i++) { const a = rnd() * 6.3, r = .5 + rnd() * .5; add(g, ball, fm2, Math.cos(a) * r, 1.6 + rnd() * .8, Math.sin(a) * r, [.07, .07, .07]) } u.top = 2.6 }
+    else if (k === 'bread') { add(g, new T.CylinderGeometry(.3, .24, .18, 16, 1, true), MT(0x9a7a4a, 'wood', [2, 1], { side: T.DoubleSide }), 0, .09, 0); for (let i = 0; i < 5; i++) add(g, ball, M(0xc8904a, { roughness: .8 }), -.15 + (i % 3) * .15, .2, -.08 + Math.floor(i / 3) * .16, [.1, .06, .07]); u.shine = sprite(g, 0, .4, 0, .9, .9, 0, 0xffe7b0); u.top = .3 }
+    else if (k === 'coins') { const cm = M(0xd8b04a, { metalness: .8, roughness: .3 }); for (let i = 0; i < 7; i++) add(g, new T.CylinderGeometry(.05, .05, .02, 12), cm, -.15 + rnd() * .3, .01 + i * .02, -.1 + rnd() * .2); u.shine = sprite(g, 0, .3, 0, .8, .8, 0, 0xffe7b0); u.top = .2 }
     u.kind = k; u.s = s; u.base = { p: g.position.clone(), s, r: g.rotation.y }; return g
   }
   function setScroll(u, o) { const sx = .06 + .94 * o; u.pm.scale.x = sx; u.rl.position.x = -.55 * sx; u.rr.position.x = .55 * sx; u.shine.material.opacity = .8 * o }
@@ -154,6 +248,7 @@ const FILMS = (() => {
   function build(VS, d, i) {
     if (SPECIAL[d.kit]) return SPECIAL[d.kit](VS, d);
     const v = mk(VS, d), g = v.g; L.reseed(101 + i * 7); const info = (KITS[d.kit] || KITS.room)(g, d) || {};
+    if (d.time !== 'night') dust(g, info.light === 'indoor' || d.time === 'dusk');
     v.sky = info.sky; v.bg = info.bg; v.fogKind = info.fog || (info.sky || 'night'); v.light = info.light || info.sky || 'night';
     const C = (d.cast || []).map(c => cast(g, c, d)); const P = (d.props || []).map(p => prop(g, p));
     const ref = r => { if (Array.isArray(r)) return { o: null, at: V(...r) }; const k = String(r || ''), n = +k.slice(1); return { o: (k[0] === 'p' ? P : C)[n] || null, at: null } };
@@ -167,9 +262,11 @@ const FILMS = (() => {
       if (a.do === 'descend' && o) { o.userData.sky = o.position.clone().add(V(0, 7, 0)); o.position.copy(o.userData.sky); o.visible = false }
       if (a.do === 'grow' && o) { o.userData.s0 = a.from != null ? a.from : .01; o.scale.setScalar(o.userData.base ? o.userData.base.s * o.userData.s0 : o.userData.s * o.userData.s0) }
       if (a.do === 'host' && o) o.visible = true;
+      if (a.do === 'lower' && o && o.userData.ropes) { o.position.y = 4.1; o.userData.ropes.forEach(r => { r.scale.y = .01 }) }
       if (a.do === 'light' && o && o.userData.kind === 'light') { o.userData.glow.material.opacity = .08; o.userData.core.material.opacity = .1; o.userData.l.intensity = .5 }
-      v.acts.push(at); v.run.push(actor(g, a, o, to && (to.o || to.at), C));
+      const wl = (a.with || []).map(r => ref(r).o).filter(Boolean); v.acts.push(at); v.run.push(actor(g, a, o, to && (to.o || to.at), C, wl));
     });
+    v.ak = (d.acts || []).map(a => String(a.on || '')[0] || 'x');
     v.dur = d.dur || 2.2;
     const tg = [...(d.tags || [])]; C.forEach((o, n) => { const a = AUTO[o.userData.role]; if (a && !tg.some(x => x[1] === 'c' + n)) tg.push([a, 'c' + n, -1]) });
     v.tags = tg.map(([key, r, w]) => { const t = ref(r); return [key, () => (t.o ? FL2.copy(topOf(t.o)).add(V(0, .55 * t.o.scale.x, 0)) : FL2.copy(t.at)), w == null ? -1 : w] });
@@ -200,11 +297,14 @@ const FILMS = (() => {
     return -Math.PI / 2
   }
   // What one act does to its target over p (0 → 1). `done` stays true afterwards.
-  function actor(g, a, o, to, C) {
+  function actor(g, a, o, to, C, wl = []) {
+    const W0 = wl.map(w => w.position.clone());
     const u = o ? o.userData : {}, kind = a.do, h0 = o ? o.position.clone() : null, r0 = o ? o.rotation.y : 0, z0 = o ? o.rotation.z : 0;
     const walkLegs = (w, amt, f) => { if (!w) return; w.b.position.y = .035 * amt * Math.sin(f * 2); for (const Lg of w.legs) { const q = f + Lg.ph1; Lg.hip.rotation.z = .3 * amt * Math.sin(q); Lg.kn.rotation.z = -.62 * amt * Math.max(0, Math.cos(q)) } };
     let fx = null;
-    if (['glow', 'praise', 'leap', 'speak', 'appear', 'light'].includes(kind)) { const at = o ? o.position.clone().add(V(0, (u.top != null ? u.top : 1.2) * o.scale.x, 0)) : V(...(a.at || [0, 1, 0])); fx = sprite(g, at.x, at.y, at.z, 2.2, 2.2, 0, kind === 'speak' ? 0xffe7b0 : 0xfff0c0) }
+    if (['glow', 'praise', 'leap', 'speak', 'appear', 'light', 'heal'].includes(kind)) { const at = o ? o.position.clone().add(V(0, (u.top != null ? u.top : 1.2) * o.scale.x, 0)) : V(...(a.at || [0, 1, 0])); fx = sprite(g, at.x, at.y, at.z, 2.2, 2.2, 0, kind === 'speak' ? 0xffe7b0 : 0xfff0c0) }
+    let HM = null; if (kind === 'heal' && o) { HM = []; o.traverse(n => { if (n.isMesh && n.material && n.material.color) { n.material = n.material.clone(); HM.push([n.material, n.material.color.clone()]) } }) }
+    const spk = kind === 'heal' ? [0, 1, 2, 3, 4, 5, 6, 7].map(() => sprite(g, h0.x, h0.y + .4, h0.z, .18, .18, 0, 0xfff2c0)) : null; const WHITE = new T.Color(0xf6efe2);
     const rings = kind === 'speak' ? [0, 1, 2].map(() => sprite(g, fx.position.x, fx.position.y + .25, fx.position.z, .5, .5, 0, 0xffe7b0)) : null;
     const smoke = kind === 'smoke' ? [0, 1, 2, 3, 4].map(() => sprite(g, h0.x, h0.y + 1, h0.z, .35, .35, 0, 0xd8d0e8)) : null;
     const tv = to && !(to instanceof T.Vector3) ? to : null, tp = to instanceof T.Vector3 ? to : null;
@@ -220,7 +320,7 @@ const FILMS = (() => {
         case 'sit': o.position.y = h0.y - .32 * u.s * e; break;
         case 'wake': if (u.pose === 'lie') { o.rotation.x = Math.PI / 2 * (1 - e); o.position.y = h0.y - .25 * e } break;
         case 'turn': o.rotation.y = r0 + (a.by != null ? a.by : Math.PI) * e; break;
-        case 'walk': { const by = a.by || [0, -2], w = seg(p, 0, 1); o.position.x = h0.x + by[0] * ez(w); o.position.z = h0.z + by[1] * ez(w); const amt = Math.sin(Math.PI * w); if (u.walker) walkLegs(u.walker, amt, vt * 2.4); else o.position.y = h0.y + .04 * amt * Math.abs(Math.sin(vt * 6)); if (by[0] || by[1]) o.rotation.y = p > 0 && p < 1 ? faceTo(by[0], by[1]) : (p >= 1 && a.face != null ? a.face : (p > 0 ? faceTo(by[0], by[1]) : r0)); break }
+        case 'walk': { const by = a.by || [0, -2], w = seg(p, 0, 1); o.position.x = h0.x + by[0] * ez(w); o.position.z = h0.z + by[1] * ez(w); wl.forEach((x, i) => { x.position.x = W0[i].x + by[0] * ez(w); x.position.z = W0[i].z + by[1] * ez(w) }); const amt = Math.sin(Math.PI * w); if (u.walker) walkLegs(u.walker, amt, vt * 2.4); else o.position.y = h0.y + .04 * amt * Math.abs(Math.sin(vt * 6)); if (by[0] || by[1]) o.rotation.y = p > 0 && p < 1 ? faceTo(by[0], by[1]) : (p >= 1 && a.face != null ? a.face : (p > 0 ? faceTo(by[0], by[1]) : r0)); break }
         case 'meet': if (tv) { const d = V(tv.position.x - h0.x, 0, tv.position.z - h0.z), l = d.length(), m = Math.max(0, l - .62) * e; d.setLength(m); o.position.x = h0.x + d.x; o.position.z = h0.z + d.z; o.rotation.y = faceTo(tv.position.x - o.position.x, tv.position.z - o.position.z) } break;
         case 'lift': if (tv || tp) { const T0 = tp ? tp.clone() : (tv.userData.hold ? tv.localToWorld(tv.userData.hold.clone()) : tv.position.clone().add(V(Math.cos(tv.rotation.y) * .45 * tv.scale.x, .98 * tv.scale.x, -Math.sin(tv.rotation.y) * .45 * tv.scale.x))); g.worldToLocal(T0); o.position.lerpVectors(h0, T0, e); o.position.y += .35 * Math.sin(Math.PI * e) } break;
         case 'grow': o.scale.setScalar(u.s * (u.s0 + (1 - u.s0) * e)); break;
@@ -234,6 +334,15 @@ const FILMS = (() => {
         case 'write': if (u.b) { o.position.y = u.base.p.y + .5 * ez(seg(p, 0, .5)); o.rotation.x = -.9 * ez(seg(p, 0, .5)); u.shine.material.opacity = .9 * e } break;
         case 'smoke': smoke.forEach((s, i) => { const q = (vt * .35 + i / 5) % 1; s.position.set(h0.x + .12 * Math.sin(vt + i * 2), h0.y + (u.top || 1) + q * 1.4, h0.z); s.material.opacity = done ? .34 * (1 - q) * Math.min(1, p * 2) : 0; s.scale.setScalar(.3 + q * .7) }); break;
         case 'host': if (u.host) u.host.forEach(([an, hl, k], i) => { const q = seg(p, k * .6, k * .6 + .4); an.visible = done && q > 0; an.scale.setScalar(.6 * q + .01); hl.material.opacity = .6 * q * (.8 + .2 * Math.sin(vt * 2 + i)) }); break;
+        case 'heal': { fx.material.opacity = .9 * Math.sin(Math.PI * Math.min(1, p * 1.2)) * (done ? 1 : 0); fx.scale.setScalar(1.2 + 2.6 * e); if (HM && done) HM.forEach(([m, c0]) => m.color.copy(c0).lerp(WHITE, .45 * e)); if (u.pose === 'lie') { o.rotation.x = Math.PI / 2 * (1 - e); o.position.y = h0.y - .25 * e } else if (u.pose === 'kneel' || u.pose === 'sit') { o.position.y = h0.y + .3 * u.s * e; o.rotation.z = z0 * (1 - e) }
+          spk.forEach((s, i) => { const q = (vt * .5 + i / 8) % 1, a2 = i * .785 + vt * .6; s.position.set(h0.x + Math.cos(a2) * .45, h0.y + .2 + q * 1.9 * u.s, h0.z + Math.sin(a2) * .45); s.material.opacity = done ? .9 * (1 - q) * Math.min(1, p * 3) : 0 }); break }
+        case 'touch': if (tv) { const d = V(tv.position.x - h0.x, 0, tv.position.z - h0.z), l = d.length(), m = Math.max(0, l - .7) * e; d.setLength(m); o.position.x = h0.x + d.x; o.position.z = h0.z + d.z; o.rotation.y = faceTo(tv.position.x - o.position.x, tv.position.z - o.position.z); o.rotation.z = z0 - .22 * Math.sin(Math.PI * Math.min(1, p * 1.4)) } break;
+        case 'fall': if (u.h2) { u.h2.rotation.z = -.9 * ez(seg(p, .2, 1)); u.h2.position.y = .12 - .5 * ez(seg(p, .2, 1)); u.h2.position.x = .5 * ez(seg(p, .2, 1)) } break;
+        case 'stand_firm': if (u.h2) { u.h2.position.x = .02 * Math.sin(vt * 20) * (1 - e) } break;
+        case 'row': { const by = a.by || [0, -2], q = ez(p); o.position.x = h0.x + by[0] * q; o.position.z = h0.z + by[1] * q; wl.forEach((w, i) => { w.position.x = W0[i].x + by[0] * q; w.position.z = W0[i].z + by[1] * q }); break }
+        case 'haul': if (u.fish) { const q = ez(seg(p, 0, .7)); u.fish.scale.setScalar(.01 + .99 * q); g.position.y; o.position.y = h0.y + .45 * ez(seg(p, .5, 1)); u.n.rotation.x = -Math.PI / 2 + .2 + .5 * q; if (fx) fx.material.opacity = 0 } break;
+        case 'lower': if (u.ropes) { const top = 4.1, q = ez(p), y = top - (top - h0.y) * q; o.position.y = y; u.ropes.forEach(r => { const L2 = Math.max(.01, top - y); r.scale.y = L2; r.position.y = L2 / 2 }) } break;
+        case 'stir': if (u.rings) { u.rings.forEach((r, i) => { const q = (vt * .45 + i / 3) % 1; r.scale.setScalar(.6 + q * 5); r.material.opacity = done ? .5 * (1 - q) * Math.min(1, p * 2) : 0 }); u.wm.color.setHex(0x2f7a72).lerp(new T.Color(0x6fc4c0), .5 * e) } break;
         case 'star': if (u.star) { u.star.scale.setScalar(.5 * (.3 + .7 * e) * (1 + .06 * Math.sin(vt * 3))); u.star.userData.halo.material.opacity = .2 + .45 * e } break;
       }
     }
@@ -296,8 +405,14 @@ const FILMS = (() => {
     if (kind) L.sky(g, kind, 60, kind !== 'day'); const lightKind = v.light || (kind || 'indoor'); L.lights(g, lightKind === 'heaven' ? 'heaven' : lightKind);
     const f = fogs[v.fogKind || (kind || 'indoor')] || fogs.night; v.fog = new T.Fog(f[0], f[1], f[2]); v.envKind = lightKind === 'night' && !kind ? 'indoor' : (v.fogKind === 'indoor' ? 'indoor' : lightKind); v.bgc = v.bg != null ? new T.Color(v.bg) : null
   }
-  function flicker(vt) { for (const f of flames) { const u = 1 + .12 * Math.sin(vt * 11 + f.o) + .06 * Math.sin(vt * 27 + f.o); f.s.scale.set(f.w * u, f.h * u, 1); if (f.l && f.b) f.l.intensity = f.b * u } }
-  function clearFlames() { flames.length = 0 }
+  function flicker(vt) {
+    for (const b of FLOATS) { const u = b.userData; b.position.y = (u.y0 || 0) + .035 * Math.sin(vt * 1.3 + b.position.x); b.rotation.z = .035 * Math.sin(vt * 1.1 + b.position.z); b.rotation.x = .02 * Math.sin(vt * .9) }
+    for (const w of WAVES) { w.s.position.x = w.x + .4 * Math.sin(vt * .3 + w.o); w.s.material.opacity = .12 + .14 * Math.sin(vt * .8 + w.o) }
+    for (const g of SWAY) { const im = g.userData.sway; if (im) { im.rotation.z = .025 * Math.sin(vt * 1.2); im.rotation.x = .02 * Math.sin(vt * .9 + 1) } }
+    for (const g of BIRDS) for (const [b2, o, r, y] of g.userData.birds) { const a = vt * .5 + o; b2.position.set(Math.cos(a) * r, y + .15 * Math.sin(vt + o), Math.sin(a) * r); b2.rotation.y = -a; b2.children.forEach(w2 => { w2.rotation.z = w2.userData.q * .5 * Math.sin(vt * 9 + o) }) }
+    for (const pt of DUST) { pt.rotation.y = vt * .02; pt.position.y = .08 * Math.sin(vt * .3) }
+    for (const f of flames) { const u = 1 + .12 * Math.sin(vt * 11 + f.o) + .06 * Math.sin(vt * 27 + f.o); f.s.scale.set(f.w * u, f.h * u, 1); if (f.l && f.b) f.l.intensity = f.b * u } }
+  function clearFlames() { flames.length = 0; WATER.length = 0; BIRDS.length = 0; WAVES.length = 0; FLOATS.length = 0; SWAY.length = 0; DUST.length = 0 }
   // One figure from a film's cast, for the road: the person a light is named after stands beside it.
   const figure = (g, role, x, y, z, rot) => cast(g, [role, x, z, rot, 'stand', y], { cast: [] });
   return { build, dress, flicker, clearFlames, prop, house, torch, starOver, figure, castIn: cast, openProp: u => { if (u.pm) setScroll(u, 1); if (u.lid) { u.lid.position.y = .47; u.lid.rotation.x = -.8 } }, ROLES, AUTO, FL2 }

@@ -1,0 +1,11780 @@
+{
+ "names": {
+  "james": [
+   "Person",
+   "James the son of Zebedee",
+   "செபெதேயுவின் குமாரனாகிய யாக்கோபு"
+  ],
+  "john_z": [
+   "Person",
+   "John his brother",
+   "அவன் சகோதரனாகிய யோவான்"
+  ],
+  "zebedee": [
+   "Person",
+   "Zebedee their father",
+   "அவர்கள் தகப்பனாகிய செபெதேயு"
+  ],
+  "matthew": [
+   "Person",
+   "Matthew",
+   "மத்தேயு"
+  ],
+  "pharisees": [
+   "Person",
+   "The Pharisees",
+   "பரிசேயர்"
+  ],
+  "the_leper": [
+   "Person",
+   "A leper",
+   "ஒரு குஷ்டரோகி"
+  ],
+  "mother_in_law": [
+   "Person",
+   "Simon's wife's mother",
+   "சீமோனுடைய மாமி"
+  ],
+  "unclean_spirit": [
+   "Person",
+   "A man with an unclean spirit",
+   "அசுத்த ஆவியுள்ள ஒரு மனுஷன்"
+  ],
+  "four_men": [
+   "Person",
+   "Four men carrying him",
+   "நாலு பேர்"
+  ],
+  "the_lame_man": [
+   "Person",
+   "A man sick thirty-eight years",
+   "முப்பத்தெட்டு வருஷம் வியாதியாயிருந்த ஒரு மனுஷன்"
+  ],
+  "the_withered_hand": [
+   "Person",
+   "A man with a withered hand",
+   "சூம்பின கையையுடைய ஒரு மனுஷன்"
+  ],
+  "herodians": [
+   "Person",
+   "The Herodians",
+   "ஏரோதியர்"
+  ],
+  "the_twelve": [
+   "Person",
+   "The twelve apostles",
+   "பன்னிரண்டு அப்போஸ்தலர்"
+  ],
+  "hypocrites": [
+   "Person",
+   "The hypocrites",
+   "மாயக்காரர்"
+  ],
+  "publicans": [
+   "Person",
+   "The publicans",
+   "ஆயக்காரர்"
+  ],
+  "false_prophets": [
+   "Person",
+   "False prophets",
+   "கள்ளத்தீர்க்கதரிசிகள்"
+  ],
+  "brother": [
+   "Person",
+   "Thy brother",
+   "உன் சகோதரன்"
+  ],
+  "adversary": [
+   "Person",
+   "Thine adversary",
+   "உன் எதிராளி"
+  ],
+  "moses": [
+   "Person",
+   "Moses",
+   "மோசே"
+  ],
+  "the_synagogue": [
+   "Place",
+   "The synagogue",
+   "ஜெப ஆலயம்"
+  ],
+  "sea_galilee": [
+   "Place",
+   "The sea of Galilee",
+   "கலிலேயாக் கடல்"
+  ],
+  "lake_gennesaret": [
+   "Place",
+   "The lake of Gennesaret",
+   "கெனேசரேத்துக் கடல்"
+  ],
+  "simons_house": [
+   "Place",
+   "The house of Simon and Andrew",
+   "சீமோன் அந்திரேயா என்பவர்களின் வீடு"
+  ],
+  "solitary_place": [
+   "Place",
+   "A solitary place",
+   "வனாந்தரமான ஓர் இடம்"
+  ],
+  "receipt_of_custom": [
+   "Place",
+   "The receipt of custom",
+   "ஆயத்துறை"
+  ],
+  "bethesda": [
+   "Place",
+   "The pool of Bethesda",
+   "பெதஸ்தா குளம்"
+  ],
+  "cornfields": [
+   "Place",
+   "The corn fields",
+   "பயிர் வழியே"
+  ],
+  "the_mount": [
+   "Place",
+   "A mountain",
+   "ஒரு மலை"
+  ],
+  "thy_closet": [
+   "Place",
+   "Thy closet",
+   "உன் அறை"
+  ],
+  "the_gate": [
+   "Place",
+   "The strait gate",
+   "இடுக்கமான வாசல்"
+  ],
+  "the_fishes": [
+   "Thing",
+   "A great multitude of fishes",
+   "திரளான மீன்கள்"
+  ],
+  "the_feast": [
+   "Thing",
+   "A great feast",
+   "பெரிய விருந்து"
+  ],
+  "new_wine": [
+   "Thing",
+   "New wine",
+   "புது திராட்சரசம்"
+  ],
+  "voice_son": [
+   "Thing",
+   "The voice of the Son of God",
+   "தேவகுமாரனுடைய சத்தம்"
+  ],
+  "a_burning_light": [
+   "Thing",
+   "A burning and a shining light",
+   "எரிந்து பிரகாசிக்கிற விளக்கு"
+  ],
+  "the_scriptures": [
+   "Thing",
+   "The scriptures",
+   "வேதவாக்கியங்கள்"
+  ],
+  "shewbread": [
+   "Thing",
+   "The shewbread",
+   "தேவசமுகத்து அப்பங்கள்"
+  ],
+  "salt": [
+   "Thing",
+   "The salt of the earth",
+   "பூமிக்கு உப்பு"
+  ],
+  "the_city": [
+   "Place",
+   "A city set on an hill",
+   "மலையின்மேல் இருக்கிற பட்டணம்"
+  ],
+  "candle": [
+   "Thing",
+   "A candle on a candlestick",
+   "விளக்குத்தண்டின்மேல் விளக்கு"
+  ],
+  "the_law": [
+   "Thing",
+   "The law",
+   "நியாயப்பிரமாணம்"
+  ],
+  "the_altar": [
+   "Thing",
+   "The altar",
+   "பலிபீடம்"
+  ],
+  "our_father": [
+   "Thing",
+   "Our Father which art in heaven",
+   "பரமண்டலங்களிலிருக்கிற எங்கள் பிதாவே"
+  ],
+  "daily_bread": [
+   "Thing",
+   "Our daily bread",
+   "அன்றன்றுள்ள ஆகாரம்"
+  ],
+  "treasure": [
+   "Thing",
+   "Treasures",
+   "பொக்கிஷங்கள்"
+  ],
+  "the_birds": [
+   "Thing",
+   "The fowls of the air",
+   "ஆகாயத்துப் பட்சிகள்"
+  ],
+  "the_lilies": [
+   "Thing",
+   "The lilies of the field",
+   "காட்டுப் புஷ்பங்கள்"
+  ],
+  "the_fruit": [
+   "Thing",
+   "Their fruits",
+   "அவர்களுடைய கனிகள்"
+  ],
+  "the_rock": [
+   "Place",
+   "A house upon a rock",
+   "கற்பாறையின்மேல் கட்டின வீடு"
+  ],
+  "the_sand": [
+   "Place",
+   "A house upon the sand",
+   "மணலின்மேல் கட்டின வீடு"
+  ]
+ },
+ "titles_ta": {
+  "32": "நாசரேத்தில் இயேசு புறக்கணிக்கப்படுகிறார்",
+  "33": "நான்கு மீனவர்கள் இயேசுவைப் பின்பற்றுகிறார்கள்",
+  "34": "இயேசு அதிகாரத்தோடு போதிக்கிறார்",
+  "35": "இயேசு பேதுருவின் மாமியையும் அநேகரையும் சுகமாக்குகிறார்",
+  "36": "இயேசு கலிலேயா எங்கும் பிரசங்கிக்கிறார்",
+  "37": "இயேசு அற்புதமான மீன்பிடிப்பைக் கொடுக்கிறார்",
+  "38": "இயேசு ஒரு குஷ்டரோகியைச் சுகமாக்குகிறார்",
+  "39": "இயேசு ஒரு திமிர்வாதக்காரனைச் சுகமாக்குகிறார்",
+  "40": "மத்தேயுவின் வீட்டில் இயேசு பாவிகளோடு சாப்பிடுகிறார்",
+  "41": "உபவாசத்தைக் குறித்து இயேசுவிடம் கேட்கிறார்கள்",
+  "42": "குளத்தருகே ஒரு சப்பாணியை இயேசு சுகமாக்குகிறார்",
+  "43": "இயேசு தாம் தேவகுமாரன் என்று சொல்லுகிறார்",
+  "44": "இயேசு தம்மைக் குறித்த சாட்சிகளைச் சொல்லுகிறார்",
+  "45": "ஓய்வுநாளில் சீஷர்கள் கதிர்களைக் கொய்கிறார்கள்",
+  "46": "ஓய்வுநாளில் சூம்பின கையை இயேசு சுகமாக்குகிறார்",
+  "47": "திரளான ஜனங்கள் இயேசுவைப் பின்பற்றுகிறார்கள்",
+  "48": "இயேசு பன்னிரண்டு சீஷர்களைத் தெரிந்துகொள்ளுகிறார்",
+  "49": "இயேசு பாக்கியவான்களைக் குறித்துப் போதிக்கிறார்",
+  "50": "உப்பையும் வெளிச்சத்தையும் குறித்து இயேசு போதிக்கிறார்",
+  "51": "நியாயப்பிரமாணத்தைக் குறித்து இயேசு போதிக்கிறார்",
+  "52": "கோபத்தைக் குறித்து இயேசு போதிக்கிறார்",
+  "53": "இச்சையைக் குறித்து இயேசு போதிக்கிறார்",
+  "54": "தள்ளிவிடுதலைக் குறித்து இயேசு போதிக்கிறார்",
+  "55": "ஆணையிடுதலைக் குறித்து இயேசு போதிக்கிறார்",
+  "56": "பழிவாங்குதலைக் குறித்து இயேசு போதிக்கிறார்",
+  "57": "சத்துருக்களைச் சிநேகிப்பதைக் குறித்து இயேசு போதிக்கிறார்",
+  "58": "தருமம் செய்வதைக் குறித்து இயேசு போதிக்கிறார்",
+  "59": "ஜெபத்தைக் குறித்து இயேசு போதிக்கிறார்",
+  "60": "உபவாசத்தைக் குறித்து இயேசு போதிக்கிறார்",
+  "61": "பணத்தைக் குறித்து இயேசு போதிக்கிறார்",
+  "62": "கவலையைக் குறித்து இயேசு போதிக்கிறார்",
+  "63": "பிறரைக் குற்றம் சாட்டுவதைக் குறித்து இயேசு போதிக்கிறார்",
+  "64": "கேளுங்கள், தேடுங்கள், தட்டுங்கள் என்று இயேசு போதிக்கிறார்",
+  "65": "பரலோகத்துக்குப் போகும் வழியைக் குறித்து இயேசு போதிக்கிறார்",
+  "66": "கனிகளைக் குறித்து இயேசு போதிக்கிறார்",
+  "67": "கற்பாறையிலும் மணலிலும் வீடு கட்டுகிறவர்களைக் குறித்து இயேசு போதிக்கிறார்"
+ },
+ "levels": [
+  {
+   "level": 32,
+   "mark": "temple",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "village",
+     "none",
+     "hill",
+     "none",
+     "village"
+    ],
+    "travelers": "none"
+   },
+   "order": [
+    0,
+    4,
+    2,
+    3,
+    1
+   ],
+   "match": [
+    4,
+    2,
+    3,
+    0,
+    1
+   ],
+   "moments": [
+    {
+     "ref": "Luke 4:16",
+     "name": "jesus",
+     "place": "nazareth",
+     "pin": "nazareth",
+     "also": "",
+     "film": {
+      "kit": "synagogue",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.7,
+        "cam",
+        "stand",
+        0.4
+       ],
+       [
+        "elder",
+        -1.5,
+        0.3,
+        "c0",
+        "sit"
+       ],
+       [
+        "man",
+        1.5,
+        0.2,
+        "c0",
+        "sit"
+       ],
+       [
+        "man2",
+        -0.6,
+        1.1,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "rise",
+        "on": "c0",
+        "by": 0.0
+       },
+       {
+        "do": "open",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "scroll",
+        0,
+        -1.25,
+        0.95,
+        0.7
+       ]
+      ],
+      "tags": [
+       [
+        "the_synagogue",
+        [
+         0,
+         3,
+         -2.8
+        ],
+        -1
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Luke 4:18",
+     "name": "the_spirit",
+     "place": "nazareth",
+     "pin": "nazareth",
+     "also": "Isaiah 61:1",
+     "film": {
+      "kit": "synagogue",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -0.6,
+        "cam"
+       ],
+       [
+        "elder",
+        -1.4,
+        0.4,
+        "c0"
+       ],
+       [
+        "man",
+        1.4,
+        0.3,
+        "c0"
+       ],
+       [
+        "woman",
+        -0.9,
+        1.2,
+        "c0"
+       ]
+      ],
+      "props": [
+       [
+        "light",
+        0,
+        -1.4
+       ]
+      ],
+      "acts": [
+       {
+        "do": "light",
+        "on": "p0"
+       },
+       {
+        "do": "glow",
+        "on": "c0"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Luke 4:21",
+     "name": "jesus",
+     "place": "nazareth",
+     "pin": "nazareth",
+     "also": "",
+     "film": {
+      "kit": "synagogue",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -0.6,
+        "cam"
+       ],
+       [
+        "elder",
+        -1.4,
+        0.3,
+        "c0"
+       ],
+       [
+        "man",
+        1.4,
+        0.2,
+        "c0"
+       ],
+       [
+        "scribe",
+        -0.8,
+        1.1,
+        "c0"
+       ],
+       [
+        "man2",
+        0.9,
+        1.2,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Luke 4:28",
+     "name": "people",
+     "place": "nazareth",
+     "pin": "nazareth",
+     "also": "",
+     "film": {
+      "kit": "synagogue",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.6,
+        "cam"
+       ],
+       [
+        "man",
+        -1.3,
+        0.3,
+        "c0",
+        "sit"
+       ],
+       [
+        "elder",
+        1.3,
+        0.2,
+        "c0",
+        "sit"
+       ],
+       [
+        "scribe",
+        -0.5,
+        1.1,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "stand",
+        "on": "c1"
+       },
+       {
+        "do": "stand",
+        "on": "c2"
+       },
+       {
+        "do": "stand",
+        "on": "c3"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Luke 4:30",
+     "name": "jesus",
+     "place": "nazareth",
+     "pin": "nazareth",
+     "also": "Luke 4:29",
+     "film": {
+      "kit": "hill",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        0.8,
+        "away"
+       ],
+       [
+        "man",
+        -1.3,
+        0.2,
+        "c0"
+       ],
+       [
+        "elder",
+        1.3,
+        0.3,
+        "c0"
+       ],
+       [
+        "scribe",
+        -0.6,
+        -0.6,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "walk",
+        "on": "c0",
+        "by": [
+         0,
+         -3.4
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "level": 33,
+   "mark": "river",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "village",
+     "none",
+     "river",
+     "none",
+     "village"
+    ],
+    "travelers": "none"
+   },
+   "order": [
+    1,
+    2,
+    3,
+    4,
+    0
+   ],
+   "match": [
+    0,
+    3,
+    2,
+    1,
+    4
+   ],
+   "moments": [
+    {
+     "ref": "Matthew 4:18",
+     "name": "peter",
+     "place": "sea_galilee",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "lake",
+      "time": "day",
+      "cast": [
+       [
+        "peter",
+        -0.4,
+        -2.6,
+        "cam",
+        "stand",
+        0.3
+       ],
+       [
+        "andrew",
+        0.5,
+        -2.6,
+        "cam",
+        "stand",
+        0.3
+       ],
+       [
+        "jesus",
+        1.6,
+        0.8,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "haul",
+        "on": "p1"
+       }
+      ],
+      "props": [
+       [
+        "boat",
+        0,
+        -2.6,
+        0,
+        1,
+        0
+       ],
+       [
+        "net",
+        0.2,
+        -1.4,
+        0
+       ]
+      ],
+      "tags": [
+       [
+        "sea_galilee",
+        [
+         0,
+         1.4,
+         -9
+        ],
+        -1
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 4:19",
+     "name": "jesus",
+     "place": "sea_galilee",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "lake",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0.9,
+        0.4,
+        "c1"
+       ],
+       [
+        "peter",
+        -0.5,
+        -0.6,
+        "c0"
+       ],
+       [
+        "andrew",
+        -1.2,
+        -0.3,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ],
+      "props": [
+       [
+        "boat",
+        -1.4,
+        -2.9,
+        0,
+        1,
+        0.3
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 4:20",
+     "name": "peter",
+     "place": "sea_galilee",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "lake",
+      "time": "day",
+      "cast": [
+       [
+        "peter",
+        -0.8,
+        -0.8,
+        "c2"
+       ],
+       [
+        "andrew",
+        -1.5,
+        -0.4,
+        "c2"
+       ],
+       [
+        "jesus",
+        1.2,
+        0.8,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "meet",
+        "on": "c0",
+        "to": "c2"
+       },
+       {
+        "do": "meet",
+        "on": "c1",
+        "to": "c2"
+       }
+      ],
+      "props": [
+       [
+        "net",
+        -1.6,
+        -1.6,
+        0
+       ],
+       [
+        "boat",
+        -2,
+        -3.2,
+        0,
+        1,
+        0.3
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 4:21",
+     "name": "james",
+     "place": "sea_galilee",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "lake",
+      "time": "day",
+      "cast": [
+       [
+        "james",
+        -0.5,
+        -2.6,
+        "cam",
+        "sit",
+        0.5
+       ],
+       [
+        "johnz",
+        0.4,
+        -2.5,
+        "cam",
+        "sit",
+        0.5
+       ],
+       [
+        "zebedee",
+        1.1,
+        -2.7,
+        "c0",
+        "sit",
+        0.5
+       ],
+       [
+        "jesus",
+        -1.6,
+        0.6,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c3"
+       },
+       {
+        "do": "turn",
+        "on": "c0",
+        "by": 0.6
+       }
+      ],
+      "props": [
+       [
+        "boat",
+        0.2,
+        -2.6,
+        0,
+        1,
+        0
+       ],
+       [
+        "net",
+        0.2,
+        -2.6,
+        0.45,
+        0.5
+       ]
+      ],
+      "tags": [
+       [
+        "zebedee",
+        "c2",
+        -1
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 4:22",
+     "name": "james",
+     "place": "sea_galilee",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "lake",
+      "time": "day",
+      "cast": [
+       [
+        "james",
+        -0.3,
+        -0.8,
+        "c3"
+       ],
+       [
+        "johnz",
+        0.4,
+        -0.7,
+        "c3"
+       ],
+       [
+        "zebedee",
+        0.4,
+        -2.6,
+        "cam",
+        "sit",
+        0.5
+       ],
+       [
+        "jesus",
+        -1.6,
+        0.8,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "meet",
+        "on": "c0",
+        "to": "c3"
+       },
+       {
+        "do": "meet",
+        "on": "c1",
+        "to": "c3"
+       }
+      ],
+      "props": [
+       [
+        "boat",
+        0.4,
+        -2.7,
+        0,
+        1,
+        0
+       ]
+      ],
+      "tags": [
+       [
+        "zebedee",
+        "c2",
+        -1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "level": 34,
+   "mark": "temple",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "village",
+     "none",
+     "village",
+     "none",
+     "house"
+    ],
+    "travelers": "none"
+   },
+   "order": [
+    1,
+    4,
+    2,
+    3,
+    0
+   ],
+   "match": [
+    4,
+    3,
+    1,
+    0,
+    2
+   ],
+   "moments": [
+    {
+     "ref": "Mark 1:21",
+     "name": "capernaum",
+     "place": "capernaum",
+     "pin": "capernaum",
+     "also": "",
+     "film": {
+      "kit": "synagogue",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -0.6,
+        "cam"
+       ],
+       [
+        "elder",
+        -1.4,
+        0.3,
+        "c0"
+       ],
+       [
+        "man",
+        1.4,
+        0.2,
+        "c0"
+       ],
+       [
+        "man2",
+        -0.8,
+        1.1,
+        "c0"
+       ],
+       [
+        "woman",
+        0.9,
+        1.2,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Mark 1:22",
+     "name": "people",
+     "place": "capernaum",
+     "pin": "capernaum",
+     "also": "",
+     "film": {
+      "kit": "synagogue",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.6,
+        "cam"
+       ],
+       [
+        "elder",
+        -1.3,
+        0.3,
+        "c0",
+        "sit"
+       ],
+       [
+        "man",
+        1.3,
+        0.2,
+        "c0",
+        "sit"
+       ],
+       [
+        "scribe",
+        2,
+        -0.6,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "turn",
+        "on": "c3",
+        "by": -0.5
+       },
+       {
+        "do": "praise",
+        "on": "c1"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Mark 1:23",
+     "name": "unclean_spirit",
+     "place": "capernaum",
+     "pin": "capernaum",
+     "also": "",
+     "film": {
+      "kit": "synagogue",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        -0.6,
+        -1.4,
+        "c1"
+       ],
+       [
+        "demon",
+        0.9,
+        -0.2,
+        "c0"
+       ],
+       [
+        "man",
+        -1.6,
+        0.6,
+        "c1"
+       ],
+       [
+        "elder",
+        1.8,
+        0.7,
+        "c1"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "rise",
+        "on": "c1",
+        "by": 0.1,
+        "shake": 1
+       },
+       {
+        "do": "speak",
+        "on": "c1"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Mark 1:25",
+     "name": "jesus",
+     "place": "capernaum",
+     "pin": "capernaum",
+     "also": "",
+     "film": {
+      "kit": "synagogue",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        -0.6,
+        -1.4,
+        "c1"
+       ],
+       [
+        "demon",
+        0.9,
+        -0.2,
+        "c0",
+        "kneel"
+       ],
+       [
+        "man",
+        -1.6,
+        0.6,
+        "c1"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "heal",
+        "on": "c1"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Mark 1:28",
+     "name": "people",
+     "place": "galilee",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "road",
+      "time": "day",
+      "cast": [
+       [
+        "man",
+        0,
+        1.6,
+        "away"
+       ],
+       [
+        "woman",
+        -0.8,
+        2.0,
+        "away"
+       ],
+       [
+        "man2",
+        0.8,
+        2.1,
+        "away"
+       ],
+       [
+        "elder",
+        -1.4,
+        3.0,
+        "away"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "walk",
+        "on": "c0",
+        "by": [
+         0,
+         -3.6
+        ]
+       },
+       {
+        "do": "walk",
+        "on": "c1",
+        "by": [
+         0,
+         -3.6
+        ]
+       },
+       {
+        "do": "walk",
+        "on": "c2",
+        "by": [
+         0,
+         -3.6
+        ]
+       }
+      ],
+      "cam": [
+       [
+        3.2,
+        2.4,
+        8
+       ],
+       [
+        0,
+        1.2,
+        -1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "level": 35,
+   "mark": "house",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "village",
+     "none",
+     "house",
+     "none",
+     "village"
+    ],
+    "travelers": "none"
+   },
+   "order": [
+    0,
+    3,
+    4,
+    1,
+    2
+   ],
+   "match": [
+    4,
+    1,
+    3,
+    0,
+    2
+   ],
+   "moments": [
+    {
+     "ref": "Mark 1:29",
+     "name": "jesus",
+     "place": "capernaum",
+     "pin": "capernaum",
+     "also": "",
+     "film": {
+      "kit": "village",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        0.8,
+        "away"
+       ],
+       [
+        "peter",
+        -0.8,
+        1.2,
+        "away"
+       ],
+       [
+        "andrew",
+        0.8,
+        1.3,
+        "away"
+       ],
+       [
+        "james",
+        -1.4,
+        2,
+        "away"
+       ],
+       [
+        "johnz",
+        1.4,
+        2.1,
+        "away"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "walk",
+        "on": "c0",
+        "by": [
+         0,
+         -2.6
+        ]
+       },
+       {
+        "do": "walk",
+        "on": "c1",
+        "by": [
+         0,
+         -2.6
+        ]
+       },
+       {
+        "do": "walk",
+        "on": "c3",
+        "by": [
+         0.4,
+         -2.6
+        ]
+       }
+      ],
+      "props": [
+       [
+        "house",
+        0,
+        -3.4
+       ]
+      ],
+      "tags": [
+       [
+        "simons_house",
+        "p0",
+        -1
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Mark 1:30",
+     "name": "mother_in_law",
+     "place": "capernaum",
+     "pin": "capernaum",
+     "also": "",
+     "film": {
+      "kit": "room",
+      "time": "day",
+      "cast": [
+       [
+        "mil",
+        0,
+        -1,
+        "cam",
+        "lie"
+       ],
+       [
+        "peter",
+        -1.1,
+        0.1,
+        "c0"
+       ],
+       [
+        "woman2",
+        1.1,
+        0.2,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "glow",
+        "on": "c0"
+       },
+       {
+        "do": "speak",
+        "on": "c1"
+       }
+      ],
+      "props": [
+       [
+        "bed",
+        0,
+        -1,
+        0,
+        0.9
+       ]
+      ],
+      "tags": [
+       [
+        "mother_in_law",
+        "c0",
+        -1
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Mark 1:31",
+     "name": "jesus",
+     "place": "capernaum",
+     "pin": "capernaum",
+     "also": "",
+     "film": {
+      "kit": "room",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        -1.2,
+        -0.2,
+        "c1"
+       ],
+       [
+        "mil",
+        0.2,
+        -1,
+        "cam",
+        "lie"
+       ],
+       [
+        "peter",
+        1.4,
+        0.5,
+        "c1"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "touch",
+        "on": "c0",
+        "to": "c1"
+       },
+       {
+        "do": "heal",
+        "on": "c1"
+       }
+      ],
+      "props": [
+       [
+        "bed",
+        0.2,
+        -1,
+        0,
+        0.9
+       ]
+      ],
+      "tags": [
+       [
+        "mother_in_law",
+        "c1",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Mark 1:32",
+     "name": "people",
+     "place": "capernaum",
+     "pin": "capernaum",
+     "also": "",
+     "film": {
+      "kit": "street",
+      "time": "dusk",
+      "cast": [
+       [
+        "man",
+        -0.6,
+        0.8,
+        "away"
+       ],
+       [
+        "woman",
+        0.6,
+        1,
+        "away"
+       ],
+       [
+        "elder",
+        0,
+        1.8,
+        "away"
+       ],
+       [
+        "sick",
+        1.1,
+        1.6,
+        "away"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "walk",
+        "on": "c0",
+        "by": [
+         0,
+         -2.4
+        ]
+       },
+       {
+        "do": "walk",
+        "on": "c1",
+        "by": [
+         0,
+         -2.4
+        ]
+       },
+       {
+        "do": "walk",
+        "on": "c3",
+        "by": [
+         -0.4,
+         -2.2
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Mark 1:34",
+     "name": "jesus",
+     "place": "capernaum",
+     "pin": "capernaum",
+     "also": "",
+     "film": {
+      "kit": "street",
+      "time": "dusk",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1,
+        "cam"
+       ],
+       [
+        "sick",
+        -1.2,
+        0.2,
+        "c0",
+        "kneel"
+       ],
+       [
+        "leper",
+        1.2,
+        0.3,
+        "c0",
+        "kneel"
+       ],
+       [
+        "woman",
+        0,
+        1.2,
+        "c0",
+        "kneel"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "heal",
+        "on": "c1"
+       },
+       {
+        "do": "heal",
+        "on": "c2"
+       },
+       {
+        "do": "heal",
+        "on": "c3"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "level": 36,
+   "mark": "hill",
+   "road": {
+    "kit": "road",
+    "time": "night",
+    "marks": [
+     "village",
+     "none",
+     "hill",
+     "none",
+     "village"
+    ],
+    "travelers": "none"
+   },
+   "order": [
+    3,
+    4,
+    1,
+    0,
+    2
+   ],
+   "match": [
+    3,
+    2,
+    1,
+    4,
+    0
+   ],
+   "moments": [
+    {
+     "ref": "Mark 1:35",
+     "name": "jesus",
+     "place": "solitary_place",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "hill",
+      "time": "night",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -0.6,
+        "cam",
+        "kneel"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "light",
+        "on": "p0"
+       },
+       {
+        "do": "glow",
+        "on": "c0"
+       }
+      ],
+      "props": [
+       [
+        "light",
+        0,
+        -1.4
+       ]
+      ],
+      "tags": [
+       [
+        "solitary_place",
+        [
+         0,
+         2.6,
+         -5
+        ],
+        -1
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Mark 1:36",
+     "name": "peter",
+     "place": "solitary_place",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "hill",
+      "time": "day",
+      "cast": [
+       [
+        "peter",
+        0,
+        1.6,
+        "away"
+       ],
+       [
+        "andrew",
+        -0.8,
+        2.0,
+        "away"
+       ],
+       [
+        "james",
+        0.8,
+        2.1,
+        "away"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "walk",
+        "on": "c0",
+        "by": [
+         0,
+         -3.6
+        ]
+       },
+       {
+        "do": "walk",
+        "on": "c1",
+        "by": [
+         0,
+         -3.6
+        ]
+       },
+       {
+        "do": "walk",
+        "on": "c2",
+        "by": [
+         0,
+         -3.6
+        ]
+       }
+      ],
+      "cam": [
+       [
+        3.2,
+        2.4,
+        8
+       ],
+       [
+        0,
+        1.2,
+        -1
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Mark 1:37",
+     "name": "peter",
+     "place": "solitary_place",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "hill",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        -0.55,
+        -0.4,
+        "c1"
+       ],
+       [
+        "peter",
+        0.6,
+        -0.3,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c1"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Mark 1:38",
+     "name": "jesus",
+     "place": "galilee",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "hill",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -0.6,
+        "cam"
+       ],
+       [
+        "peter",
+        -1.4,
+        0.3,
+        "c0"
+       ],
+       [
+        "andrew",
+        1.4,
+        0.2,
+        "c0"
+       ],
+       [
+        "james",
+        -0.8,
+        1.1,
+        "c0"
+       ],
+       [
+        "johnz",
+        0.9,
+        1.2,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 4:23",
+     "name": "jesus",
+     "place": "galilee",
+     "pin": "galilee",
+     "also": "Matthew 4:24",
+     "film": {
+      "kit": "village",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -0.8,
+        "cam"
+       ],
+       [
+        "sick",
+        -1.2,
+        0.3,
+        "c0",
+        "kneel"
+       ],
+       [
+        "man",
+        1.3,
+        0.3,
+        "c0"
+       ],
+       [
+        "woman",
+        -0.5,
+        1.2,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "heal",
+        "on": "c1"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "level": 37,
+   "mark": "river",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "village",
+     "none",
+     "river",
+     "none",
+     "river"
+    ],
+    "travelers": "none"
+   },
+   "order": [
+    0,
+    4,
+    1,
+    3,
+    2
+   ],
+   "match": [
+    1,
+    4,
+    3,
+    0,
+    2
+   ],
+   "moments": [
+    {
+     "ref": "Luke 5:3",
+     "name": "jesus",
+     "place": "lake_gennesaret",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "lake",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -2.6,
+        "cam",
+        "sit",
+        0.5
+       ],
+       [
+        "peter",
+        0.9,
+        -2.6,
+        "c0",
+        "stand",
+        0.3
+       ],
+       [
+        "man",
+        -1.4,
+        0.8,
+        "c0"
+       ],
+       [
+        "woman",
+        1.4,
+        0.9,
+        "c0"
+       ],
+       [
+        "elder",
+        0,
+        1.4,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ],
+      "props": [
+       [
+        "boat",
+        0,
+        -2.6,
+        0,
+        1,
+        0
+       ]
+      ],
+      "tags": [
+       [
+        "lake_gennesaret",
+        [
+         0,
+         1.4,
+         -9
+        ],
+        -1
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Luke 5:4",
+     "name": "jesus",
+     "place": "lake_gennesaret",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "lake",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        -0.4,
+        -2.6,
+        "cam",
+        "sit",
+        0.5
+       ],
+       [
+        "peter",
+        0.5,
+        -2.6,
+        "c0",
+        "stand",
+        0.3
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "row",
+        "on": "p0",
+        "by": [
+         0,
+         -3.5
+        ],
+        "with": [
+         "c0",
+         "c1"
+        ]
+       }
+      ],
+      "props": [
+       [
+        "boat",
+        0,
+        -2.6,
+        0,
+        1,
+        0
+       ]
+      ],
+      "cam": [
+       [
+        3.4,
+        2.4,
+        2.6
+       ],
+       [
+        0,
+        0.6,
+        -4.2
+       ]
+      ],
+      "cam2": [
+       [
+        2.72,
+        2.16,
+        2.08
+       ],
+       [
+        0,
+        0.6,
+        -4.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Luke 5:6",
+     "name": "peter",
+     "place": "lake_gennesaret",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "lake",
+      "time": "day",
+      "cast": [
+       [
+        "peter",
+        -0.5,
+        -2.6,
+        "c1",
+        "stand",
+        0.3
+       ],
+       [
+        "andrew",
+        0.5,
+        -2.7,
+        "c1",
+        "stand",
+        0.3
+       ]
+      ],
+      "acts": [
+       {
+        "do": "haul",
+        "on": "p1"
+       },
+       {
+        "do": "kneel",
+        "on": "c1"
+       }
+      ],
+      "props": [
+       [
+        "boat",
+        0,
+        -2.6,
+        0,
+        1,
+        0
+       ],
+       [
+        "net",
+        0.2,
+        -1.5,
+        0,
+        1.2
+       ]
+      ],
+      "tags": [
+       [
+        "the_fishes",
+        "p1",
+        0
+       ]
+      ],
+      "cam": [
+       [
+        2.6,
+        1.8,
+        2.2
+       ],
+       [
+        0,
+        0.4,
+        -2
+       ]
+      ],
+      "cam2": [
+       [
+        2.08,
+        1.62,
+        1.7600000000000002
+       ],
+       [
+        0,
+        0.4,
+        -2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Luke 5:8",
+     "name": "peter",
+     "place": "lake_gennesaret",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "lake",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0.6,
+        -0.2,
+        "c1"
+       ],
+       [
+        "peter",
+        -0.4,
+        0,
+        "c0"
+       ],
+       [
+        "andrew",
+        -1.4,
+        0.5,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "kneel",
+        "on": "c1"
+       },
+       {
+        "do": "glow",
+        "on": "c0"
+       }
+      ],
+      "props": [
+       [
+        "net",
+        -1.6,
+        -1.4,
+        0
+       ],
+       [
+        "boat",
+        -1.8,
+        -3.2,
+        0,
+        1,
+        0.3
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Luke 5:10",
+     "name": "jesus",
+     "place": "lake_gennesaret",
+     "pin": "galilee",
+     "also": "Luke 5:11",
+     "film": {
+      "kit": "lake",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0.5,
+        -0.3,
+        "c1"
+       ],
+       [
+        "peter",
+        -0.5,
+        -0.1,
+        "c0",
+        "kneel"
+       ],
+       [
+        "james",
+        -1.4,
+        0.5,
+        "c0"
+       ],
+       [
+        "johnz",
+        -0.9,
+        1.1,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "stand",
+        "on": "c1"
+       }
+      ],
+      "props": [
+       [
+        "boat",
+        -1.8,
+        -3.2,
+        0,
+        1,
+        0.3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "level": 38,
+   "mark": "village",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "village",
+     "none",
+     "tent",
+     "none",
+     "village"
+    ],
+    "travelers": "none"
+   },
+   "order": [
+    4,
+    0,
+    1,
+    3,
+    2
+   ],
+   "match": [
+    2,
+    4,
+    1,
+    3,
+    0
+   ],
+   "moments": [
+    {
+     "ref": "Mark 1:40",
+     "name": "the_leper",
+     "place": "galilee",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "road",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0.6,
+        -0.3,
+        "c1"
+       ],
+       [
+        "leper",
+        -0.6,
+        -0.2,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "kneel",
+        "on": "c1"
+       },
+       {
+        "do": "speak",
+        "on": "c1"
+       }
+      ],
+      "tags": [
+       [
+        "the_leper",
+        "c1",
+        -1
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Mark 1:41",
+     "name": "jesus",
+     "place": "galilee",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "road",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0.8,
+        -0.3,
+        "c1"
+       ],
+       [
+        "leper",
+        -0.6,
+        -0.2,
+        "c0",
+        "kneel"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "touch",
+        "on": "c0",
+        "to": "c1"
+       }
+      ],
+      "tags": [
+       [
+        "the_leper",
+        "c1",
+        -1
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Mark 1:42",
+     "name": "the_leper",
+     "place": "galilee",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "road",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0.3,
+        -0.3,
+        "c1"
+       ],
+       [
+        "leper",
+        -0.6,
+        -0.2,
+        "c0",
+        "kneel"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "heal",
+        "on": "c1"
+       },
+       {
+        "do": "praise",
+        "on": "c1"
+       }
+      ],
+      "tags": [
+       [
+        "the_leper",
+        "c1",
+        -1
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Mark 1:44",
+     "name": "jesus",
+     "place": "galilee",
+     "pin": "galilee",
+     "also": "Leviticus 14:2",
+     "film": {
+      "kit": "road",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        -0.55,
+        -0.4,
+        "c1"
+       ],
+       [
+        "leper",
+        0.6,
+        -0.3,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ],
+      "tags": [
+       [
+        "the_leper",
+        "c1",
+        -1
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Luke 5:16",
+     "name": "jesus",
+     "place": "wilderness",
+     "pin": "wilderness",
+     "also": "",
+     "film": {
+      "kit": "desert",
+      "time": "dusk",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -0.6,
+        "cam",
+        "kneel"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "light",
+        "on": "p0"
+       },
+       {
+        "do": "glow",
+        "on": "c0"
+       }
+      ],
+      "props": [
+       [
+        "light",
+        0,
+        -1.4
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "level": 39,
+   "mark": "house",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "village",
+     "none",
+     "house",
+     "none",
+     "village"
+    ],
+    "travelers": "none"
+   },
+   "order": [
+    3,
+    2,
+    1,
+    4,
+    0
+   ],
+   "match": [
+    0,
+    4,
+    2,
+    1,
+    3
+   ],
+   "moments": [
+    {
+     "ref": "Mark 2:3",
+     "name": "four_men",
+     "place": "capernaum",
+     "pin": "capernaum",
+     "also": "",
+     "film": {
+      "kit": "street",
+      "time": "day",
+      "cast": [
+       [
+        "man",
+        -0.6,
+        0.6,
+        "away"
+       ],
+       [
+        "man2",
+        0.6,
+        0.6,
+        "away"
+       ],
+       [
+        "fisher",
+        -0.6,
+        1.6,
+        "away"
+       ],
+       [
+        "servant",
+        0.6,
+        1.6,
+        "away"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "walk",
+        "on": "p0",
+        "by": [
+         0,
+         -2.4
+        ],
+        "with": [
+         "c0",
+         "c1",
+         "c2",
+         "c3"
+        ]
+       }
+      ],
+      "props": [
+       [
+        "mat",
+        0,
+        1.1,
+        0.75
+       ]
+      ],
+      "tags": [
+       [
+        "four_men",
+        "c0",
+        -1
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Mark 2:4",
+     "name": "four_men",
+     "place": "capernaum",
+     "pin": "capernaum",
+     "also": "",
+     "film": {
+      "kit": "roofroom",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        -1.3,
+        -0.6,
+        "c1"
+       ],
+       [
+        "sick",
+        0,
+        -0.3,
+        "cam",
+        "lie",
+        0.2
+       ],
+       [
+        "man",
+        1.4,
+        0.2,
+        "c1"
+       ],
+       [
+        "scribe",
+        -1.6,
+        0.8,
+        "c1",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "lower",
+        "on": "p0"
+       },
+       {
+        "do": "turn",
+        "on": "c0",
+        "by": 0.4
+       }
+      ],
+      "props": [
+       [
+        "mat",
+        0,
+        -0.3,
+        0.12
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Mark 2:5",
+     "name": "jesus",
+     "place": "capernaum",
+     "pin": "capernaum",
+     "also": "",
+     "film": {
+      "kit": "roofroom",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        -1.1,
+        -0.6,
+        "c1"
+       ],
+       [
+        "sick",
+        0.1,
+        -0.3,
+        "cam",
+        "lie",
+        0.2
+       ],
+       [
+        "scribe",
+        1.6,
+        0.4,
+        "c1",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "turn",
+        "on": "c2",
+        "by": -0.6
+       }
+      ],
+      "props": [
+       [
+        "mat",
+        0.1,
+        -0.3,
+        0.12
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Mark 2:11",
+     "name": "jesus",
+     "place": "capernaum",
+     "pin": "capernaum",
+     "also": "",
+     "film": {
+      "kit": "roofroom",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        -1.1,
+        -0.6,
+        "c1"
+       ],
+       [
+        "sick",
+        0.1,
+        -0.3,
+        "cam",
+        "lie",
+        0.2
+       ],
+       [
+        "man",
+        1.5,
+        0.4,
+        "c1"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "heal",
+        "on": "c1"
+       }
+      ],
+      "props": [
+       [
+        "mat",
+        0.1,
+        -0.3,
+        0.12
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Mark 2:12",
+     "name": "people",
+     "place": "capernaum",
+     "pin": "capernaum",
+     "also": "",
+     "film": {
+      "kit": "street",
+      "time": "day",
+      "cast": [
+       [
+        "sick",
+        0,
+        -0.4,
+        "away"
+       ],
+       [
+        "man",
+        -1.3,
+        0.3,
+        "c0"
+       ],
+       [
+        "woman",
+        1.3,
+        0.3,
+        "c0"
+       ],
+       [
+        "elder",
+        -0.6,
+        1.2,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "walk",
+        "on": "c0",
+        "by": [
+         0,
+         -2.4
+        ]
+       },
+       {
+        "do": "praise",
+        "on": "c1"
+       },
+       {
+        "do": "praise",
+        "on": "c2"
+       }
+      ],
+      "props": [
+       [
+        "mat",
+        0,
+        -0.4,
+        0.9,
+        0.8
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "level": 40,
+   "mark": "house",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "village",
+     "none",
+     "house",
+     "none",
+     "house"
+    ],
+    "travelers": "none"
+   },
+   "order": [
+    1,
+    4,
+    2,
+    0,
+    3
+   ],
+   "match": [
+    0,
+    4,
+    2,
+    3,
+    1
+   ],
+   "moments": [
+    {
+     "ref": "Matthew 9:9",
+     "name": "matthew",
+     "place": "capernaum",
+     "pin": "capernaum",
+     "also": "",
+     "film": {
+      "kit": "street",
+      "time": "day",
+      "cast": [
+       [
+        "matthew",
+        0,
+        -1.2,
+        "cam",
+        "sit"
+       ],
+       [
+        "jesus",
+        1.4,
+        0.2,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c1"
+       },
+       {
+        "do": "stand",
+        "on": "c0"
+       }
+      ],
+      "props": [
+       [
+        "taxtable",
+        0,
+        -0.6
+       ]
+      ],
+      "tags": [
+       [
+        "receipt_of_custom",
+        "p0",
+        -1
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Luke 5:29",
+     "name": "matthew",
+     "place": "capernaum",
+     "pin": "capernaum",
+     "also": "",
+     "film": {
+      "kit": "room",
+      "time": "night",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.3,
+        "cam",
+        "sit"
+       ],
+       [
+        "matthew",
+        -1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "man",
+        1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "man2",
+        -1.2,
+        0.4,
+        "c0",
+        "sit"
+       ],
+       [
+        "peter",
+        1.2,
+        0.4,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "light",
+        "on": "p1"
+       },
+       {
+        "do": "praise",
+        "on": "c1"
+       }
+      ],
+      "props": [
+       [
+        "table",
+        0,
+        -0.4
+       ],
+       [
+        "lampoil",
+        0,
+        -0.4,
+        0.86
+       ]
+      ],
+      "tags": [
+       [
+        "the_feast",
+        "p0",
+        -1
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 9:11",
+     "name": "pharisees",
+     "place": "capernaum",
+     "pin": "capernaum",
+     "also": "",
+     "film": {
+      "kit": "street",
+      "time": "dusk",
+      "cast": [
+       [
+        "pharisee",
+        -0.6,
+        -0.4,
+        "c1"
+       ],
+       [
+        "peter",
+        0.6,
+        -0.3,
+        "c0"
+       ],
+       [
+        "pharisee2",
+        -1.4,
+        0.2,
+        "c1"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "turn",
+        "on": "c1",
+        "by": -0.5
+       }
+      ],
+      "tags": [
+       [
+        "pharisees",
+        "c0",
+        -1
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 9:12",
+     "name": "jesus",
+     "place": "capernaum",
+     "pin": "capernaum",
+     "also": "",
+     "film": {
+      "kit": "street",
+      "time": "dusk",
+      "cast": [
+       [
+        "jesus",
+        -0.55,
+        -0.4,
+        "c1"
+       ],
+       [
+        "pharisee",
+        0.6,
+        -0.3,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ],
+      "tags": [
+       [
+        "pharisees",
+        "c1",
+        -1
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 9:13",
+     "name": "jesus",
+     "place": "capernaum",
+     "pin": "capernaum",
+     "also": "Hosea 6:6",
+     "film": {
+      "kit": "room",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -0.6,
+        "cam"
+       ],
+       [
+        "matthew",
+        -1.4,
+        0.4,
+        "c0"
+       ],
+       [
+        "man",
+        1.4,
+        0.3,
+        "c0"
+       ],
+       [
+        "man2",
+        -0.9,
+        1.2,
+        "c0"
+       ]
+      ],
+      "props": [
+       [
+        "light",
+        0,
+        -1.4
+       ]
+      ],
+      "acts": [
+       {
+        "do": "light",
+        "on": "p0"
+       },
+       {
+        "do": "glow",
+        "on": "c0"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "level": 41,
+   "mark": "village",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "village",
+     "none",
+     "field",
+     "none",
+     "village"
+    ],
+    "travelers": "none"
+   },
+   "order": [
+    0,
+    2,
+    1,
+    3,
+    4
+   ],
+   "match": [
+    0,
+    4,
+    1,
+    2,
+    3
+   ],
+   "moments": [
+    {
+     "ref": "Luke 5:33",
+     "name": "pharisees",
+     "place": "capernaum",
+     "pin": "capernaum",
+     "also": "",
+     "film": {
+      "kit": "village",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        -0.55,
+        -0.4,
+        "c1"
+       ],
+       [
+        "pharisee",
+        0.6,
+        -0.3,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c1"
+       }
+      ],
+      "tags": [
+       [
+        "pharisees",
+        "c1",
+        -1
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Luke 5:34",
+     "name": "the_bridegroom",
+     "place": "capernaum",
+     "pin": "capernaum",
+     "also": "",
+     "film": {
+      "kit": "village",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -0.6,
+        "cam"
+       ],
+       [
+        "pharisee",
+        -1.4,
+        0.3,
+        "c0"
+       ],
+       [
+        "peter",
+        1.4,
+        0.2,
+        "c0"
+       ],
+       [
+        "man",
+        -0.8,
+        1.1,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Luke 5:35",
+     "name": "jesus",
+     "place": "capernaum",
+     "pin": "capernaum",
+     "also": "",
+     "film": {
+      "kit": "village",
+      "time": "dusk",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -0.6,
+        "cam"
+       ],
+       [
+        "peter",
+        -1.4,
+        0.3,
+        "c0"
+       ],
+       [
+        "andrew",
+        1.4,
+        0.2,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Luke 5:37",
+     "name": "new_wine",
+     "place": "capernaum",
+     "pin": "capernaum",
+     "also": "",
+     "film": {
+      "kit": "room",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        -0.8,
+        -0.9,
+        "c1"
+       ],
+       [
+        "pharisee",
+        1,
+        -0.2,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "glow",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "jar",
+        0,
+        -1.1,
+        0,
+        1.6
+       ]
+      ],
+      "tags": [
+       [
+        "new_wine",
+        "p0",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Luke 5:38",
+     "name": "new_wine",
+     "place": "capernaum",
+     "pin": "capernaum",
+     "also": "",
+     "film": {
+      "kit": "room",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        -0.8,
+        -0.9,
+        "c1"
+       ],
+       [
+        "peter",
+        1,
+        -0.2,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "glow",
+        "on": "p0"
+       },
+       {
+        "do": "glow",
+        "on": "p1"
+       }
+      ],
+      "props": [
+       [
+        "jar",
+        -0.2,
+        -1.1,
+        0,
+        1.4
+       ],
+       [
+        "jar",
+        0.4,
+        -1.2,
+        0,
+        1.4
+       ]
+      ],
+      "tags": [
+       [
+        "new_wine",
+        "p1",
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "level": 42,
+   "mark": "well",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "village",
+     "none",
+     "temple",
+     "none",
+     "well"
+    ],
+    "travelers": "none"
+   },
+   "order": [
+    4,
+    3,
+    1,
+    0,
+    2
+   ],
+   "match": [
+    3,
+    2,
+    1,
+    4,
+    0
+   ],
+   "moments": [
+    {
+     "ref": "John 5:2",
+     "name": "bethesda",
+     "place": "jerusalem",
+     "pin": "jerusalem",
+     "also": "",
+     "film": {
+      "kit": "pool",
+      "time": "day",
+      "cast": [
+       [
+        "man",
+        -1.6,
+        0.8,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "glow",
+        "on": "p0"
+       }
+      ],
+      "tags": [
+       [
+        "bethesda",
+        [
+         0,
+         1.2,
+         -2.4
+        ],
+        -1
+       ]
+      ],
+      "cam": [
+       [
+        0,
+        3.2,
+        4.6
+       ],
+       [
+        0,
+        0.4,
+        -2.4
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        2.8800000000000003,
+        3.6799999999999997
+       ],
+       [
+        0,
+        0.4,
+        -2.4
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "John 5:5",
+     "name": "the_lame_man",
+     "place": "jerusalem",
+     "pin": "jerusalem",
+     "also": "",
+     "film": {
+      "kit": "pool",
+      "time": "day",
+      "cast": [
+       [
+        "sick",
+        -2.9,
+        0.6,
+        "c0",
+        "lie",
+        0.2
+       ]
+      ],
+      "acts": [
+       {
+        "do": "stir",
+        "on": "p0"
+       },
+       {
+        "do": "glow",
+        "on": "c0"
+       }
+      ],
+      "tags": [
+       [
+        "the_lame_man",
+        "c0",
+        -1
+       ]
+      ],
+      "cam": [
+       [
+        -1.4,
+        1.8,
+        2.6
+       ],
+       [
+        -2.8,
+        0.3,
+        0.4
+       ]
+      ],
+      "cam2": [
+       [
+        -1.1199999999999999,
+        1.62,
+        2.08
+       ],
+       [
+        -2.8,
+        0.3,
+        0.4
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "John 5:6",
+     "name": "jesus",
+     "place": "jerusalem",
+     "pin": "jerusalem",
+     "also": "",
+     "film": {
+      "kit": "pool",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        -1.6,
+        1.2,
+        "c1"
+       ],
+       [
+        "sick",
+        -2.9,
+        0.6,
+        "c0",
+        "lie",
+        0.2
+       ]
+      ],
+      "acts": [
+       {
+        "do": "touch",
+        "on": "c0",
+        "to": "c1"
+       },
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ],
+      "tags": [
+       [
+        "the_lame_man",
+        "c1",
+        -1
+       ]
+      ],
+      "cam": [
+       [
+        -0.4,
+        1.8,
+        3
+       ],
+       [
+        -2.4,
+        0.6,
+        0.6
+       ]
+      ],
+      "cam2": [
+       [
+        -0.32000000000000006,
+        1.62,
+        2.4000000000000004
+       ],
+       [
+        -2.4,
+        0.6,
+        0.6
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "John 5:8",
+     "name": "jesus",
+     "place": "jerusalem",
+     "pin": "jerusalem",
+     "also": "",
+     "film": {
+      "kit": "pool",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        -1.7,
+        1.2,
+        "c1"
+       ],
+       [
+        "sick",
+        -2.9,
+        0.6,
+        "c0",
+        "lie",
+        0.2
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "heal",
+        "on": "c1"
+       }
+      ],
+      "tags": [
+       [
+        "the_lame_man",
+        "c1",
+        -1
+       ]
+      ],
+      "cam": [
+       [
+        -0.4,
+        1.8,
+        3
+       ],
+       [
+        -2.4,
+        0.6,
+        0.6
+       ]
+      ],
+      "cam2": [
+       [
+        -0.32000000000000006,
+        1.62,
+        2.4000000000000004
+       ],
+       [
+        -2.4,
+        0.6,
+        0.6
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "John 5:9",
+     "name": "the_lame_man",
+     "place": "jerusalem",
+     "pin": "jerusalem",
+     "also": "",
+     "film": {
+      "kit": "pool",
+      "time": "day",
+      "cast": [
+       [
+        "sick",
+        -2.6,
+        0.8,
+        "away"
+       ],
+       [
+        "pharisee",
+        1.8,
+        -0.2,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "walk",
+        "on": "c0",
+        "by": [
+         2.2,
+         -0.2
+        ]
+       },
+       {
+        "do": "turn",
+        "on": "c1",
+        "by": 0.4
+       }
+      ],
+      "props": [
+       [
+        "mat",
+        -2.6,
+        0.8,
+        0.9,
+        0.8
+       ]
+      ],
+      "tags": [
+       [
+        "the_lame_man",
+        "c0",
+        -1
+       ]
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        4
+       ],
+       [
+        0,
+        0.6,
+        0
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        3.2
+       ],
+       [
+        0,
+        0.6,
+        0
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "level": 43,
+   "mark": "temple",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "village",
+     "none",
+     "temple",
+     "none",
+     "temple"
+    ],
+    "travelers": "none"
+   },
+   "order": [
+    4,
+    3,
+    2,
+    1,
+    0
+   ],
+   "match": [
+    0,
+    2,
+    3,
+    4,
+    1
+   ],
+   "moments": [
+    {
+     "ref": "John 5:19",
+     "name": "jesus",
+     "place": "jerusalem",
+     "pin": "jerusalem",
+     "also": "",
+     "film": {
+      "kit": "court",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -0.6,
+        "cam"
+       ],
+       [
+        "pharisee",
+        -1.4,
+        0.3,
+        "c0"
+       ],
+       [
+        "scribe",
+        1.4,
+        0.2,
+        "c0"
+       ],
+       [
+        "pharisee2",
+        -0.8,
+        1.1,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "John 5:21",
+     "name": "jesus",
+     "place": "jerusalem",
+     "pin": "jerusalem",
+     "also": "",
+     "film": {
+      "kit": "court",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -0.6,
+        "cam"
+       ],
+       [
+        "pharisee",
+        -1.4,
+        0.4,
+        "c0"
+       ],
+       [
+        "man",
+        1.4,
+        0.3,
+        "c0"
+       ]
+      ],
+      "props": [
+       [
+        "light",
+        0,
+        -1.4
+       ]
+      ],
+      "acts": [
+       {
+        "do": "light",
+        "on": "p0"
+       },
+       {
+        "do": "glow",
+        "on": "c0"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "John 5:24",
+     "name": "jesus",
+     "place": "jerusalem",
+     "pin": "jerusalem",
+     "also": "",
+     "film": {
+      "kit": "court",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -0.6,
+        "cam"
+       ],
+       [
+        "man",
+        -1.3,
+        0.3,
+        "c0"
+       ],
+       [
+        "woman",
+        1.3,
+        0.3,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "glow",
+        "on": "c1"
+       },
+       {
+        "do": "glow",
+        "on": "c2"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "John 5:25",
+     "name": "voice_son",
+     "place": "jerusalem",
+     "pin": "jerusalem",
+     "also": "",
+     "film": {
+      "kit": "court",
+      "time": "dusk",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -0.6,
+        "cam"
+       ],
+       [
+        "elder",
+        -1.3,
+        0.4,
+        "c0"
+       ],
+       [
+        "woman2",
+        1.2,
+        0.4,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "light",
+        "on": "p0"
+       },
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ],
+      "props": [
+       [
+        "light",
+        0,
+        -1.4
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "John 5:30",
+     "name": "jesus",
+     "place": "jerusalem",
+     "pin": "jerusalem",
+     "also": "",
+     "film": {
+      "kit": "court",
+      "time": "dusk",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -0.6,
+        "cam"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "bow",
+        "on": "c0"
+       },
+       {
+        "do": "light",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "light",
+        0,
+        -1.5
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "level": 44,
+   "mark": "temple",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "temple",
+     "none",
+     "village",
+     "none",
+     "temple"
+    ],
+    "travelers": "none"
+   },
+   "order": [
+    0,
+    3,
+    2,
+    1,
+    4
+   ],
+   "match": [
+    4,
+    3,
+    2,
+    1,
+    0
+   ],
+   "moments": [
+    {
+     "ref": "John 5:33",
+     "name": "john",
+     "place": "jerusalem",
+     "pin": "jerusalem",
+     "also": "",
+     "film": {
+      "kit": "court",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -0.6,
+        "cam"
+       ],
+       [
+        "pharisee",
+        -1.4,
+        0.3,
+        "c0"
+       ],
+       [
+        "scribe",
+        1.4,
+        0.2,
+        "c0"
+       ],
+       [
+        "man",
+        -0.8,
+        1.1,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "John 5:35",
+     "name": "john",
+     "place": "jerusalem",
+     "pin": "jerusalem",
+     "also": "",
+     "film": {
+      "kit": "court",
+      "time": "dusk",
+      "cast": [
+       [
+        "jesus",
+        -0.8,
+        -0.6,
+        "c2"
+       ],
+       [
+        "pharisee",
+        1,
+        0.1,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "glow",
+        "on": "p0"
+       },
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ],
+      "props": [
+       [
+        "lampstand",
+        0.2,
+        -0.8
+       ]
+      ],
+      "tags": [
+       [
+        "a_burning_light",
+        "p0",
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "John 5:36",
+     "name": "jesus",
+     "place": "jerusalem",
+     "pin": "jerusalem",
+     "also": "",
+     "film": {
+      "kit": "court",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -0.6,
+        "cam"
+       ],
+       [
+        "pharisee",
+        -1.4,
+        0.4,
+        "c0"
+       ],
+       [
+        "scribe",
+        1.4,
+        0.3,
+        "c0"
+       ]
+      ],
+      "props": [
+       [
+        "light",
+        0,
+        -1.4
+       ]
+      ],
+      "acts": [
+       {
+        "do": "light",
+        "on": "p0"
+       },
+       {
+        "do": "glow",
+        "on": "c0"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "John 5:39",
+     "name": "the_scriptures",
+     "place": "jerusalem",
+     "pin": "jerusalem",
+     "also": "",
+     "film": {
+      "kit": "court",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        -0.6,
+        -0.6,
+        "c2"
+       ],
+       [
+        "scribe",
+        0.9,
+        -0.2,
+        "c2"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "open",
+        "on": "p0"
+       },
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ],
+      "props": [
+       [
+        "scroll",
+        0.1,
+        -0.9,
+        0.9,
+        0.8
+       ],
+       [
+        "table",
+        0.1,
+        -0.9
+       ]
+      ],
+      "tags": [
+       [
+        "the_scriptures",
+        "p0",
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "John 5:46",
+     "name": "moses",
+     "place": "jerusalem",
+     "pin": "jerusalem",
+     "also": "",
+     "film": {
+      "kit": "court",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        -0.6,
+        -0.6,
+        "c1"
+       ],
+       [
+        "pharisee",
+        0.9,
+        -0.2,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "glow",
+        "on": "p0"
+       },
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ],
+      "props": [
+       [
+        "tablet",
+        0.1,
+        -0.9,
+        0.9
+       ],
+       [
+        "table",
+        0.1,
+        -0.9
+       ]
+      ],
+      "tags": [
+       [
+        "moses",
+        "p0",
+        0
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "level": 45,
+   "mark": "field",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "field",
+     "none",
+     "village",
+     "field",
+     "none"
+    ],
+    "travelers": "none"
+   },
+   "order": [
+    1,
+    3,
+    4,
+    2,
+    0
+   ],
+   "match": [
+    1,
+    4,
+    3,
+    0,
+    2
+   ],
+   "moments": [
+    {
+     "ref": "Matthew 12:1",
+     "name": "disciples",
+     "place": "cornfields",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "wheat",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        0.6,
+        "away"
+       ],
+       [
+        "peter",
+        -0.4,
+        1.4,
+        "away"
+       ],
+       [
+        "andrew",
+        0.4,
+        1.6,
+        "away"
+       ],
+       [
+        "james",
+        0,
+        2.3,
+        "away"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "walk",
+        "on": "c0",
+        "by": [
+         0,
+         -2.2
+        ]
+       },
+       {
+        "do": "walk",
+        "on": "c1",
+        "by": [
+         -0.3,
+         -2
+        ]
+       },
+       {
+        "do": "bow",
+        "on": "c2"
+       }
+      ],
+      "tags": [
+       [
+        "cornfields",
+        [
+         2.4,
+         1.6,
+         -2
+        ],
+        -1
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 12:2",
+     "name": "pharisees",
+     "place": "cornfields",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "wheat",
+      "time": "day",
+      "cast": [
+       [
+        "pharisee",
+        0,
+        -1.6,
+        "cam"
+       ],
+       [
+        "pharisee2",
+        0.8,
+        -1.9,
+        "cam"
+       ],
+       [
+        "peter",
+        -0.4,
+        0.6,
+        "c0"
+       ],
+       [
+        "jesus",
+        0.4,
+        0.7,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ],
+      "tags": [
+       [
+        "pharisees",
+        "c0",
+        -1
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 12:3",
+     "name": "david",
+     "place": "cornfields",
+     "pin": "galilee",
+     "also": "1 Samuel 21:6",
+     "film": {
+      "kit": "wheat",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        -0.55,
+        -0.4,
+        "c1"
+       ],
+       [
+        "pharisee",
+        0.6,
+        -0.3,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ],
+      "tags": [
+       [
+        "pharisees",
+        "c1",
+        -1
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 12:4",
+     "name": "shewbread",
+     "place": "the_temple",
+     "pin": "temple",
+     "also": "",
+     "film": {
+      "kit": "temple",
+      "time": "day",
+      "cast": [
+       [
+        "david",
+        -0.8,
+        -0.4,
+        "c1"
+       ],
+       [
+        "priest",
+        0.9,
+        -0.6,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "glow",
+        "on": "p0"
+       },
+       {
+        "do": "meet",
+        "on": "c0",
+        "to": "c1"
+       }
+      ],
+      "props": [
+       [
+        "bread",
+        0,
+        -1,
+        0.86
+       ],
+       [
+        "table",
+        0,
+        -1
+       ]
+      ],
+      "tags": [
+       [
+        "shewbread",
+        "p0",
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 12:8",
+     "name": "jesus",
+     "place": "cornfields",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "wheat",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -0.6,
+        "cam"
+       ],
+       [
+        "peter",
+        -1.4,
+        0.4,
+        "c0"
+       ],
+       [
+        "pharisee",
+        1.4,
+        0.3,
+        "c0"
+       ]
+      ],
+      "props": [
+       [
+        "light",
+        0,
+        -1.4
+       ]
+      ],
+      "acts": [
+       {
+        "do": "light",
+        "on": "p0"
+       },
+       {
+        "do": "glow",
+        "on": "c0"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "level": 46,
+   "mark": "temple",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "village",
+     "none",
+     "house",
+     "none",
+     "village"
+    ],
+    "travelers": "none"
+   },
+   "order": [
+    0,
+    1,
+    2,
+    4,
+    3
+   ],
+   "match": [
+    1,
+    4,
+    0,
+    3,
+    2
+   ],
+   "moments": [
+    {
+     "ref": "Mark 3:1",
+     "name": "the_withered_hand",
+     "place": "capernaum",
+     "pin": "capernaum",
+     "also": "",
+     "film": {
+      "kit": "synagogue",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        -0.8,
+        -0.9,
+        "c1"
+       ],
+       [
+        "man2",
+        0.7,
+        -0.4,
+        "c0"
+       ],
+       [
+        "elder",
+        -1.6,
+        0.6,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "glow",
+        "on": "c1"
+       },
+       {
+        "do": "turn",
+        "on": "c0",
+        "by": 0.3
+       }
+      ],
+      "tags": [
+       [
+        "the_withered_hand",
+        "c1",
+        -1
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Mark 3:2",
+     "name": "pharisees",
+     "place": "capernaum",
+     "pin": "capernaum",
+     "also": "",
+     "film": {
+      "kit": "synagogue",
+      "time": "day",
+      "cast": [
+       [
+        "pharisee",
+        -1.2,
+        0.4,
+        "c3"
+       ],
+       [
+        "pharisee2",
+        1.2,
+        0.5,
+        "c3"
+       ],
+       [
+        "scribe",
+        0,
+        1.3,
+        "c3"
+       ],
+       [
+        "jesus",
+        0,
+        -1.2,
+        "cam"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "turn",
+        "on": "c0",
+        "by": 0.3
+       },
+       {
+        "do": "turn",
+        "on": "c1",
+        "by": -0.3
+       }
+      ],
+      "tags": [
+       [
+        "pharisees",
+        "c0",
+        -1
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Mark 3:4",
+     "name": "jesus",
+     "place": "capernaum",
+     "pin": "capernaum",
+     "also": "",
+     "film": {
+      "kit": "synagogue",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -0.6,
+        "cam"
+       ],
+       [
+        "pharisee",
+        -1.4,
+        0.3,
+        "c0"
+       ],
+       [
+        "pharisee2",
+        1.4,
+        0.2,
+        "c0"
+       ],
+       [
+        "man2",
+        -0.8,
+        1.1,
+        "c0"
+       ],
+       [
+        "scribe",
+        0.9,
+        1.2,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Mark 3:5",
+     "name": "the_withered_hand",
+     "place": "capernaum",
+     "pin": "capernaum",
+     "also": "",
+     "film": {
+      "kit": "synagogue",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        -0.7,
+        -0.9,
+        "c1"
+       ],
+       [
+        "man2",
+        0.6,
+        -0.4,
+        "c0"
+       ],
+       [
+        "pharisee",
+        1.8,
+        0.6,
+        "c1"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "heal",
+        "on": "c1"
+       }
+      ],
+      "tags": [
+       [
+        "the_withered_hand",
+        "c1",
+        -1
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Mark 3:6",
+     "name": "pharisees",
+     "place": "capernaum",
+     "pin": "capernaum",
+     "also": "",
+     "film": {
+      "kit": "street",
+      "time": "dusk",
+      "cast": [
+       [
+        "pharisee",
+        -0.4,
+        0.4,
+        "away"
+       ],
+       [
+        "pharisee2",
+        0.4,
+        0.6,
+        "away"
+       ],
+       [
+        "soldier",
+        1.4,
+        -1.6,
+        "cam"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "walk",
+        "on": "c0",
+        "by": [
+         0.4,
+         -2
+        ]
+       },
+       {
+        "do": "walk",
+        "on": "c1",
+        "by": [
+         0.4,
+         -2
+        ]
+       },
+       {
+        "do": "meet",
+        "on": "c2",
+        "to": "c0"
+       }
+      ],
+      "tags": [
+       [
+        "herodians",
+        "c2",
+        -1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "level": 47,
+   "mark": "river",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "river",
+     "none",
+     "village",
+     "none",
+     "river"
+    ],
+    "travelers": "none"
+   },
+   "order": [
+    0,
+    1,
+    2,
+    4,
+    3
+   ],
+   "match": [
+    0,
+    3,
+    2,
+    4,
+    1
+   ],
+   "moments": [
+    {
+     "ref": "Mark 3:7",
+     "name": "people",
+     "place": "sea_galilee",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "lake",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -0.8,
+        "cam"
+       ],
+       [
+        "peter",
+        -0.8,
+        -0.5,
+        "c0"
+       ],
+       [
+        "man",
+        -1.4,
+        1.2,
+        "c0"
+       ],
+       [
+        "woman",
+        1.4,
+        1.3,
+        "c0"
+       ],
+       [
+        "elder",
+        0,
+        1.8,
+        "c0"
+       ],
+       [
+        "man2",
+        2,
+        0.6,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "meet",
+        "on": "c2",
+        "to": "c0"
+       },
+       {
+        "do": "meet",
+        "on": "c3",
+        "to": "c0"
+       },
+       {
+        "do": "meet",
+        "on": "c5",
+        "to": "c0"
+       }
+      ],
+      "props": [
+       [
+        "boat",
+        -2.6,
+        -3.2,
+        0,
+        1,
+        0.3
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Mark 3:9",
+     "name": "jesus",
+     "place": "sea_galilee",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "lake",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -2.6,
+        "cam",
+        "sit",
+        0.5
+       ],
+       [
+        "peter",
+        0.8,
+        -2.6,
+        "c0",
+        "stand",
+        0.3
+       ],
+       [
+        "man",
+        -1.4,
+        0.5,
+        "c0"
+       ],
+       [
+        "woman",
+        1.3,
+        0.6,
+        "c0"
+       ],
+       [
+        "elder",
+        0,
+        1.3,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "row",
+        "on": "p0",
+        "by": [
+         0,
+         -0.6
+        ],
+        "with": [
+         "c0",
+         "c1"
+        ]
+       },
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ],
+      "props": [
+       [
+        "boat",
+        0,
+        -2.6,
+        0,
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Mark 3:10",
+     "name": "jesus",
+     "place": "sea_galilee",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "lake",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -0.8,
+        "cam"
+       ],
+       [
+        "sick",
+        -1.1,
+        0.3,
+        "c0",
+        "kneel"
+       ],
+       [
+        "leper",
+        1.1,
+        0.3,
+        "c0",
+        "kneel"
+       ],
+       [
+        "woman",
+        0,
+        1,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "heal",
+        "on": "c1"
+       },
+       {
+        "do": "heal",
+        "on": "c2"
+       },
+       {
+        "do": "praise",
+        "on": "c3"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 12:18",
+     "name": "jesus",
+     "place": "galilee",
+     "pin": "galilee",
+     "also": "Isaiah 42:1",
+     "film": {
+      "kit": "hill",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -0.6,
+        "cam"
+       ],
+       [
+        "man",
+        -1.4,
+        0.4,
+        "c0"
+       ],
+       [
+        "woman",
+        1.4,
+        0.3,
+        "c0"
+       ],
+       [
+        "elder",
+        -0.9,
+        1.2,
+        "c0"
+       ]
+      ],
+      "props": [
+       [
+        "light",
+        0,
+        -1.4
+       ]
+      ],
+      "acts": [
+       {
+        "do": "light",
+        "on": "p0"
+       },
+       {
+        "do": "glow",
+        "on": "c0"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 12:21",
+     "name": "jesus",
+     "place": "galilee",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "hill",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -0.6,
+        "cam"
+       ],
+       [
+        "man",
+        -1.3,
+        0.3,
+        "c0"
+       ],
+       [
+        "woman2",
+        1.3,
+        0.3,
+        "c0"
+       ],
+       [
+        "boy",
+        0,
+        1.1,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "glow",
+        "on": "c0"
+       },
+       {
+        "do": "praise",
+        "on": "c1"
+       },
+       {
+        "do": "praise",
+        "on": "c2"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "level": 48,
+   "mark": "hill",
+   "road": {
+    "kit": "road",
+    "time": "night",
+    "marks": [
+     "village",
+     "none",
+     "hill",
+     "none",
+     "hill"
+    ],
+    "travelers": "none"
+   },
+   "order": [
+    1,
+    2,
+    4,
+    0,
+    3
+   ],
+   "match": [
+    3,
+    2,
+    0,
+    1,
+    4
+   ],
+   "moments": [
+    {
+     "ref": "Luke 6:12",
+     "name": "jesus",
+     "place": "mountain",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "hill",
+      "time": "night",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -0.6,
+        "cam",
+        "kneel"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "light",
+        "on": "p0"
+       },
+       {
+        "do": "glow",
+        "on": "c0"
+       }
+      ],
+      "props": [
+       [
+        "light",
+        0,
+        -1.4
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Luke 6:13",
+     "name": "the_twelve",
+     "place": "mountain",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "hill",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -0.6,
+        "cam"
+       ],
+       [
+        "peter",
+        -1.4,
+        0.3,
+        "c0"
+       ],
+       [
+        "andrew",
+        1.4,
+        0.2,
+        "c0"
+       ],
+       [
+        "james",
+        -0.8,
+        1.1,
+        "c0"
+       ],
+       [
+        "johnz",
+        0.9,
+        1.2,
+        "c0"
+       ],
+       [
+        "philip",
+        -1.9,
+        1.3,
+        "c0"
+       ],
+       [
+        "nathanael",
+        1.9,
+        1.2,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Luke 6:14",
+     "name": "peter",
+     "place": "mountain",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "hill",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -0.8,
+        "cam"
+       ],
+       [
+        "peter",
+        -1.4,
+        0.6,
+        "c0"
+       ],
+       [
+        "andrew",
+        -0.5,
+        1.3,
+        "c0"
+       ],
+       [
+        "james",
+        0.5,
+        1.3,
+        "c0"
+       ],
+       [
+        "johnz",
+        1.4,
+        0.6,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "meet",
+        "on": "c1",
+        "to": "c0"
+       },
+       {
+        "do": "meet",
+        "on": "c4",
+        "to": "c0"
+       },
+       {
+        "do": "bow",
+        "on": "c2"
+       },
+       {
+        "do": "bow",
+        "on": "c3"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Mark 3:14",
+     "name": "the_twelve",
+     "place": "mountain",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "hill",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -0.6,
+        "cam"
+       ],
+       [
+        "peter",
+        -1.4,
+        0.3,
+        "c0"
+       ],
+       [
+        "james",
+        1.4,
+        0.2,
+        "c0"
+       ],
+       [
+        "johnz",
+        -0.8,
+        1.1,
+        "c0"
+       ],
+       [
+        "andrew",
+        0.9,
+        1.2,
+        "c0"
+       ],
+       [
+        "matthew",
+        -1.9,
+        1.3,
+        "c0"
+       ],
+       [
+        "philip",
+        1.9,
+        1.2,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Mark 3:15",
+     "name": "the_twelve",
+     "place": "mountain",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "hill",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -0.8,
+        "cam"
+       ],
+       [
+        "peter",
+        -1,
+        0.3,
+        "c0"
+       ],
+       [
+        "johnz",
+        1,
+        0.3,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "glow",
+        "on": "c1"
+       },
+       {
+        "do": "glow",
+        "on": "c2"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "level": 49,
+   "mark": "hill",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "village",
+     "none",
+     "hill",
+     "none",
+     "hill"
+    ],
+    "travelers": "none"
+   },
+   "order": [
+    0,
+    2,
+    3,
+    1,
+    4
+   ],
+   "match": [
+    4,
+    1,
+    2,
+    3,
+    0
+   ],
+   "moments": [
+    {
+     "ref": "Matthew 5:1",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        0.8,
+        "away"
+       ],
+       [
+        "peter",
+        -0.6,
+        1.6,
+        "away"
+       ],
+       [
+        "andrew",
+        0.6,
+        1.7,
+        "away"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "walk",
+        "on": "c0",
+        "by": [
+         0,
+         -2.6
+        ]
+       },
+       {
+        "do": "walk",
+        "on": "c1",
+        "by": [
+         -0.4,
+         -2.6
+        ]
+       },
+       {
+        "do": "walk",
+        "on": "c2",
+        "by": [
+         0.4,
+         -2.6
+        ]
+       }
+      ],
+      "tags": [
+       [
+        "the_mount",
+        [
+         0,
+         2.4,
+         -4
+        ],
+        -1
+       ]
+      ],
+      "cam": [
+       [
+        3,
+        2.4,
+        4.4
+       ],
+       [
+        0,
+        0.8,
+        -1
+       ]
+      ],
+      "cam2": [
+       [
+        2.4000000000000004,
+        2.16,
+        3.5200000000000005
+       ],
+       [
+        0,
+        0.8,
+        -1
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 5:3",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "light",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "light",
+        0,
+        -2.6
+       ]
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 5:5",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "glow",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "earth",
+        0,
+        -0.2,
+        1,
+        0.35
+       ]
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 5:8",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "dusk",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "light",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "light",
+        0,
+        -2.6
+       ]
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 5:9",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "glow",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "doves",
+        0,
+        -0.6,
+        0,
+        1.2
+       ]
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "level": 50,
+   "mark": "hill",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "hill",
+     "none",
+     "village",
+     "none",
+     "hill"
+    ],
+    "travelers": "none"
+   },
+   "order": [
+    1,
+    2,
+    3,
+    0
+   ],
+   "match": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "moments": [
+    {
+     "ref": "Matthew 5:13",
+     "name": "salt",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "glow",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "salt",
+        0,
+        -0.6,
+        0.5,
+        1.4
+       ]
+      ],
+      "tags": [
+       [
+        "salt",
+        "p0",
+        1
+       ]
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 5:14",
+     "name": "the_city",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "glow",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "city",
+        2.6,
+        -15,
+        1.2,
+        1.3
+       ]
+      ],
+      "tags": [
+       [
+        "the_city",
+        "p0",
+        1
+       ]
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 5:15",
+     "name": "candle",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "dusk",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "glow",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "lampstand",
+        0,
+        -0.8
+       ]
+      ],
+      "tags": [
+       [
+        "candle",
+        "p0",
+        1
+       ]
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 5:16",
+     "name": "the_light",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "light",
+        "on": "p0"
+       },
+       {
+        "do": "glow",
+        "on": "c1"
+       },
+       {
+        "do": "glow",
+        "on": "c2"
+       }
+      ],
+      "props": [
+       [
+        "light",
+        0,
+        -2.6
+       ]
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "level": 51,
+   "mark": "hill",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "hill",
+     "none",
+     "temple",
+     "none",
+     "hill"
+    ],
+    "travelers": "none"
+   },
+   "order": [
+    1,
+    0,
+    3,
+    2
+   ],
+   "match": [
+    0,
+    2,
+    1,
+    3
+   ],
+   "moments": [
+    {
+     "ref": "Matthew 5:17",
+     "name": "the_law",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "open",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "scroll",
+        0,
+        -0.6,
+        0.6,
+        0.9
+       ]
+      ],
+      "tags": [
+       [
+        "the_law",
+        "p0",
+        1
+       ]
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 5:18",
+     "name": "the_law",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "glow",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "tablet",
+        0,
+        -0.6,
+        0.6,
+        1.4
+       ]
+      ],
+      "tags": [
+       [
+        "the_law",
+        "p0",
+        1
+       ]
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 5:19",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 5:20",
+     "name": "pharisees",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "pharisee",
+        1.6,
+        0.4,
+        "c0"
+       ],
+       [
+        "scribe",
+        2.3,
+        0.1,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "turn",
+        "on": "c1",
+        "by": 0.5
+       }
+      ],
+      "tags": [
+       [
+        "pharisees",
+        "c1",
+        -1
+       ]
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0.4,
+        0.9,
+        -1
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0.4,
+        0.9,
+        -1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "level": 52,
+   "mark": "hill",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "hill",
+     "none",
+     "village",
+     "none",
+     "temple"
+    ],
+    "travelers": "none"
+   },
+   "order": [
+    3,
+    2,
+    1,
+    0,
+    4
+   ],
+   "match": [
+    0,
+    3,
+    1,
+    4,
+    2
+   ],
+   "moments": [
+    {
+     "ref": "Matthew 5:21",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "glow",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "tablet",
+        0,
+        -0.6,
+        0.6,
+        1.4
+       ]
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 5:22",
+     "name": "brother",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "village",
+      "time": "day",
+      "cast": [
+       [
+        "man",
+        -0.55,
+        -0.4,
+        "c1"
+       ],
+       [
+        "man2",
+        0.6,
+        -0.3,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "turn",
+        "on": "c1",
+        "by": 1.2
+       },
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 5:23",
+     "name": "the_altar",
+     "place": "the_temple",
+     "pin": "temple",
+     "also": "",
+     "film": {
+      "kit": "temple",
+      "time": "day",
+      "cast": [
+       [
+        "man",
+        -0.6,
+        -0.2,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "glow",
+        "on": "p0"
+       },
+       {
+        "do": "smoke",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "altar",
+        0.4,
+        -1
+       ]
+      ],
+      "tags": [
+       [
+        "altar",
+        "p0",
+        -1
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 5:24",
+     "name": "brother",
+     "place": "the_temple",
+     "pin": "temple",
+     "also": "",
+     "film": {
+      "kit": "village",
+      "time": "day",
+      "cast": [
+       [
+        "man",
+        -1,
+        -0.2,
+        "c1"
+       ],
+       [
+        "man2",
+        1,
+        -0.3,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "meet",
+        "on": "c0",
+        "to": "c1"
+       },
+       {
+        "do": "praise",
+        "on": "c1"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 5:25",
+     "name": "adversary",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "road",
+      "time": "day",
+      "cast": [
+       [
+        "man",
+        -0.5,
+        0.3,
+        "away"
+       ],
+       [
+        "man2",
+        0.5,
+        0.4,
+        "away"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "walk",
+        "on": "c0",
+        "by": [
+         0,
+         -2
+        ]
+       },
+       {
+        "do": "walk",
+        "on": "c1",
+        "by": [
+         0,
+         -2
+        ]
+       },
+       {
+        "do": "meet",
+        "on": "c0",
+        "to": "c1"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "level": 53,
+   "mark": "hill",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "hill",
+     "none",
+     "house",
+     "none",
+     "hill"
+    ],
+    "travelers": "none"
+   },
+   "order": [
+    2,
+    0,
+    1,
+    3
+   ],
+   "match": [
+    1,
+    0,
+    2,
+    3
+   ],
+   "moments": [
+    {
+     "ref": "Matthew 5:27",
+     "name": "the_law",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "glow",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "tablet",
+        0,
+        -0.6,
+        0.6,
+        1.4
+       ]
+      ],
+      "tags": [
+       [
+        "the_law",
+        "p0",
+        1
+       ]
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 5:28",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "light",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "light",
+        0,
+        -2.6
+       ]
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 5:29",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 5:30",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "dusk",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "light",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "light",
+        0,
+        -2.6
+       ]
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "level": 54,
+   "mark": "hill",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "hill",
+     "none",
+     "house",
+     "none",
+     "hill"
+    ],
+    "travelers": "none"
+   },
+   "order": [
+    2,
+    0,
+    1
+   ],
+   "match": [
+    2,
+    1,
+    0
+   ],
+   "moments": [
+    {
+     "ref": "Matthew 5:31",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "open",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "scroll",
+        0,
+        -0.6,
+        0.6,
+        0.9
+       ]
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 5:32",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 19:6",
+     "name": "marriage",
+     "place": "judea",
+     "pin": "judea",
+     "also": "",
+     "film": {
+      "kit": "village",
+      "time": "day",
+      "cast": [
+       [
+        "man",
+        -0.5,
+        -0.4,
+        "c1"
+       ],
+       [
+        "woman",
+        0.5,
+        -0.4,
+        "c0"
+       ],
+       [
+        "jesus",
+        0,
+        -1.6,
+        "cam"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "meet",
+        "on": "c0",
+        "to": "c1"
+       },
+       {
+        "do": "light",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "light",
+        0,
+        -2.4
+       ]
+      ],
+      "tags": [
+       [
+        "marriage",
+        [
+         0,
+         2,
+         -0.4
+        ],
+        -1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "level": 55,
+   "mark": "hill",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "hill",
+     "none",
+     "village",
+     "none",
+     "hill"
+    ],
+    "travelers": "none"
+   },
+   "order": [
+    1,
+    3,
+    0,
+    2
+   ],
+   "match": [
+    2,
+    0,
+    1,
+    3
+   ],
+   "moments": [
+    {
+     "ref": "Matthew 5:33",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "glow",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "tablet",
+        0,
+        -0.6,
+        0.6,
+        1.4
+       ]
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 5:34",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "light",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "light",
+        0,
+        -2.6
+       ]
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 5:35",
+     "name": "jerusalem",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "glow",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "city",
+        2.6,
+        -15,
+        1.2,
+        1.3
+       ]
+      ],
+      "tags": [
+       [
+        "jerusalem",
+        "p0",
+        1
+       ]
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 5:37",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "level": 56,
+   "mark": "hill",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "hill",
+     "none",
+     "village",
+     "none",
+     "village"
+    ],
+    "travelers": "none"
+   },
+   "order": [
+    3,
+    2,
+    4,
+    1,
+    0
+   ],
+   "match": [
+    3,
+    1,
+    2,
+    4,
+    0
+   ],
+   "moments": [
+    {
+     "ref": "Matthew 5:38",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "glow",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "tablet",
+        0,
+        -0.6,
+        0.6,
+        1.4
+       ]
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 5:39",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "village",
+      "time": "day",
+      "cast": [
+       [
+        "man",
+        -0.55,
+        -0.4,
+        "c1"
+       ],
+       [
+        "man2",
+        0.6,
+        -0.3,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "turn",
+        "on": "c0",
+        "by": -1.2
+       },
+       {
+        "do": "bow",
+        "on": "c0"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 5:40",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "village",
+      "time": "day",
+      "cast": [
+       [
+        "man2",
+        -0.55,
+        -0.4,
+        "c1"
+       ],
+       [
+        "man",
+        0.6,
+        -0.3,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "meet",
+        "on": "c0",
+        "to": "c1"
+       },
+       {
+        "do": "bow",
+        "on": "c0"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 5:41",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "road",
+      "time": "day",
+      "cast": [
+       [
+        "man",
+        -0.4,
+        0.4,
+        "away"
+       ],
+       [
+        "soldier",
+        0.5,
+        0.5,
+        "away"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "walk",
+        "on": "c0",
+        "by": [
+         0,
+         -3
+        ]
+       },
+       {
+        "do": "walk",
+        "on": "c1",
+        "by": [
+         0,
+         -3
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 5:42",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "village",
+      "time": "day",
+      "cast": [
+       [
+        "man",
+        -0.6,
+        -0.3,
+        "c1"
+       ],
+       [
+        "elder",
+        0.6,
+        -0.2,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "glow",
+        "on": "p0"
+       },
+       {
+        "do": "meet",
+        "on": "c0",
+        "to": "c1"
+       }
+      ],
+      "props": [
+       [
+        "coins",
+        0,
+        -0.4,
+        0.9
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "level": 57,
+   "mark": "hill",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "hill",
+     "none",
+     "field",
+     "none",
+     "hill"
+    ],
+    "travelers": "none"
+   },
+   "order": [
+    1,
+    3,
+    2,
+    4,
+    0
+   ],
+   "match": [
+    1,
+    0,
+    4,
+    3,
+    2
+   ],
+   "moments": [
+    {
+     "ref": "Matthew 5:44",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "praise",
+        "on": "c1"
+       }
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 5:45",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "field",
+      "time": "day",
+      "cast": [
+       [
+        "man",
+        -1,
+        -0.2,
+        "cam"
+       ],
+       [
+        "man2",
+        1,
+        -0.3,
+        "cam"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "light",
+        "on": "p0"
+       },
+       {
+        "do": "glow",
+        "on": "c0"
+       },
+       {
+        "do": "glow",
+        "on": "c1"
+       }
+      ],
+      "props": [
+       [
+        "light",
+        0,
+        -2.4
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 5:46",
+     "name": "publicans",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "street",
+      "time": "day",
+      "cast": [
+       [
+        "matthew",
+        0,
+        -1,
+        "cam",
+        "sit"
+       ],
+       [
+        "man",
+        1.2,
+        0.2,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "glow",
+        "on": "p0"
+       },
+       {
+        "do": "meet",
+        "on": "c1",
+        "to": "c0"
+       }
+      ],
+      "props": [
+       [
+        "taxtable",
+        0,
+        -0.4
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Luke 6:31",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "glow",
+        "on": "c1"
+       },
+       {
+        "do": "glow",
+        "on": "c2"
+       }
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 5:48",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "dusk",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "light",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "light",
+        0,
+        -2.6
+       ]
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "level": 58,
+   "mark": "hill",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "hill",
+     "none",
+     "temple",
+     "none",
+     "village"
+    ],
+    "travelers": "none"
+   },
+   "order": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "match": [
+    1,
+    3,
+    2,
+    0
+   ],
+   "moments": [
+    {
+     "ref": "Matthew 6:1",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 6:2",
+     "name": "hypocrites",
+     "place": "the_temple",
+     "pin": "temple",
+     "also": "",
+     "film": {
+      "kit": "street",
+      "time": "day",
+      "cast": [
+       [
+        "pharisee",
+        0,
+        -0.6,
+        "cam"
+       ],
+       [
+        "man",
+        -1.4,
+        0.3,
+        "c0"
+       ],
+       [
+        "man2",
+        1.4,
+        0.3,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "glow",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "coins",
+        0.4,
+        -0.2,
+        1
+       ]
+      ],
+      "tags": [
+       [
+        "hypocrites",
+        "c0",
+        -1
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 6:3",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "village",
+      "time": "day",
+      "cast": [
+       [
+        "man",
+        -0.5,
+        -0.3,
+        "c1"
+       ],
+       [
+        "elder",
+        0.6,
+        -0.2,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "meet",
+        "on": "c0",
+        "to": "c1"
+       },
+       {
+        "do": "glow",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "coins",
+        0.3,
+        -0.1,
+        0.3
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 6:4",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "light",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "light",
+        0,
+        -2.6
+       ]
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "level": 59,
+   "mark": "hill",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "hill",
+     "none",
+     "house",
+     "none",
+     "hill"
+    ],
+    "travelers": "none"
+   },
+   "order": [
+    3,
+    2,
+    4,
+    1,
+    0
+   ],
+   "match": [
+    3,
+    2,
+    1,
+    4,
+    0
+   ],
+   "moments": [
+    {
+     "ref": "Matthew 6:5",
+     "name": "hypocrites",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "street",
+      "time": "day",
+      "cast": [
+       [
+        "pharisee",
+        0,
+        -0.8,
+        "cam"
+       ],
+       [
+        "man",
+        -1.3,
+        0.4,
+        "c0"
+       ],
+       [
+        "woman",
+        1.3,
+        0.4,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "turn",
+        "on": "c1",
+        "by": 0.5
+       }
+      ],
+      "tags": [
+       [
+        "hypocrites",
+        "c0",
+        -1
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 6:6",
+     "name": "thy_closet",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "room",
+      "time": "night",
+      "cast": [
+       [
+        "man",
+        0,
+        -0.8,
+        "cam",
+        "kneel"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "light",
+        "on": "p0"
+       },
+       {
+        "do": "glow",
+        "on": "c0"
+       }
+      ],
+      "props": [
+       [
+        "lampoil",
+        -0.9,
+        -1.2,
+        0.45
+       ]
+      ],
+      "tags": [
+       [
+        "thy_closet",
+        [
+         0,
+         2.4,
+         -2.6
+        ],
+        -1
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 6:9",
+     "name": "our_father",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "light",
+        "on": "p0"
+       },
+       {
+        "do": "bow",
+        "on": "c1"
+       },
+       {
+        "do": "bow",
+        "on": "c2"
+       }
+      ],
+      "props": [
+       [
+        "light",
+        0,
+        -2.6
+       ]
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 6:11",
+     "name": "daily_bread",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "glow",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "bread",
+        0,
+        -0.6,
+        0.5,
+        1.3
+       ]
+      ],
+      "tags": [
+       [
+        "daily_bread",
+        "p0",
+        1
+       ]
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 6:14",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "praise",
+        "on": "c1"
+       }
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "level": 60,
+   "mark": "hill",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "hill",
+     "none",
+     "village",
+     "none",
+     "hill"
+    ],
+    "travelers": "none"
+   },
+   "order": [
+    2,
+    1,
+    0
+   ],
+   "match": [
+    2,
+    0,
+    1
+   ],
+   "moments": [
+    {
+     "ref": "Matthew 6:16",
+     "name": "hypocrites",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "street",
+      "time": "day",
+      "cast": [
+       [
+        "pharisee",
+        0,
+        -0.8,
+        "cam"
+       ],
+       [
+        "man",
+        -1.3,
+        0.4,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "bow",
+        "on": "c0"
+       },
+       {
+        "do": "turn",
+        "on": "c1",
+        "by": 0.5
+       }
+      ],
+      "tags": [
+       [
+        "hypocrites",
+        "c0",
+        -1
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 6:17",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "room",
+      "time": "day",
+      "cast": [
+       [
+        "man",
+        0,
+        -0.8,
+        "cam"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "glow",
+        "on": "p0"
+       },
+       {
+        "do": "praise",
+        "on": "c0"
+       }
+      ],
+      "props": [
+       [
+        "jar",
+        0.7,
+        -1,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 6:18",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "light",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "light",
+        0,
+        -2.6
+       ]
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "level": 61,
+   "mark": "hill",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "hill",
+     "none",
+     "village",
+     "none",
+     "house"
+    ],
+    "travelers": "none"
+   },
+   "order": [
+    3,
+    1,
+    4,
+    0,
+    2
+   ],
+   "match": [
+    0,
+    2,
+    3,
+    1,
+    4
+   ],
+   "moments": [
+    {
+     "ref": "Matthew 6:19",
+     "name": "treasure",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "open",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "chest",
+        0,
+        -0.6,
+        0.5,
+        1.4
+       ]
+      ],
+      "tags": [
+       [
+        "treasure",
+        "p0",
+        1
+       ]
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 6:20",
+     "name": "treasure",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "light",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "light",
+        0,
+        -2.6
+       ]
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 6:21",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "glow",
+        "on": "c1"
+       }
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 6:22",
+     "name": "the_light",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "dusk",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "glow",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "lampstand",
+        0,
+        -0.8
+       ]
+      ],
+      "tags": [
+       [
+        "the_light",
+        "p0",
+        1
+       ]
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 6:24",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "glow",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "coins",
+        0,
+        -0.6,
+        0.5,
+        1.6
+       ]
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "level": 62,
+   "mark": "field",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "field",
+     "none",
+     "hill",
+     "field",
+     "none"
+    ],
+    "travelers": "none"
+   },
+   "order": [
+    1,
+    3,
+    2,
+    0,
+    4
+   ],
+   "match": [
+    4,
+    2,
+    1,
+    0,
+    3
+   ],
+   "moments": [
+    {
+     "ref": "Matthew 6:25",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 6:26",
+     "name": "the_birds",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "glow",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "birds",
+        0,
+        -3
+       ]
+      ],
+      "tags": [
+       [
+        "the_birds",
+        "p0",
+        1
+       ]
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 6:28",
+     "name": "the_lilies",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "grow",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "lilies",
+        0,
+        -0.2,
+        0,
+        1.1
+       ]
+      ],
+      "tags": [
+       [
+        "the_lilies",
+        "p0",
+        1
+       ]
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 6:33",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "light",
+        "on": "p0"
+       },
+       {
+        "do": "praise",
+        "on": "c1"
+       }
+      ],
+      "props": [
+       [
+        "light",
+        0,
+        -2.6
+       ]
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 6:34",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "dusk",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "level": 63,
+   "mark": "hill",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "hill",
+     "none",
+     "village",
+     "none",
+     "hill"
+    ],
+    "travelers": "none"
+   },
+   "order": [
+    3,
+    4,
+    2,
+    0,
+    1
+   ],
+   "match": [
+    4,
+    3,
+    0,
+    2,
+    1
+   ],
+   "moments": [
+    {
+     "ref": "Matthew 7:1",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 7:2",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "street",
+      "time": "day",
+      "cast": [
+       [
+        "man",
+        -0.6,
+        -0.3,
+        "c1"
+       ],
+       [
+        "elder",
+        0.6,
+        -0.2,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "glow",
+        "on": "p0"
+       },
+       {
+        "do": "meet",
+        "on": "c0",
+        "to": "c1"
+       }
+      ],
+      "props": [
+       [
+        "coins",
+        0,
+        -0.4,
+        0.9
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 7:3",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "village",
+      "time": "day",
+      "cast": [
+       [
+        "man",
+        -0.55,
+        -0.4,
+        "c1"
+       ],
+       [
+        "man2",
+        0.6,
+        -0.3,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "turn",
+        "on": "c1",
+        "by": 0.8
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 7:5",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "light",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "light",
+        0,
+        -2.6
+       ]
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Luke 6:37",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "praise",
+        "on": "c1"
+       },
+       {
+        "do": "praise",
+        "on": "c2"
+       }
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "level": 64,
+   "mark": "house",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "hill",
+     "none",
+     "house",
+     "none",
+     "village"
+    ],
+    "travelers": "none"
+   },
+   "order": [
+    4,
+    1,
+    2,
+    3,
+    0
+   ],
+   "match": [
+    3,
+    2,
+    0,
+    4,
+    1
+   ],
+   "moments": [
+    {
+     "ref": "Matthew 7:7",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "village",
+      "time": "day",
+      "cast": [
+       [
+        "man",
+        0.2,
+        0.2,
+        "away"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "walk",
+        "on": "c0",
+        "by": [
+         0,
+         -1.6
+        ]
+       },
+       {
+        "do": "open",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "door",
+        0,
+        -2.6,
+        0,
+        0.6
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 7:8",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "light",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "light",
+        0,
+        -2.6
+       ]
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 7:9",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "room",
+      "time": "day",
+      "cast": [
+       [
+        "joseph",
+        -0.6,
+        -0.6,
+        "c1"
+       ],
+       [
+        "boy",
+        0.5,
+        -0.4,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "glow",
+        "on": "p0"
+       },
+       {
+        "do": "praise",
+        "on": "c1"
+       }
+      ],
+      "props": [
+       [
+        "bread",
+        -0.1,
+        -0.5,
+        0.86
+       ],
+       [
+        "table",
+        -0.1,
+        -0.6
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 7:11",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "open",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "chest",
+        0,
+        -0.6,
+        0.5,
+        1.3
+       ]
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 7:12",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "glow",
+        "on": "c1"
+       },
+       {
+        "do": "glow",
+        "on": "c2"
+       }
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "level": 65,
+   "mark": "gate",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "hill",
+     "none",
+     "gate",
+     "none",
+     "hill"
+    ],
+    "travelers": "none"
+   },
+   "order": [
+    2,
+    1,
+    0
+   ],
+   "match": [
+    0,
+    2,
+    1
+   ],
+   "moments": [
+    {
+     "ref": "Matthew 7:13",
+     "name": "the_gate",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "road",
+      "time": "day",
+      "cast": [
+       [
+        "man",
+        -1.6,
+        0.6,
+        "away"
+       ],
+       [
+        "woman",
+        -1.1,
+        1.1,
+        "away"
+       ],
+       [
+        "man2",
+        -2,
+        1.5,
+        "away"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "walk",
+        "on": "c0",
+        "by": [
+         -1,
+         -3
+        ]
+       },
+       {
+        "do": "walk",
+        "on": "c2",
+        "by": [
+         -1,
+         -3
+        ]
+       }
+      ],
+      "tags": [
+       [
+        "the_gate",
+        [
+         -2.6,
+         2.6,
+         -3.4
+        ],
+        -1
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 7:14",
+     "name": "the_gate",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "hill",
+      "time": "day",
+      "cast": [
+       [
+        "man",
+        0,
+        1.4,
+        "away"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "walk",
+        "on": "c0",
+        "by": [
+         0,
+         -3.6
+        ]
+       },
+       {
+        "do": "open",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "gate",
+        0,
+        -2.8,
+        0,
+        0.45
+       ]
+      ],
+      "tags": [
+       [
+        "the_gate",
+        "p0",
+        -1
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Luke 13:24",
+     "name": "the_gate",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "light",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "light",
+        0,
+        -2.6
+       ]
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "level": 66,
+   "mark": "field",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "field",
+     "none",
+     "tree",
+     "none",
+     "field"
+    ],
+    "travelers": "none"
+   },
+   "order": [
+    1,
+    3,
+    0,
+    2,
+    4
+   ],
+   "match": [
+    0,
+    4,
+    1,
+    3,
+    2
+   ],
+   "moments": [
+    {
+     "ref": "Matthew 7:15",
+     "name": "false_prophets",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "turn",
+        "on": "c1",
+        "by": 0.6
+       }
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 7:16",
+     "name": "the_fruit",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "glow",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "fruittree",
+        0,
+        -0.4,
+        0,
+        0.9
+       ]
+      ],
+      "tags": [
+       [
+        "the_fruit",
+        "p0",
+        1
+       ]
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 7:17",
+     "name": "the_fruit",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "field",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -0.4,
+        "cam"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "glow",
+        "on": "p0"
+       },
+       {
+        "do": "glow",
+        "on": "p1"
+       }
+      ],
+      "props": [
+       [
+        "fruittree",
+        -1.6,
+        -1.6,
+        0,
+        0.9
+       ],
+       [
+        "fruittree",
+        1.6,
+        -1.6,
+        0,
+        0.9,
+        0,
+        "bad"
+       ]
+      ],
+      "tags": [
+       [
+        "the_fruit",
+        "p0",
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 7:20",
+     "name": "the_fruit",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "glow",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "fruittree",
+        0,
+        -0.4,
+        0,
+        0.9
+       ]
+      ],
+      "tags": [
+       [
+        "the_fruit",
+        "p0",
+        1
+       ]
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Luke 6:45",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "light",
+        "on": "p0"
+       },
+       {
+        "do": "glow",
+        "on": "c1"
+       }
+      ],
+      "props": [
+       [
+        "light",
+        0,
+        -2.6
+       ]
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "level": 67,
+   "mark": "house",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "hill",
+     "none",
+     "house",
+     "none",
+     "house"
+    ],
+    "travelers": "none"
+   },
+   "order": [
+    3,
+    4,
+    2,
+    1,
+    0
+   ],
+   "match": [
+    0,
+    2,
+    3,
+    4,
+    1
+   ],
+   "moments": [
+    {
+     "ref": "Matthew 7:21",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "light",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "light",
+        0,
+        -2.6
+       ]
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 7:24",
+     "name": "the_rock",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "field",
+      "time": "day",
+      "cast": [
+       [
+        "man",
+        -1.9,
+        0.6,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "stand_firm",
+        "on": "p0"
+       },
+       {
+        "do": "glow",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "rockhouse",
+        0.4,
+        -1.4
+       ]
+      ],
+      "tags": [
+       [
+        "the_rock",
+        "p0",
+        0
+       ]
+      ],
+      "cam": [
+       [
+        1,
+        2.4,
+        4.6
+       ],
+       [
+        0.3,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.8,
+        2.16,
+        3.6799999999999997
+       ],
+       [
+        0.3,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 7:26",
+     "name": "the_sand",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "desert",
+      "time": "dusk",
+      "cast": [
+       [
+        "man",
+        -1.9,
+        0.6,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "glow",
+        "on": "p0"
+       },
+       {
+        "do": "fall",
+        "on": "p0"
+       }
+      ],
+      "props": [
+       [
+        "sandhouse",
+        0.4,
+        -1.4
+       ]
+      ],
+      "tags": [
+       [
+        "the_sand",
+        "p0",
+        0
+       ]
+      ],
+      "cam": [
+       [
+        1,
+        2.4,
+        4.6
+       ],
+       [
+        0.3,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.8,
+        2.16,
+        3.6799999999999997
+       ],
+       [
+        0.3,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 7:28",
+     "name": "people",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "day",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "peter",
+        -1.1,
+        -1.1,
+        "c0",
+        "sit"
+       ],
+       [
+        "andrew",
+        1.1,
+        -1.0,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "praise",
+        "on": "c1"
+       },
+       {
+        "do": "praise",
+        "on": "c2"
+       }
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 7:29",
+     "name": "jesus",
+     "place": "the_mount",
+     "pin": "galilee",
+     "also": "",
+     "film": {
+      "kit": "mount",
+      "time": "dusk",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.9,
+        "cam",
+        "sit",
+        0.42
+       ],
+       [
+        "scribe",
+        2,
+        0.2,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "turn",
+        "on": "c1",
+        "by": 0.5
+       }
+      ],
+      "props": [
+       [
+        "light",
+        0,
+        -2.8
+       ]
+      ],
+      "cam": [
+       [
+        0,
+        2.2,
+        3.6
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ],
+      "cam2": [
+       [
+        0.0,
+        1.9800000000000002,
+        2.8800000000000003
+       ],
+       [
+        0,
+        0.9,
+        -1.2
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
