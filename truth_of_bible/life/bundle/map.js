@@ -32,14 +32,12 @@ const MAP3D = (() => {
     // One button to see the map on the whole screen, and back.
     const EXP = '<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>', SHR = '<svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
     const fsb = document.createElement('button'); fsb.className = 'm3f'; holder.append(fsb); const sb = document.createElement('button'); sb.className = 'snd m3s'; sb.hidden = true; holder.append(sb); if (window.lifeSndBtns) window.lifeSndBtns();
-    // For anyone who gets lost: back to the start view (the needle shows how far the map is turned), fly to the level
-    // to play now (it glows), and in full screen the era with arrows to the one before and after.
+    // For anyone who gets lost: back to the start view (the needle shows how far the map is turned), and fly to the level
+    // to play now (it glows). The way to other eras is the sign at each end of the road.
     const nav = document.createElement('div'); nav.className = 'm3nav';
     nav.innerHTML = `<button class="m3r" aria-label="${esc(t('recenter'))}"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path class="nd" d="M12 5l2.6 7H9.4z" fill="#E2B24C" stroke="none"/><path d="M12 19l-2.6-7h5.2z" fill="#ffffff88" stroke="none"/></svg></button><button class="m3c" aria-label="${esc(t('myLevel'))}"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg><b></b></button>`;
     holder.append(nav); NAVR = nav.querySelector('.m3r'); NAVC = nav.querySelector('.m3c');
     NAVR.addEventListener('click', e => { e.stopPropagation(); recenter() }); NAVC.addEventListener('click', e => { e.stopPropagation(); toCurrent() });
-    ERA = document.createElement('div'); ERA.className = 'm3e'; ERA.innerHTML = '<button data-d="-1" aria-label="prev">‹</button><span></span><button data-d="1" aria-label="next">›</button>'; holder.append(ERA);
-    ERA.addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('button'); if (b && !b.disabled && OPT.era) OPT.era(+b.dataset.d) });
     const setFull = on => { holder.classList.toggle('full', on); fsb.innerHTML = on ? SHR : EXP; fsb.setAttribute('aria-label', t(on ? 'smallMap' : 'fullMap')); if (c3) { size(); go() } };
     fsb.addEventListener('click', e => { e.stopPropagation(); setFull(!holder.classList.contains('full')) }); setFull(false);
     window.lifeMapFull = () => { if (holder.classList.contains('full')) { setFull(false); return true } return false }; cv2.style.touchAction = 'none';
@@ -203,12 +201,11 @@ const MAP3D = (() => {
     START = focus; zMin = -(N - 1) * SP - (ei && ei.next ? 5 : 1); zMax = ei && ei.prev ? 4.5 : 1; size(); jump(focus); navState()
   }
   // The buttons that help people find their way (see mount).
-  let NAVR = null, NAVC = null, ERA = null, UX = [], START = 0, GLOW = null, tipT = 0;
+  let NAVR = null, NAVC = null, UX = [], START = 0, GLOW = null, tipT = 0;
   function tip(s) { hint.textContent = s; hint.style.opacity = 1; clearTimeout(tipT); tipT = setTimeout(() => { hint.style.opacity = 0 }, 3200) }
   function navState() {
-    const cur = OPT.current && OPT.current(), ei = OPT.eraInfo ? OPT.eraInfo() : null;
+    const cur = OPT.current && OPT.current();
     if (NAVC) { NAVC.hidden = !cur; NAVC.querySelector('b').textContent = cur ? cur.n : '' }
-    if (ERA && ei) { ERA.querySelector('span').textContent = `${ei.cur ? ei.cur.numeral + ' · ' + ei.cur.title : ''}`; ERA.querySelector('[data-d="-1"]').disabled = !ei.prev; ERA.querySelector('[data-d="1"]').disabled = !ei.next }
   }
   function flyTo(i, d = 9) { const p = ui3[i].p; Object.assign(CD3, { x: clX(p.x), y: 0, z: cl(p.z), yaw: 0, p: .7, d }); hint.style.opacity = 0; go() }
   function glow(n) { const u = ui3.find(u => +u.b.dataset.n === n); if (!u) return; u.b.classList.remove('seek'); u.l.classList.remove('seek'); void u.b.offsetWidth; u.b.classList.add('seek'); u.l.classList.add('seek'); setTimeout(() => { u.b.classList.remove('seek'); u.l.classList.remove('seek') }, 3300) }
