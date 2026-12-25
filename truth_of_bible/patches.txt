@@ -39,3 +39,4 @@ truth_of_bible.patches.v1_0.life_models
 truth_of_bible.patches.v1_0.life_models_birds
 truth_of_bible.patches.v1_0.life_talk_lines
 truth_of_bible.patches.v1_0.life_talk_moods
+truth_of_bible.patches.v1_0.life_map_say

@@ -9,6 +9,7 @@ no name tag."""
 import hashlib
 import io
 import json
+import re
 import zipfile
 from pathlib import Path
 
@@ -57,6 +58,19 @@ def _tr(rows, field: str, lang: str, english: str | None, fallback: bool = True)
 # --- settings --------------------------------------------------------------
 
 
+_SAY = re.compile(r"^\s*(.+?\d+:\d+)\s*:\s*(\S.*)$")
+
+
+def _say(text: str | None) -> dict:
+	"""What people say on the map: one line per verse, "Luke 1:1: [tell] words" → {"Luke 1:1": "[tell] words"}."""
+	out = {}
+	for line in (text or "").splitlines():
+		m = _SAY.match(line)
+		if m:
+			out[m.group(1).strip()] = m.group(2).strip()
+	return out
+
+
 def _num(value, fallback: int) -> int:
 	"""A setting that may be left empty: empty means the fallback, never zero."""
 	return max(0, cint(value)) if value not in (None, "") else fallback
@@ -74,6 +88,7 @@ def settings() -> dict:
 			"map_talks": cint(s.get("map_talks")), "map_return": (s.get("map_return") or "").strip(),
 			"english_only": cint(s.get("english_only")),
 			"map_welcome": (s.get("map_welcome") or "").strip(), "talk_lines": (s.get("talk_lines") or "").strip(),
+			"talk_mode": "bible" if (s.get("talk_mode") or "") == "Bible verses" else "written", "return_say": _say(s.get("map_return_say")),
 			"sound_on": cint(s.get("sound_on")), "music_on": cint(s.get("music_on")),
 			"sound_volume": max(0, min(100, cint(s.get("sound_volume")) if s.get("sound_volume") is not None else 70)),
 			# Real animals and plants: an empty number means the scene's own fallback.
@@ -101,14 +116,14 @@ def app_settings() -> dict:
 
 def _events() -> list[dict]:
 	def make():
-		rows = frappe.get_all("TOB Life Event", fields=["level", "title", "refs", "enabled", "map_mark", "map_route", "map_way", "map_side", "map_talk"], order_by="level asc")
+		rows = frappe.get_all("TOB Life Event", fields=["level", "title", "refs", "enabled", "map_mark", "map_route", "map_way", "map_side", "map_talk", "map_say"], order_by="level asc")
 		with_moments = set(frappe.get_all("TOB Life Moment", filters={"parenttype": "TOB Life Event"}, pluck="parent", distinct=True))
 		tr = {}
 		for t in frappe.get_all("TOB Life Translation", filters={"parenttype": "TOB Life Event"},
 								fields=["parent", "language", "field", "text"]):
 			tr.setdefault(t.parent, []).append(t)
 		return [{"n": cint(r.level), "title": r.title, "mark": r.map_mark or "", "route": r.map_route or "", "way": r.map_way or "", "side": r.map_side or "",
-				 "talk": (r.map_talk or r.refs or "").strip(), "playable": bool(cint(r.enabled) and str(r.level) in with_moments), "tr": tr.get(str(r.level), [])}
+				 "talk": (r.map_talk or r.refs or "").strip(), "say": _say(r.map_say), "playable": bool(cint(r.enabled) and str(r.level) in with_moments), "tr": tr.get(str(r.level), [])}
 				for r in rows]
 	return _cached("events", make)
 
@@ -177,6 +192,12 @@ def home(user: str | None, language: str | None = None) -> dict:
 		levels.append({"n": e["n"], "title": _tr(e["tr"], "title", lang, e["title"]), "era": _era_of(e["n"], eras),
 					   "state": state, "score": cint(p.best_score) if p else None, "due": due, "mark": e["mark"],
 					   "route": e["route"], "way": e["way"], "side": e["side"], "talk": e["talk"] if s["map_talks"] else ""})
+	# The people's own words on the map, by the verses each group talks about (the map looks them up by those refs).
+	say = {}
+	if s["map_talks"] and s["talk_mode"] == "written":
+		say = {e["talk"]: e["say"] for e in _events() if e["talk"] and e["say"]}
+		if s["map_return"] and s["return_say"]:
+			say[s["map_return"]] = s["return_say"]
 	xp = 0
 	if user:
 		xp = cint(frappe.db.sql("select coalesce(sum(xp), 0) from `tabTOB Game XP Ledger` where user=%s and category=%s",
@@ -186,10 +207,11 @@ def home(user: str | None, language: str | None = None) -> dict:
 		"eras": [{"numeral": e["numeral"], "title": _tr(e["tr"], "title", lang, e["title"]),
 				  "line": _tr(e["tr"], "line", lang, e["line"])} for e in eras],
 		"levels": levels,
+		"say": say,
 		"stats": {"done": sum(1 for l in levels if l["state"] == "done"), "playable": sum(1 for e in _events() if e["playable"]),
 				  "xp": xp, "due": sum(1 for l in levels if l["due"])},
 		"settings": {**{k: s[k] for k in DEFAULTS}, "review_days": s["review_days"], "map_return": s["map_return"] if s["map_talks"] else "",
-			"sound_on": s["sound_on"], "music_on": s["music_on"], "sound_volume": s["sound_volume"], "english_only": s["english_only"], "models": s["models"],
+			"sound_on": s["sound_on"], "music_on": s["music_on"], "sound_volume": s["sound_volume"], "english_only": s["english_only"], "models": s["models"], "talk_mode": s["talk_mode"], "talk_lines": s["talk_lines"] if s["map_talks"] else "",
 			"map_welcome": s["map_welcome"] if (lang == "en" or s["map_welcome"] != "Welcome to Jerusalem") else ""},
 	}
 

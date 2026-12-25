@@ -29,6 +29,9 @@
     $('#et').innerHTML = `<b>${esc(E.title || '')}</b>${esc(soon ? t('eraSoon') : (E.line || ''))}`;
     $('#ed').hidden = !doneE.length; if (doneE.length) $('#ed').textContent = t('eraDone', { a: doneE[0].n, b: doneE[doneE.length - 1].n });
     if (mapOk === null) mapOk = MAP3D.mount($('#pth'), (n, a) => openLevel(n, a === 'rev'), { verses: refs => call('verses', { refs }), openRef: ref => call('open_ref', { ref }), ret: () => ((HOME || {}).settings || {}).map_return || '', welcome: () => ((HOME || {}).settings || {}).map_welcome || '',
+      talkMode: () => ((HOME || {}).settings || {}).talk_mode || 'bible',
+      versesEn: refs => ((HOME || {}).talk_en || {})[refs] || null,
+      sayLines: refs => ((HOME || {}).say || {})[refs] || null,
       talkLines: () => ((HOME || {}).settings || {}).talk_lines || '',
       // Finding the way: the level to play now (any era), going to another era, and the eras before and after this one.
       current: () => { const c = ((HOME || {}).levels || []).find(l => l.state === 'now'); return c ? { n: c.n, era: c.era } : null },

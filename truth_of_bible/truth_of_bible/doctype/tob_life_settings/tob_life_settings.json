@@ -27,6 +27,8 @@
   "map_return",
   "map_welcome",
   "talk_lines",
+  "talk_mode",
+  "map_return_say",
   "section_sound",
   "sound_on",
   "music_on",
@@ -164,6 +166,20 @@
    "label": "What people say around the verses",
    "default": "first: My friend was there. This is what happened:\nfirst: [wow] Yesterday my wife was telling me about this:\nfirst: Everyone in town is talking about it:\nfirst: I heard it from someone who saw it:\nfirst: [think] Many people here keep thinking about this:\nfirst: [wow] Have you heard? People are saying:\nnext: And then:\nnext: Yes, and after that:\nnext: [wow] Listen, there is more:\nnext: My neighbour told me the rest:\nnext: That is not all:\nnext: Then, they say:\nreply: [wow] Really? Then what happened?\nreply: [wow] I never heard that! Go on.\nreply: [doubt] Is that true?\nreply: [joy] Amazing! Tell me more.\nreply: [think] And what did he say?\nreply: [think] I want to hear the rest.\nreply: [doubt] Hard to believe… go on.\nreply: [wow] No! Truly?\nend: [think] Who is this man?\nend: [joy] We must go and see him ourselves.\nend: [praise] Surely God is doing something new.\nend: [joy] I will tell my family tonight.\nend: [praise] Praise God!\nend: [think] I keep thinking about it.\nback: [think] Do you remember what happened before this?\nback: [think] It all started earlier. My father told me:\nback: [tell] Wait, you must hear what came first:\nret: [praise] And he promised to come back. Listen:\nret: [think] My mother says this is not the end:\nret: [joy] One day he will return. It is written:",
    "description": "People on the journey map talk like a real conversation: one starts with a verse, the others react and carry it on, verse after verse. Groups at the same stop never repeat each other: the first tells the start of the event, the second the rest, a third remembers the stop before, more talk about Jesus coming again. One line each, starting with first:, next:, reply:, end:, back: (remembering the stop before) or ret: (Jesus coming again). Put a mood in brackets after the colon to set the face and the body: [wow], [joy], [think], [doubt], [sad], [praise], [tell] — e.g. reply: [wow] Really? The verses always come from the member's own Bible; these lines follow English only. Empty: the app's own lines are used."
+  },
+  {
+   "fieldname": "talk_mode",
+   "fieldtype": "Select",
+   "options": "Their own words\nBible verses",
+   "default": "Their own words",
+   "label": "How people talk",
+   "description": "Their own words: people on the map say the lines written in each Life Event (What people say on the map), in English, and the verse they mean shows on a card in the member's own Bible. Bible verses: they only say the short lines above and the verse card does the rest."
+  },
+  {
+   "fieldname": "map_return_say",
+   "fieldtype": "Long Text",
+   "label": "What people say about Jesus coming back",
+   "description": "Like What people say on the map in a Life Event, for the verses in Verses about Jesus coming back: one line per verse, reference, colon, words."
   },
   {
    "fieldname": "section_sound",
@@ -344,5 +360,5 @@
   }
  ],
  "links": [],
- "modified": "2026-12-26 13:00:00.000000"
+ "modified": "2026-12-27 10:00:00.000000"
 }

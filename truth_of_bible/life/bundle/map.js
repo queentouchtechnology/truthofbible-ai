@@ -5,10 +5,10 @@ const MAP3D = (() => {
   const L = LIFE3D, { M, add, ball, box, V, limb, rnd, sheep, stable, gold } = L;
   let R2 = null, S3 = null, c3 = null, sun = null, holder = null, cv2 = null, ui3 = [], raf = 0, fz = 0, vz = 0, drag = null, zMin = 0, zMax = 1, RS = [], hint = null, built = '', TICK = [], mt = 0, lastF = 0, CD3 = { x: 0, y: 0, z: 0, yaw: 0, p: .75, d: 18.4 }, CC3 = null, vx = 0, bub = null, bubEl = null, mapHAt = null; const FP3 = V(0, 0), PT3 = new Map();
   const SP = 6, XS = [-2.4, 0, 2.4, 0];
-  let TALKS = [], TALK = null, OPT = {}, talkEl = null, emoEl = null; const TCACHE = {};
+  let TALKS = [], TALK = null, OPT = {}, talkEl = null, emoEl = null, vcard = null; const TCACHE = {};
   const G = { M: '#9E3B2F', K: '#B7862E', L: '#4E7A4A', J: '#2F5D8A' };
 
-  function clear() { TICK = []; CC3 = null; if (EV) EV.hidden = true; UX.forEach(u => u.b.remove()); UX = []; bub = null; hideTalk(); TALKS = []; if (S3) { L.forget(S3); S3.traverse(n => { if (n.geometry && n.geometry !== ball && n.geometry !== box && !L.isShared(n.geometry)) n.geometry.dispose(); if (n.material) (Array.isArray(n.material) ? n.material : [n.material]).forEach(x => x.dispose()) }); } S3 = null; ui3.forEach(u => { u.b.remove(); u.l.remove() }); ui3 = [] }
+  function clear() { TICK = []; CC3 = null; RING = null; if (EV) EV.hidden = true; UX.forEach(u => u.b.remove()); UX = []; bub = null; hideTalk(); TALKS = []; if (S3) { L.forget(S3); S3.traverse(n => { if (n.geometry && n.geometry !== ball && n.geometry !== box && !L.isShared(n.geometry)) n.geometry.dispose(); if (n.material) (Array.isArray(n.material) ? n.material : [n.material]).forEach(x => x.dispose()) }); } S3 = null; ui3.forEach(u => { u.b.remove(); u.l.remove() }); ui3 = [] }
 
   // Little moving waves on the sea: a soft ripple pattern that tiles and slides slowly.
   let WV = null;
@@ -28,7 +28,7 @@ const MAP3D = (() => {
     hint = document.createElement('div'); hint.className = 'm3h'; hint.textContent = t('drag'); holder.append(hint);
     bubEl = document.createElement('div'); bubEl.className = 'bub'; holder.append(bubEl);
     // What people say to each other when you come close: a verse from the level, from the Bible on the phone. Tap to open it.
-    talkEl = document.createElement('button'); talkEl.className = 'vt'; holder.append(talkEl); emoEl = document.createElement('div'); emoEl.className = 'emo'; holder.append(emoEl); talkEl.addEventListener('click', e => { e.stopPropagation(); const r = talkEl.dataset.ref; if (r && OPT.openRef) OPT.openRef(r) });
+    talkEl = document.createElement('button'); talkEl.className = 'vt'; holder.append(talkEl); emoEl = document.createElement('div'); emoEl.className = 'emo'; holder.append(emoEl); vcard = document.createElement('button'); vcard.className = 'vcard'; holder.append(vcard); vcard.addEventListener('click', e => { e.stopPropagation(); const r = vcard.dataset.ref; if (r && OPT.openRef) OPT.openRef(r) }); talkEl.addEventListener('click', e => { e.stopPropagation(); const r = talkEl.dataset.ref; if (r && OPT.openRef) OPT.openRef(r) });
     // One button to see the map on the whole screen, and back.
     const EXP = '<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>', SHR = '<svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
     const fsb = document.createElement('button'); fsb.className = 'm3f'; holder.append(fsb); const sb = document.createElement('button'); sb.className = 'snd m3s'; sb.hidden = true; holder.append(sb); if (window.lifeSndBtns) window.lifeSndBtns();
@@ -260,20 +260,36 @@ const MAP3D = (() => {
     for (const k of K) out[k] = out[k].map(x => { const m = x.match(/^\[(\w+)\]\s*(.*)$/); return m && MOOD[m[1].toLowerCase()] ? { s: m[2], m: m[1].toLowerCase() } : { s: x, m: '' } });
     return out
   }
-  function talkScript(g, vs) {
+  // Who says what. People speak English among themselves; the verse they are talking about is shown to the member on a
+  // card of its own, from the member's Bible. Two ways for their words (TOB Life Settings → How people talk):
+  //   written: the event's own conversation lines from Frappe (Life Event → What people say), one per verse;
+  //   bible:   the verse from an English Bible, with a lead-in ("My father told me:").
+  // Written lines win where an event has them; anything missing falls back to the English Bible.
+  function talkScript(g, vs, en) {
     const W = talkLines(), n = g.ps.length, pick = (a, i) => a.length ? a[(i + g.off) % a.length] : { s: '', m: '' }, S = []; let who = g.off % n;
-    const secs = tx => Math.min(11, 5 + String(tx).length / 45), h = Math.ceil(vs.length / 2);
-    let use = vs.length >= 4 ? (g.part ? vs.slice(h) : vs.slice(0, h)) : vs; if (g.part && vs.length < 4) use = vs.slice(Math.min(vs.length - 1, 1)).concat(vs.slice(0, 1));
+    const secs = tx => Math.min(11, 4.5 + String(tx).length / 40), h = Math.ceil(vs.length / 2), mode = (OPT.talkMode && OPT.talkMode()) || 'bible';
+    const SAY = (OPT.sayLines && OPT.sayLines(g.refs)) || null, SV = SAY ? Object.values(SAY) : [], ix = vs.map((v, i) => i);
+    let use = vs.length >= 4 ? (g.part ? ix.slice(h) : ix.slice(0, h)) : ix; if (g.part && vs.length < 4) use = ix.slice(Math.min(vs.length - 1, 1)).concat(ix.slice(0, 1));
     use = use.slice(0, 5);
-    use.forEach((v, i) => {
+    use.forEach((k, i) => {
+      const v = vs[k], e = en && en[k], said = mode === 'written' && SAY ? (SAY[e ? e.ref : ''] || SV[k]) : null;
       const lead = i === 0 ? pick(g.angle === 'back' ? W.back : g.angle === 'ret' ? W.ret : g.part ? W.next : W.first, 0) : pick(W.next, i);
-      S.push({ who, v, lead: lead.s, mood: lead.m || 'tell', secs: secs(v.text) });
-      if (n > 1) { const r = (who + 1 + (i % Math.max(1, n - 1))) % n, ln = pick(i === use.length - 1 ? W.end : W.reply, i); if (ln.s) S.push({ who: r === who ? (who + 1) % n : r, line: ln.s, mood: ln.m || (i === use.length - 1 ? 'joy' : 'wow'), secs: 3 }); who = (who + 1 + (i % 2)) % n }
+      let line = '', mood = lead.m || 'tell', ld = lead.s;
+      if (said) { const m = String(said).match(/^\[(\w+)\]\s*(.*)$/); line = m && MOOD[m[1].toLowerCase()] ? m[2] : String(said); if (m && MOOD[m[1].toLowerCase()]) mood = m[1].toLowerCase(); ld = '' }
+      else if (e) line = '“' + String(e.text).trim() + '”';
+      S.push({ who, v, line, lead: ld, mood, secs: secs(line || v.text) + 1 });
+      if (n > 1) { const r = (who + 1 + (i % Math.max(1, n - 1))) % n, ln = pick(i === use.length - 1 ? W.end : W.reply, i); if (ln.s) S.push({ who: r === who ? (who + 1) % n : r, reply: ln.s, mood: ln.m || (i === use.length - 1 ? 'joy' : 'wow'), secs: 3 }); who = (who + 1 + (i % 2)) % n }
     });
     return S
   }
+  const TCOL = ['#E2B24C', '#4FB8AC', '#E57F93', '#9A86E8'];
+  let RING = null;
+  function ringAt(p, col) {
+    if (!S3) return; if (!RING || RING.parent !== S3) { RING = new T.Mesh(new T.RingGeometry(.11, .17, 40), new T.MeshBasicMaterial({ transparent: true, opacity: .85, depthWrite: false, side: T.DoubleSide })); RING.rotation.x = -Math.PI / 2; RING.renderOrder = 3; S3.add(RING) }
+    RING.material.color.set(col); RING.userData.p = p; RING.visible = true
+  }
   const g0 = g => Math.abs(Math.round(g.v.x * 7 + g.v.z * 3));
-  function hideTalk() { if (TALK) TALK.g.ps.forEach((p, j) => L.doing(p, TALK.g.base[j])); TALK = null; if (talkEl) talkEl.classList.remove('on'); if (emoEl) emoEl.classList.remove('on') }
+  function hideTalk() { if (TALK) TALK.g.ps.forEach((p, j) => L.doing(p, TALK.g.base[j])); TALK = null; if (talkEl) talkEl.classList.remove('on'); if (vcard) vcard.classList.remove('on'); if (RING) RING.visible = false; if (emoEl) emoEl.classList.remove('on') }
   function talkTick(w, h) {
     if (!TALKS.length || !OPT.verses || !CC3 || CC3.d > 7.5) { hideTalk(); return }
     let best = null, bd = 2.8; for (const g of TALKS) { if (!g.v.R.visible || !g.refs) continue; const d = Math.hypot(g.v.x - CT.x, g.v.z - CT.z); if (d < bd) { bd = d; best = g } }
@@ -282,19 +298,26 @@ const MAP3D = (() => {
     // A real conversation: one person starts the story in the event's verses (in the phone's Bible language), the others
     // react and carry it on, verse after verse, in order. The lines around the verses come from Frappe (TOB Life Settings
     // → Map talk lines), or the app's own words; they follow the English-only switch like every other word.
-    if (!TALK || TALK.g !== best) { hideTalk(); TALK = { g: best, t0: mt, k: -1, s: talkScript(best, vs), at: 0, end: 0 } }
+    if (!TALK || TALK.g !== best) { hideTalk(); const en = OPT.versesEn ? OPT.versesEn(best.refs) : null; TALK = { g: best, t0: mt, k: -1, s: talkScript(best, vs, Array.isArray(en) ? en : null), at: 0, end: 0 } }
     if (mt >= TALK.end) { TALK.k++; const tn = TALK.s[TALK.k % TALK.s.length], sp0 = best.ps[tn.who % best.ps.length]; TALK.sp = sp0; TALK.end = mt + tn.secs;
       // The one talking acts out the mood (telling, amazed, glad, unsure…); the others listen in their own way: nodding,
       // thinking, amazed. Faces are small emoji over the heads, as the figures have none of their own.
       const RE = ['listen', 'think', 'nod', 'wow'], mo = MOOD[tn.mood] || MOOD.tell;
       best.ps.forEach((p, j) => L.doing(p, p === sp0 ? mo[1] : (best.base[j] === 'walktalk' ? 'walktalk' : best.base[j] === 'walk' ? 'walk' : tn.v ? RE[(j + TALK.k) % RE.length] : 'nod')));
-      if (tn.v) { const tx = String(tn.v.text).trim(); talkEl.className = 'vt vq'; talkEl.innerHTML = `${tn.lead ? `<span class="ld">${esc(tn.lead)}</span>` : ''}<div class="cd"><p>${esc(tx.length > 190 ? tx.slice(0, 187).replace(/\s+\S*$/, '') + '…' : tx)}</p><small>${esc(tn.v.ref || '')}</small></div>`; talkEl.dataset.ref = tn.v.ref || '' }
-      else { talkEl.className = 'vt rp'; talkEl.innerHTML = `${mo[0] ? `<i>${mo[0]}</i>` : ''}<p>${esc(tn.line)}</p>`; talkEl.dataset.ref = '' }
+      // The speaker's colour: a glowing ring at their feet, the edge of their bubble and the dot on the verse card match,
+      // so the member sees who is talking about which verse.
+      const col = TCOL[tn.who % TCOL.length]; talkEl.style.setProperty('--sc', col); ringAt(sp0, col);
+      if (tn.v) { const tx = String(tn.v.text).trim(), cut = x => x.length > 190 ? x.slice(0, 187).replace(/\s+\S*$/, '') + '…' : x;
+        talkEl.className = 'vt sp'; talkEl.innerHTML = `${tn.lead ? `<em>${esc(tn.lead)}</em>` : ''}${tn.line ? `<p>${esc(cut(tn.line))}</p>` : ''}`; talkEl.dataset.ref = tn.v.ref || '';
+        if (!tn.line && !tn.lead) talkEl.className = 'vt sp off';
+        vcard.style.setProperty('--sc', col); vcard.innerHTML = `<div class="h"><i></i>${esc(t('talkAbout'))}</div><p>${esc(cut(tx))}</p><small>${esc(tn.v.ref || '')}</small>`; vcard.dataset.ref = tn.v.ref || ''; vcard.classList.remove('on'); void vcard.offsetWidth; vcard.classList.add('on') }
+      else { talkEl.className = 'vt rp'; talkEl.innerHTML = `${mo[0] ? `<i>${mo[0]}</i>` : ''}<p>${esc(tn.reply)}</p>`; talkEl.dataset.ref = '' }
       // One listener shows a face while a verse is told.
       TALK.emo = null; if (tn.v && best.ps.length > 1 && TALK.k % 2 === 0) { const j = (tn.who + 1 + TALK.k) % best.ps.length, f = ['🙂', '🤔', '😮', '🙏'][(TALK.k / 2 + g0(best)) % 4 | 0]; if (best.ps[j] !== sp0) { TALK.emo = best.ps[j]; emoEl.textContent = f; emoEl.classList.remove('on'); void emoEl.offsetWidth; emoEl.classList.add('on') } }
       if (!TALK.emo) emoEl.classList.remove('on')
       void talkEl.offsetWidth; talkEl.classList.add('on') }
     const sp = TALK.sp;
+    if (RING && RING.visible && RING.userData.p) { RING.userData.p.getWorldPosition(RING.position); S3.worldToLocal(RING.position); RING.position.y += .04; const k = 1 + .08 * Math.sin(mt * 5); RING.scale.set(k, k, k); RING.material.opacity = .65 + .25 * Math.sin(mt * 5) }
     if (TALK.emo) { const b = TALK.emo.localToWorld(PV3.set(0, 1.55, 0)); b.project(c3); emoEl.style.left = (b.x + 1) / 2 * w + 'px'; emoEl.style.top = (1 - b.y) / 2 * h + 'px' }
     const a = sp.localToWorld(PV3.set(0, 1.75, 0)); a.project(c3); if (a.z > 1) { talkEl.style.opacity = 0; return } talkEl.style.opacity = ''; talkEl.style.left = Math.max(120, Math.min(w - 176, (a.x + 1) / 2 * w)) + 'px'; talkEl.style.top = Math.max(talkEl.offsetHeight + 24, (1 - a.y) / 2 * h) + 'px';
   }
