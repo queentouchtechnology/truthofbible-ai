@@ -83,6 +83,40 @@ def add_names(names: dict) -> None:
 							"translations": [{"language": "ta", "field": "name", "text": ta}]}).insert(ignore_permissions=True)
 
 
+LOOK_LABEL = {"day": "Day", "dusk": "Evening", "night": "Night", "storm": "Storm", "sorrow": "Sorrow", "darkness": "Darkness at noon", "dawn": "Dawn", "heaven": "Heaven light", "festival": "Festival"}
+ERA_LOOKS = {4: "Day", 5: "Day", 6: "Evening", 7: "Day", 8: "Sorrow", 9: "Dawn"}
+
+
+def fill_levels(file_name: str) -> None:
+	"""Makes the levels in one levels_era*.json playable: names, then each level with no moments yet gets its road, games,
+	moments, look and Tamil title. Levels an admin has already filled are left as they are."""
+	path = HERE / file_name
+	if not path.exists():
+		return
+	data = json.loads(path.read_text(encoding="utf-8"))
+	add_names(data["names"])
+	titles = data.get("titles_ta") or {}
+	for l in data["levels"]:
+		name = str(l["level"])
+		if not frappe.db.exists("TOB Life Event", name):
+			continue
+		doc = frappe.get_doc("TOB Life Event", name)
+		if doc.moments:
+			continue
+		doc.update(level_fields(l))
+		doc.enabled = 1
+		doc.map_mark = l.get("mark") or doc.map_mark
+		if l.get("look") and not doc.get("look"):
+			doc.look = LOOK_LABEL.get(l["look"], "")
+		ta = titles.get(name)
+		if ta and not any(t.language == "ta" and t.field == "title" for t in doc.translations):
+			doc.append("translations", {"language": "ta", "field": "title", "text": ta})
+		doc.save(ignore_permissions=True)
+	for era, look in ERA_LOOKS.items():
+		if frappe.db.exists("TOB Life Era", str(era)) and not frappe.db.get_value("TOB Life Era", str(era), "look"):
+			frappe.db.set_value("TOB Life Era", str(era), "look", look, update_modified=False)
+
+
 def run() -> None:
 	files = level_files()
 	harmony = json.loads((HERE / "harmony.json").read_text(encoding="utf-8"))

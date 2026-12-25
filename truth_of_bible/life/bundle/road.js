@@ -66,15 +66,15 @@ const ROAD = (() => {
   // A winding road through any land, with a landmark beside each light.
   const STATIONS = [[-2.4, 7.5], [2.6, .8], [-2.4, -6.2], [2.8, -13.6], [-.6, -21.5]];
   function generic(S, road) {
-    L.reseed(11 + (road.seed || 0)); const time = road.time || 'day'; L.sky(S, time, 100, time !== 'day'); L.lights(S, time === 'heaven' ? 'heaven' : time);
-    const fogc = { day: 0xdfe8f0, dusk: 0x8a6a72, night: 0x33406f, heaven: 0xf2dcae }[time] || 0xdfe8f0; S.fog = new T.Fog(fogc, 26, 70);
+    L.reseed(11 + (road.seed || 0)); const time = road.time || 'day'; L.sky(S, time, 100, L.looks.stars(time)); L.weather(S, time, L.lights(S, time === 'heaven' ? 'heaven' : time));
+    const fogc = { day: 0xdfe8f0, dusk: 0x8a6a72, night: 0x33406f, heaven: 0xf2dcae }[time] || L.looks.fog(time) || 0xdfe8f0; S.fog = new T.Fog(fogc, 26, 70);
     const out = { cam: { p: V(0, 8.2, 22), l: V(0, .6, -5) }, fov: 50, upd: [], spots: {} };
     const pts = [V(-4, 0, 22), ...STATIONS.map(([x, z]) => V(x * .45, 0, z)), V(1.5, 0, -34)], curve = new T.CatmullRomCurve3(pts), RS = curve.getSpacedPoints(300);
     const dRoad = (x, z) => { let m = 1e9; for (let i = 0; i < RS.length; i += 2) { const dx = x - RS[i].x, dz = z - RS[i].z, q = dx * dx + dz * dz; if (q < m) m = q } return Math.sqrt(m) };
     const LAKE = (typeof SCENERY !== 'undefined') && road.time !== 'heaven' ? SCENERY.pickLake(dRoad, STATIONS, road.land === 'desert') : null, occ = [];
     const hAt0 = (x, z) => { const d = dRoad(x, z), k = Math.min(1, Math.max(0, (d - 1.4) / 3)), e = k * k * (3 - 2 * k); return (.35 * Math.sin(x * .32 + z * .21) + .25 * Math.sin(x * .7 - z * .45 + 1) + .5 * Math.max(0, Math.abs(x) - 9) * .25) * e };
     const hAt = (x, z) => hAt0(x, z) - (LAKE ? SCENERY.dip(LAKE, x, z) : 0), wet = (x, z) => LAKE && SCENERY.dip(LAKE, x, z) > 0, used = (x, z, c) => occ.some(([a, b, r]) => Math.hypot(a - x, b - z) < r + c * .5);
-    const pal = { day: [0x8fbf62, 0xc9b98a], dusk: [0x8a8a5a, 0xb08a6a], night: [0x5a6a4a, 0x8a7a66], heaven: [0xb8c88a, 0xe8d8a8] }[time] || [0x8fbf62, 0xc9b98a];
+    const pal = { day: [0x8fbf62, 0xc9b98a], dusk: [0x8a8a5a, 0xb08a6a], night: [0x5a6a4a, 0x8a7a66], heaven: [0xb8c88a, 0xe8d8a8], storm: [0x5a6a4a, 0x7a7466], sorrow: [0x8a947a, 0xa8a496], darkness: [0x4a3a2a, 0x5a4434], dawn: [0x9fbf6a, 0xd8b890], festival: [0x8fbf62, 0xc9b98a] }[time] || [0x8fbf62, 0xc9b98a];
     const desert = road.land === 'desert';
     { const tg = new T.PlaneGeometry(60, 70, 90, 100); tg.rotateX(-Math.PI / 2); tg.translate(0, 0, -6); const pa = tg.attributes.position, col = new Float32Array(pa.count * 3), cc = new T.Color(), a = new T.Color(desert ? 0xd8b880 : pal[0]), b = new T.Color(desert ? 0xc99a6b : pal[1]);
       for (let i = 0; i < pa.count; i++) { const x = pa.getX(i), z = pa.getZ(i), h = hAt(x, z); pa.setY(i, h); cc.copy(a).lerp(b, Math.min(1, Math.max(0, .5 + .5 * Math.sin(x * .2 + z * .13)))); cc.offsetHSL(0, 0, (Math.sin(x * 3.1 + z * 2.3) * .5 + .5) * .05 - .025); col.set([cc.r, cc.g, cc.b], i * 3) }

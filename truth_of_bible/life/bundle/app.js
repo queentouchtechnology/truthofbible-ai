@@ -30,6 +30,7 @@
     $('#ed').hidden = !doneE.length; if (doneE.length) $('#ed').textContent = t('eraDone', { a: doneE[0].n, b: doneE[doneE.length - 1].n });
     if (mapOk === null) mapOk = MAP3D.mount($('#pth'), (n, a) => openLevel(n, a === 'rev'), { verses: refs => call('verses', { refs }), openRef: ref => call('open_ref', { ref }), ret: () => ((HOME || {}).settings || {}).map_return || '', welcome: () => ((HOME || {}).settings || {}).map_welcome || '',
       // My walk (the ring button on the map): where you are, and the ways on from there.
+      eraLook: () => (((HOME || {}).eras || [])[era] || {}).look || 'day',
       walk: () => { const h = HOME || {}, s = h.stats || {}, L = h.levels || [], c = L.find(l => l.state === 'now'), of = s.playable || L.length; return { cur: c ? c.n : 0, of, done: s.done || 0, xp: s.xp || 0, due: s.due || 0, pct: of ? (s.done || 0) / of : 0 } },
       walkDo: a => { const L = (HOME || {}).levels || []; if (a === 'close') call('close'); else if (a === 'review') { const d = L.find(l => l.due); if (d) openLevel(d.n, true) } else if (a === 'play') { const c = L.find(l => l.state === 'now'); if (c) openLevel(c.n, false) } },
       talkMode: () => ((HOME || {}).settings || {}).talk_mode || 'bible',
@@ -191,7 +192,7 @@
   function score() { const s = settings(), per = s.match / Math.max(1, LV.match.length); let m = 0; for (const x of mt) m += x === 1 ? per : x === 2 ? per * .43 : per * .14; const o = Math.max(0, s.order - s.order_slip * slips), r = Math.max(0, s.retell - s.retell_slip * rslips); m = Math.round(m); return { o, m, r, all: Math.min(100, o + m + r) } }
   function lifeReset() { lv = 0; seen = new Set(); vg = 0; picked = []; bad = -1; slips = 0; mi = 0; mtry = 0; mt = []; mmsg = ''; ri = 0; rslips = 0; playing = -1; review = false; weak = new Set(); result = null; for (const v of VIG) { v.st.t = []; v.done = false } }
   const MQ = () => review ? Math.min(LV.review_n || 3, LV.match.length) : LV.match.length;
-  const PINS = { east: [64, 9], jerusalem: [24, 15], bethlehem: [26, 23], nazareth: [30, 5], galilee: [32, 4], egypt: [4, 42], judea: [22, 20], wilderness: [34, 24], temple: [24, 15], babylon: [68, 4], heaven: [40, 2], jordan: [34, 15], cana: [29, 4], capernaum: [35, 2], samaria: [27, 10] };
+  const PINS = { east: [64, 9], jerusalem: [24, 15], bethlehem: [26, 23], nazareth: [30, 5], galilee: [32, 4], egypt: [4, 42], judea: [22, 20], wilderness: [34, 24], temple: [24, 15], babylon: [68, 4], heaven: [40, 2], jordan: [34, 15], cana: [29, 4], capernaum: [35, 2], samaria: [27, 10], bethany: [26, 16], jericho: [31, 17], gadara: [38, 6], tyre: [27, 0], caesarea: [33, 0], emmaus: [21, 16], golgotha: [23, 15], gethsemane: [25, 15] };
   const mapSvg = pin => { const p = PINS[pin]; return `<svg class="mm" viewBox="0 0 70 46" aria-hidden="true"><path class="cst" d="M14 0C12 10 9 22 3 34L0 46"/><path class="rt" d="M33 3C33 10 29 20 30 28"/><circle class="lk" cx="33" cy="6" r="2.4"/><circle class="lk" cx="30" cy="30" r="2.6"/><circle cx="24" cy="15" r="2"/><circle cx="26" cy="23" r="1.6"/><circle cx="30" cy="5" r="1.6"/>${p ? `<circle class="pn" cx="${p[0]}" cy="${p[1]}" r="4.6"/>` : ''}</svg>` };
 
   let lpKey = '';
@@ -348,7 +349,9 @@
     if ((sndT += dt) < .4) return; sndT = 0; const rd = (LV && LV.road) || {}, night = rd.time === 'night' || rd.kit === 'christmas', heaven = rd.time === 'heaven', desert = rd.land === 'desert';
     const town = (rd.marks || []).filter(m => ['village', 'temple', 'gate', 'palace', 'house', 'well', 'desk'].includes(m)).length / Math.max(1, N);
     let fire = 0, water = 0; for (const e of L.touches()) { if (rootOf(e.o) !== S) continue; if (e.kind === 'fire' || e.kind === 'camp' || e.kind === 'water') { const d = e.o.getWorldPosition(PV).distanceTo(CV.t), k = Math.max(0, 1 - d / (e.kind === 'water' ? 7 : 4)); if (e.kind === 'water') water = Math.max(water, k); else fire = Math.max(fire, k) } }
-    const f = vg ? .45 : 1; SOUND.mix({ wind: (desert ? .9 : heaven ? .25 : .4) * f, birds: night || heaven ? 0 : (desert ? .25 : .8) * f, night: night ? f : 0, town: town * (night ? .3 : 1) * f, fire: fire * f, water: water * f, sea: 0 })
+    const f = vg ? .45 : 1; // The level's look sets the mood: rain and wind in a storm, no birds in sorrow or darkness, crowds at a festival.
+    const lk = rd.time, storm = lk === 'storm', still = lk === 'sorrow' || lk === 'darkness';
+    SOUND.mix({ wind: (storm ? 1 : lk === 'darkness' ? .7 : desert ? .9 : heaven ? .25 : .4) * f, birds: night || heaven || storm || still ? 0 : (lk === 'dawn' ? 1 : desert ? .25 : .8) * f, night: night || lk === 'darkness' ? f * (night ? 1 : .4) : 0, town: (lk === 'festival' ? 1 : town * (night ? .3 : still ? .4 : 1)) * f, fire: fire * f, water: water * f, sea: storm ? .9 * f : 0 })
   }
   function placeBub(w, h) { if (!bub) return; if (vt > bub.until || vg) { bub = null; bubEl.classList.remove('on'); return } cam.updateMatrixWorld(); const o = onScreen(bub.e, w, h, bub.e.by != null ? bub.e.by : bub.e.y + .8); if (!o) { bubEl.style.opacity = 0; return } bubEl.style.opacity = ''; bubEl.style.left = Math.max(70, Math.min(w - 70, o.x)) + 'px'; bubEl.style.top = Math.max(110, o.y) + 'px' }
   function loop(n) { if (!running) return; const dt = Math.min(.05, last ? (n - last) / 1000 : 0); last = n; if (!document.hidden) { draw(dt); if (window.MODELS) MODELS.tick() } requestAnimationFrame(loop) }

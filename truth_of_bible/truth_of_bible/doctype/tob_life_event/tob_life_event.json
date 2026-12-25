@@ -26,6 +26,7 @@
   "map_route",
   "map_way",
   "map_side",
+  "look",
   "map_talk",
   "map_say",
   "order_list",
@@ -106,6 +107,13 @@
    "description": "Which side of the main road the side road goes. Empty: chosen for you."
   },
   {
+   "fieldname": "look",
+   "fieldtype": "Select",
+   "options": "\nDay\nEvening\nNight\nStorm\nSorrow\nDarkness at noon\nDawn\nHeaven light\nFestival",
+   "label": "Look",
+   "description": "The feel of this level: sky, light, weather and sounds on its road and in every film that has no time of its own. Storm brings rain and lightning, Sorrow a grey sky with no birds, Darkness at noon a dark red sky. Empty: as each film sets it."
+  },
+  {
    "fieldname": "map_talk",
    "fieldtype": "Small Text",
    "label": "Verses people talk about on the map",
@@ -176,5 +184,5 @@
   }
  ],
  "links": [],
- "modified": "2026-12-27 10:00:00.000000"
+ "modified": "2026-12-27 12:00:00.000000"
 }

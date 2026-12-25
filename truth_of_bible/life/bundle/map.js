@@ -87,7 +87,11 @@ const MAP3D = (() => {
   function buildMap(levels, focus) {
     clear(); L.reseed(7);
     S3 = new T.Scene(); S3.environment = L.env(R2, 'day'); S3.background = new T.Color(0xcfe4f2); S3.fog = new T.Fog(0xcfe4f2, 30, 80); c3 = new T.PerspectiveCamera(46, 1, .1, 140);
-    S3.add(new T.HemisphereLight(0xeaf3ff, 0x7a6a4a, 1.15)); sun = new T.DirectionalLight(0xfff1d6, 2.5); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -15, right: 15, top: 15, bottom: -15, near: 1, far: 60 }); sun.shadow.normalBias = .04; S3.add(sun, sun.target);
+    const HEMI = new T.HemisphereLight(0xeaf3ff, 0x7a6a4a, 1.15); S3.add(HEMI); sun = new T.DirectionalLight(0xfff1d6, 2.5); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -15, right: 15, top: 15, bottom: -15, near: 1, far: 60 }); sun.shadow.normalBias = .04; S3.add(sun, sun.target);
+    // The era's look (TOB Life Era → Look) colours the whole island: grey for the cross, sunrise for the resurrection.
+    // Kept soft so the road and the lights stay easy to see.
+    { const LK = (OPT.eraLook && OPT.eraLook()) || 'day', P = { dusk: [0xe9c2a4, 0xffd8b0, 1.05, 0xffc48a, 2.2], night: [0x34446e, 0xa8b8ff, .95, 0xc8d4ff, 1.4], storm: [0x7a828e, 0xb0bac8, .95, 0xc8d0dc, 1.3], sorrow: [0xb9bdc2, 0xdadcde, 1.05, 0xe6e6e4, 1.5], darkness: [0x5a3a30, 0xc89a8a, .8, 0xe0906a, 1.3], dawn: [0xf2c8b4, 0xffe0d0, 1.1, 0xffcf9a, 2.3], heaven: [0xfff0cc, 0xfff6e0, 1.25, 0xffecc0, 2.3], festival: [0xd6ecfa, 0xf2f6ff, 1.25, 0xfff0d0, 2.7] }[LK];
+      if (P) { S3.background.set(P[0]); S3.fog.color.set(P[0]); HEMI.color.set(P[1]); HEMI.intensity = P[2]; sun.color.set(P[3]); sun.intensity = P[4] } }
     const N = Math.max(2, levels.length); let MAINRS = null;
     // Side roads, from each level's Way on the journey map (Frappe): a trip leaves the main road and comes back in one level;
     // out ... back keeps the travellers away (to Egypt) until the level where they come back to the same road.

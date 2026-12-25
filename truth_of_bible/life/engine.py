@@ -58,6 +58,8 @@ def _tr(rows, field: str, lang: str, english: str | None, fallback: bool = True)
 # --- settings --------------------------------------------------------------
 
 
+LOOKS = {"Day": "day", "Evening": "dusk", "Night": "night", "Storm": "storm", "Sorrow": "sorrow", "Darkness at noon": "darkness",
+		 "Dawn": "dawn", "Heaven light": "heaven", "Festival": "festival"}
 _SAY = re.compile(r"^\s*(.+?\d+:\d+)\s*:\s*(\S.*)$")
 
 
@@ -130,7 +132,7 @@ def _events() -> list[dict]:
 
 def _eras() -> list[dict]:
 	def make():
-		rows = frappe.get_all("TOB Life Era", fields=["name", "era", "numeral", "title", "line", "first_level", "last_level"],
+		rows = frappe.get_all("TOB Life Era", fields=["name", "era", "numeral", "title", "line", "first_level", "last_level", "look"],
 							  order_by="era asc")
 		tr = {}
 		for t in frappe.get_all("TOB Life Translation", filters={"parenttype": "TOB Life Era"},
@@ -205,7 +207,7 @@ def home(user: str | None, language: str | None = None) -> dict:
 	return {
 		"lang": lang,
 		"eras": [{"numeral": e["numeral"], "title": _tr(e["tr"], "title", lang, e["title"]),
-				  "line": _tr(e["tr"], "line", lang, e["line"])} for e in eras],
+				  "line": _tr(e["tr"], "line", lang, e["line"]), "look": LOOKS.get(e.get("look") or "", "day")} for e in eras],
 		"levels": levels,
 		"say": say,
 		"stats": {"done": sum(1 for l in levels if l["state"] == "done"), "playable": sum(1 for e in _events() if e["playable"]),
@@ -250,11 +252,20 @@ def level(user: str | None, n: int, language: str | None = None, review: bool = 
 		if not frappe.db.exists("TOB Life Event", str(n)):
 			return None
 		d = frappe.get_doc("TOB Life Event", str(n))
+		# The level's look: its road, and every film with no time of its own.
+		look = LOOKS.get(d.get("look") or "")
+		road, films = _film(d.road), [_film(m.film) for m in d.moments]
+		if look:
+			if isinstance(road, dict):
+				road["time"] = look
+			for f in films:
+				if isinstance(f, dict) and not f.get("time"):
+					f["time"] = look
 		return {"n": cint(d.level), "title": d.title, "refs": d.refs or "", "enabled": cint(d.enabled),
-				"tr": [t.as_dict() for t in d.translations], "road": _film(d.road), "order": d.order_list, "match": d.match_list,
+				"tr": [t.as_dict() for t in d.translations], "road": road, "order": d.order_list, "match": d.match_list,
 				"moments": [{"ref": m.reference, "name": m.name_key or "", "place": m.place_key or "", "pin": m.pin or "",
-							 "at": _at(m.at), "fly": m.fly or None, "film": _film(m.film),
-							 "also": [r.strip() for r in (m.read_also or "").split(",") if r.strip()]} for m in d.moments]}
+							 "at": _at(m.at), "fly": m.fly or None, "film": films[i],
+							 "also": [r.strip() for r in (m.read_also or "").split(",") if r.strip()]} for i, m in enumerate(d.moments)]}
 	d = _cached(f"level:{n}", make)
 	if not d or not d["enabled"] or not d["moments"]:
 		frappe.throw(frappe._("This level is coming soon."), frappe.DoesNotExistError)

@@ -63,7 +63,7 @@ const LIFE3D = (() => {
   const ENV = new Map();
   function env(R, kind = 'day') {
     if (!R) return null; let m = ENV.get(R); if (!m) ENV.set(R, m = {}); if (m[kind]) return m[kind];
-    const P = { day: [0x9cc0ec, 0xf2e4c8, 0x8a7656, 1], dusk: [0x6a6a9a, 0xffbf86, 0x5a4034, .8], night: [0x1c2650, 0x5a4a72, 0x2a2018, .5], indoor: [0x2a2018, 0xffc488, 0x2a1d14, .55], heaven: [0xffe2b0, 0xfff3dc, 0x8a789a, 1] }[kind] || [0x9cc0ec, 0xf2e4c8, 0x8a7656, 1];
+    const P = { day: [0x9cc0ec, 0xf2e4c8, 0x8a7656, 1], dusk: [0x6a6a9a, 0xffbf86, 0x5a4034, .8], night: [0x1c2650, 0x5a4a72, 0x2a2018, .5], indoor: [0x2a2018, 0xffc488, 0x2a1d14, .55], heaven: [0xffe2b0, 0xfff3dc, 0x8a789a, 1], festival: [0x9cc0ec, 0xf2e4c8, 0x8a7656, 1.05], storm: [0x4a525c, 0x7a8290, 0x3a3a34, .55], sorrow: [0xb8bcc2, 0xd0d2d4, 0x6a6660, .8], darkness: [0x1a0c0a, 0x6a2a1a, 0x1a100a, .4], dawn: [0x7a7ab0, 0xffc8a0, 0x6a5a5a, .9] }[kind] || [0x9cc0ec, 0xf2e4c8, 0x8a7656, 1];
     const sc = new T.Scene(), g = new T.SphereGeometry(10, 32, 16), cs = [], top = new T.Color(P[0]), hor = new T.Color(P[1]), bot = new T.Color(P[2]), c = new T.Color(), q = g.attributes.position;
     for (let i = 0; i < q.count; i++) { const h = q.getY(i) / 10; if (h > 0) c.copy(hor).lerp(top, Math.pow(h, .6)); else c.copy(hor).lerp(bot, Math.min(1, -h * 3)); c.multiplyScalar(P[3]); cs.push(c.r, c.g, c.b) }
     g.setAttribute('color', new T.Float32BufferAttribute(cs, 3)); sc.add(new T.Mesh(g, new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide })));
@@ -285,7 +285,15 @@ const LIFE3D = (() => {
     dusk: ['vec3(.98,.66,.42)', 'vec3(.72,.48,.55)', 'vec3(.30,.32,.60)', 'vec3(.10,.14,.36)'],
     day: ['vec3(.96,.90,.78)', 'vec3(.78,.86,.95)', 'vec3(.52,.70,.92)', 'vec3(.30,.52,.86)'],
     heaven: ['vec3(1.,.93,.72)', 'vec3(.98,.80,.50)', 'vec3(.55,.40,.62)', 'vec3(.12,.10,.30)'],
+    // The looks a level can have beyond the time of day (TOB Life Event → Look).
+    storm: ['vec3(.42,.45,.50)', 'vec3(.30,.33,.38)', 'vec3(.20,.22,.27)', 'vec3(.12,.13,.17)'],
+    sorrow: ['vec3(.80,.80,.80)', 'vec3(.70,.72,.74)', 'vec3(.58,.61,.65)', 'vec3(.46,.49,.54)'],
+    darkness: ['vec3(.55,.20,.10)', 'vec3(.30,.12,.08)', 'vec3(.12,.05,.05)', 'vec3(.04,.02,.02)'],
+    dawn: ['vec3(1.,.82,.55)', 'vec3(.98,.66,.62)', 'vec3(.55,.55,.80)', 'vec3(.28,.34,.66)'],
+    festival: ['vec3(.97,.92,.80)', 'vec3(.80,.89,.97)', 'vec3(.55,.74,.95)', 'vec3(.32,.56,.90)'],
   };
+  // Each look: whether stars show, and its fog colour.
+  const LOOK = { storm: { stars: 0, fog: 0x4a525c }, sorrow: { stars: 0, fog: 0xa9adb2 }, darkness: { stars: 1, fog: 0x2a1410 }, dawn: { stars: 0, fog: 0xe8c0a8 }, festival: { stars: 0, fog: 0xdfe8f0 } };
   function sky(scene, kind = 'night', r = 100, stars = true) {
     const c = SKY[kind] || SKY.night;
     const m = new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, fog: false, vertexShader: 'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: `varying vec3 p;void main(){float h=normalize(p).y;vec3 a=${c[0]},b=${c[1]},c=${c[2]},d=${c[3]};vec3 o=mix(a,b,smoothstep(-.02,.09,h));o=mix(o,c,smoothstep(.07,.22,h));o=mix(o,d,smoothstep(.22,.6,h));gl_FragColor=vec4(o,1.);}` });
@@ -300,10 +308,33 @@ const LIFE3D = (() => {
     else if (kind === 'dusk') { L.push(new T.HemisphereLight(0xffd8b0, 0x5a3a2a, 1.1)); const s = new T.DirectionalLight(0xffc48a, 2.4); s.position.set(-9, 6, 6); L.push(s) }
     else if (kind === 'indoor') { L.push(new T.HemisphereLight(0xffe2c0, 0x3a2a20, .75)); const s = new T.DirectionalLight(0xffd59a, 1.4); s.position.set(5, 9, 6); L.push(s) }
     else if (kind === 'heaven') { L.push(new T.HemisphereLight(0xfff2d0, 0x6a5a8a, 1.3)); const s = new T.DirectionalLight(0xffe7b0, 2.2); s.position.set(0, 12, 8); L.push(s) }
+    else if (kind === 'festival') { L.push(new T.HemisphereLight(0xf2f6ff, 0x8a7a5a, 1.35)); const s = new T.DirectionalLight(0xfff0d0, 2.8); s.position.set(8, 14, 9); L.push(s) }
+    else if (kind === 'storm') { L.push(new T.HemisphereLight(0x8a96a8, 0x3a3a34, .9)); const s = new T.DirectionalLight(0xb8c4d4, 1.1); s.position.set(-6, 12, 6); L.push(s) }
+    else if (kind === 'sorrow') { L.push(new T.HemisphereLight(0xd4d8dc, 0x6a6660, 1.05)); const s = new T.DirectionalLight(0xe2e2e0, 1.2); s.position.set(4, 14, 8); L.push(s) }
+    else if (kind === 'darkness') { L.push(new T.HemisphereLight(0x8a4a3a, 0x2a1810, .55)); const s = new T.DirectionalLight(0xc0603f, 1.0); s.position.set(-6, 9, 6); L.push(s) }
+    else if (kind === 'dawn') { L.push(new T.HemisphereLight(0xffd8c8, 0x6a5a6a, 1.15)); const s = new T.DirectionalLight(0xffc890, 2.4); s.position.set(-10, 4, 6); L.push(s) }
     else { L.push(new T.HemisphereLight(0x8fa6ff, 0x5a3a2a, 1.0)); const s = new T.DirectionalLight(0xffd59a, 2.2); s.position.set(9, 11, 7); L.push(s); const r = new T.DirectionalLight(0x7f9bff, 1.3); r.position.set(-8, 5, -9); L.push(r) }
     const key = L[1]; key.castShadow = true; key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -10, right: 10, top: 10, bottom: -8, near: 1, far: 45 }); key.shadow.bias = -.0006; key.shadow.normalBias = .03;
     for (const l of L) scene.add(l); return L
   }
+  // Weather for a look: rain and lightning for a storm, drifting dark dust for darkness at noon. It moves by itself
+  // (each frame, from the clock), so any scene can have it: a film, a road, the map.
+  function weather(scene, kind, lights) {
+    if (kind !== 'storm' && kind !== 'darkness') return null;
+    const n = kind === 'storm' ? 900 : 260, a = new Float32Array(n * 3), sp = new Float32Array(n);
+    for (let i = 0; i < n; i++) { a.set([-14 + rnd() * 28, rnd() * 12, -18 + rnd() * 24], i * 3); sp[i] = .7 + rnd() * .6 }
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(a, 3));
+    const pts = new T.Points(g, new T.PointsMaterial({ color: kind === 'storm' ? 0xcfd8e4 : 0x3a2418, size: kind === 'storm' ? .05 : .07, transparent: true, opacity: kind === 'storm' ? .7 : .5, depthWrite: false }));
+    pts.frustumCulled = false; scene.add(pts); let last = 0, flash = 0; const hemi = (lights || []).find(l => l.isHemisphereLight), base = hemi ? hemi.intensity : 0;
+    pts.onBeforeRender = () => {
+      const now = performance.now() / 1000, dt = last ? Math.min(.05, now - last) : 0; last = now; const fall = kind === 'storm' ? 9 : .6;
+      for (let i = 0; i < n; i++) { let y = a[i * 3 + 1] - fall * sp[i] * dt; if (kind === 'storm') a[i * 3] += 1.6 * dt; else a[i * 3] += Math.sin(now + i) * .002; if (y < 0) { y = 12; a[i * 3] = -14 + rnd() * 28 } a[i * 3 + 1] = y }
+      g.attributes.position.needsUpdate = true;
+      if (hemi && kind === 'storm') { if (flash <= 0 && rnd() < .004) flash = .35; if (flash > 0) { flash -= dt; hemi.intensity = base + (flash > .25 || (flash > .1 && flash < .16) ? 3.2 : 0) } else hemi.intensity = base }
+    };
+    return pts
+  }
+  const looks = { stars: k => k === 'night' || k === 'dusk' || k === 'heaven' || !!(LOOK[k] && LOOK[k].stars), fog: k => LOOK[k] ? LOOK[k].fog : null, has: k => !!LOOK[k] };
   // Frees what a group made (shared geometries stay).
   function dispose(o) {
     o.traverse(n => { if (n.userData.shared) return; if (n.geometry && !SHARED.has(n.geometry)) n.geometry.dispose(); // Real animal models share their shapes across scenes.
@@ -322,5 +353,5 @@ const LIFE3D = (() => {
       if (++n > 45) { n = 0; const was = pr; if (avg > 27 && pr > .75) pr = Math.max(.75, pr - .2); else if (avg < 17.5 && pr < top) pr = Math.min(top, pr + .1); if (pr !== was) { R.getSize(SZ); R.setPixelRatio(pr); R.setSize(SZ.x, SZ.y, false) } }
       R.shadowMap.needsUpdate = f++ % (avg > 22 ? 4 : 2) === 0 }, reset() { last = 0 } };
   }
-  return { perf, touch, poke, since, burst, touches: () => TK, camAt: v => CAM.copy(v), live: o => LIVE.find(x => x.g === o), wave: o => { const a = LIVE.find(x => x.g === o); if (a) a.pk = NOW }, doing, headOf, MT, MC, G, tex, lumpy, fbm, n3, env, blob, idle, forget, merge, isShared: g => SHARED.has(g), T, M, add, ball, box, V, limb, lathe, glowTex, soft, sprite, rnd, reseed, ez, clamp01, seg, skin, gold, dark, wood, person, baby, camel, donkey, sheep, palm, tree, stable, star, twinkle, sky, lights, dispose, faceTo }
+  return { perf, touch, poke, since, burst, touches: () => TK, camAt: v => CAM.copy(v), live: o => LIVE.find(x => x.g === o), wave: o => { const a = LIVE.find(x => x.g === o); if (a) a.pk = NOW }, doing, headOf, MT, MC, G, tex, lumpy, fbm, n3, env, blob, idle, forget, merge, isShared: g => SHARED.has(g), T, M, add, ball, box, V, limb, lathe, glowTex, soft, sprite, rnd, reseed, ez, clamp01, seg, skin, gold, dark, wood, person, baby, camel, donkey, sheep, palm, tree, stable, star, twinkle, sky, lights, weather, looks, dispose, faceTo }
 })();

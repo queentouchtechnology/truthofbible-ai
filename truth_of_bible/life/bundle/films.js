@@ -23,7 +23,14 @@ const FILMS = (() => {
     abraham: [0x7a5a3a, { beard: '#f2ede4', turban: 0xe8dcc2, staff: 1 }, .97], david: [0x2f4f8a, { crown: 1, beard: '#6a4a32', cape: 0x9c2233 }, .98],
     adam: [0xc9a27a, { beard: '#4a3021' }, .96], eve: [0xb98a6a, { veil: 0x8a5a3c }, .88], john: [0x8a6a3a, { beard: '#2a1c17' }, .97],
     // Era II. Jesus as a man: a plain white robe with a red sash, brown hair and beard. The tempter is a figure in dark robes.
-    jesus: [0xf4efe4, { sash: 0x9c2233, beard: '#4a3021' }, .98], tempter: [0x2a2430, { cape: 0x1a1420, turban: 0x1a1420 }, .98],
+    jesus: [0xf4efe4, { sash: 0x9c2233, beard: '#4a3021' }, .98],
+    // People of the later eras.
+    judas: [0x4a3a2a, { turban: 0x6a5a3a, beard: '#1e140f', sash: 0x8a6a2a }, .95], thomas: [0x5a7a5a, { turban: 0xd8ccb0, beard: '#3a251b' }, .95],
+    pilate: [0xf2ece0, { cape: 0x8a1f2a, sash: 0xc8a040 }, 1], caiaphas: [0x3a2f6a, { turban: 0xf2ece0, beard: '#d8d0c0', cape: 0xc8a040, sash: 0x8a1f2a }, 1],
+    martha: [0x8a5a3a, { veil: 0xe2d4b8 }, .92], marym: [0x7a3a4a, { veil: 0xd8c8b0 }, .92], lazarus: [0xe8e0d0, { beard: '#3a251b' }, .95],
+    zacchaeus: [0x6a4a8a, { turban: 0xd9c39a, beard: '#2a1c17', cape: 0x8a6a2a }, .78], centurion: [0x8a2a22, { helmet: 1, cape: 0x5a1a14 }, 1],
+    cleopas: [0x6a6a4a, { turban: 0xd8ccb0, beard: '#5a3a24' }, .95], widow: [0x3a3a44, { veil: 0x2a2a30 }, .9], youngman: [0x7a8a9a, {}, .94],
+    girl: [0xd8a0a0, { veil: 0xf2e4cc }, .7], blind: [0x8a7a62, { turban: 0xa8987e, beard: '#4a3a2a' }, .94], rich: [0x6a2a5a, { turban: 0xe8c860, cape: 0xc8a040 }, .96], tempter: [0x2a2430, { cape: 0x1a1420, turban: 0x1a1420 }, .98],
     peter: [0x5a6a7a, { turban: 0xd8c8a8, beard: '#5a3a24' }, .96], andrew: [0x7a6a42, { turban: 0xe8dcc2, beard: '#3a251b' }, .94], philip: [0x4f6b8a, { beard: '#2a1c17' }, .94],
     nathanael: [0x8a5a3a, { turban: 0xd9c39a, beard: '#2a1c17' }, .94], nicodemus: [0x3e4f7a, { turban: 0xe8e2d4, beard: '#d8d2c4', cape: 0x6a2a4a }, .96],
     samaritan: [0x8a4a5a, { veil: 0xe0c89a }, .86], nobleman: [0x5a3a6a, { cape: 0x8a6a2a, turban: 0xe8dcc2, beard: '#2a1c17' }, .97], servant: [0x9a8a6a, { turban: 0xc8b890 }, .9],
@@ -35,11 +42,11 @@ const FILMS = (() => {
     wise1: [0x9c2233, { cape: 0xb5303f, crown: 1, beard: '#e9e2d6' }, 1], wise2: [0x4a2f86, { cape: 0x5d3da3, turban: 0xf0e2c4, beard: '#2a1c17' }, 1], wise3: [0x116a5e, { cape: 0x168374, turban: 0xd9913a, beard: '#4a3021' }, 1],
   };
   // Tags shown without being listed: roles that are always the same person.
-  const AUTO = { james: 'james', johnz: 'john_z', matthew: 'matthew', jesus: 'jesus', peter: 'peter', andrew: 'andrew', philip: 'philip', nathanael: 'nathanael', nicodemus: 'nicodemus', samaritan: 'samaritan_woman', nobleman: 'nobleman', tempter: 'the_tempter', mary: 'mary', joseph: 'joseph', zechariah: 'zechariah', elizabeth: 'elizabeth', herod: 'herod', simeon: 'simeon', anna: 'anna', jesus12: 'jesus', luke: 'luke', david: 'david', abraham: 'abraham', adam: 'adam', john: 'john' };
+  const AUTO = { james: 'james', johnz: 'john_z', matthew: 'matthew', jesus: 'jesus', peter: 'peter', andrew: 'andrew', philip: 'philip', nathanael: 'nathanael', nicodemus: 'nicodemus', samaritan: 'samaritan_woman', nobleman: 'nobleman', tempter: 'the_tempter', mary: 'mary', joseph: 'joseph', zechariah: 'zechariah', elizabeth: 'elizabeth', herod: 'herod', simeon: 'simeon', anna: 'anna', jesus12: 'jesus', luke: 'luke', david: 'david', abraham: 'abraham', adam: 'adam', john: 'john', judas: 'judas', thomas: 'thomas', pilate: 'pilate', caiaphas: 'caiaphas', martha: 'martha', marym: 'mary_magdalene', lazarus: 'lazarus', zacchaeus: 'zacchaeus', cleopas: 'cleopas' };
   const opts = o => { const r = { ...o }; if (typeof r.beard === 'string') r.beard = bm(r.beard); return r };
 
   // Places. Each returns {sky:'night'|..., fog}. `time` changes the sky outside.
-  const fogs = { night: [0x2a3466, 16, 50], dusk: [0x8a6a72, 18, 55], day: [0xdfe8f0, 22, 70], indoor: [0x140d0a, 10, 26], heaven: [0xf2dcae, 20, 60] };
+  const fogs = { night: [0x2a3466, 16, 50], dusk: [0x8a6a72, 18, 55], day: [0xdfe8f0, 22, 70], indoor: [0x140d0a, 10, 26], heaven: [0xf2dcae, 20, 60], storm: [0x4a525c, 12, 42], sorrow: [0xa9adb2, 16, 52], darkness: [0x2a1410, 12, 40], dawn: [0xe8c0a8, 20, 64], festival: [0xdfe8f0, 22, 70] };
   // Ground: flat where people stand, rising into rough land further out, with grass tufts or dry scrub.
   const H = (x, z, r = 18) => { const d = Math.hypot(x, z), k = Math.min(1, Math.max(0, (d - 6.5) / (r - 6.5))); return k * k * 2.4 * fbm(x * .12 + 3, 0, z * .12, 4) + (d > 3.5 ? .05 * (n3(x * 1.3, 0, z * 1.3) - .5) : 0) };
   const isGreen = c => { const k = new T.Color(c); return k.g > k.r * .92 };
@@ -190,6 +197,22 @@ const FILMS = (() => {
     else if (k === 'light') { u.glow = sprite(g, 0, 2, 0, 3, 6, .6, 0xfff0c0); u.core = sprite(g, 0, 2, 0, 1, 4, .9, 0xffffff); u.l = new T.PointLight(0xfff0d0, 8, 12, 1.4); u.l.position.set(0, 2, .5); g.add(u.l); u.top = 2.2; u.dim = d[6] === 'dim' }
     else if (k === 'star') { const s = star(g, 0, 0, 0, .5); u.star = s; u.top = 0 }
     else if (k === 'sheep') sheep(g, 0, 0, 0, 1);
+    // For the last week and the cross.
+    else if (k === 'cross') { const w = MT(0x6a4a30, 'wood', [1, 3]); add(g, box, w, 0, 1.6, 0, [.18, 3.2, .16]); add(g, box, w, 0, 2.4, 0, [1.5, .16, .15]); u.top = 3.2 }
+    else if (k === 'tomb') { const r = MT(0x9a8e78, 'stone', [2, 2]); add(g, lumpy(new T.SphereGeometry(1.6, 18, 12, 0, Math.PI * 2, 0, Math.PI / 2), .12, 1.2), r, 0, 0, -.4, [1.3, 1.1, 1]); add(g, new T.CircleGeometry(.55, 20), M(0x140e0a), 0, .55, .78); u.top = 1.6 }
+    else if (k === 'rollstone') { const st = add(g, new T.CylinderGeometry(.62, .62, .2, 24), MT(0xa8987e, 'stone', [1, 1]), 0, .62, 0); st.rotation.x = Math.PI / 2; u.top = 1.2 }
+    else if (k === 'cup') { add(g, lathe([[0, 0], [.07, 0], [.03, .04], [.025, .14], [.09, .2], [.1, .3], [0, .3]]), gd, 0, 0, 0); u.top = .3 }
+    else if (k === 'basin') { add(g, lathe([[0, 0], [.18, 0], [.3, .12], [.32, .14], [0, .14]]), M(0xb0704a), 0, 0, 0); add(g, new T.CircleGeometry(.27, 18), M(0x6a9ac0), 0, .12, 0).rotation.x = -Math.PI / 2; u.top = .15 }
+    else if (k === 'torch') { add(g, new T.CylinderGeometry(.03, .04, 1.4, 8), M(0x5a3a24), 0, .7, 0); u.fl = sprite(g, 0, 1.5, 0, .35, .55, .9, 0xffa040); u.l = new T.PointLight(0xff9a40, 5, 6, 1.6); u.l.position.set(0, 1.5, 0); g.add(u.l); flames.push({ s: u.fl, l: u.l, o: rnd() * 9, b: 5, w: .35, h: .55 }); u.top = 1.6 }
+    else if (k === 'sword') { add(g, box, M(0xd0d4da, { metalness: .8, roughness: .3 }), 0, .45, 0, [.04, .7, .015]); add(g, box, M(0x5a3a24), 0, .08, 0, [.16, .03, .04]); u.top = .8 }
+    else if (k === 'crown') { for (let i = 0; i < 10; i++) { const a = i / 10 * 6.283; add(g, new T.ConeGeometry(.015, .1, 4), M(0x5a4a2a), Math.cos(a) * .14, .05, Math.sin(a) * .14).rotation.z = Math.cos(a) * .5 } add(g, new T.TorusGeometry(.14, .02, 6, 18), M(0x6a5a32), 0, .03, 0).rotation.x = Math.PI / 2; u.top = .1 }
+    else if (k === 'pig') { add(g, ball, M(0xe8a8a0), 0, .25, 0, [.36, .2, .2]); add(g, ball, M(0xe8a8a0), .32, .28, 0, [.12, .1, .1]); for (const a of [-1, 1]) for (const b of [-1, 1]) add(g, box, M(0xd89890), a * .18, .08, b * .1, [.05, .16, .05]); u.top = .45 }
+    else if (k === 'rooster') { add(g, ball, M(0xb5703a), 0, .2, 0, [.14, .14, .1]); add(g, ball, M(0xb5703a), .1, .34, 0, [.07, .08, .06]); add(g, box, M(0xd02a2a), .1, .43, 0, [.06, .05, .02]); add(g, new T.ConeGeometry(.08, .2, 6), M(0x2a4a3a), -.14, .28, 0).rotation.z = 1.9; u.top = .45 }
+    else if (k === 'whip') add(g, limb([V(0, .1, 0), V(.3, .3, .1), V(.6, .1, 0)], .012, .008), M(0x4a3020));
+    else if (k === 'cloak') { const c = add(g, box, M([0x8a3a3a, 0x3a5a8a, 0x7a6a3a][Math.floor(rnd() * 3)]), 0, .01, 0, [.9, .02, .6]); c.castShadow = false; u.top = .03 }
+    else if (k === 'fig') { tree(g, 0, 0, .9, 0x6a8a3e); u.top = 2 }
+    else if (k === 'fish') { for (let i = 0; i < 3; i++) { add(g, ball, M(0x9ab0c0, { metalness: .4 }), i * .14 - .14, .04, (i % 2) * .06, [.08, .025, .03]) } u.top = .08 }
+    else if (k === 'pearl') { add(g, ball, M(0xf6f2ea, { metalness: .3, roughness: .2 }), 0, .06, 0, [.06, .06, .06]); u.shine = sprite(g, 0, .2, 0, .6, .6, 0, 0xffffff); u.top = .12 }
     else if (k === 'tree') tree(g, 0, 0, 1);
     else if (k === 'olive') tree(g, 0, 0, .8, 0x8a9a5e);
     else if (k === 'palm') palm(g, 0, 0, 0, .8, 1);
@@ -405,7 +428,7 @@ const FILMS = (() => {
   // Every film world gets its own sky and light, so only the one shown lights the scene.
   function dress(v) {
     const g = v.g; const kind = v.sky || null;
-    if (kind) L.sky(g, kind, 60, kind !== 'day'); const lightKind = v.light || (kind || 'indoor'); L.lights(g, lightKind === 'heaven' ? 'heaven' : lightKind);
+    if (kind) L.sky(g, kind, 60, L.looks.stars(kind)); const lightKind = v.light || (kind || 'indoor'), LL = L.lights(g, lightKind === 'heaven' ? 'heaven' : lightKind); if (kind) L.weather(g, kind, LL);
     const f = fogs[v.fogKind || (kind || 'indoor')] || fogs.night; v.fog = new T.Fog(f[0], f[1], f[2]); v.envKind = lightKind === 'night' && !kind ? 'indoor' : (v.fogKind === 'indoor' ? 'indoor' : lightKind); v.bgc = v.bg != null ? new T.Color(v.bg) : null
   }
   function flicker(vt) {
