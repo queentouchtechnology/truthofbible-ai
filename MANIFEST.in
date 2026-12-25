@@ -8,3 +8,4 @@ recursive-include truth_of_bible *.txt
 recursive-exclude truth_of_bible *.pyc
 recursive-include truth_of_bible *.json.gz
 recursive-include truth_of_bible/festivals/media *
+recursive-include truth_of_bible/life/bundle *

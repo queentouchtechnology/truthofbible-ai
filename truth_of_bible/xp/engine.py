@@ -53,6 +53,9 @@ DEFAULT_RULES = [
 	# Reading plans (api/reading_plan.py); the activity names keep the ledger keys they always had
 	("plan_day", "Reading plan day", "Reading plans", 10, 3, "", 0),
 	("plan_done", "Finished a reading plan", "Reading plans", 50, 0, "", 0),
+	# Walk with Jesus (life/engine.py): once a level, once a review step
+	("life_event_done", "Pass a Walk with Jesus level", "Life of Jesus", 40, 0, "", 0),
+	("life_event_review", "Review a Walk with Jesus level", "Life of Jesus", 10, 10, "", 0),
 ]
 
 #: First fair-play limits (TOB XP Settings → Fair Play). Memory verses and quizzes prove themselves: no row.

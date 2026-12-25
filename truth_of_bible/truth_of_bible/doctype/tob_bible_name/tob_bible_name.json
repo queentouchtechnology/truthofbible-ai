@@ -1,0 +1,73 @@
+{
+ "doctype": "DocType",
+ "name": "TOB Bible Name",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 0,
+ "issingle": 0,
+ "track_changes": 1,
+ "engine": "InnoDB",
+ "autoname": "field:key",
+ "naming_rule": "By fieldname",
+ "title_field": "label",
+ "show_title_field_in_link": 1,
+ "search_fields": "label",
+ "description": "Names of people, places and things for name tags in Walk with Jesus.",
+ "field_order": [
+  "key",
+  "label",
+  "kind",
+  "section_names",
+  "translations"
+ ],
+ "fields": [
+  {
+   "fieldname": "key",
+   "fieldtype": "Data",
+   "label": "Key",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "description": "Small letters and _, like wise_men. Films use it."
+  },
+  {
+   "fieldname": "label",
+   "fieldtype": "Data",
+   "label": "Name in English",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "kind",
+   "fieldtype": "Select",
+   "label": "Kind",
+   "options": "Person\nPlace\nThing",
+   "default": "Person",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "section_names",
+   "fieldtype": "Section Break",
+   "label": "Other languages",
+   "description": "As written in that language's Bible. A language with no row shows no name tag."
+  },
+  {
+   "fieldname": "translations",
+   "fieldtype": "Table",
+   "label": "Names",
+   "options": "TOB Life Translation"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-24 12:00:00.000000"
+}

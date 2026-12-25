@@ -1,0 +1,290 @@
+// Walk with Jesus: the screens. The journey map, and a level in four stages: Explore (follow the lights, play
+// each short film, build its verse), Order (put the pictures in order), Match (tap the light where a verse
+// happened) and Retell (tap the lights first to last). The app gives the data (from Frappe and the member's own
+// Bible) through the bridge and keeps the progress; this page only plays.
+'use strict';
+(() => {
+  const L = LIFE3D, { V, ez } = L, $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // ---- Bridge ----
+  let bridgeReady = false; const waiting = [];
+  window.addEventListener('flutterInAppWebViewPlatformReady', () => { bridgeReady = true; waiting.splice(0).forEach(f => f()) });
+  const call = (name, data) => new Promise(res => { const go = () => { try { window.flutter_inappwebview.callHandler(name, data == null ? {} : data).then(res, () => res(null)) } catch (e) { res(null) } }; if (bridgeReady || (window.flutter_inappwebview && window.flutter_inappwebview.callHandler)) go(); else if (window.LIFE_DEMO) res(window.LIFE_DEMO(name, data)); else waiting.push(go) });
+
+  let HOME = null, LV = null, era = 0;
+  const views = { map: $('#map'), level: $('#level') };
+  function theme(th) { if (!th) return; const r = document.documentElement.style; for (const [k, v] of Object.entries({ bg: th.bg, sf: th.sf, tx: th.tx, ac: th.ac, on: th.on })) if (v) r.setProperty('--' + k, v); document.documentElement.classList.toggle('lt', !th.dark) }
+  function showView(v) { for (const k in views) views[k].hidden = k !== v; if (v === 'map') MAP3D.redraw() }
+
+  // ---- The journey map ----
+  let mapOk = null;
+  function renderMap() {
+    const h = HOME, s = h.stats || {}, eras = h.eras || [], lv = (h.levels || []).filter(l => l.era === era), cur = (h.levels || []).find(l => l.state === 'now');
+    $('#mt').textContent = t('title'); $('#ms').textContent = t('sub', { n: (h.levels || []).length, e: eras.length });
+    $('#mc').innerHTML = `<div class="pr"><b>${esc(t('level', { n: cur ? cur.n : (s.done || 0) }))}</b>${esc(t('of', { n: s.playable || (h.levels || []).length }))}</div><div class="bar"><i style="width:${Math.round(100 * (s.done || 0) / Math.max(1, s.playable || 1))}%"></i></div><div class="s3"><span><b>${s.done || 0}</b><small>${esc(t('done'))}</small></span><span><b>${s.xp || 0} XP</b><small>${esc(t('earned'))}</small></span><span><b>${s.due || 0}</b><small>${esc(t('remember'))}</small></span></div>`;
+    const due = (h.levels || []).filter(l => l.due); const rv = $('#rv'); rv.hidden = !due.length;
+    if (due.length) rv.innerHTML = `<i><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg></i><div><b>${esc(t('rq'))}</b><small>${esc(t('rqs', { n: due.length, m: Math.max(1, due.length) }))}</small></div><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>`;
+    $('#eras').innerHTML = eras.map((e, i) => `<button data-e="${i}" class="${i === era ? 'on' : ''}">${esc(e.numeral)} · ${esc(e.title)}</button>`).join('');
+    const E = eras[era] || {}, doneE = lv.filter(l => l.state === 'done'), soon = lv.length && lv.every(l => l.state === 'soon');
+    $('#et').innerHTML = `<b>${esc(E.title || '')}</b>${esc(soon ? t('eraSoon') : (E.line || ''))}`;
+    $('#ed').hidden = !doneE.length; if (doneE.length) $('#ed').textContent = t('eraDone', { a: doneE[0].n, b: doneE[doneE.length - 1].n });
+    if (mapOk === null) mapOk = MAP3D.mount($('#pth'), (n, a) => openLevel(n, a === 'rev'));
+    const focus = (lv.find(l => l.state === 'now') || lv.find(l => l.due) || doneE[doneE.length - 1] || lv[0] || {}).n;
+    if (mapOk) MAP3D.show(lv, focus);
+  }
+  $('#eras').addEventListener('click', e => { const b = e.target.closest('button[data-e]'); if (!b) return; era = +b.dataset.e; renderMap(); b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }) });
+  $('#rv').addEventListener('click', () => { const d = (HOME.levels || []).find(l => l.due); if (d) openLevel(d.n, true) });
+  $('#mb').addEventListener('click', () => call('close'));
+
+  // ---- The level ----
+  const cv = $('#cv'), lf = $('#lf'), lp = $('#lp'), sp = $('#spots'), stgEl = $('#stg'), fdv = $('#fdv'), tcEl = $('#tc'), lh = $('#lh');
+  let R = null;
+  try { R = new T.WebGLRenderer({ canvas: cv, antialias: true }); R.setPixelRatio(Math.min(1.75, devicePixelRatio || 1)); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.08 } catch (e) { R = null }
+  let S = null, VS = null, road = null, VIG = [], cam = new T.PerspectiveCamera(50, 1, .1, 140), vcam = new T.PerspectiveCamera(55, 1, .1, 140);
+  const P = V(0, 0), Lk = V(0, 0), FP = V(0, 0), FL = V(0, 0), PV = V(0, 0), YAX = V(0, 1, 0), FL2 = FILMS.FL2;
+  let CP = V(0, 0), CT = V(0, 0), TMP = V(0, 0), camV = null, lastDt = .016, flySide = 1;
+  let W = 0, Hh = 0, last = 0, vt = 0, tr = 0, focus = false, fcam = null, fk = 0, running = false;
+  let N = 5, lv = 0, seen = new Set(), vg = 0, picked = [], bad = -1, slips = 0, mi = 0, mtry = 0, mt = [], mmsg = '', ri = 0, rslips = 0, playing = -1, review = false, weak = new Set(), thumbs = [], result = null;
+  let spotEls = [], segs = [], actEls = [], tagEls = [];
+  // Looking around the road: the camera orbits a point (CV now, CD wanted). Tap, pinch and drag move it.
+  const CV = { t: V(0, 0), d: 10, y: 0, p: .4 }, CD = { t: V(0, 0), d: 10, y: 0, p: .4 }, OV = V(0, 0), RC = new T.Raycaster(), NDC = new T.Vector2();
+  let looking = false, camInit = false, ovD = 10, found = new Set(), kinds = 0, bub = null, coached = false;
+  const bubEl = document.createElement('div'); bubEl.className = 'bub'; lf.append(bubEl);
+  const fdEl = document.createElement('div'); fdEl.className = 'fd'; lf.append(fdEl);
+  const wrEl = document.createElement('button'); wrEl.className = 'wr'; wrEl.dataset.a = 'whole'; lf.append(wrEl);
+  const SPK = '<svg viewBox="0 0 24 24" class="ic"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 010 6"/></svg>', XS = '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  const HAND = '<svg viewBox="0 0 24 24"><path d="M9 11V5a1.5 1.5 0 013 0v5M12 10V8.5a1.5 1.5 0 013 0V11M15 10.5a1.5 1.5 0 013 0V15a6 6 0 01-6 6h-1a5 5 0 01-4-2l-3-4a1.5 1.5 0 012.3-1.9L9 15"/></svg>';
+  const nm = k => { if (!k) return ''; const n = LV && LV.names ? LV.names[k] : null; if (n) return n; if (String(k).startsWith('ref:')) return (LV.refs || {})[k.slice(4)] || ((window.LIFE_LANG || 'en').startsWith('en') ? k.slice(4) : ''); return '' };
+
+  function disposeLevel() {
+    running = false; FILMS.clearFlames(); if (S) L.forget(S); if (VS) L.forget(VS); for (const v of VIG) L.dispose(v.g); VIG = []; if (S) S.traverse(n => { if (n.geometry && !L.isShared(n.geometry)) n.geometry.dispose(); if (n.material) (Array.isArray(n.material) ? n.material : [n.material]).forEach(x => x.dispose()) }); S = null; VS = null; road = null; thumbs = [];
+    looking = false; camInit = false; OV.set(0, 0, 0); found = new Set(); bub = null; bubEl.classList.remove('on'); fdEl.classList.remove('on'); lf.classList.remove('look');
+    sp.innerHTML = ''; spotEls = []; segs = []; actEls.forEach(a => a.remove()); tagEls.forEach(a => a.remove()); actEls = []; tagEls = []
+  }
+  async function openLevel(n, asReview) {
+    if (!R) { toast(t('no3d')); return }
+    showView('level'); lp.innerHTML = `<p class="ld">${esc(t('loading'))}</p>`; stgEl.innerHTML = ''; lh.querySelector('b').textContent = t('level', { n }); lh.querySelector('small').textContent = '';
+    const d = await call('level', { n, review: !!asReview });
+    if (!d || !d.moments || !d.moments.length) { lp.innerHTML = `<p class="ld">${esc(t('offline'))}</p><div class="row"><button class="pb s" data-a="map">${esc(t('toMap'))}</button><button class="pb" data-a="retry" data-n="${n}">${esc(t('retry'))}</button></div>`; return }
+    disposeLevel(); LV = d; N = d.moments.length;
+    lh.querySelector('b').textContent = `${t('level', { n: d.n })} · ${d.title}`; lh.querySelector('small').textContent = d.refs || '';
+    S = new T.Scene(); road = ROAD.build(S, d.road || {}, d.moments); cam.fov = road.fov || 50; S.environment = L.env(R, (d.road || {}).kit === 'christmas' ? 'night' : ((d.road || {}).time || 'day'));
+    VS = new T.Scene(); VIG = d.moments.map((m, i) => { const v = FILMS.build(VS, m.film || {}, i); FILMS.dress(v); return v });
+    // The lights, numbered in story order, and the dotted path that joins them.
+    const SVGN = 'http://www.w3.org/2000/svg', spl = document.createElementNS(SVGN, 'svg'); spl.setAttribute('class', 'spl'); segs = d.moments.slice(1).map(() => { const p = document.createElementNS(SVGN, 'path'); spl.append(p); return p }); sp.append(spl);
+    spotEls = d.moments.map((m, i) => { const b = document.createElement('button'); b.className = 'spot'; b.dataset.i = i; b.setAttribute('aria-label', t('moment', { i: i + 1, n: N })); const lab = nm(m.name); b.innerHTML = `<i><b>${i + 1}</b><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></i>${lab ? `<em>${esc(lab)}</em>` : ''}`; sp.append(b); return b });
+    actEls = [0, 1, 2, 3].map(i => { const b = document.createElement('button'); b.className = 'act'; b.dataset.a = 'act'; b.dataset.i = i; b.setAttribute('aria-label', t('tapHere')); b.innerHTML = HAND; lf.append(b); return b });
+    tagEls = [0, 1, 2, 3, 4, 5].map(() => { const x = document.createElement('div'); x.className = 'tag'; lf.append(x); return x });
+    lifeReset(); review = !!d.review; if (review) { lv = 2; for (let i = 0; i < N; i++) seen.add(i) }
+    kinds = new Set(L.touches().filter(e => rootOf(e.o) === S).map(e => e.kind)).size; wrEl.innerHTML = `<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>${esc(t('wholeRoad'))}`;
+    W = 0; running = true; last = 0; requestAnimationFrame(loop); lifeRender();
+    if (!coached) { coached = true; setTimeout(() => { if (LV && !vg) toast(t('tipTouch')) }, 1800) }
+  }
+  const rootOf = o => { while (o.parent) o = o.parent; return o };
+  const seenBy = o => { for (let n = o; n; n = n.parent) if (!n.visible) return false; return true };
+  // Where on the screen a touchable thing is, and how big it looks there.
+  const OS = V(0, 0);
+  function onScreen(e, w, h, up) { const a = e.o.localToWorld(OS.set(0, up == null ? e.y : up, 0)), d = a.distanceTo(cam.position); PV.copy(a).project(cam); if (PV.z > 1 || PV.z < -1) return null; const ppu = h / (2 * Math.tan(cam.fov * Math.PI / 360) * d); return { x: (PV.x + 1) / 2 * w, y: (1 - PV.y) / 2 * h, s: ppu, d, p: a.clone() } }
+  // What was touched: the thing under the finger, or the nearest touchable thing close to it.
+  function pick(x, y) {
+    const w = cv.clientWidth, h = cv.clientHeight; NDC.set(x / w * 2 - 1, -(y / h) * 2 + 1); RC.setFromCamera(NDC, cam); RC.camera = cam;
+    let hit = null; for (const q of RC.intersectObjects(S.children, true)) { if (q.object.isSprite || q.object.isPoints || q.object.isLineSegments || !seenBy(q.object)) continue; hit = q; break }
+    let e = null; if (hit) { for (let n = hit.object; n; n = n.parent) if (n.userData.tk) { e = n.userData.tk; break } }
+    if (!e) { let best = 1e9; for (const c of L.touches()) { if (rootOf(c.o) !== S || !seenBy(c.o)) continue; const o = onScreen(c, w, h); if (!o) continue; const r = Math.max(26, c.r * o.s), dd = Math.hypot(o.x - x, o.y - y); if (dd < r && dd / r + o.d * .004 < best) { best = dd / r + o.d * .004; e = c } } }
+    return { e, pt: hit ? hit.point.clone() : null }
+  }
+  const SIDE = new Set(['dog', 'hen', 'camel', 'deer', 'goat', 'gazelle', 'donkey', 'sheep', 'boat']);
+  const DIST = { person: 3, child: 2.6, story: 3, angel: 4, seller: 3, tree: 5.5, house: 6.5, water: 6.5, camel: 4.5, boat: 5, sheep: 3.2, net: 3.6, well: 4, stall: 4, deer: 3.6, goat: 3.2, gazelle: 3.6, hen: 2.4, dog: 2.6, doves: 3, donkey: 3.6, duck: 4, bird: 3.4, fire: 3.4, fisher: 3.6, teller: 3.4, napper: 3, ball: 3.4, butterfly: 2.6 };
+  function lookAt(pt, d) { if (!looking) { CD.y = CV.y; CD.p = CV.p } looking = true; CD.t.copy(pt); CD.d = d; CD.p = Math.min(.75, Math.max(.36, CD.p)); lf.classList.add('look') }
+  function wholeRoad() { looking = false; lf.classList.remove('look'); bub = null; bubEl.classList.remove('on') }
+  function say(e) { const lines = String(t('say_' + (e.say || e.kind))).split('|'), s = lines[(e.n - 1) % lines.length]; if (!s || s === 'say_' + (e.say || e.kind)) return; bubEl.textContent = s; bub = { e, until: vt + 2.9 }; bubEl.classList.remove('on'); void bubEl.offsetWidth; bubEl.classList.add('on') }
+  const POPS = { child: '💛', net: '💛', doves: '🤍', dog: '💛', hen: '💛', sheep: '💛', story: '✨', angel: '✨', seller: '✨', stall: '✨', ball: '⭐', teller: '✨' };
+  function pops(x, y, ch, n) { for (let i = 0; i < n; i++) { const d = document.createElement('span'); d.className = 'pop'; d.textContent = ch; d.style.left = x + 'px'; d.style.top = y + 'px'; d.style.setProperty('--dx', ((i - (n - 1) / 2) * 22 + (Math.random() - .5) * 10) + 'px'); d.style.animationDelay = (i * .08) + 's'; lf.append(d); setTimeout(() => d.remove(), 1700) } }
+  function tapRing(x, y) { const d = document.createElement('i'); d.className = 'tapr'; d.style.left = x + 'px'; d.style.top = y + 'px'; lf.append(d); setTimeout(() => d.remove(), 600) }
+  function touchAt(x, y) {
+    tapRing(x, y); const { e, pt } = pick(x, y);
+    if (!e) { if (pt) lookAt(pt, Math.min(7, CV.d * .6)); else if (looking) wholeRoad(); return }
+    L.poke(e, pt); say(e); const w = cv.clientWidth, h = cv.clientHeight, o = onScreen(e, w, h, e.by); if (o && POPS[e.kind]) pops(o.x, o.y - 10, POPS[e.kind], 3);
+    if (e.light != null) hintSpot(e.light);
+    lookAt(e.kind === 'water' && pt ? pt : e.o.localToWorld(V(0, e.y, 0)), DIST[e.kind] || 4);
+    // Come round to see a person's face, or an animal from the side, without swinging more than needed.
+    if (e.a || SIDE.has(e.kind)) { const f = e.o.localToWorld(V(1, 0, 0)).sub(e.o.localToWorld(V(0, 0, 0))); let want = Math.atan2(f.x, f.z); if (SIDE.has(e.kind)) { const a1 = want + Math.PI / 2, a2 = want - Math.PI / 2, d1 = Math.abs(Math.atan2(Math.sin(a1 - CV.y), Math.cos(a1 - CV.y))), d2 = Math.abs(Math.atan2(Math.sin(a2 - CV.y), Math.cos(a2 - CV.y))); want = d1 < d2 ? a1 : a2 } else want += (Math.random() - .5) * .6; let dy = Math.atan2(Math.sin(want - CV.y), Math.cos(want - CV.y)); dy = Math.max(-1.6, Math.min(1.6, dy)); CD.y = CV.y + dy }
+    if (!found.has(e.kind)) { found.add(e.kind); fdEl.innerHTML = `✨ ${esc(t('found', { n: found.size, t: kinds }))}`; fdEl.classList.remove('on'); void fdEl.offsetWidth; fdEl.classList.add('on', 'new'); clearTimeout(fdEl._t); fdEl._t = setTimeout(() => fdEl.classList.remove('new'), 2400) }
+  }
+  // Fingers on the road: tap to touch and fly there, pinch to come close or go back, drag to look around.
+  const PT = new Map(); let g0 = null;
+  const canTouch = () => LV && road && !vg && fk < .02 && !lf.classList.contains('dim');
+  cv.style.touchAction = 'none';
+  cv.addEventListener('pointerdown', ev => { if (!canTouch()) return; cv.setPointerCapture(ev.pointerId); PT.set(ev.pointerId, { x: ev.clientX, y: ev.clientY }); if (PT.size === 1) g0 = { x: ev.clientX, y: ev.clientY, t: performance.now(), moved: false, px: ev.clientX, py: ev.clientY }; else if (PT.size === 2) { const [a, b] = [...PT.values()]; g0 = Object.assign(g0 || {}, { pinch: Math.hypot(a.x - b.x, a.y - b.y), moved: true }) } });
+  cv.addEventListener('pointermove', ev => {
+    if (!PT.has(ev.pointerId) || !g0) return; PT.set(ev.pointerId, { x: ev.clientX, y: ev.clientY }); const r = cv.getBoundingClientRect();
+    if (PT.size >= 2) { const [a, b] = [...PT.values()], d = Math.hypot(a.x - b.x, a.y - b.y); if (g0.pinch) zoomBy(d / g0.pinch, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top); g0.pinch = d; return }
+    const dx = ev.clientX - g0.px, dy = ev.clientY - g0.py; g0.px = ev.clientX; g0.py = ev.clientY; if (Math.hypot(ev.clientX - g0.x, ev.clientY - g0.y) > 9) g0.moved = true; if (!g0.moved) return;
+    if (looking) { CD.y -= dx * .008; CD.p = Math.min(1.25, Math.max(.12, CD.p + dy * .005)) }
+    else { const k = CV.d * .0024, cy = Math.cos(CV.y), sy = Math.sin(CV.y); OV.x = Math.max(-7, Math.min(7, OV.x - (cy * dx - sy * dy) * k)); OV.z = Math.max(-24, Math.min(5, OV.z - (-sy * dx - cy * dy) * k)) }
+  });
+  const up = ev => { if (!PT.has(ev.pointerId)) return; PT.delete(ev.pointerId); if (PT.size === 0 && g0) { const r = cv.getBoundingClientRect(); if (!g0.moved && performance.now() - g0.t < 450 && canTouch()) touchAt(g0.x - r.left, g0.y - r.top); g0 = null } };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  cv.addEventListener('wheel', ev => { if (!canTouch()) return; ev.preventDefault(); const r = cv.getBoundingClientRect(); zoomBy(Math.exp(-ev.deltaY * .0016), ev.clientX - r.left, ev.clientY - r.top) }, { passive: false });
+  function zoomBy(f, x, y) {
+    if (!looking) { if (f <= 1) return; const { pt } = pick(x, y); if (!pt) return; looking = true; lf.classList.add('look'); const o = PV.copy(cam.position).sub(pt), d = o.length(); CV.t.copy(pt); CV.d = d; CV.y = Math.atan2(o.x, o.z); CV.p = Math.asin(o.y / d); CD.t.copy(pt); CD.d = d; CD.y = CV.y; CD.p = CV.p }
+    CD.d = Math.max(1.3, Math.min(ovD * 1.02, CD.d / f)); if (f < 1 && CD.d >= ovD * .98) wholeRoad()
+  }
+  function backToMap() { try { call('stop_speaking') } catch (_) { } disposeLevel(); LV = null; showView('map'); refreshHome() }
+  async function refreshHome() { const h = await call('home'); if (h) { HOME = h; renderMap() } }
+
+  // Where light i sits, and where the camera flies to see it close.
+  function spotAt(i) { const m = LV.moments[i], a = m.at; if (Array.isArray(a)) return FL2.set(a[0], a[1], a[2]); const f = road.spots[a] || road.spots['s' + i]; return f ? f() : FL2.set(0, 2, -i * 6) }
+  function nearLight(i) { const m = LV.moments[i], fg = road.figs && road.figs[i]; if (fg && m.fly !== 'stable') { const c = fg.c.clone(); return { p: c.clone().add(fg.d.clone().multiplyScalar(2.7)).add(V(0, .45, 0)), t: c.clone().add(V(0, .24 * 2.74, 0)) } } if (m.fly === 'stable' && road.flyStable) { const B = road.flyStable, d = B.p.distanceTo(B.l); return { p: B.p.clone(), t: B.l.clone().add(V(0, .24 * d, 0)) } } const T2 = spotAt(i).clone(); return { p: T2.clone().add(road.cam.p.clone().sub(T2).setLength(4)), t: T2.clone().add(V(0, .96, 0)) } }
+  // The warm glow that covers a change of scene, like flying into the light.
+  function melt(fn, s) { fdv.style.transition = 'opacity .3s ease-in'; fdv.style.opacity = 1; setTimeout(() => { fn(); requestAnimationFrame(() => { fdv.style.transition = `opacity ${s}s ease-out`; fdv.style.opacity = 0 }) }, 300) }
+  function swapTo(n, then) {
+    const go = () => { vg = n; if (n) VIG[n - 1].in0 = vt; if (then) then(); lifeRender() };
+    if (n > 0 && vg === 0) { fcam = nearLight(n - 1); focus = true; setTimeout(() => melt(() => { go(); focus = false; fk = 0 }, .6), LV.moments[n - 1].fly === 'stable' ? 1350 : (road.figs && road.figs[n - 1] ? 1900 : 800)); return }
+    if (n === 0 && vg > 0) { fcam = nearLight(vg - 1); focus = false; melt(() => { go(); fk = 1 }, .6); return }
+    melt(go, .5)
+  }
+  const pr = (v, i) => { const s = v.st.t[i]; return s == null ? 0 : Math.min(1, Math.max(0, (vt - s) / v.dur)) };
+  const allDone = v => v.acts.every((_, i) => v.st.t[i] != null);
+  const doneP = v => allDone(v) && v.acts.length ? Math.min(1, Math.max(0, (vt - Math.max(...v.st.t)) / 2.6 - v.dur / 2.6)) : (v.acts.length ? 0 : Math.min(1, Math.max(0, (vt - (v.in0 || 0)) / 2.6)));
+
+  // The verse in 4 or 5 pieces: by words, or by letters where the language has no spaces.
+  function chunkV(s) { s = String(s || '').replace(/[“”"]/g, '').trim(); const w = s.split(/\s+/); if (w.length < 4) { const a = [...s], k = Math.ceil(a.length / 4) || 1, o = []; for (let i = 0; i < a.length; i += k) o.push(a.slice(i, i + k).join('')); return o.length ? o : [s] } const n = w.length < 12 ? 4 : 5, out = []; let i = 0; for (let k = 0; k < n; k++) { const e = Math.round(w.length * (k + 1) / n); out.push(w.slice(i, e).join(' ')); i = e } return out.filter(Boolean) }
+  function mix(n) { const o = [...Array(n).keys()]; for (let i = 0; i < n; i++) { const j = (i * 3 + 1) % n;[o[i], o[j]] = [o[j], o[i]] } if (n > 1 && o.every((x, i) => x === i)) o.reverse(); return o }
+  function subt(s, v) { s = String(s || '').replace(/[“”"]/g, ''); const sp2 = s.split(' ').length > 3, w = sp2 ? s.split(' ') : [...s], J = sp2 ? ' ' : '', k = v.acts.filter((_, i) => v.st.t[i] != null).length, n = v.acts.length ? Math.round(w.length * k / v.acts.length) : w.length; return `<b>${esc(w.slice(0, n).join(J))}</b>${J}${esc(w.slice(n).join(J))}` }
+  function openFilm(i) { const v = VIG[i]; v.st.t = []; v.auto = false; v.done = !v.acts.length; v.bi = 0; v.bad = -1; v.chunks = chunkV(LV.moments[i].text); v.ord = mix(v.chunks.length); swapTo(i + 1); if (!v.acts.length) setTimeout(() => lifeRender(), 2000) }
+
+  function settings() { return Object.assign({ unlock: 80, order: 30, order_slip: 6, match: 35, retell: 35, retell_slip: 7 }, (LV && LV.settings) || {}) }
+  function score() { const s = settings(), per = s.match / Math.max(1, LV.match.length); let m = 0; for (const x of mt) m += x === 1 ? per : x === 2 ? per * .43 : per * .14; const o = Math.max(0, s.order - s.order_slip * slips), r = Math.max(0, s.retell - s.retell_slip * rslips); m = Math.round(m); return { o, m, r, all: Math.min(100, o + m + r) } }
+  function lifeReset() { lv = 0; seen = new Set(); vg = 0; picked = []; bad = -1; slips = 0; mi = 0; mtry = 0; mt = []; mmsg = ''; ri = 0; rslips = 0; playing = -1; review = false; weak = new Set(); result = null; for (const v of VIG) { v.st.t = []; v.done = false } }
+  const MQ = () => review ? Math.min(LV.review_n || 3, LV.match.length) : LV.match.length;
+  const PINS = { east: [64, 9], jerusalem: [24, 15], bethlehem: [26, 23], nazareth: [30, 5], galilee: [32, 4], egypt: [4, 42], judea: [22, 20], wilderness: [34, 24], temple: [24, 15], babylon: [68, 4], heaven: [40, 2] };
+  const mapSvg = pin => { const p = PINS[pin]; return `<svg class="mm" viewBox="0 0 70 46" aria-hidden="true"><path class="cst" d="M14 0C12 10 9 22 3 34L0 46"/><path class="rt" d="M33 3C33 10 29 20 30 28"/><circle class="lk" cx="33" cy="6" r="2.4"/><circle class="lk" cx="30" cy="30" r="2.6"/><circle cx="24" cy="15" r="2"/><circle cx="26" cy="23" r="1.6"/><circle cx="30" cy="5" r="1.6"/>${p ? `<circle class="pn" cx="${p[0]}" cy="${p[1]}" r="4.6"/>` : ''}</svg>` };
+
+  function lifeRender() {
+    if (!LV) return; const M = LV.moments;
+    stgEl.innerHTML = [0, 1, 2, 3].map(i => `<span class="${i < lv ? 'ok' : i === lv ? 'on' : ''}">${i < lv ? '✓ ' : ''}${esc(t('st' + i))}</span>`).join('');
+    const m0 = vg ? M[vg - 1] : null, place = m0 ? nm(m0.place) : '';
+    tcEl.innerHTML = vg ? `<button class="x" data-a="close" aria-label="${esc(t('close'))}">${XS}</button><div class="tx">${place ? `<b>${esc(place)}</b>` : ''}<small><i></i>${esc(m0.show || m0.ref)} · ${t('ofN', { i: vg, n: N })}</small></div>${mapSvg(m0.pin)}` : '';
+    lf.classList.toggle('movie', !!vg); sp.classList.toggle('show', !vg && (lv === 0 || lv === 2 || lv === 3)); sp.classList.toggle('ord', lv === 0); sp.classList.toggle('quiz', lv === 2 || lv === 3); lf.classList.toggle('dim', !vg && (lv === 1 || lv === 4));
+    const nx0 = [...Array(N).keys()].find(i => !seen.has(i)); for (const b of spotEls) { const i = +b.dataset.i; b.classList.toggle('got', lv === 0 ? seen.has(i) : lv === 3 && i < ri); b.classList.toggle('weak', lv === 0 && weak.has(i)); b.classList.toggle('nx', lv === 0 && i === nx0); b.classList.toggle('lock', lv === 0 && !seen.has(i) && i > nx0) }
+    const QN = MQ(); let h = '';
+    if (vg && playing >= 0) { const s = M[playing]; h = `<small class="k">${t('ofN', { i: ri, n: N })}</small><q>${esc(s.text)}</q><small>${esc(s.show || s.ref)}</small>` }
+    else if (vg) {
+      const v = VIG[vg - 1], s = M[vg - 1];
+      if (v.done && v.bi < v.chunks.length) h = `<small class="k">${esc(t('build', { i: v.bi, n: v.chunks.length }))}</small><p class="vb">${esc(v.chunks.slice(0, v.bi).join(' '))}<span class="gap"></span></p><div class="ch">${v.ord.filter(k => k >= v.bi).map(k => `<button data-a="chunk" data-i="${k}" class="${v.bad === k ? 'no' : ''}">${esc(v.chunks[k])}</button>`).join('')}</div><div class="row"><button class="pb s" data-a="listen">${SPK}${esc(t('hear'))}</button><small>${esc(s.show || s.ref)}</small></div>`;
+      else if (v.done) h = `<q>${esc(s.text)}</q><div class="also"><span class="rf">${esc(s.show || s.ref)}</span>${(s.also || []).map(r => `<button data-a="ref" data-r="${esc(r.ref)}">${esc(t('readAlso', { r: r.show || r.ref }))}</button>`).join('')}</div><small>${esc(t('fromBible'))}</small><div class="row"><button class="pb s" data-a="listen">${SPK}${esc(t('listen'))}</button><button class="pb" data-a="go">${esc(vg < N ? t('nextBtn') : t('finishStory'))}</button></div>`;
+      else h = `<p class="sb">${subt(s.text, v)}</p><div class="mv"><div class="d5">${v.acts.map((_, k) => `<i class="${v.st.t[k] != null ? 'on' : ''}"></i>`).join('')}</div><span class="tapi">${HAND}</span></div>`
+    }
+    else if (lv === 0) { if (!thumbs.length) makeThumbs(); const n = seen.size, nx = nx0, lab = nx != null ? nm(M[nx].name) : ''; h = `<small class="k">${esc(t('stage', { i: 1, s: t('st0') }))} · ${esc(t('moments', { n, t: N }))}</small><h3>${esc(n < N ? (n ? (lab ? t('nextLightN', { n: nx + 1, s: lab }) : t('nextLight', { n: nx + 1 })) : t('follow')) : t('seenAll'))}</h3><p>${esc(mmsg || (n < N ? (n ? t('pathHint') : t('startHint')) : t('orderNow')))}</p><div class="d5">${[...Array(N).keys()].map(i => `<i class="${seen.has(i) ? 'on' : ''}"></i>`).join('')}</div><div class="row">${n < N ? `<button class="pb s" data-a="hint">${esc(t('showWhere'))}</button>` : `<button class="pb" data-a="next">${esc(t('toOrder'))}</button>`}</div>` }
+    else if (lv === 1) { const d = picked.length === N; h = `<small class="k">${esc(t('stage', { i: 2, s: t('st1') }))}</small><h3>${esc(d ? t('orderOk') : t('orderT'))}</h3><p>${esc(d ? t('orderDone') : t('orderHint'))}</p><div class="og" style="--n:${N > 4 ? 3 : 2}">${LV.order.map(i => { const p = picked.indexOf(i); return `<button data-a="pick" data-i="${i}" class="${p >= 0 ? 'on' : ''}${bad === i ? ' no' : ''}" aria-label="${esc(t('moment', { i: '?', n: N }))}"><img alt="" src="${thumbs[i] || ''}"><b>${p >= 0 ? p + 1 : ''}</b></button>` }).join('')}</div>${d ? `<div class="row"><button class="pb" data-a="next">${esc(t('toMatch'))}</button></div>` : ''}` }
+    else if (lv === 2) { const d = mi >= QN, s = M[LV.match[Math.min(mi, QN - 1)]]; h = d ? `<small class="k">${esc(review ? t('rq') : t('stage', { i: 3, s: t('st2') }))}</small><h3>${esc(t('matched', { n: QN }))}</h3><p>${esc(review ? t('still') : t('matchDone'))}</p><div class="row"><button class="pb" data-a="next">${esc(review ? t('finish') : t('toRetell'))}</button></div>` : `<small class="k">${esc(review ? t('rq') : t('stage', { i: 3, s: t('st2') }))} · ${esc(t('ofN', { i: mi + 1, n: QN }))}</small><q>${esc(s.text)}</q><small>${esc(s.show || s.ref)}</small><p class="mh">${esc(mmsg || t('matchHint'))}</p><div class="bar"><i style="width:${mi / QN * 100}%"></i></div>` }
+    else if (lv === 3) { h = ri >= N ? `<small class="k">${esc(t('stage', { i: 4, s: t('st3') }))}</small><h3>${esc(t('told'))}</h3><div class="d5">${'<i class="on"></i>'.repeat(N)}</div><div class="row"><button class="pb" data-a="next">${esc(t('seeScore'))}</button></div>` : `<small class="k">${esc(t('stage', { i: 4, s: t('st3') }))}</small><h3>${esc(t('retellT'))}</h3><p>${esc(mmsg || t('retellHint'))}</p><div class="d5">${[...Array(N).keys()].map(i => `<i class="${i < ri ? 'on' : ''}"></i>`).join('')}</div>` }
+    else h = donePanel();
+    lp.innerHTML = h
+  }
+  function donePanel() {
+    const s = settings(), r = result;
+    if (review) { const days = r && r.next_days; return `<div class="dn"><div class="seal">${LV.n}</div><small class="k">${esc(t('checked'))}</small><h3>${esc(LV.title)}</h3><p>${!r ? esc(t('saving')) : r.next_days == null ? esc(t('reviewEnd')) : r.xp ? esc(t('reviewXp', { x: r.xp, d: days })) : esc(t('reviewNo', { d: days }))}</p>${r && r.where === 'phone' ? `<p class="nt">${esc(t(r.guest ? 'signIn' : 'phoneSaved'))}</p>` : ''}</div><div class="row"><button class="pb s" data-a="again">${esc(t('again'))}</button><button class="pb" data-a="map">${esc(t('toMap'))}</button></div>` }
+    const sc = score(), ok = sc.all >= s.unlock, nx = LV.next, row = (n, v, m) => `<div><span>${esc(n)}</span><span class="bar"><i style="width:${m ? v / m * 100 : 0}%"></i></span><span>${v}/${m}</span></div>`;
+    const head = ok ? (nx ? t('open', { n: nx.n }) : t('openLast')) : (nx ? t('almost', { p: s.unlock, n: nx.n }) : t('almostLast', { p: s.unlock }));
+    const days = (r && r.next_days) || 1, xpl = !r ? t('saving') : ok ? (r.xp ? t('xpLine', { x: r.xp, d: days }) : t('xpLine0', { d: days })) : t('missLine');
+    return `<div class="dn"><div class="seal sm">${sc.all}%</div><small class="k">${esc(head)}</small><h3>${esc(LV.title)}</h3></div><div class="mst">${row(t('scoreOrder'), sc.o, s.order)}${row(t('scoreMatch'), sc.m, s.match)}${row(t('scoreRetell'), sc.r, s.retell)}</div><p>${esc(xpl)}</p>${r && r.where === 'phone' ? `<p class="nt">${esc(t(r.guest ? 'signIn' : 'phoneSaved'))}</p>` : ''}<div class="row">${ok ? `<button class="pb s" data-a="again">${esc(t('again'))}</button>${nx && nx.has ? `<button class="pb" data-a="nextlevel" data-n="${nx.n}">${esc(t('nextLevel', { n: nx.n }))}</button>` : `<button class="pb" data-a="map">${esc(t('toMap'))}</button>`}` : `<button class="pb s" data-a="map">${esc(t('toMap'))}</button><button class="pb" data-a="study">${esc(t('study'))}</button>`}</div>`
+  }
+  async function finishLevel() {
+    const sc = review ? null : score(); result = null; lifeRender();
+    const firstRight = mt.filter(x => x === 1).length, payload = review ? { n: LV.n, kind: 'review', right: firstRight, asked: MQ(), score: Math.round(100 * firstRight / Math.max(1, MQ())) } : { n: LV.n, kind: 'play', score: sc.all, order: sc.o, match: sc.m, retell: sc.r, slips, rslips, tries: mt };
+    result = (await call('result', payload)) || { where: 'phone' }; if (lv === 4) lifeRender()
+  }
+
+  // Pictures of each film's last moment, for the Order stage.
+  function makeThumbs() { if (thumbs.length || !VIG.length) return; const t0 = vt; try { vt = 500; R.setScissorTest(false); R.setSize(240, 170, false); for (const v of VIG) { v.st.t = v.acts.map(() => 0); show(v); v.upd(vt, k => pr(v, k), 1); vcam.position.copy(v.s1.p); vcam.lookAt(v.s1.t); vcam.aspect = 240 / 170; vcam.updateProjectionMatrix(); R.render(VS, vcam); thumbs.push(cv.toDataURL('image/jpeg', .82)); v.st.t = []; v.upd(vt, k => pr(v, k), 0) } } catch (e) { thumbs = [] } vt = t0; W = 0 }
+  function show(v) { for (const x of VIG) x.g.visible = x === v; VS.background = v.bgc || null; VS.fog = v.fog; VS.environment = L.env(R, v.envKind || 'night') }
+
+  // ---- Taps ----
+  function spotTap(b) {
+    const i = +b.dataset.i, QN = MQ();
+    if (lv === 0) { const nx = [...Array(N).keys()].find(k => !seen.has(k)); if (!seen.has(i) && i !== nx) { shake(b); const lab = nm(LV.moments[nx].name); mmsg = lab ? t('notYetN', { n: nx + 1, s: lab }) : t('notYet', { n: nx + 1 }); hintSpot(nx); lifeRender(); return } mmsg = ''; openFilm(i); return }
+    if (lv === 2 && mi < QN) { mtry++; if (i === LV.match[mi]) { b.classList.add('yes'); setTimeout(() => b.classList.remove('yes'), 900); mt.push(mtry); mtry = 0; mi++; mmsg = '' } else { shake(b); mmsg = t('notThat') } lifeRender(); return }
+    if (lv === 3 && playing < 0 && ri < N) { if (i === ri) { const v = VIG[i]; v.st.t = v.acts.map((_, k) => vt + .6 + k * .8); v.auto = true; v.done = true; v.bi = 99; ri++; mmsg = ''; playing = i; swapTo(i + 1); setTimeout(() => swapTo(0, () => { playing = -1 }), (1.6 + v.acts.length * .8 + v.dur + 1.4) * 1000) } else { rslips++; shake(b); mmsg = t('retellNo'); lifeRender() } }
+  }
+  const shake = b => { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no') };
+  const hintSpot = i => { const s = spotEls[i]; if (!s) return; s.classList.add('hint'); setTimeout(() => s.classList.remove('hint'), 2700) };
+  function actTap(k) { const v = VIG[vg - 1], n = vg - 1; if (!v || v.st.t[k] != null) return; v.st.t[k] = vt; if (allDone(v)) setTimeout(() => { v.done = true; if (vg === n + 1) lifeRender() }, (v.dur + 1.6) * 1000); lifeRender() }
+  lf.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return; if (b.classList.contains('spot')) return spotTap(b); const a = b.dataset.a;
+    if (a === 'act') return actTap(+b.dataset.i);
+    if (a === 'back') { if (vg) { call('stop_speaking'); swapTo(0); return } if (looking) return wholeRoad(); return backToMap() }
+    if (a === 'whole') return wholeRoad();
+    if (a === 'map') return backToMap();
+    if (a === 'retry') return openLevel(+b.dataset.n);
+    if (a === 'nextlevel') return openLevel(+b.dataset.n);
+    if (a === 'close') { call('stop_speaking'); swapTo(0); return }
+    if (a === 'listen') { const s = LV.moments[vg - 1]; call('speak', { text: s.text }); return }
+    if (a === 'ref') { call('open_ref', { ref: b.dataset.r }); return }
+    if (a === 'go') { call('stop_speaking'); const nx = vg; if (nx >= N) { swapTo(0); return } mmsg = ''; swapTo(0, () => setTimeout(() => hintSpot(nx), 500)); return }
+    if (a === 'chunk') { const v = VIG[vg - 1], k = +b.dataset.i; if (k === v.bi) { v.bi++; v.bad = -1; if (v.bi >= v.chunks.length) seen.add(vg - 1) } else { v.bad = k; setTimeout(() => { v.bad = -1; lifeRender() }, 450) } lifeRender(); return }
+    if (a === 'hint') { const s = [...Array(N).keys()].find(i => !seen.has(i)); if (s != null) hintSpot(s); return }
+    if (a === 'again') { const rv = review; lifeReset(); review = rv; if (rv) { lv = 2; for (let i = 0; i < N; i++) seen.add(i) } lifeRender(); return }
+    if (a === 'study') { const w = LV.match.filter((m, k) => mt[k] > 1); lifeReset(); weak = new Set(w); lifeRender(); return }
+    if (a === 'next') { const QN = MQ(); if ((lv === 0 && seen.size < N) || (lv === 1 && picked.length < N) || (lv === 2 && mi < QN) || (lv === 3 && ri < N)) return; if (lv === 0) makeThumbs(); lv = lv === 2 && review ? 4 : lv + 1; mmsg = ''; if (lv === 4) { finishLevel(); return } }
+    else if (a === 'pick') { const i = +b.dataset.i; if (picked.includes(i)) return; if (i === picked.length) { picked.push(i); bad = -1 } else { bad = i; slips++; setTimeout(() => { bad = -1; if (lv === 1) lifeRender() }, 500) } }
+    lifeRender()
+  });
+  // The phone's back button: a film goes back to the road, a level to the map, the map closes.
+  window.lifeBack = () => { if (!views.level.hidden) { if (vg) { swapTo(0); return true } if (looking) { wholeRoad(); return true } backToMap(); return true } return false };
+
+  // ---- Drawing ----
+  function placeSpots(w, h) {
+    if (vg || fk > .02) { sp.style.opacity = 0; return } sp.style.opacity = 1; cam.updateMatrixWorld();
+    for (const b of spotEls) { PV.copy(spotAt(+b.dataset.i)).project(cam); b.style.visibility = PV.z > 1 || Math.abs(PV.x) > 1.3 || Math.abs(PV.y) > 1.3 ? 'hidden' : ''; b.style.left = ((PV.x + 1) / 2 * w) + 'px'; b.style.top = ((1 - PV.y) / 2 * h) + 'px' }
+    if (lv !== 0) return; const pts = spotEls.map(b => [parseFloat(b.style.left) || 0, parseFloat(b.style.top) || 0]), nx = [...Array(N).keys()].find(i => !seen.has(i));
+    segs.forEach((p, k) => { const a = pts[k], c = pts[k + 1], mx = (a[0] + c[0]) / 2, my = Math.min(a[1], c[1]) - 28; p.setAttribute('d', `M${a[0].toFixed(1)} ${a[1].toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${c[0].toFixed(1)} ${c[1].toFixed(1)}`); p.setAttribute('class', seen.has(k) && seen.has(k + 1) ? 'dn' : seen.has(k) && k + 1 === nx ? 'nx' : 'lk') })
+  }
+  function vigDraw(w, h) {
+    const v = VIG[vg - 1]; show(v); v.upd(vt, k => pr(v, k), doneP(v)); FILMS.flicker(vt);
+    const e = ez(doneP(v)); FP.lerpVectors(v.s0.p, v.s1.p, e); FL.lerpVectors(v.s0.t, v.s1.t, e);
+    // The camera leans towards whatever is happening now, then settles back.
+    let ws = 0; TMP.set(0, 0, 0); v.acts.forEach((a, k) => { if (v.st.t[k] == null || v.auto) return; const q = Math.sin(Math.PI * pr(v, k)); if (q > 0) { TMP.addScaledVector(a, q); ws += q } });
+    if (ws > 0) { TMP.divideScalar(ws); const k = Math.min(1, ws) * .3; FL.lerp(TMP, k); FP.lerp(TMP, k * .2) }
+    // A crane shot to begin: high, wide and to one side, sweeping down in an arc into the scene.
+    let fovAdd = 0;
+    if (v.in0 != null) { const q = Math.min(1, (vt - v.in0) / 2.6), sq = 1 - q * q * q * (q * (q * 6 - 15) + 10); if (sq > 0) { TMP.copy(FP).sub(FL).applyAxisAngle(YAX, .6 * sq).multiplyScalar(1 + 1.2 * sq); FP.copy(FL).add(TMP); FP.y += 2.4 * sq * sq; FL.y += .5 * sq; fovAdd = 9 * sq } }
+    // Never quite still: a slow drift and the breath of a hand-held camera.
+    FP.sub(FL).applyAxisAngle(YAX, .07 * Math.sin(vt * .19)).multiplyScalar(1 - .03 * Math.sin(vt * .27)).add(FL);
+    const hx = .016 * (Math.sin(vt * 1.31) + .6 * Math.sin(vt * 2.93 + 1)), hy = .012 * (Math.sin(vt * 1.73 + 2) + .5 * Math.sin(vt * 3.71)); FP.x += hx; FP.y += hy; FL.x += hx * .4; FL.y += hy * .3;
+    // The eye follows a moment late, like a person working the camera.
+    if (camV !== v) { CP.copy(FP); CT.copy(FL); camV = v } else { CP.lerp(FP, 1 - Math.exp(-lastDt * 7)); CT.lerp(FL, 1 - Math.exp(-lastDt * 4.5)) }
+    vcam.position.copy(CP); vcam.lookAt(CT); vcam.aspect = w / h; vcam.fov = (w < h ? 58 : 46) + fovAdd; vcam.updateProjectionMatrix(); vcam.updateMatrixWorld();
+    actEls.forEach((b, i) => { const a = v.acts[i]; if (!a || v.auto || v.st.t[i] != null) { b.style.display = 'none'; return } PV.copy(a).project(vcam); b.style.display = 'grid'; b.style.left = ((PV.x + 1) / 2 * w) + 'px'; b.style.top = ((1 - PV.y) / 2 * h) + 'px' });
+    tagEls.forEach((el, i) => { const tg = (v.tags || [])[i], name = tg ? nm(tg[0]) : ''; if (!tg || !name) { el.classList.remove('on'); return } const s = tg[2], on = s === -1 || (s === 'all' ? doneP(v) > 0 : v.st.t[s] != null && pr(v, s) > .5); tg[1](); PV.copy(FL2).project(vcam); el.textContent = name; el.style.left = ((PV.x + 1) / 2 * w) + 'px'; el.style.top = ((1 - PV.y) / 2 * h) + 'px'; el.classList.toggle('on', on && PV.z < 1) });
+    R.render(VS, vcam)
+  }
+  function draw(dt) {
+    const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return; if (w !== W || h !== Hh) { W = w; Hh = h; R.setSize(w, h, false) }
+    vt += dt; tr += dt; lastDt = dt || .016; L.idle(vt);
+    if (vg) { actEls.forEach(b => b); vigDraw(w, h); return }
+    actEls.forEach(b => b.style.display = 'none'); tagEls.forEach(el => el.classList.remove('on'));
+    road.tick(dt);
+    { const o = PV.copy(road.cam.p).sub(road.cam.l); ovD = o.length(); if (!looking) { CD.t.copy(road.cam.l).add(OV); CD.d = ovD; CD.y = Math.atan2(o.x, o.z); CD.p = Math.asin(o.y / ovD) } }
+    if (!camInit) { CV.t.copy(CD.t); CV.d = CD.d; CV.y = CD.y; CV.p = CD.p; camInit = true }
+    { const k1 = 1 - Math.exp(-dt * 3), k2 = 1 - Math.exp(-dt * 2.4); CV.t.lerp(CD.t, k1); CV.d += (CD.d - CV.d) * k2; let dy = CD.y - CV.y; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); CV.y += dy * k2; CV.p += (CD.p - CV.p) * k2 }
+    Lk.copy(CV.t); P.set(Math.sin(CV.y) * Math.cos(CV.p), Math.sin(CV.p), Math.cos(CV.y) * Math.cos(CV.p)).multiplyScalar(CV.d).add(CV.t); P.x += Math.sin(tr * .25) * .3 * Math.min(1, CV.d / ovD);
+    fk += ((focus ? 1 : 0) - fk > 0 ? 1 : -1) * Math.min(Math.abs((focus ? 1 : 0) - fk), dt / 1.2);
+    cam.up.set(0, 1, 0); if (fk > 0 && fcam) { const fe = ez(fk), arc = Math.sin(Math.PI * fe); FP.copy(fcam.p); FL.copy(fcam.t); FL.y -= .24 * FP.distanceTo(FL); flySide = Math.sign(FP.x - road.cam.p.x) || flySide; const d = P.distanceTo(FP); P.lerp(FP, fe); P.y += arc * Math.min(2.2, d * .16); Lk.lerp(FL, ez(Math.min(1, fk * 1.3))); cam.up.set(-flySide * .07 * arc, 1, 0).normalize() }
+    cam.aspect = w / h; cam.fov = (road.fov || 50) * (w < h ? 1.12 : .9); cam.updateProjectionMatrix(); cam.position.copy(P); cam.lookAt(Lk);
+    L.camAt(cam.position); placeSpots(w, h); placeBub(w, h); R.render(S, cam)
+  }
+  function placeBub(w, h) { if (!bub) return; if (vt > bub.until || vg) { bub = null; bubEl.classList.remove('on'); return } cam.updateMatrixWorld(); const o = onScreen(bub.e, w, h, bub.e.by != null ? bub.e.by : bub.e.y + .8); if (!o) { bubEl.style.opacity = 0; return } bubEl.style.opacity = ''; bubEl.style.left = Math.max(70, Math.min(w - 70, o.x)) + 'px'; bubEl.style.top = Math.max(110, o.y) + 'px' }
+  function loop(n) { if (!running) return; const dt = Math.min(.05, last ? (n - last) / 1000 : 0); last = n; if (!document.hidden) draw(dt); requestAnimationFrame(loop) }
+
+  function toast(s) { const d = $('#toast'); d.textContent = s; d.classList.add('on'); clearTimeout(d._t); d._t = setTimeout(() => d.classList.remove('on'), 3200) }
+
+  // ---- Start ----
+  (async () => {
+    const h = await call('home'); if (!h) { $('#mc').textContent = t('offline'); return }
+    HOME = h; window.LIFE_LANG = h.lang || 'en'; document.documentElement.lang = window.LIFE_LANG; theme(h.theme);
+    const cur = (h.levels || []).find(l => l.state === 'now') || (h.levels || [])[0]; era = cur ? cur.era : 0;
+    showView('map'); renderMap(); if (h.open) openLevel(h.open, false)
+  })();
+})();

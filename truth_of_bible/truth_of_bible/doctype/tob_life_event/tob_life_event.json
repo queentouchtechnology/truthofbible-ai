@@ -1,0 +1,142 @@
+{
+ "doctype": "DocType",
+ "name": "TOB Life Event",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 0,
+ "issingle": 0,
+ "track_changes": 1,
+ "engine": "InnoDB",
+ "autoname": "field:level",
+ "naming_rule": "By fieldname",
+ "title_field": "title",
+ "show_title_field_in_link": 1,
+ "sort_field": "level",
+ "sort_order": "ASC",
+ "search_fields": "title",
+ "description": "Walk with Jesus: one level for each event of the Gospel harmony.",
+ "field_order": [
+  "level",
+  "title",
+  "refs",
+  "harmony_group",
+  "column_break_1",
+  "enabled",
+  "map_mark",
+  "order_list",
+  "match_list",
+  "section_road",
+  "road",
+  "section_moments",
+  "moments",
+  "section_names",
+  "translations"
+ ],
+ "fields": [
+  {
+   "fieldname": "level",
+   "fieldtype": "Int",
+   "label": "Level",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "description": "The Gospel harmony number, 1 to 250."
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "refs",
+   "fieldtype": "Data",
+   "label": "Gospel passages",
+   "description": "In English, ; between, like Matthew 2:1-12; Luke 2:1-7"
+  },
+  {
+   "fieldname": "harmony_group",
+   "fieldtype": "Data",
+   "label": "Harmony group",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Playable",
+   "default": "0",
+   "in_list_view": 1,
+   "description": "On, with moments: members can play it. Off: Coming soon on the map."
+  },
+  {
+   "fieldname": "map_mark",
+   "fieldtype": "Select",
+   "label": "Landmark on the journey map",
+   "options": "\ntemple\nhouse\nvillage\nstable\npalace\ngate\nhill\nfield\nscroll\nlight\ntree\npyramid\nriver\ntent\ngarden\nwell\ndesk"
+  },
+  {
+   "fieldname": "order_list",
+   "fieldtype": "Data",
+   "label": "Order stage: lights in this order",
+   "description": "Moment numbers, like 3,5,1,4,2. Empty: shuffled."
+  },
+  {
+   "fieldname": "match_list",
+   "fieldtype": "Data",
+   "label": "Match stage: verses in this order",
+   "description": "Moment numbers, like 4,1,5,2,3. Empty: shuffled."
+  },
+  {
+   "fieldname": "section_road",
+   "fieldtype": "Section Break",
+   "label": "The road"
+  },
+  {
+   "fieldname": "road",
+   "fieldtype": "Code",
+   "label": "Road",
+   "options": "JSON",
+   "description": "kit (road or christmas), time (day, dusk, night, heaven), land (grass or desert), marks (a landmark for each stop), travelers (family, magi, none)."
+  },
+  {
+   "fieldname": "section_moments",
+   "fieldtype": "Section Break",
+   "label": "Moments",
+   "description": "Usually five. Each one is a light on the road, a short film and a verse."
+  },
+  {
+   "fieldname": "moments",
+   "fieldtype": "Table",
+   "label": "Moments",
+   "options": "TOB Life Moment"
+  },
+  {
+   "fieldname": "section_names",
+   "fieldtype": "Section Break",
+   "label": "Other languages",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "translations",
+   "fieldtype": "Table",
+   "label": "Title in other languages",
+   "options": "TOB Life Translation"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-24 12:00:00.000000"
+}

@@ -47,7 +47,7 @@
    "fieldname": "category",
    "fieldtype": "Select",
    "label": "Category",
-   "options": "Bible reading\nReading plans\nMemory verses\nGames\nQuiz\nPrayer\nAI Explore\nDevotionals\nBible School\nDiscover\nSharing\nStreaks\nMissions\nBadges\nOther",
+   "options": "Bible reading\nReading plans\nMemory verses\nGames\nQuiz\nPrayer\nAI Explore\nDevotionals\nBible School\nLife of Jesus\nDiscover\nSharing\nStreaks\nMissions\nBadges\nOther",
    "default": "Other",
    "in_list_view": 1,
    "in_standard_filter": 1

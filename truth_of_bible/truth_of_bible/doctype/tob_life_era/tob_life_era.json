@@ -1,0 +1,98 @@
+{
+ "doctype": "DocType",
+ "name": "TOB Life Era",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 0,
+ "issingle": 0,
+ "track_changes": 1,
+ "engine": "InnoDB",
+ "autoname": "field:era",
+ "naming_rule": "By fieldname",
+ "title_field": "title",
+ "show_title_field_in_link": 1,
+ "sort_field": "era",
+ "sort_order": "ASC",
+ "description": "The parts of the journey map (chips above the map). Each era holds a run of levels.",
+ "field_order": [
+  "era",
+  "numeral",
+  "title",
+  "line",
+  "column_break_1",
+  "first_level",
+  "last_level",
+  "section_names",
+  "translations"
+ ],
+ "fields": [
+  {
+   "fieldname": "era",
+   "fieldtype": "Int",
+   "label": "Era number",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "description": "1, 2, 3 … in story order."
+  },
+  {
+   "fieldname": "numeral",
+   "fieldtype": "Data",
+   "label": "Numeral",
+   "default": "I",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "line",
+   "fieldtype": "Small Text",
+   "label": "Line under the title"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "first_level",
+   "fieldtype": "Int",
+   "label": "First level",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "last_level",
+   "fieldtype": "Int",
+   "label": "Last level",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "section_names",
+   "fieldtype": "Section Break",
+   "label": "Other languages"
+  },
+  {
+   "fieldname": "translations",
+   "fieldtype": "Table",
+   "label": "Title and line in other languages",
+   "options": "TOB Life Translation"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-24 12:00:00.000000"
+}

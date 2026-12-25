@@ -1,0 +1,85 @@
+{
+ "doctype": "DocType",
+ "name": "TOB Life Moment",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 1,
+ "issingle": 0,
+ "editable_grid": 1,
+ "field_order": [
+  "reference",
+  "name_key",
+  "place_key",
+  "pin",
+  "at",
+  "fly",
+  "read_also",
+  "film"
+ ],
+ "fields": [
+  {
+   "fieldname": "reference",
+   "fieldtype": "Data",
+   "label": "Verse",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2,
+   "description": "In English, like Luke 2:7. The app shows it from the member's own Bible."
+  },
+  {
+   "fieldname": "name_key",
+   "fieldtype": "Link",
+   "label": "Name tag",
+   "options": "TOB Bible Name",
+   "in_list_view": 1,
+   "columns": 2,
+   "description": "Shown on the light and in Match."
+  },
+  {
+   "fieldname": "place_key",
+   "fieldtype": "Link",
+   "label": "Place",
+   "options": "TOB Bible Name",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "pin",
+   "fieldtype": "Select",
+   "label": "Small map pin",
+   "options": "\nbethlehem\njerusalem\ntemple\nnazareth\ngalilee\njudea\nwilderness\negypt\neast\nbabylon\nheaven",
+   "columns": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "at",
+   "fieldtype": "Data",
+   "label": "Where the light sits",
+   "description": "Empty: the next stop on the road. Christmas road: star, gate, palace, stable, manger, town, field, sky, host, gift, rider. Or x,y,z."
+  },
+  {
+   "fieldname": "fly",
+   "fieldtype": "Select",
+   "label": "Camera",
+   "options": "\nstable",
+   "description": "stable: the camera flies into the Christmas stable."
+  },
+  {
+   "fieldname": "read_also",
+   "fieldtype": "Data",
+   "label": "Read also",
+   "description": "Other verses, comma between, like Micah 5:2, Isaiah 7:14"
+  },
+  {
+   "fieldname": "film",
+   "fieldtype": "Code",
+   "label": "Film",
+   "options": "JSON",
+   "in_list_view": 1,
+   "columns": 3,
+   "description": "The short film: kit, cast, props, acts, camera and tags. See the Admin Guide."
+  }
+ ],
+ "permissions": [],
+ "modified": "2026-12-24 12:00:00.000000"
+}

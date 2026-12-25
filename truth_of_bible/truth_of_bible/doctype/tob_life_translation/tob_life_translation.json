@@ -1,0 +1,44 @@
+{
+ "doctype": "DocType",
+ "name": "TOB Life Translation",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 1,
+ "issingle": 0,
+ "editable_grid": 1,
+ "field_order": [
+  "language",
+  "field",
+  "text"
+ ],
+ "fields": [
+  {
+   "fieldname": "language",
+   "fieldtype": "Data",
+   "label": "Language",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2,
+   "description": "Language code: ta, hi, te …"
+  },
+  {
+   "fieldname": "field",
+   "fieldtype": "Select",
+   "label": "What",
+   "options": "title\nline\nname",
+   "default": "title",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "text",
+   "fieldtype": "Small Text",
+   "label": "Text",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 6
+  }
+ ],
+ "permissions": [],
+ "modified": "2026-12-24 12:00:00.000000"
+}
