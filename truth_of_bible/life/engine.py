@@ -73,7 +73,7 @@ def settings() -> dict:
 			"bundle_url": s.bundle_url or "", "bundle_version": s.bundle_version or "", "bundle_size": cint(s.bundle_size),
 			"map_talks": cint(s.get("map_talks")), "map_return": (s.get("map_return") or "").strip(),
 			"english_only": cint(s.get("english_only")),
-			"map_welcome": (s.get("map_welcome") or "").strip(),
+			"map_welcome": (s.get("map_welcome") or "").strip(), "talk_lines": (s.get("talk_lines") or "").strip(),
 			"sound_on": cint(s.get("sound_on")), "music_on": cint(s.get("music_on")),
 			"sound_volume": max(0, min(100, cint(s.get("sound_volume")) if s.get("sound_volume") is not None else 70)),
 			# Real animals and plants: an empty number means the scene's own fallback.

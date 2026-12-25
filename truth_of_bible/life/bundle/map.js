@@ -233,16 +233,40 @@ const MAP3D = (() => {
     talkTick(w, h); raf = requestAnimationFrame(frame)
   }
   // People who stand or walk together talk about the level's verses when the camera is close to them.
+  // The lines people say around the verses. Frappe's list wins ("first: …", "next: …", "reply: …", "end: …", one per line).
+  function talkLines() {
+    const L0 = { first: t('talk_first'), next: t('talk_next'), reply: t('talk_reply'), end: t('talk_end') }, out = {};
+    for (const k in L0) out[k] = String(L0[k] || '').split('|').map(x => x.trim()).filter(x => x && x.indexOf('talk_') !== 0);
+    const fr = String((OPT.talkLines && OPT.talkLines()) || '').trim();
+    if (fr) { const got = {}; fr.split(/\n+/).forEach(l => { const m = l.match(/^\s*(first|next|reply|end)\s*:\s*(.+)$/i); if (m) (got[m[1].toLowerCase()] = got[m[1].toLowerCase()] || []).push(m[2].trim()) }); Object.assign(out, got) }
+    return out
+  }
+  function talkScript(g, vs) {
+    const W = talkLines(), n = g.ps.length, pick = (a, i) => a.length ? a[(i + g.off) % a.length] : '', S = []; let who = g.off % n;
+    const secs = tx => Math.min(11, 5 + String(tx).length / 45);
+    vs.slice(0, 6).forEach((v, i) => {
+      S.push({ who, v, lead: pick(i ? W.next : W.first, i), secs: secs(v.text) });
+      if (n > 1) { const r = (who + 1 + (i % Math.max(1, n - 1))) % n; const line = pick(i === Math.min(vs.length, 6) - 1 ? W.end : W.reply, i); if (line) S.push({ who: r === who ? (who + 1) % n : r, line, secs: 2.8 }); who = (who + 1 + (i % 2)) % n }
+    });
+    return S
+  }
   function hideTalk() { if (TALK) TALK.g.ps.forEach((p, j) => L.doing(p, TALK.g.base[j])); TALK = null; if (talkEl) talkEl.classList.remove('on') }
   function talkTick(w, h) {
     if (!TALKS.length || !OPT.verses || !CC3 || CC3.d > 7.5) { hideTalk(); return }
     let best = null, bd = 2.8; for (const g of TALKS) { if (!g.v.R.visible || !g.refs) continue; const d = Math.hypot(g.v.x - CT.x, g.v.z - CT.z); if (d < bd) { bd = d; best = g } }
     if (!best) { hideTalk(); return }
     const vs = TCACHE[best.refs]; if (vs === undefined) { TCACHE[best.refs] = null; Promise.resolve(OPT.verses(best.refs)).then(r => { TCACHE[best.refs] = Array.isArray(r) ? r.filter(x => x && x.text) : [] }, () => { TCACHE[best.refs] = [] }); return } if (!vs || !vs.length) { hideTalk(); return }
-    if (!TALK || TALK.g !== best) { hideTalk(); TALK = { g: best, t0: mt, k: -1 } }
-    const k = Math.floor((mt - TALK.t0) / 7), sp = best.ps[k % best.ps.length];
-    if (k !== TALK.k) { TALK.k = k; const vv = vs[(k + best.off) % vs.length], tx = String(vv.text).trim(); best.ps.forEach((p, j) => L.doing(p, p === sp ? 'speak' : (best.base[j] === 'walktalk' ? 'walktalk' : best.base[j] === 'walk' ? 'walk' : 'listen'))); talkEl.innerHTML = `<p>${esc(tx.length > 190 ? tx.slice(0, 187).replace(/\s+\S*$/, '') + '…' : tx)}</p><small>${esc(vv.ref || '')}</small>`; talkEl.dataset.ref = vv.ref || ''; talkEl.classList.remove('on'); void talkEl.offsetWidth; talkEl.classList.add('on') }
-    const a = sp.localToWorld(PV3.set(0, 1.75, 0)); a.project(c3); if (a.z > 1) { talkEl.style.opacity = 0; return } talkEl.style.opacity = ''; talkEl.style.left = Math.max(120, Math.min(w - 120, (a.x + 1) / 2 * w)) + 'px'; talkEl.style.top = Math.max(talkEl.offsetHeight + 24, (1 - a.y) / 2 * h) + 'px';
+    // A real conversation: one person starts the story in the event's verses (in the phone's Bible language), the others
+    // react and carry it on, verse after verse, in order. The lines around the verses come from Frappe (TOB Life Settings
+    // → Map talk lines), or the app's own words; they follow the English-only switch like every other word.
+    if (!TALK || TALK.g !== best) { hideTalk(); TALK = { g: best, t0: mt, k: -1, s: talkScript(best, vs), at: 0, end: 0 } }
+    if (mt >= TALK.end) { TALK.k++; const tn = TALK.s[TALK.k % TALK.s.length], sp0 = best.ps[tn.who % best.ps.length]; TALK.sp = sp0; TALK.end = mt + tn.secs;
+      best.ps.forEach((p, j) => L.doing(p, p === sp0 ? 'speak' : (best.base[j] === 'walktalk' ? 'walktalk' : best.base[j] === 'walk' ? 'walk' : 'listen')));
+      if (tn.v) { const tx = String(tn.v.text).trim(); talkEl.className = 'vt'; talkEl.innerHTML = `${tn.lead ? `<em>${esc(tn.lead)}</em>` : ''}<p>${esc(tx.length > 190 ? tx.slice(0, 187).replace(/\s+\S*$/, '') + '…' : tx)}</p><small>${esc(tn.v.ref || '')}</small>`; talkEl.dataset.ref = tn.v.ref || '' }
+      else { talkEl.className = 'vt rp'; talkEl.innerHTML = `<p>${esc(tn.line)}</p>`; talkEl.dataset.ref = '' }
+      void talkEl.offsetWidth; talkEl.classList.add('on') }
+    const sp = TALK.sp;
+    const a = sp.localToWorld(PV3.set(0, 1.75, 0)); a.project(c3); if (a.z > 1) { talkEl.style.opacity = 0; return } talkEl.style.opacity = ''; talkEl.style.left = Math.max(120, Math.min(w - 176, (a.x + 1) / 2 * w)) + 'px'; talkEl.style.top = Math.max(talkEl.offsetHeight + 24, (1 - a.y) / 2 * h) + 'px';
   }
   // Touching the map: the thing under the finger answers, and the camera comes down close to it.
   const RC3 = new T.Raycaster(), N3 = new T.Vector2(), rootOf = o => { while (o.parent) o = o.parent; return o };

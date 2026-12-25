@@ -26,6 +26,7 @@
   "map_talks",
   "map_return",
   "map_welcome",
+  "talk_lines",
   "section_sound",
   "sound_on",
   "music_on",
@@ -156,6 +157,13 @@
    "default": "Welcome to Jerusalem",
    "label": "Welcome banner on the journey map",
    "description": "The words on the banner over the gate where travellers come off the ship at the start of the road. Empty uses Welcome to Jerusalem (or the phone's language when English only is off)."
+  },
+  {
+   "fieldname": "talk_lines",
+   "fieldtype": "Long Text",
+   "label": "What people say around the verses",
+   "default": "first: My friend was there. This is what happened:\nfirst: Yesterday my wife was telling me about this:\nfirst: Everyone in town is talking about it:\nfirst: I heard it from someone who saw it:\nfirst: Many people here keep thinking about this:\nfirst: Have you heard? People are saying:\nnext: And then:\nnext: Yes, and after that:\nnext: Listen, there is more:\nnext: My neighbour told me the rest:\nnext: That is not all:\nnext: Then, they say:\nreply: Really? Then what happened?\nreply: I never heard that! Go on.\nreply: Is that true?\nreply: Amazing! Tell me more.\nreply: And what did he say?\nreply: I want to hear the rest.\nend: Who is this man?\nend: We must go and see him ourselves.\nend: Surely God is doing something new.\nend: I will tell my family tonight.\nend: Praise God!",
+   "description": "People on the journey map talk like a real conversation: one starts the story with a verse, the others react and carry it on, verse after verse. One line each, starting with first: (before the first verse), next: (before the next verses), reply: (short reactions between verses) or end: (after the last verse). The verses always come from the member's own Bible; these lines follow English only. Empty: the app's own lines are used."
   },
   {
    "fieldname": "section_sound",
@@ -336,5 +344,5 @@
   }
  ],
  "links": [],
- "modified": "2026-12-26 11:00:00.000000"
+ "modified": "2026-12-26 12:00:00.000000"
 }

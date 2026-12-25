@@ -29,6 +29,7 @@
     $('#et').innerHTML = `<b>${esc(E.title || '')}</b>${esc(soon ? t('eraSoon') : (E.line || ''))}`;
     $('#ed').hidden = !doneE.length; if (doneE.length) $('#ed').textContent = t('eraDone', { a: doneE[0].n, b: doneE[doneE.length - 1].n });
     if (mapOk === null) mapOk = MAP3D.mount($('#pth'), (n, a) => openLevel(n, a === 'rev'), { verses: refs => call('verses', { refs }), openRef: ref => call('open_ref', { ref }), ret: () => ((HOME || {}).settings || {}).map_return || '', welcome: () => ((HOME || {}).settings || {}).map_welcome || '',
+      talkLines: () => ((HOME || {}).settings || {}).talk_lines || '',
       // Finding the way: the level to play now (any era), going to another era, and the eras before and after this one.
       current: () => { const c = ((HOME || {}).levels || []).find(l => l.state === 'now'); return c ? { n: c.n, era: c.era } : null },
       toEra: e => { era = e; renderMap(); const b = $(`#eras button[data-e="${e}"]`); if (b) b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }) },
