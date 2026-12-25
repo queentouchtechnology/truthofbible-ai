@@ -48,6 +48,7 @@ svg{width:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round
 .quiz .spot.got i{background:none;border-color:#FFE3A3;animation:pu 2.4s ease-in-out infinite;opacity:.8}.quiz .spot svg,.quiz .spot em{display:none}
 .quiz .spot i{width:32px;height:32px;border-width:3px;border-color:#FFC95C;background:radial-gradient(circle,#FFE3A3 0 22%,#0A1230d9 28%);box-shadow:0 0 0 2px #0A1230b0,0 0 18px #FFD98A;opacity:1}
 .spot.edge i{border-style:solid;opacity:1}.spot.edge::after{content:'';position:absolute;left:50%;top:50%;width:0;height:0;border:7px solid transparent;border-left:10px solid #FFC95C;filter:drop-shadow(0 0 2px #0A1230);transform:rotate(var(--ar)) translate(19px,-7px);transform-origin:0 0}
+.m3s{position:absolute;right:10px;top:58px;z-index:3;width:40px!important;height:40px!important;border:1px solid #ffffff55;background:#0A1230b8!important;color:#fff;box-shadow:0 4px 12px #0005;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}.map3d.full .m3s{top:calc(60px + env(safe-area-inset-top));right:12px}
 .snd{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--tx) 8%,var(--bg))}.lh .snd{background:#0A123080;color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .spot.hint i{animation:hi .45s ease-in-out 6 alternate}@keyframes hi{to{transform:scale(1.9);opacity:1}}
 .quiz .spot.yes i{background:#7BD389;border-color:#7BD389;animation:none;opacity:1}.spot.no{animation:sk .35s}@keyframes sk{25%{translate:-6px 0}75%{translate:6px 0}}
@@ -94,7 +95,7 @@ svg{width:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round
 .map3d.full{position:fixed;inset:0;margin:0;border-radius:0;z-index:40;min-height:0}.map3d.full .m3f{top:calc(12px + env(safe-area-inset-top));right:12px}
 </style></head><body>
 <section id="map">
- <div class="mh"><button id="mb" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button><div style="flex:1"><b id="mt">Walk with Jesus</b><small id="ms"></small></div><button class="snd" hidden></button></div>
+ <div class="mh"><button id="mb" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button><div><b id="mt">Walk with Jesus</b><small id="ms"></small></div></div>
  <div class="mc" id="mc"></div>
  <button class="rv" id="rv" hidden></button>
  <div class="eras" id="eras"></div>

@@ -37,6 +37,7 @@
   $('#mb').addEventListener('click', () => call('close'));
   // Sound on/off for this phone (TOB Life Settings can turn sounds off for everyone; then the button hides).
   const SND_ON = '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>', SND_OFF = '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+  window.lifeSndBtns = () => sndBtns();
   function sndBtns() { for (const b of document.querySelectorAll('.snd')) { b.hidden = !SOUND.enabled(); b.innerHTML = SOUND.muted() ? SND_OFF : SND_ON; b.setAttribute('aria-label', t(SOUND.muted() ? 'soundOn' : 'soundOff')) } }
   document.addEventListener('click', e => { const b = e.target.closest('.snd'); if (!b) return; e.stopPropagation(); SOUND.setMuted(!SOUND.muted()); sndBtns() }, true);
 

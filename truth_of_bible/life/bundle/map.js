@@ -31,7 +31,7 @@ const MAP3D = (() => {
     talkEl = document.createElement('button'); talkEl.className = 'vt'; holder.append(talkEl); talkEl.addEventListener('click', e => { e.stopPropagation(); const r = talkEl.dataset.ref; if (r && OPT.openRef) OPT.openRef(r) });
     // One button to see the map on the whole screen, and back.
     const EXP = '<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>', SHR = '<svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
-    const fsb = document.createElement('button'); fsb.className = 'm3f'; holder.append(fsb);
+    const fsb = document.createElement('button'); fsb.className = 'm3f'; holder.append(fsb); const sb = document.createElement('button'); sb.className = 'snd m3s'; sb.hidden = true; holder.append(sb); if (window.lifeSndBtns) window.lifeSndBtns();
     const setFull = on => { holder.classList.toggle('full', on); fsb.innerHTML = on ? SHR : EXP; fsb.setAttribute('aria-label', t(on ? 'smallMap' : 'fullMap')); if (c3) { size(); go() } };
     fsb.addEventListener('click', e => { e.stopPropagation(); setFull(!holder.classList.contains('full')) }); setFull(false);
     window.lifeMapFull = () => { if (holder.classList.contains('full')) { setFull(false); return true } return false }; cv2.style.touchAction = 'none';
