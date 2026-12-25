@@ -8,7 +8,7 @@ const MAP3D = (() => {
   let TALKS = [], TALK = null, OPT = {}, talkEl = null; const TCACHE = {};
   const G = { M: '#9E3B2F', K: '#B7862E', L: '#4E7A4A', J: '#2F5D8A' };
 
-  function clear() { TICK = []; CC3 = null; UX.forEach(u => u.b.remove()); UX = []; bub = null; hideTalk(); TALKS = []; if (S3) { L.forget(S3); S3.traverse(n => { if (n.geometry && n.geometry !== ball && n.geometry !== box && !L.isShared(n.geometry)) n.geometry.dispose(); if (n.material) (Array.isArray(n.material) ? n.material : [n.material]).forEach(x => x.dispose()) }); } S3 = null; ui3.forEach(u => { u.b.remove(); u.l.remove() }); ui3 = [] }
+  function clear() { TICK = []; CC3 = null; if (EV) EV.hidden = true; UX.forEach(u => u.b.remove()); UX = []; bub = null; hideTalk(); TALKS = []; if (S3) { L.forget(S3); S3.traverse(n => { if (n.geometry && n.geometry !== ball && n.geometry !== box && !L.isShared(n.geometry)) n.geometry.dispose(); if (n.material) (Array.isArray(n.material) ? n.material : [n.material]).forEach(x => x.dispose()) }); } S3 = null; ui3.forEach(u => { u.b.remove(); u.l.remove() }); ui3 = [] }
 
   // Little moving waves on the sea: a soft ripple pattern that tiles and slides slowly.
   let WV = null;
@@ -35,12 +35,16 @@ const MAP3D = (() => {
     // For anyone who gets lost: back to the start view (the needle shows how far the map is turned), and fly to the level
     // to play now (it glows). The way to other eras is the sign at each end of the road.
     const nav = document.createElement('div'); nav.className = 'm3nav';
-    nav.innerHTML = `<button class="m3r" aria-label="${esc(t('recenter'))}"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path class="nd" d="M12 5l2.6 7H9.4z" fill="#E2B24C" stroke="none"/><path d="M12 19l-2.6-7h5.2z" fill="#ffffff88" stroke="none"/></svg></button><button class="m3c" aria-label="${esc(t('myLevel'))}"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg><b></b></button>`;
-    holder.append(nav); NAVR = nav.querySelector('.m3r'); NAVC = nav.querySelector('.m3c');
+    nav.innerHTML = `<button class="m3r" aria-label="${esc(t('recenter'))}"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path class="nd" d="M12 5l2.6 7H9.4z" fill="#E2B24C" stroke="none"/><path d="M12 19l-2.6-7h5.2z" fill="#ffffff88" stroke="none"/></svg></button><button class="m3c" aria-label="${esc(t('myLevel'))}"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg><b></b></button><button class="m3v" aria-label="${esc(t('eras'))}"><svg viewBox="0 0 24 24"><path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3z"/><path d="M9 4v13M15 7v13"/></svg></button>`;
+    holder.append(nav);
+    // All the eras in one short list: one tap goes to any of them (the road-end signs only reach the next one).
+    EV = document.createElement('div'); EV.className = 'm3list'; EV.hidden = true; holder.append(EV);
+    nav.querySelector('.m3v').addEventListener('click', e => { e.stopPropagation(); eraList(EV.hidden) });
+    EV.addEventListener('click', e => { e.stopPropagation(); const r = e.target.closest('[data-e]'); if (r) { eraList(false); if (OPT.toEra) OPT.toEra(+r.dataset.e) } else if (e.target.closest('.x') || e.target === EV) eraList(false) }); NAVR = nav.querySelector('.m3r'); NAVC = nav.querySelector('.m3c');
     NAVR.addEventListener('click', e => { e.stopPropagation(); recenter() }); NAVC.addEventListener('click', e => { e.stopPropagation(); toCurrent() });
     const setFull = on => { holder.classList.toggle('full', on); fsb.innerHTML = on ? SHR : EXP; fsb.setAttribute('aria-label', t(on ? 'smallMap' : 'fullMap')); if (c3) { size(); go() } };
     fsb.addEventListener('click', e => { e.stopPropagation(); setFull(!holder.classList.contains('full')) }); setFull(false);
-    window.lifeMapFull = () => { if (holder.classList.contains('full')) { setFull(false); return true } return false }; cv2.style.touchAction = 'none';
+    window.lifeMapFull = () => { if (EV && !EV.hidden) { EV.hidden = true; return true } if (holder.classList.contains('full')) { setFull(false); return true } return false }; cv2.style.touchAction = 'none';
     // Free camera: one finger moves anywhere, two fingers pinch to zoom, twist to turn and slide up or down to tilt.
     // With a mouse: drag to move, right-drag or Shift-drag to turn and tilt, wheel to zoom.
     cv2.addEventListener('contextmenu', e => e.preventDefault());
@@ -201,7 +205,13 @@ const MAP3D = (() => {
     START = focus; zMin = -(N - 1) * SP - (ei && ei.next ? 5 : 1); zMax = ei && ei.prev ? 4.5 : 1; size(); jump(focus); navState()
   }
   // The buttons that help people find their way (see mount).
-  let NAVR = null, NAVC = null, UX = [], START = 0, GLOW = null, tipT = 0;
+  let NAVR = null, NAVC = null, EV = null, UX = [], START = 0, GLOW = null, tipT = 0;
+  function eraList(on) {
+    if (!EV) return; if (!on) { EV.hidden = true; return }
+    const L0 = (OPT.eraList && OPT.eraList()) || []; if (!L0.length) return;
+    EV.innerHTML = `<div class="sh"><div class="hd"><b>${esc(t('eras'))}</b><button class="x" aria-label="close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="ls">${L0.map(e => `<button data-e="${e.i}" class="${e.cur ? 'on' : ''}${e.open ? '' : ' lk'}"><i>${esc(e.numeral)}</i><span><b>${esc(e.title)}</b><small>${e.open ? esc(t('eraDoneOf', { a: e.done, b: e.total })) : esc(t(e.soon ? 'soon' : 'locked'))}${e.now ? ` · <em>${esc(t('eraNow'))}</em>` : ''}</small><u><s style="width:${e.total ? Math.round(e.done / e.total * 100) : 0}%"></s></u></span>${e.cur ? `<q>${esc(t('eraHere'))}</q>` : e.open ? '' : '<svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'}</button>`).join('')}</div></div>`;
+    EV.hidden = false; const c = EV.querySelector('.on'); if (c) c.scrollIntoView({ block: 'center' })
+  }
   function tip(s) { hint.textContent = s; hint.style.opacity = 1; clearTimeout(tipT); tipT = setTimeout(() => { hint.style.opacity = 0 }, 3200) }
   function navState() {
     const cur = OPT.current && OPT.current();

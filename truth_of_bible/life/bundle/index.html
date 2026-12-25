@@ -111,6 +111,16 @@ svg{width:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round
 .m3l.seek{outline:2px solid #FFD27A;outline-offset:2px}
 .m3x{position:absolute;left:0;top:0;transform:translate(-50%,-50%);z-index:1;border:0;border-radius:16px;padding:7px 14px;background:#0A1230e0;color:#FFE3A3;font:600 12px Poppins,sans-serif;box-shadow:0 6px 16px #0006,0 0 0 2px #E2B24C88;white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis}.m3x small{display:block;font-weight:400;font-size:10px;color:#ffffffaa}
 .m3h{max-width:86%;white-space:normal!important;text-align:center}
+
+/* The Eras list: a sheet over the map, one row per era with progress; the open era is marked, locked ones are dimmed */
+.m3list{position:absolute;inset:0;z-index:5;background:#0007;display:flex;align-items:flex-end;animation:m3f .2s}@keyframes m3f{from{opacity:0}}
+.m3list .sh{width:100%;max-height:78%;display:flex;flex-direction:column;background:#101A33f2;color:#fff;border-radius:20px 20px 0 0;padding:6px 0 calc(10px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px #0008;animation:m3u .28s cubic-bezier(.2,.9,.3,1)}@keyframes m3u{from{transform:translateY(40%)}}
+.m3list .hd{display:flex;align-items:center;justify-content:space-between;padding:8px 12px 6px 18px}.m3list .hd b{font:600 16px Poppins,sans-serif}.m3list .x{width:36px;height:36px;border-radius:99px;background:#ffffff14;display:grid;place-items:center}.m3list .x svg{width:18px}
+.m3list .ls{overflow:auto;padding:0 10px;overscroll-behavior:contain}.m3list .ls>button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:9px 10px;border-radius:16px;margin:2px 0}.m3list .ls>button:active{background:#ffffff12}
+.m3list .ls>button.on{background:#E2B24C22;box-shadow:inset 0 0 0 1.5px #E2B24C}.m3list i{flex:none;width:38px;height:38px;border-radius:99px;display:grid;place-items:center;background:#E2B24C;color:#1C1405;font:700 13px Poppins,sans-serif;font-style:normal}
+.m3list .lk i{background:#ffffff1f;color:#ffffffaa}.m3list .lk b{color:#ffffffaa}.m3list span{flex:1;display:flex;flex-direction:column;gap:2px}.m3list span b{font:600 14px/1.25 Poppins,sans-serif}.m3list small{font:400 12px Poppins,sans-serif;color:#ffffffa0}.m3list small em{font-style:normal;color:#FFD27A;font-weight:600}
+.m3list u{display:block;height:4px;border-radius:2px;background:#ffffff1a;overflow:hidden;margin-top:3px}.m3list u s{display:block;height:100%;background:#E2B24C;border-radius:2px}
+.m3list q{flex:none;font:600 11px Poppins,sans-serif;color:#1C1405;background:#E2B24C;border-radius:99px;padding:3px 10px}.m3list q::before,.m3list q::after{content:none}.m3list .lock{flex:none;width:18px;color:#ffffff80}
 </style></head><body>
 <section id="map">
  <div class="mh"><button id="mb" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button><div><b id="mt">Walk with Jesus</b><small id="ms"></small></div></div>

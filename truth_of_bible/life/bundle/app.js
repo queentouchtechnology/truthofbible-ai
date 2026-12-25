@@ -34,6 +34,7 @@
       current: () => { const c = ((HOME || {}).levels || []).find(l => l.state === 'now'); return c ? { n: c.n, era: c.era } : null },
       toEra: e => { era = e; renderMap(); const b = $(`#eras button[data-e="${e}"]`); if (b) b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }) },
       era: d => { const n = ((HOME || {}).eras || []).length, e = era + d; if (e < 0 || e >= n) return; era = e; renderMap(); const b = $(`#eras button[data-e="${e}"]`); if (b) b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }) },
+      eraList: () => { const E = (HOME || {}).eras || [], LV = (HOME || {}).levels || []; return E.map((e, i) => { const l = LV.filter(x => x.era === i); return { i, numeral: e.numeral, title: e.title, total: l.length, done: l.filter(x => x.state === 'done').length, now: l.some(x => x.state === 'now'), open: l.some(x => x.state === 'done' || x.state === 'now'), soon: l.length > 0 && l.every(x => x.state === 'soon'), cur: i === era } }) },
       eraInfo: () => { const E = (HOME || {}).eras || []; return { cur: E[era], prev: E[era - 1], next: E[era + 1] } } });
     const focus = (lv.find(l => l.state === 'now') || lv.find(l => l.due) || doneE[doneE.length - 1] || lv[0] || {}).n;
     if (mapOk) MAP3D.show(lv, focus);
