@@ -30,6 +30,16 @@
   "sound_on",
   "music_on",
   "sound_volume",
+  "section_models",
+  "models_on",
+  "models_max",
+  "models_each",
+  "column_break_models",
+  "plants_on",
+  "trees_max",
+  "rocks_max",
+  "models_first",
+  "models_wait",
   "section_bundle",
   "use_built_in",
   "bundle",
@@ -170,6 +180,72 @@
    "description": "How loud sounds and music are. 70 is a calm level."
   },
   {
+   "fieldname": "section_models",
+   "fieldtype": "Section Break",
+   "label": "Real animals and plants",
+   "description": "Free 3D models (CC0) used in place of the shapes made in code. Animals far away and anything past these limits stay made in code, so phones stay smooth."
+  },
+  {
+   "fieldname": "models_on",
+   "fieldtype": "Check",
+   "label": "Real 3D animals",
+   "default": "1",
+   "description": "Sheep, donkeys, deer, dogs and birds walk, graze and fly as real models."
+  },
+  {
+   "fieldname": "models_max",
+   "fieldtype": "Int",
+   "label": "Most real animals in one scene",
+   "default": "40",
+   "depends_on": "models_on"
+  },
+  {
+   "fieldname": "models_each",
+   "fieldtype": "Int",
+   "label": "Most of one kind in one scene",
+   "default": "14",
+   "depends_on": "models_on"
+  },
+  {
+   "fieldname": "column_break_models",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "plants_on",
+   "fieldtype": "Check",
+   "label": "Real trees and rocks",
+   "default": "1",
+   "description": "Olive trees, shade trees and rocks from the nature kit."
+  },
+  {
+   "fieldname": "trees_max",
+   "fieldtype": "Int",
+   "label": "Most real trees of each kind in one scene",
+   "default": "8",
+   "depends_on": "plants_on"
+  },
+  {
+   "fieldname": "rocks_max",
+   "fieldtype": "Int",
+   "label": "Most real rocks in one scene",
+   "default": "40",
+   "depends_on": "plants_on"
+  },
+  {
+   "fieldname": "models_first",
+   "fieldtype": "Data",
+   "label": "Load these first",
+   "default": "sheep, donkey, deer, dog, bird, olive, tree, rock",
+   "description": "Loaded before the map or a level opens. Others: ox, cow, horse, whitehorse, stag, alpaca, husky, fox, wolf, dove, chick, fish, bush, bushf, flowers, plant, fern."
+  },
+  {
+   "fieldname": "models_wait",
+   "fieldtype": "Int",
+   "label": "Wait for them at most (seconds)",
+   "default": "3",
+   "description": "After this the scene opens anyway, with the shapes made in code for anything not loaded yet."
+  },
+  {
    "fieldname": "section_bundle",
    "fieldtype": "Section Break",
    "label": "Scene files",
@@ -226,5 +302,5 @@
   }
  ],
  "links": [],
- "modified": "2026-12-25 15:30:00.000000"
+ "modified": "2026-12-25 19:30:00.000000"
 }

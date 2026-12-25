@@ -27,7 +27,10 @@ const SCENERY = (() => {
     const g = new T.Group(); g.scale.setScalar(s); p.add(g); const m = MC('bird' + col, () => M(col, { roughness: .8, side: T.DoubleSide }));
     add(g, BIRD_BODY(), m, 0, 0, 0, [.11, .04, .04]).castShadow = false; add(g, BIRD_BODY(), m, .1, .02, 0, [.035, .03, .03]).castShadow = false;
     const w = []; for (const q of [-1, 1]) { const pv = new T.Group(); g.add(pv); const wm = new T.Mesh(WING(), m); wm.scale.set(1, 1, q); pv.add(wm); w.push(pv) }
-    g.userData.wings = w; return g;
+    g.userData.wings = w;
+    // A real bird when its model is ready (not the little butterflies); the code-made wings stay hidden.
+    if (s >= .75 && window.MODELS) { const c = new T.Color(col), white = c.r > .8 && c.g > .8 && c.b > .8, md = MODELS.swap(g, white ? 'dove' : 'bird', .3, white ? {} : { color: col }); if (md) g.children.forEach(k => { if (k !== md) k.visible = false }) }
+    return g;
   }
   const flap = (b, t, sp = 11, amp = .75) => { const [a, c] = b.userData.wings, v = Math.sin(t * sp) * amp; a.rotation.x = -v; c.rotation.x = v };
   // A deer, goat or gazelle: slender body, long legs, a head that dips to graze.
@@ -43,6 +46,8 @@ const SCENERY = (() => {
     const tail = add(b, G('tail' + (kind === 'dog'), () => new T.ConeGeometry(.03, kind === 'dog' ? .32 : .1, 6)), m, -.42 * s, .7 * s, 0); tail.rotation.z = kind === 'dog' ? .9 : 2.2;
     const legs = []; for (const [lx, lz, ph] of [[.26, .09, 0], [.26, -.09, 3.14], [-.28, .09, .9], [-.28, -.09, 4.04]]) { const hip = new T.Group(); hip.position.set(lx * s, .6 * s, lz * s); b.add(hip); add(hip, limb([V(0, .05 * s), V(.01, -.28 * s), V(0, -.58 * s)], .045 * s, .02 * s, 6), m); add(hip, ball, d, .01, -.6 * s, 0, [.03, .02, .025]); legs.push({ hip, ph }) }
     if (kind === 'dog') { const hips = new Set(legs.map(l => l.hip)); b.children.forEach(c => { if (!hips.has(c)) c.position.y -= .27 * s }); legs.forEach(l => { l.hip.position.y -= .27 * s; l.hip.scale.y = .55 }); neck.scale.setScalar(1.15) }
+    // A real deer, gazelle or dog when its model is ready; the code-made body stays hidden so its neck and legs can still be read.
+    const mk = { deer: 'deer', gazelle: 'deer', dog: 'dog' }[kind], md = mk && window.MODELS && MODELS.swap(g, mk, kind === 'dog' ? .62 : kind === 'gazelle' ? .95 : 1.15); if (md) b.visible = false;
     return { g, b, neck, legs, s, tail };
   }
   // A small fishing boat: wooden hull, ribs, benches; one with a sail.

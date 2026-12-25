@@ -57,6 +57,11 @@ def _tr(rows, field: str, lang: str, english: str | None, fallback: bool = True)
 # --- settings --------------------------------------------------------------
 
 
+def _num(value, fallback: int) -> int:
+	"""A setting that may be left empty: empty means the fallback, never zero."""
+	return max(0, cint(value)) if value not in (None, "") else fallback
+
+
 def settings() -> dict:
 	def make():
 		s = frappe.get_cached_doc("TOB Life Settings")
@@ -71,6 +76,11 @@ def settings() -> dict:
 			"map_welcome": (s.get("map_welcome") or "").strip(),
 			"sound_on": cint(s.get("sound_on")), "music_on": cint(s.get("music_on")),
 			"sound_volume": max(0, min(100, cint(s.get("sound_volume")) if s.get("sound_volume") is not None else 70)),
+			# Real animals and plants: an empty number means the scene's own fallback.
+			"models": {"on": cint(s.get("models_on")), "plants": cint(s.get("plants_on")),
+					   "max": _num(s.get("models_max"), 40), "each": _num(s.get("models_each"), 14),
+					   "trees": _num(s.get("trees_max"), 8), "rocks": _num(s.get("rocks_max"), 40),
+					   "first": (s.get("models_first") or "").strip(), "wait": _num(s.get("models_wait"), 3)},
 		}
 	s = _cached("settings", make)
 	if not (s["order"] or s["match"] or s["retell"]):
@@ -178,7 +188,7 @@ def home(user: str | None, language: str | None = None) -> dict:
 		"stats": {"done": sum(1 for l in levels if l["state"] == "done"), "playable": sum(1 for e in _events() if e["playable"]),
 				  "xp": xp, "due": sum(1 for l in levels if l["due"])},
 		"settings": {**{k: s[k] for k in DEFAULTS}, "review_days": s["review_days"], "map_return": s["map_return"] if s["map_talks"] else "",
-			"sound_on": s["sound_on"], "music_on": s["music_on"], "sound_volume": s["sound_volume"], "english_only": s["english_only"],
+			"sound_on": s["sound_on"], "music_on": s["music_on"], "sound_volume": s["sound_volume"], "english_only": s["english_only"], "models": s["models"],
 			"map_welcome": s["map_welcome"] if (lang == "en" or s["map_welcome"] != "Welcome to Jerusalem") else ""},
 	}
 

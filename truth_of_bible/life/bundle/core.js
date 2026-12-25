@@ -202,6 +202,7 @@ const LIFE3D = (() => {
     return { g, b, neck, r, gi, legs, off: off || 0, x, z }
   }
   // A donkey: smaller than a camel, no hump, long ears. Optionally Mary rides it.
+  const DK_BACK = .76; // Back of the model donkey (1.38 long), where the rider sits.
   function donkey(p, x, z, s, rider, child) {
     const g = new T.Group(); g.position.set(x, 0, z); g.scale.setScalar(s); p.add(g); const b = new T.Group(); g.add(b); const m = MT(0x8a8178, 'hair', [3, 3]), mz = M(0x5f5850), lt = M(0xd8d2c8);
     add(b, ball, m, 0, 1.05, 0, [.62, .3, .27]); add(b, ball, lt, .05, .93, 0, [.5, .16, .22]);
@@ -210,11 +211,14 @@ const LIFE3D = (() => {
     add(b, limb([V(-.6, 1.1), V(-.72, .85), V(-.7, .6)], .035, .02), mz);
     add(b, box, M(0x7c1728), -.02, 1.33, 0, [.5, .05, .56]);
     const legs = []; for (const [lx, lz, ph1] of [[.4, .14, 0], [.4, -.14, 3.14], [-.42, .14, .9], [-.42, -.14, 4.04]]) { const hip = new T.Group(); hip.position.set(lx, .95, lz); b.add(hip); add(hip, limb([V(0, .05), V(0, -.42)], .1, .06), m); const kn = new T.Group(); kn.position.y = -.42; hip.add(kn); add(kn, limb([V(0, 0), V(0, -.5)], .05, .04), m); add(kn, ball, mz, .02, -.52, 0, [.06, .04, .06]); legs.push({ hip, kn, ph1, back: lx < 0 }) }
-    let r = null; if (rider) { r = person(b, -.05, 1.12, 0, .78, 0xe6d6c4, { veil: 0x2f62b5 }); if (child) baby(r, .34, .9, 0, 1.1) }
+    // A real donkey when its model is ready: the shapes above stay (hidden) so the rider, baskets and head positions still work.
+    const md = window.MODELS && MODELS.swap(g, 'donkey', 1.38); if (md) { b.children.forEach(c => c.visible = false); add(b, box, M(0x7c1728), -.04, DK_BACK + .02, 0, [.42, .04, .5]) }
+    let r = null; if (rider) { r = person(b, -.05, md ? DK_BACK - .2 : 1.12, 0, .78, 0xe6d6c4, { veil: 0x2f62b5 }); if (child) baby(r, .34, .9, 0, 1.1) }
     return { g, b, neck, r, legs, off: 0, x, z }
   }
   function sheep(p, x, z, r = 0, s = 1) {
     const g0 = new T.Group(); g0.position.set(x, 0, z); g0.rotation.y = r; g0.scale.setScalar(s); p.add(g0); const g = new T.Group(); g0.add(g); touch(g0, 'sheep', { hop: g, y: .4, by: .7, r: .45 }); const f = MC('wool', () => MT(0xf3e9d8, 'thatch', [2, 2], { roughness: 1 })), d = M(0x5a4236);
+    if (window.MODELS && MODELS.swap(g, 'sheep', .72)) return g0; // A real sheep when its model is ready.
     for (let i = 0; i < 16; i++) add(g, ball, f, (rnd() - .5) * .36, .32 + (rnd() - .5) * .14, (rnd() - .5) * .18, [.12, .11, .11]); add(g, ball, d, .31, .4, 0, [.1, .075, .07]); add(g, ball, f, .25, .47, 0, [.07, .06, .07]);
     for (const a of [-.13, .13]) for (const b of [-.07, .07]) add(g, limb([V(a, .25, b), V(a, 0, b)], .028, .024), d); return g0
   }
@@ -228,10 +232,14 @@ const LIFE3D = (() => {
   const CLUMP = i => G('clump' + i, () => lumpy(new T.SphereGeometry(1, 22, 16), .3, 1.4, i * 7.3));
   function tree(p, x, z, s = 1, c = 0x4f8a3e) {
     const g = new T.Group(); g.position.set(x, 0, z); g.scale.setScalar(s); p.add(g); const olive = c === 0x8a9a5e, col = olive ? 0x7c8c5a : c;
-    const bark = MC('bark' + olive, () => MT(olive ? 0x6a5a48 : 0x5e4430, 'bark', [2, 3])), lf = MC('leaf' + col, () => MT(col, 'leaf', [3, 3], { roughness: .85 }));
-    const tw = (rnd() - .5) * .3; add(g, limb([V(0, 0), V(.1 + tw, .35, .06), V(-.06, .7, -.05), V(.04 + tw, 1.05, 0)], olive ? .2 : .14, .08, 14), bark);
-    for (let i = 0; i < 3; i++) { const a = i * 2.1 + rnd(); add(g, limb([V(.03, .9, 0), V(Math.cos(a) * .3, 1.2, Math.sin(a) * .3), V(Math.cos(a) * .52, 1.42, Math.sin(a) * .52)], .07, .03, 8), bark) }
-    const n = olive ? 7 : 6; for (let i = 0; i < n; i++) { const a = i / n * 6.283 + rnd(), r = i ? (olive ? .55 : .42) : 0, k = (olive ? .42 : .48) + rnd() * .16; const cl = add(g, CLUMP(i % 3), lf, Math.cos(a) * r, (olive ? 1.45 : 1.6) + (i ? rnd() * .3 : .35), Math.sin(a) * r, [k * 1.1, k * (olive ? .7 : .9), k * 1.1]); cl.rotation.y = rnd() * 6 }
+    // A real olive or shade tree from the nature kit when it is ready; otherwise the tree made in code.
+    const real = window.MODELS && MODELS.prop(g, olive ? 'olive' : 'tree', olive ? 2.1 : 2.5);
+    if (!real) {
+      const bark = MC('bark' + olive, () => MT(olive ? 0x6a5a48 : 0x5e4430, 'bark', [2, 3])), lf = MC('leaf' + col, () => MT(col, 'leaf', [3, 3], { roughness: .85 }));
+      const tw = (rnd() - .5) * .3; add(g, limb([V(0, 0), V(.1 + tw, .35, .06), V(-.06, .7, -.05), V(.04 + tw, 1.05, 0)], olive ? .2 : .14, .08, 14), bark);
+      for (let i = 0; i < 3; i++) { const a = i * 2.1 + rnd(); add(g, limb([V(.03, .9, 0), V(Math.cos(a) * .3, 1.2, Math.sin(a) * .3), V(Math.cos(a) * .52, 1.42, Math.sin(a) * .52)], .07, .03, 8), bark) }
+      const n = olive ? 7 : 6; for (let i = 0; i < n; i++) { const a = i / n * 6.283 + rnd(), r = i ? (olive ? .55 : .42) : 0, k = (olive ? .42 : .48) + rnd() * .16; const cl = add(g, CLUMP(i % 3), lf, Math.cos(a) * r, (olive ? 1.45 : 1.6) + (i ? rnd() * .3 : .35), Math.sin(a) * r, [k * 1.1, k * (olive ? .7 : .9), k * 1.1]); cl.rotation.y = rnd() * 6 }
+    }
     touch(g, 'tree', { y: 1.4, by: 2.3, r: .9, on: e => burst(rootOf(e.o), e.o.localToWorld(new T.Vector3(0, 1.7, 0)), 'leaf', 14) });
     return g
   }
@@ -289,7 +297,8 @@ const LIFE3D = (() => {
   }
   // Frees what a group made (shared geometries stay).
   function dispose(o) {
-    o.traverse(n => { if (n.geometry && !SHARED.has(n.geometry)) n.geometry.dispose(); const m = n.material; if (m) (Array.isArray(m) ? m : [m]).forEach(x => { if (x.map && x.map !== soft && !x.map.userData.keep) x.map.dispose(); x.dispose() }) });
+    o.traverse(n => { if (n.userData.shared) return; if (n.geometry && !SHARED.has(n.geometry)) n.geometry.dispose(); // Real animal models share their shapes across scenes.
+      const m = n.material; if (m) (Array.isArray(m) ? m : [m]).forEach(x => { if (x.map && x.map !== soft && !x.map.userData.keep) x.map.dispose(); x.dispose() }) });
     const dead = new Set(); o.traverse(n => dead.add(n)); LIVE = LIVE.filter(a => !dead.has(a.g)); BLOBS = BLOBS.filter(b => !dead.has(b[0]) && !dead.has(b[1])); TK = TK.filter(e => !dead.has(e.o));
     if (o.parent) o.parent.remove(o)
   }

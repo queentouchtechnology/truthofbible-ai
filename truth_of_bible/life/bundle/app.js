@@ -76,6 +76,7 @@
     showView('level'); lp.innerHTML = `<p class="ld">${esc(t('loading'))}</p>`; stgEl.innerHTML = ''; lh.querySelector('b').textContent = t('level', { n }); lh.querySelector('small').textContent = '';
     const d = await call('level', { n, review: !!asReview });
     if (!d || !d.moments || !d.moments.length) { lp.innerHTML = `<p class="ld">${esc(t('offline'))}</p><div class="row"><button class="pb s" data-a="map">${esc(t('toMap'))}</button><button class="pb" data-a="retry" data-n="${n}">${esc(t('retry'))}</button></div>`; return }
+    if (window.MODELS) await MODELS.ready; // Real animals (if switched on) are ready before the road is built.
     disposeLevel(); LV = d; N = d.moments.length;
     lh.querySelector('b').textContent = `${t('level', { n: d.n })} · ${d.title}`; lh.querySelector('small').textContent = d.refs || '';
     S = new T.Scene(); road = ROAD.build(S, d.road || {}, d.moments); cam.fov = road.fov || 50; S.environment = L.env(R, (d.road || {}).kit === 'christmas' ? 'night' : ((d.road || {}).time || 'day'));
@@ -337,14 +338,14 @@
     const f = vg ? .45 : 1; SOUND.mix({ wind: (desert ? .9 : heaven ? .25 : .4) * f, birds: night || heaven ? 0 : (desert ? .25 : .8) * f, night: night ? f : 0, town: town * (night ? .3 : 1) * f, fire: fire * f, water: water * f, sea: 0 })
   }
   function placeBub(w, h) { if (!bub) return; if (vt > bub.until || vg) { bub = null; bubEl.classList.remove('on'); return } cam.updateMatrixWorld(); const o = onScreen(bub.e, w, h, bub.e.by != null ? bub.e.by : bub.e.y + .8); if (!o) { bubEl.style.opacity = 0; return } bubEl.style.opacity = ''; bubEl.style.left = Math.max(70, Math.min(w - 70, o.x)) + 'px'; bubEl.style.top = Math.max(110, o.y) + 'px' }
-  function loop(n) { if (!running) return; const dt = Math.min(.05, last ? (n - last) / 1000 : 0); last = n; if (!document.hidden) draw(dt); requestAnimationFrame(loop) }
+  function loop(n) { if (!running) return; const dt = Math.min(.05, last ? (n - last) / 1000 : 0); last = n; if (!document.hidden) { draw(dt); if (window.MODELS) MODELS.tick() } requestAnimationFrame(loop) }
 
   function toast(s) { const d = $('#toast'); d.textContent = s; d.style.bottom = !views.level.hidden && lp.offsetHeight && !lf.classList.contains('look') ? (lp.offsetHeight + 28) + 'px' : ''; d.classList.add('on'); clearTimeout(d._t); d._t = setTimeout(() => d.classList.remove('on'), 3200) }
 
   // ---- Start ----
   (async () => {
     const h = await call('home'); if (!h) { $('#mc').textContent = t('offline'); return }
-    HOME = h; SOUND.config(h.settings); sndBtns(); window.LIFE_LANG = (h.settings || {}).english_only ? 'en' : (h.lang || 'en'); document.documentElement.lang = window.LIFE_LANG; theme(h.theme);
+    HOME = h; SOUND.config(h.settings); if (window.MODELS) MODELS.config((h.settings || {}).models); sndBtns(); window.LIFE_LANG = (h.settings || {}).english_only ? 'en' : (h.lang || 'en'); document.documentElement.lang = window.LIFE_LANG; theme(h.theme);
     const cur = (h.levels || []).find(l => l.state === 'now') || (h.levels || [])[0]; era = cur ? cur.era : 0;
     showView('map'); renderMap(); if (h.open) openLevel(h.open, false)
   })();
