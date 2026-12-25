@@ -8,7 +8,7 @@ const MAP3D = (() => {
   let TALKS = [], TALK = null, OPT = {}, talkEl = null; const TCACHE = {};
   const G = { M: '#9E3B2F', K: '#B7862E', L: '#4E7A4A', J: '#2F5D8A' };
 
-  function clear() { TICK = []; CC3 = null; bub = null; hideTalk(); TALKS = []; if (S3) { L.forget(S3); S3.traverse(n => { if (n.geometry && n.geometry !== ball && n.geometry !== box && !L.isShared(n.geometry)) n.geometry.dispose(); if (n.material) (Array.isArray(n.material) ? n.material : [n.material]).forEach(x => x.dispose()) }); } S3 = null; ui3.forEach(u => { u.b.remove(); u.l.remove() }); ui3 = [] }
+  function clear() { TICK = []; CC3 = null; UX.forEach(u => u.b.remove()); UX = []; bub = null; hideTalk(); TALKS = []; if (S3) { L.forget(S3); S3.traverse(n => { if (n.geometry && n.geometry !== ball && n.geometry !== box && !L.isShared(n.geometry)) n.geometry.dispose(); if (n.material) (Array.isArray(n.material) ? n.material : [n.material]).forEach(x => x.dispose()) }); } S3 = null; ui3.forEach(u => { u.b.remove(); u.l.remove() }); ui3 = [] }
 
   // Little moving waves on the sea: a soft ripple pattern that tiles and slides slowly.
   let WV = null;
@@ -32,6 +32,14 @@ const MAP3D = (() => {
     // One button to see the map on the whole screen, and back.
     const EXP = '<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>', SHR = '<svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
     const fsb = document.createElement('button'); fsb.className = 'm3f'; holder.append(fsb); const sb = document.createElement('button'); sb.className = 'snd m3s'; sb.hidden = true; holder.append(sb); if (window.lifeSndBtns) window.lifeSndBtns();
+    // For anyone who gets lost: back to the start view (the needle shows how far the map is turned), fly to the level
+    // to play now (it glows), and in full screen the era with arrows to the one before and after.
+    const nav = document.createElement('div'); nav.className = 'm3nav';
+    nav.innerHTML = `<button class="m3r" aria-label="${esc(t('recenter'))}"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path class="nd" d="M12 5l2.6 7H9.4z" fill="#E2B24C" stroke="none"/><path d="M12 19l-2.6-7h5.2z" fill="#ffffff88" stroke="none"/></svg></button><button class="m3c" aria-label="${esc(t('myLevel'))}"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg><b></b></button>`;
+    holder.append(nav); NAVR = nav.querySelector('.m3r'); NAVC = nav.querySelector('.m3c');
+    NAVR.addEventListener('click', e => { e.stopPropagation(); recenter() }); NAVC.addEventListener('click', e => { e.stopPropagation(); toCurrent() });
+    ERA = document.createElement('div'); ERA.className = 'm3e'; ERA.innerHTML = '<button data-d="-1" aria-label="prev">‹</button><span></span><button data-d="1" aria-label="next">›</button>'; holder.append(ERA);
+    ERA.addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('button'); if (b && !b.disabled && OPT.era) OPT.era(+b.dataset.d) });
     const setFull = on => { holder.classList.toggle('full', on); fsb.innerHTML = on ? SHR : EXP; fsb.setAttribute('aria-label', t(on ? 'smallMap' : 'fullMap')); if (c3) { size(); go() } };
     fsb.addEventListener('click', e => { e.stopPropagation(); setFull(!holder.classList.contains('full')) }); setFull(false);
     window.lifeMapFull = () => { if (holder.classList.contains('full')) { setFull(false); return true } return false }; cv2.style.touchAction = 'none';
@@ -56,7 +64,10 @@ const MAP3D = (() => {
       const k = CD3.d * .0021, cy = Math.cos(CD3.yaw), sy = Math.sin(CD3.yaw), mx = -(cy * dx) * k + (-sy) * dy * k, mz = -(-sy * dx) * k + (-cy) * dy * k; CD3.x = clX(CD3.x + mx); CD3.z = cl(CD3.z + mz); CD3.y = 0; vx = mx; vz = mz; go() });
     const up = e => { PT3.delete(e.pointerId); if (PT3.size) { if (drag) { drag.two = null; const q = [...PT3.values()][0]; drag.x = q.x; drag.y = q.y; if (PT3.size >= 2) { const [a, b] = [...PT3.values()]; drag.two = { d: Math.hypot(a.x - b.x, a.y - b.y), a: Math.atan2(b.y - a.y, b.x - a.x), mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2, tilt: null } } } return } if (drag && drag.moved <= 8 && performance.now() - drag.t < 450) { const r = cv2.getBoundingClientRect(); tapAt(drag.x0 - r.left, drag.y0 - r.top) } drag = null; go() }; cv2.addEventListener('pointerup', up); cv2.addEventListener('pointercancel', up);
     holder.addEventListener('wheel', e => { e.preventDefault(); if (e.shiftKey) CD3.yaw -= e.deltaY * .004; else CD3.d = clD(CD3.d * Math.exp(e.deltaY * .0012)); hint.style.opacity = 0; go() }, { passive: false });
-    holder.addEventListener('click', e => { const b = e.target.closest('.m3n'); if (b && !b.disabled) onPick(+b.dataset.n, b.dataset.a) });
+    holder.addEventListener('click', e => { const x = e.target.closest('.m3x'); if (x) { if (OPT.era) OPT.era(+x.dataset.d); return }
+      const b = e.target.closest('.m3n'); if (!b) return;
+      if (b.dataset.a === 'lock' || b.dataset.a === 'soon') { const cur = OPT.current && OPT.current(); tip(b.dataset.a === 'soon' ? t('soon') : cur ? t('lockedTap', { n: cur.n }) : t('locked')); if (cur && b.dataset.a === 'lock') setTimeout(toCurrent, 900); return }
+      onPick(+b.dataset.n, b.dataset.a) });
     new ResizeObserver(() => { size(); go() }).observe(holder); return true
   }
   const cl = z => Math.min(zMax + 2, Math.max(zMin - 4, z)), clX = x => Math.max(-21, Math.min(21, x)), clD = d => Math.max(3.2, Math.min(30, d)), clP = p => Math.max(.32, Math.min(1.3, p));
@@ -65,7 +76,7 @@ const MAP3D = (() => {
   // levels: [{n, title, state:'done'|'now'|'lock'|'soon', score, due, mark, g:'ML'}]; focus: the level to start at.
   function show(levels, focus) {
     if (!R2) return; const key = JSON.stringify(levels.map(l => [l.n, l.state, l.score, l.due, l.mark]));
-    if (key === built && S3) { jump(focus); return }
+    if (key === built && S3) { START = focus; jump(focus); navState(); return }
     // Building the island takes a moment on a phone: show the loading card first, build on the next tick, then fade it out.
     built = key; holder.classList.add('loading'); clearTimeout(show.t); show.t = setTimeout(async () => { if (window.MODELS) await MODELS.ready; try { buildMap(levels, focus) } catch (e) { window.MAP_ERR = String(e && e.stack || e) } requestAnimationFrame(() => requestAnimationFrame(() => holder.classList.remove('loading'))) }, 60)
   }
@@ -178,16 +189,36 @@ const MAP3D = (() => {
     // Level markers and names ride on the road.
     ui3 = levels.map((lv, i) => {
       const b = document.createElement('button'); b.className = 'm3n ' + (lv.state === 'done' ? 'dn' : lv.state === 'now' ? 'now' : 'lock'); b.dataset.n = lv.n;
-      if (lv.state === 'now') b.dataset.a = 'play'; else if (lv.state === 'done') b.dataset.a = lv.due ? 'rev' : 'play'; else b.disabled = true;
+      if (lv.state === 'now') b.dataset.a = 'play'; else if (lv.state === 'done') b.dataset.a = lv.due ? 'rev' : 'play'; else b.dataset.a = lv.state === 'soon' ? 'soon' : 'lock'; // A locked level still answers a tap.
       b.textContent = lv.n; b.setAttribute('aria-label', t('level', { n: lv.n }) + ', ' + lv.title);
       const l = document.createElement('div'); l.className = 'm3l' + (lv.state === 'now' ? ' now' : '');
       const line = lv.state === 'done' ? t('learned', { p: lv.score }) : lv.state === 'now' ? (lv.next ? t('play', { n: lv.next }) : t('playLast')) : lv.state === 'soon' ? t('soon') : (lv.prev ? t('opensAt', { p: lv.unlock, n: lv.prev }) : t('locked'));
       l.innerHTML = `<span class="gs">${[...(lv.g || '')].map(c => `<i style="background:${G[c] || '#888'}"></i>`).join('')}</span>${esc(lv.title)}<small>${esc(line)}</small>${lv.due ? `<span class="rm">${esc(t('rememberTag'))}</span>` : ''}`;
       holder.append(b, l); return { b, l, p: NP[i].clone().setY(.15) }
     });
-    zMin = -(N - 1) * SP - 1; zMax = 1; size(); jump(focus)
+    // Signs at both ends of the road: the era before and the era after, so nobody thinks the story stops here.
+    UX = []; const ei = OPT.eraInfo ? OPT.eraInfo() : null;
+    if (ei) for (const [d, e, p] of [[-1, ei.prev, V(-1.6, .2, 4.2)], [1, ei.next, V(.8, .2, -(N - 1) * SP - 5)]]) { if (!e) continue; const b = document.createElement('button'); b.className = 'm3x' + (d > 0 ? ' nx' : ''); b.dataset.d = d;
+      b.innerHTML = d > 0 ? `<small>${esc(t('nextEra'))}</small>${esc(e.numeral)} · ${esc(e.title)} →` : `<small>${esc(t('prevEra'))}</small>← ${esc(e.numeral)} · ${esc(e.title)}`; holder.append(b); UX.push({ b, p }) }
+    START = focus; zMin = -(N - 1) * SP - (ei && ei.next ? 5 : 1); zMax = ei && ei.prev ? 4.5 : 1; size(); jump(focus); navState()
   }
-  function jump(focus) { const i = Math.max(0, ui3.findIndex(u => +u.b.dataset.n === focus)), z = cl(-i * SP); Object.assign(CD3, { x: roadX(z) * .35, y: 0, z, yaw: 0, p: .75, d: 18.4 }); CC3 = null; go() }
+  // The buttons that help people find their way (see mount).
+  let NAVR = null, NAVC = null, ERA = null, UX = [], START = 0, GLOW = null, tipT = 0;
+  function tip(s) { hint.textContent = s; hint.style.opacity = 1; clearTimeout(tipT); tipT = setTimeout(() => { hint.style.opacity = 0 }, 3200) }
+  function navState() {
+    const cur = OPT.current && OPT.current(), ei = OPT.eraInfo ? OPT.eraInfo() : null;
+    if (NAVC) { NAVC.hidden = !cur; NAVC.querySelector('b').textContent = cur ? cur.n : '' }
+    if (ERA && ei) { ERA.querySelector('span').textContent = `${ei.cur ? ei.cur.numeral + ' · ' + ei.cur.title : ''}`; ERA.querySelector('[data-d="-1"]').disabled = !ei.prev; ERA.querySelector('[data-d="1"]').disabled = !ei.next }
+  }
+  function flyTo(i, d = 9) { const p = ui3[i].p; Object.assign(CD3, { x: clX(p.x), y: 0, z: cl(p.z), yaw: 0, p: .7, d }); hint.style.opacity = 0; go() }
+  function glow(n) { const u = ui3.find(u => +u.b.dataset.n === n); if (!u) return; u.b.classList.remove('seek'); u.l.classList.remove('seek'); void u.b.offsetWidth; u.b.classList.add('seek'); u.l.classList.add('seek'); setTimeout(() => { u.b.classList.remove('seek'); u.l.classList.remove('seek') }, 3300) }
+  // Back to the view the map opened with: straight, tilted, the whole stretch of road in sight. The camera glides there.
+  function recenter() { const i = Math.max(0, ui3.findIndex(u => +u.b.dataset.n === START)), z = cl(-i * SP); Object.assign(CD3, { x: roadX(z) * .35, y: 0, z, yaw: 0, p: .75, d: 18.4 }); go() }
+  // To the level to play now, even when it is on another era's island: the map changes era first, then flies.
+  function toCurrent() { const cur = OPT.current && OPT.current(); if (!cur) return; const i = ui3.findIndex(u => +u.b.dataset.n === cur.n);
+    if (i >= 0) { flyTo(i); setTimeout(() => glow(cur.n), 800) } else if (OPT.toEra) { GLOW = cur.n; OPT.toEra(cur.era) } }
+  function jump(focus) { const i = Math.max(0, ui3.findIndex(u => +u.b.dataset.n === focus)), z = cl(-i * SP); Object.assign(CD3, { x: roadX(z) * .35, y: 0, z, yaw: 0, p: .75, d: 18.4 }); CC3 = null; go();
+    if (GLOW != null) { const n = GLOW, k = ui3.findIndex(u => +u.b.dataset.n === n); GLOW = null; if (k >= 0) setTimeout(() => { flyTo(k); setTimeout(() => glow(n), 800) }, 250) } }
   const roadX = z => { let b = RS[0]; for (const q of RS) if (Math.abs(q.z - z) < Math.abs(b.z - z)) b = q; return b ? b.x : 0 };
   const PV3 = V(0, 0), CP = V(0, 0), CT = V(0, 0); let PF2 = null, SNDAT = null, sndT = 0;
   function frame() {
@@ -197,6 +228,8 @@ const MAP3D = (() => {
     CT.set(CC3.x, CC3.y, CC3.z); CP.set(Math.sin(CC3.yaw) * Math.cos(CC3.p), Math.sin(CC3.p), Math.cos(CC3.yaw) * Math.cos(CC3.p)).multiplyScalar(CC3.d).add(CT);
     c3.position.copy(CP); c3.lookAt(CT); L.camAt(CP); sun.position.set(CT.x + 6, 15, CT.z + 7); sun.target.position.copy(CT); if (PF2) PF2.tick(); if (window.MODELS) MODELS.tick(); R2.render(S3, c3); c3.updateMatrixWorld();
     for (const u of ui3) { PV3.copy(u.p).project(c3); const vis = PV3.z < 1 && PV3.y > -1.2 && PV3.y < 1.15, x = (PV3.x + 1) / 2 * w, y = (1 - PV3.y) / 2 * h, s = Math.min(1.1, Math.max(.62, 17 / c3.position.distanceTo(u.p))); for (const e of [u.b, u.l]) { e.style.display = vis ? '' : 'none'; e.style.left = x + 'px'; e.style.top = y + 'px'; e.style.setProperty('--s', s.toFixed(3)) } }
+    for (const u of UX) { PV3.copy(u.p).project(c3); const vis = PV3.z < 1 && PV3.y > -1.2 && PV3.y < 1.15; u.b.style.display = vis ? '' : 'none'; u.b.style.left = (PV3.x + 1) / 2 * w + 'px'; u.b.style.top = (1 - PV3.y) / 2 * h + 'px' }
+    if (NAVR) { const nd = NAVR.querySelector('svg'); nd.style.transform = `rotate(${(-CC3.yaw * 57.3).toFixed(1)}deg)`; NAVR.classList.toggle('off', Math.abs(Math.atan2(Math.sin(CC3.yaw), Math.cos(CC3.yaw))) > .3 || Math.abs(CC3.d - 18.4) > 6 || Math.abs(CC3.z - CD3.z) > 30) }
     if (bub) { if (mt > bub.until) { bub = null; bubEl.classList.remove('on') } else { const a = bub.e.o.localToWorld(PV3.set(0, bub.e.by != null ? bub.e.by : bub.e.y + .8, 0)); a.project(c3); bubEl.style.left = Math.max(70, Math.min(w - 70, (a.x + 1) / 2 * w)) + 'px'; bubEl.style.top = Math.max(60, (1 - a.y) / 2 * h) + 'px' } }
     if ((sndT += dt) > .5 && typeof SOUND !== 'undefined') { sndT = 0; const near = Math.max(.25, Math.min(1, 1.5 - CC3.d / 16)), a = SNDAT ? SNDAT(CT.x, CT.z) : { sea: 0, water: 0 }; let town = 0, fire = 0, flock = 0; for (const e of L.touches()) { if (rootOf(e.o) !== S3) continue; const k = e.kind; if (!['market', 'synagogue', 'well', 'build', 'leaders', 'neighbours', 'potter', 'smith', 'baker', 'carpenter', 'kids', 'camp', 'fire', 'sheep', 'shepherds'].includes(k)) continue; const d = e.o.getWorldPosition(PV3).distanceTo(CT), q = Math.max(0, 1 - d / 5); if (k === 'camp' || k === 'fire') fire = Math.max(fire, q); else if (k === 'sheep' || k === 'shepherds') flock = Math.max(flock, q); else town = Math.max(town, q) }
       SOUND.mix({ wind: .35 + .3 * (1 - near), birds: .75 * near + .15, sea: Math.max(a.sea, .25 * (1 - near)), water: a.water * near, town: town * near, fire: fire * near, night: 0 }) }

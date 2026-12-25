@@ -28,7 +28,12 @@
     const E = eras[era] || {}, doneE = lv.filter(l => l.state === 'done'), soon = lv.length && lv.every(l => l.state === 'soon');
     $('#et').innerHTML = `<b>${esc(E.title || '')}</b>${esc(soon ? t('eraSoon') : (E.line || ''))}`;
     $('#ed').hidden = !doneE.length; if (doneE.length) $('#ed').textContent = t('eraDone', { a: doneE[0].n, b: doneE[doneE.length - 1].n });
-    if (mapOk === null) mapOk = MAP3D.mount($('#pth'), (n, a) => openLevel(n, a === 'rev'), { verses: refs => call('verses', { refs }), openRef: ref => call('open_ref', { ref }), ret: () => ((HOME || {}).settings || {}).map_return || '', welcome: () => ((HOME || {}).settings || {}).map_welcome || '' });
+    if (mapOk === null) mapOk = MAP3D.mount($('#pth'), (n, a) => openLevel(n, a === 'rev'), { verses: refs => call('verses', { refs }), openRef: ref => call('open_ref', { ref }), ret: () => ((HOME || {}).settings || {}).map_return || '', welcome: () => ((HOME || {}).settings || {}).map_welcome || '',
+      // Finding the way: the level to play now (any era), going to another era, and the eras before and after this one.
+      current: () => { const c = ((HOME || {}).levels || []).find(l => l.state === 'now'); return c ? { n: c.n, era: c.era } : null },
+      toEra: e => { era = e; renderMap(); const b = $(`#eras button[data-e="${e}"]`); if (b) b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }) },
+      era: d => { const n = ((HOME || {}).eras || []).length, e = era + d; if (e < 0 || e >= n) return; era = e; renderMap(); const b = $(`#eras button[data-e="${e}"]`); if (b) b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }) },
+      eraInfo: () => { const E = (HOME || {}).eras || []; return { cur: E[era], prev: E[era - 1], next: E[era + 1] } } });
     const focus = (lv.find(l => l.state === 'now') || lv.find(l => l.due) || doneE[doneE.length - 1] || lv[0] || {}).n;
     if (mapOk) MAP3D.show(lv, focus);
   }

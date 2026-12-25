@@ -99,6 +99,18 @@ svg{width:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round
 .og button{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}.og button:active{transform:scale(.96)}.og button.on{transform:scale(.97)}
 .og button.flash{animation:flash .7s cubic-bezier(.2,.8,.2,1)}@keyframes flash{35%{transform:scale(1.07);box-shadow:0 0 0 3px #FFC95C,0 0 24px #FFD98A}}
 .fdv{transition:none}
+
+/* Finding your way on the map: start view, my level (glows), era signs at the road ends, era arrows in full screen */
+.m3nav{position:absolute;right:10px;top:106px;z-index:3;display:flex;flex-direction:column;gap:8px}.map3d.full .m3nav{top:calc(108px + env(safe-area-inset-top));right:12px}
+.m3nav button{position:relative;width:40px;height:40px;border-radius:99px;border:1px solid #ffffff55;background:#0A1230b8;color:#fff;display:grid;place-items:center;box-shadow:0 4px 12px #0005;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:0}
+.m3nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;transition:transform .15s}.m3nav .m3r.off{border-color:#E2B24C;box-shadow:0 0 0 3px #E2B24C55,0 4px 12px #0005}
+.m3nav .m3c{color:#E2B24C}.m3nav .m3c b{position:absolute;right:-5px;bottom:-5px;min-width:18px;height:18px;border-radius:99px;background:#E2B24C;color:#1C1405;font:700 10px/18px Poppins,sans-serif;padding:0 4px}
+.m3n.seek{animation:seek .8s ease-out 4!important;z-index:2}@keyframes seek{0%{box-shadow:0 0 0 0 #FFD27Aee,0 0 0 0 #FFD27A88}70%{box-shadow:0 0 0 22px #FFD27A00,0 0 0 44px #FFD27A00}100%{box-shadow:0 0 0 0 #FFD27A00}}
+.m3l.seek{outline:2px solid #FFD27A;outline-offset:2px}
+.m3x{position:absolute;left:0;top:0;transform:translate(-50%,-50%);z-index:1;border:0;border-radius:16px;padding:7px 14px;background:#0A1230e0;color:#FFE3A3;font:600 12px Poppins,sans-serif;box-shadow:0 6px 16px #0006,0 0 0 2px #E2B24C88;white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis}.m3x small{display:block;font-weight:400;font-size:10px;color:#ffffffaa}
+.m3e{display:none}.map3d.full .m3e{display:flex;align-items:center;gap:4px;position:absolute;left:12px;top:calc(12px + env(safe-area-inset-top));z-index:3;max-width:calc(100% - 80px);padding:4px;border-radius:99px;background:#0A1230cc;color:#fff;font:600 12px Poppins,sans-serif;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.m3e span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}.m3e button{flex:none;width:30px;height:30px;border:0;border-radius:99px;background:#E2B24C;color:#1C1405;font:700 18px/1 Poppins,sans-serif}.m3e button:disabled{opacity:.3}
+.m3h{max-width:86%;white-space:normal!important;text-align:center}
 </style></head><body>
 <section id="map">
  <div class="mh"><button id="mb" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button><div><b id="mt">Walk with Jesus</b><small id="ms"></small></div></div>

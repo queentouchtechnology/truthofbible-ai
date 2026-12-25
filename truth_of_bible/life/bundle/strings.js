@@ -3,7 +3,7 @@
 'use strict';
 const STRINGS = {
   en: {
-    fullMap: 'Full screen map', smallMap: 'Close full screen',
+    fullMap: 'Full screen map', recenter: 'Back to the start view', myLevel: 'Go to my level', lockedTap: 'Not open yet. Level {n} is next: let’s go there.', nextEra: 'The story goes on', prevEra: 'Before this', smallMap: 'Close full screen',
     tipTouch: 'Tap people, animals and things. Pinch to look closer.', wholeRoad: 'Whole road', found: '{n} of {t} surprises found',
     say_person: 'Shalom!|Peace be with you!|Good day, friend!|The Lord bless you!', say_child: 'Hee hee!|Come and play!|Catch me!|Yay!', say_seller: 'Fresh figs!|Sweet dates, two coins!|Warm bread!|Best olives in town!',
     say_story: 'Tap my light to see my story ✨', say_angel: 'Glory to God! ✨|Fear not!', say_fisher: 'A big one!|Look at this fish!', say_boat: 'Splash!|Row, row!', say_water: 'Plop!|Splish!',
@@ -35,7 +35,7 @@ const STRINGS = {
     scoreOrder: 'Order', scoreMatch: 'Match', scoreRetell: 'Retell', retry: 'Try again', offline: 'You are offline. Connect once to get this level.',
   },
   ta: {
-    fullMap: 'முழுத் திரை வரைபடம்', smallMap: 'முழுத் திரையை மூடு',
+    fullMap: 'முழுத் திரை வரைபடம்', recenter: 'தொடக்கக் காட்சிக்குத் திரும்பு', myLevel: 'என் நிலைக்குச் செல்', lockedTap: 'இன்னும் திறக்கவில்லை. அடுத்தது நிலை {n}: அங்கே போவோம்.', nextEra: 'கதை தொடர்கிறது', prevEra: 'இதற்கு முன்', smallMap: 'முழுத் திரையை மூடு',
     tipTouch: 'மக்களையும் விலங்குகளையும் பொருட்களையும் தொடுங்கள். அருகில் பார்க்க இரு விரலால் விரியுங்கள்.', wholeRoad: 'முழு சாலை', found: '{t} இல் {n} ஆச்சரியங்கள் கண்டீர்கள்',
     say_person: 'சாலோம்!|உங்களுக்குச் சமாதானம்!|வணக்கம், நண்பா!|கர்த்தர் உங்களை ஆசீர்வதிப்பாராக!', say_child: 'ஹி ஹி!|விளையாட வா!|என்னைப் பிடி!|ஹே!', say_seller: 'புதிய அத்திப்பழம்!|இனிய பேரீச்சம், இரண்டு காசு!|சூடான அப்பம்!|ஊரிலேயே நல்ல ஒலிவம்!',
     say_story: 'என் கதையைப் பார்க்க என் ஒளியைத் தொடுங்கள் ✨', say_angel: 'தேவனுக்கு மகிமை! ✨|பயப்படாதே!', say_fisher: 'பெரிய மீன்!|இந்த மீனைப் பார்!', say_boat: 'சளக்!|தள்ளு, தள்ளு!', say_water: 'தொப்!',
