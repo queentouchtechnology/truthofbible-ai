@@ -23,6 +23,9 @@
   "column_break_1",
   "enabled",
   "map_mark",
+  "map_route",
+  "map_way",
+  "map_side",
   "order_list",
   "match_list",
   "section_road",
@@ -78,6 +81,27 @@
    "fieldtype": "Select",
    "label": "Landmark on the journey map",
    "options": "\ntemple\nhouse\nvillage\nstable\npalace\ngate\nhill\nfield\nscroll\nlight\ntree\npyramid\nriver\ntent\ngarden\nwell\ndesk"
+  },
+  {
+   "fieldname": "map_route",
+   "fieldtype": "Select",
+   "label": "Way on the journey map",
+   "options": "\ntrip\nout\naway\nback",
+   "description": "Empty: on the main road. trip: the road leaves the main road for this level and comes back. out: leaves the main road here and stays away. away: still away from the main road. back: comes back to the main road here."
+  },
+  {
+   "fieldname": "map_way",
+   "fieldtype": "Select",
+   "label": "Kind of side road",
+   "options": "\nroad\nriver\ndesert\nhills\nwilderness",
+   "description": "What the side road looks like: a road, beside a river, a sand track through the desert, winding up the hills, or a rough track in the wilderness. Only used with a Way on the journey map."
+  },
+  {
+   "fieldname": "map_side",
+   "fieldtype": "Select",
+   "label": "Side of the side road",
+   "options": "\nleft\nright",
+   "description": "Which side of the main road the side road goes. Empty: chosen for you."
   },
   {
    "fieldname": "order_list",
@@ -138,5 +162,5 @@
   }
  ],
  "links": [],
- "modified": "2026-12-24 12:00:00.000000"
+ "modified": "2026-12-25 11:00:00.000000"
 }

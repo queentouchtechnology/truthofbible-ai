@@ -80,13 +80,13 @@ def app_settings() -> dict:
 
 def _events() -> list[dict]:
 	def make():
-		rows = frappe.get_all("TOB Life Event", fields=["level", "title", "enabled", "map_mark"], order_by="level asc")
+		rows = frappe.get_all("TOB Life Event", fields=["level", "title", "enabled", "map_mark", "map_route", "map_way", "map_side"], order_by="level asc")
 		with_moments = set(frappe.get_all("TOB Life Moment", filters={"parenttype": "TOB Life Event"}, pluck="parent", distinct=True))
 		tr = {}
 		for t in frappe.get_all("TOB Life Translation", filters={"parenttype": "TOB Life Event"},
 								fields=["parent", "language", "field", "text"]):
 			tr.setdefault(t.parent, []).append(t)
-		return [{"n": cint(r.level), "title": r.title, "mark": r.map_mark or "",
+		return [{"n": cint(r.level), "title": r.title, "mark": r.map_mark or "", "route": r.map_route or "", "way": r.map_way or "", "side": r.map_side or "",
 				 "playable": bool(cint(r.enabled) and str(r.level) in with_moments), "tr": tr.get(str(r.level), [])}
 				for r in rows]
 	return _cached("events", make)
@@ -154,7 +154,8 @@ def home(user: str | None, language: str | None = None) -> dict:
 			state = "lock"
 		due = bool(done and p.next_review and getdate(p.next_review) <= today)
 		levels.append({"n": e["n"], "title": _tr(e["tr"], "title", lang, e["title"]), "era": _era_of(e["n"], eras),
-					   "state": state, "score": cint(p.best_score) if p else None, "due": due, "mark": e["mark"]})
+					   "state": state, "score": cint(p.best_score) if p else None, "due": due, "mark": e["mark"],
+					   "route": e["route"], "way": e["way"], "side": e["side"]})
 	xp = 0
 	if user:
 		xp = cint(frappe.db.sql("select coalesce(sum(xp), 0) from `tabTOB Game XP Ledger` where user=%s and category=%s",

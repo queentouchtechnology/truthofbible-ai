@@ -84,6 +84,7 @@ def run() -> None:
 		l = playable.get(n)
 		doc = {"doctype": "TOB Life Event", "level": n, "title": title, "refs": refs, "harmony_group": group,
 			   "enabled": 1 if l else 0, "map_mark": (l or {}).get("mark") or _mark(group),
+			   "map_route": (l or {}).get("route") or "", "map_way": (l or {}).get("way") or "", "map_side": (l or {}).get("side") or "",
 			   "translations": [{"language": "ta", "field": "title", "text": TITLES_TA[n]}] if n in TITLES_TA else []}
 		if l:
 			doc.update({
