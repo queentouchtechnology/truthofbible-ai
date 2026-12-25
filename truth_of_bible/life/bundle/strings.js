@@ -3,6 +3,7 @@
 'use strict';
 const STRINGS = {
   en: {
+    fullMap: 'Full screen map', smallMap: 'Close full screen',
     tipTouch: 'Tap people, animals and things. Pinch to look closer.', wholeRoad: 'Whole road', found: '{n} of {t} surprises found',
     say_person: 'Shalom!|Peace be with you!|Good day, friend!|The Lord bless you!', say_child: 'Hee hee!|Come and play!|Catch me!|Yay!', say_seller: 'Fresh figs!|Sweet dates, two coins!|Warm bread!|Best olives in town!',
     say_story: 'Tap my light to see my story ✨', say_angel: 'Glory to God! ✨|Fear not!', say_fisher: 'A big one!|Look at this fish!', say_boat: 'Splash!|Row, row!', say_water: 'Plop!|Splish!',
@@ -10,7 +11,7 @@ const STRINGS = {
     say_net: 'Free! Fly away, little birds!', say_tree: 'Rustle, rustle…', say_house: 'Shalom from the rooftop!', say_well: 'Cool fresh water!', say_fire: 'Crackle!', say_hen: 'Cluck cluck!',
     say_dog: 'Woof woof!', say_doves: 'Coo coo!', say_donkey: 'Hee-haw!', say_napper: 'Oh! I was only resting my eyes.', say_teller: 'And then David took his sling…|And the walls came tumbling down!', say_ball: 'Catch!', say_butterfly: 'Flutter!',
     title: 'Walk with Jesus', sub: '{n} events · {e} eras', level: 'Level {n}', of: 'of {n}', done: 'Done', earned: 'Earned', remember: 'To remember',
-    rq: 'Do you still remember?', rqs: '{n} events · about {m} min', drag: 'Drag to travel the road', learned: 'Learned well · {p} %', play: 'Play · learn it well to open {n}', playLast: 'Play',
+    rq: 'Do you still remember?', rqs: '{n} events · about {m} min', drag: 'Drag to move · pinch to zoom · twist to turn', learned: 'Learned well · {p} %', play: 'Play · learn it well to open {n}', playLast: 'Play',
     opensAt: 'Opens at {p} % on level {n}', locked: 'Locked', soon: 'Coming soon', rememberTag: 'Remember?', era: 'Era {n}', eraDone: '✓ Levels {a}–{b} done', eraSoon: 'The films for this era are coming. You can read every event in the Gospel timeline.',
     st0: 'Explore', st1: 'Order', st2: 'Match', st3: 'Retell', stage: 'Stage {i} of 4 · {s}', moments: '{n} of {t} moments',
     follow: 'Follow the lights in story order', nextLight: 'Next: light {n}', nextLightN: 'Next: light {n}, {s}', startHint: 'Start at light 1. Each light opens a short film. When you finish it, the next light wakes up.',
@@ -27,6 +28,7 @@ const STRINGS = {
     scoreOrder: 'Order', scoreMatch: 'Match', scoreRetell: 'Retell', retry: 'Try again', offline: 'You are offline. Connect once to get this level.',
   },
   ta: {
+    fullMap: 'முழுத் திரை வரைபடம்', smallMap: 'முழுத் திரையை மூடு',
     tipTouch: 'மக்களையும் விலங்குகளையும் பொருட்களையும் தொடுங்கள். அருகில் பார்க்க இரு விரலால் விரியுங்கள்.', wholeRoad: 'முழு சாலை', found: '{t} இல் {n} ஆச்சரியங்கள் கண்டீர்கள்',
     say_person: 'சாலோம்!|உங்களுக்குச் சமாதானம்!|வணக்கம், நண்பா!|கர்த்தர் உங்களை ஆசீர்வதிப்பாராக!', say_child: 'ஹி ஹி!|விளையாட வா!|என்னைப் பிடி!|ஹே!', say_seller: 'புதிய அத்திப்பழம்!|இனிய பேரீச்சம், இரண்டு காசு!|சூடான அப்பம்!|ஊரிலேயே நல்ல ஒலிவம்!',
     say_story: 'என் கதையைப் பார்க்க என் ஒளியைத் தொடுங்கள் ✨', say_angel: 'தேவனுக்கு மகிமை! ✨|பயப்படாதே!', say_fisher: 'பெரிய மீன்!|இந்த மீனைப் பார்!', say_boat: 'சளக்!|தள்ளு, தள்ளு!', say_water: 'தொப்!',
@@ -34,7 +36,7 @@ const STRINGS = {
     say_net: 'விடுதலை! பறந்து போ, குட்டிப் பறவைகளே!', say_tree: 'சலசல…', say_house: 'மாடியிலிருந்து சாலோம்!', say_well: 'குளிர்ந்த நல்ல தண்ணீர்!', say_fire: 'சடசட!', say_hen: 'கொக்கொக்!',
     say_dog: 'லொள் லொள்!', say_doves: 'குக்கூ!', say_donkey: 'ஹீ-ஹா!', say_napper: 'ஓ! கண்ணை மட்டும் மூடியிருந்தேன்.', say_teller: 'பிறகு தாவீது தன் கவணை எடுத்தான்…|அப்பொழுது மதில்கள் இடிந்து விழுந்தன!', say_ball: 'பிடி!', say_butterfly: 'படபட!',
     title: 'இயேசுவுடன் நடப்போம்', sub: '{n} நிகழ்வுகள் · {e} காலங்கள்', level: 'நிலை {n}', of: '{n} இல்', done: 'முடிந்தவை', earned: 'பெற்றது', remember: 'நினைவுகூர',
-    rq: 'இன்னும் நினைவிருக்கிறதா?', rqs: '{n} நிகழ்வுகள் · சுமார் {m} நிமிடம்', drag: 'சாலையில் பயணிக்க இழுக்கவும்', learned: 'நன்றாகக் கற்றது · {p} %', play: 'விளையாடு · {n} திறக்க நன்றாகக் கற்கவும்', playLast: 'விளையாடு',
+    rq: 'இன்னும் நினைவிருக்கிறதா?', rqs: '{n} நிகழ்வுகள் · சுமார் {m} நிமிடம்', drag: 'இழுத்து நகர்த்துங்கள் · விரித்து அருகில் பாருங்கள் · சுழற்றித் திருப்புங்கள்', learned: 'நன்றாகக் கற்றது · {p} %', play: 'விளையாடு · {n} திறக்க நன்றாகக் கற்கவும்', playLast: 'விளையாடு',
     opensAt: 'நிலை {n} இல் {p} % பெற்றால் திறக்கும்', locked: 'பூட்டப்பட்டது', soon: 'விரைவில்', rememberTag: 'நினைவிருக்கிறதா?', era: 'காலம் {n}', eraDone: '✓ நிலைகள் {a}–{b} முடிந்தன', eraSoon: 'இந்தக் காலத்தின் படங்கள் விரைவில் வரும். நற்செய்தி காலவரிசையில் எல்லா நிகழ்வுகளையும் வாசிக்கலாம்.',
     st0: 'ஆராய்', st1: 'வரிசை', st2: 'பொருத்து', st3: 'மீண்டும் சொல்', stage: 'படி {i} / 4 · {s}', moments: '{t} இல் {n} தருணங்கள்',
     follow: 'கதை வரிசையில் ஒளிகளைப் பின்தொடருங்கள்', nextLight: 'அடுத்து: ஒளி {n}', nextLightN: 'அடுத்து: ஒளி {n}, {s}', startHint: 'ஒளி 1 இலிருந்து தொடங்குங்கள். ஒவ்வொரு ஒளியும் ஒரு சிறு படத்தைத் திறக்கும். அதை முடித்தால் அடுத்த ஒளி எழும்.',

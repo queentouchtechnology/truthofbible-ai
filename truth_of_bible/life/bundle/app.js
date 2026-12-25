@@ -232,7 +232,7 @@
     lifeRender()
   });
   // The phone's back button: a film goes back to the road, a level to the map, the map closes.
-  window.lifeBack = () => { if (!views.level.hidden) { if (vg) { swapTo(0); return true } if (looking) { wholeRoad(); return true } backToMap(); return true } return false };
+  window.lifeBack = () => { if (views.level.hidden && window.lifeMapFull && window.lifeMapFull()) return true; if (!views.level.hidden) { if (vg) { swapTo(0); return true } if (looking) { wholeRoad(); return true } backToMap(); return true } return false };
 
   // ---- Drawing ----
   function placeSpots(w, h) {

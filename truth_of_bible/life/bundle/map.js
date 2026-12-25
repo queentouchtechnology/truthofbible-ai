@@ -3,26 +3,40 @@
 'use strict';
 const MAP3D = (() => {
   const L = LIFE3D, { M, add, ball, box, V, limb, rnd, sheep, stable, gold } = L;
-  let R2 = null, S3 = null, c3 = null, sun = null, holder = null, cv2 = null, ui3 = [], raf = 0, fz = 0, vz = 0, drag = null, zMin = 0, zMax = 1, RS = [], hint = null, built = '', TICK = [], mt = 0, lastF = 0, zz = 0, fk = 0, fkT = 0, bub = null, bubEl = null, mapHAt = null; const FP3 = V(0, 0), PT3 = new Map();
+  let R2 = null, S3 = null, c3 = null, sun = null, holder = null, cv2 = null, ui3 = [], raf = 0, fz = 0, vz = 0, drag = null, zMin = 0, zMax = 1, RS = [], hint = null, built = '', TICK = [], mt = 0, lastF = 0, CD3 = { x: 0, y: 0, z: 0, yaw: 0, p: .75, d: 18.4 }, CC3 = null, vx = 0, bub = null, bubEl = null, mapHAt = null; const FP3 = V(0, 0), PT3 = new Map();
   const SP = 6, XS = [-2.4, 0, 2.4, 0];
   const G = { M: '#9E3B2F', K: '#B7862E', L: '#4E7A4A', J: '#2F5D8A' };
 
-  function clear() { TICK = []; fkT = 0; fk = 0; bub = null; if (S3) { L.forget(S3); S3.traverse(n => { if (n.geometry && n.geometry !== ball && n.geometry !== box && !L.isShared(n.geometry)) n.geometry.dispose(); if (n.material) (Array.isArray(n.material) ? n.material : [n.material]).forEach(x => x.dispose()) }); } S3 = null; ui3.forEach(u => { u.b.remove(); u.l.remove() }); ui3 = [] }
+  function clear() { TICK = []; CC3 = null; bub = null; if (S3) { L.forget(S3); S3.traverse(n => { if (n.geometry && n.geometry !== ball && n.geometry !== box && !L.isShared(n.geometry)) n.geometry.dispose(); if (n.material) (Array.isArray(n.material) ? n.material : [n.material]).forEach(x => x.dispose()) }); } S3 = null; ui3.forEach(u => { u.b.remove(); u.l.remove() }); ui3 = [] }
 
   function mount(el, onPick) {
     holder = el; holder.innerHTML = ''; cv2 = document.createElement('canvas'); holder.append(cv2);
     try { R2 = new T.WebGLRenderer({ canvas: cv2, antialias: true }) } catch (e) { R2 = null; holder.textContent = t('no3d'); return false }
     R2.setPixelRatio(Math.min(1.5, devicePixelRatio || 1)); R2.shadowMap.enabled = true; R2.shadowMap.type = T.PCFSoftShadowMap; R2.toneMapping = T.ACESFilmicToneMapping; R2.toneMappingExposure = 1.05;
     hint = document.createElement('div'); hint.className = 'm3h'; hint.textContent = t('drag'); holder.append(hint);
-    bubEl = document.createElement('div'); bubEl.className = 'bub'; holder.append(bubEl); cv2.style.touchAction = 'none';
-    cv2.addEventListener('pointerdown', e => { PT3.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (PT3.size === 1) drag = { y: e.clientY, x: e.clientX, x0: e.clientX, y0: e.clientY, t: performance.now(), moved: 0 }; else if (PT3.size === 2) { const [a, b] = [...PT3.values()]; drag = Object.assign(drag || {}, { pinch: Math.hypot(a.x - b.x, a.y - b.y), moved: 99 }) } vz = 0; try { cv2.setPointerCapture(e.pointerId) } catch (_) { } hint.style.opacity = 0 });
-    cv2.addEventListener('pointermove', e => { if (!drag || !PT3.has(e.pointerId)) return; PT3.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (PT3.size >= 2) { const [a, b] = [...PT3.values()], d = Math.hypot(a.x - b.x, a.y - b.y); if (drag.pinch) zz = Math.max(0, Math.min(.68, zz + (d - drag.pinch) * .004)); drag.pinch = d; go(); return } const d = -(e.clientY - drag.y) * .035 * (1 - zz * .6); drag.moved += Math.abs(e.clientY - drag.y) + Math.abs(e.clientX - drag.x); drag.y = e.clientY; drag.x = e.clientX; if (drag.moved > 8) { fz = cl(fz + d); vz = d; fkT = 0 } go() });
-    const up = e => { PT3.delete(e.pointerId); if (PT3.size) return; if (drag && drag.moved <= 8 && performance.now() - drag.t < 450) { const r = cv2.getBoundingClientRect(); tapAt(drag.x0 - r.left, drag.y0 - r.top) } drag = null; go() }; cv2.addEventListener('pointerup', up); cv2.addEventListener('pointercancel', up);
-    holder.addEventListener('wheel', e => { e.preventDefault(); if (e.ctrlKey) zz = Math.max(0, Math.min(.68, zz - e.deltaY * .01)); else { fz = cl(fz - e.deltaY * .01); fkT = 0 } hint.style.opacity = 0; go() }, { passive: false });
+    bubEl = document.createElement('div'); bubEl.className = 'bub'; holder.append(bubEl);
+    // One button to see the map on the whole screen, and back.
+    const EXP = '<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>', SHR = '<svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+    const fsb = document.createElement('button'); fsb.className = 'm3f'; holder.append(fsb);
+    const setFull = on => { holder.classList.toggle('full', on); fsb.innerHTML = on ? SHR : EXP; fsb.setAttribute('aria-label', t(on ? 'smallMap' : 'fullMap')); if (c3) { size(); go() } };
+    fsb.addEventListener('click', e => { e.stopPropagation(); setFull(!holder.classList.contains('full')) }); setFull(false);
+    window.lifeMapFull = () => { if (holder.classList.contains('full')) { setFull(false); return true } return false }; cv2.style.touchAction = 'none';
+    // Free camera: one finger moves anywhere, two fingers pinch to zoom, twist to turn and slide up or down to tilt.
+    // With a mouse: drag to move, right-drag or Shift-drag to turn and tilt, wheel to zoom.
+    cv2.addEventListener('contextmenu', e => e.preventDefault());
+    cv2.addEventListener('pointerdown', e => { PT3.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (PT3.size === 1) drag = { y: e.clientY, x: e.clientX, x0: e.clientX, y0: e.clientY, t: performance.now(), moved: 0, turn: e.button === 2 || e.shiftKey }; else if (PT3.size === 2) { const [a, b] = [...PT3.values()]; drag = Object.assign(drag || {}, { two: { d: Math.hypot(a.x - b.x, a.y - b.y), a: Math.atan2(b.y - a.y, b.x - a.x), my: (a.y + b.y) / 2 }, moved: 99 }) } vx = vz = 0; try { cv2.setPointerCapture(e.pointerId) } catch (_) { } hint.style.opacity = 0 });
+    cv2.addEventListener('pointermove', e => {
+      if (!drag || !PT3.has(e.pointerId)) return; PT3.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (PT3.size >= 2) { const [a, b] = [...PT3.values()], d = Math.hypot(a.x - b.x, a.y - b.y), an = Math.atan2(b.y - a.y, b.x - a.x), my = (a.y + b.y) / 2, o = drag.two; if (o) { CD3.d = clD(CD3.d * o.d / Math.max(1, d)); let da = an - o.a; da = Math.atan2(Math.sin(da), Math.cos(da)); CD3.yaw -= da; CD3.p = clP(CD3.p + (my - o.my) * .006) } drag.two = { d, a: an, my }; go(); return }
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY; drag.moved += Math.abs(dx) + Math.abs(dy); if (drag.moved <= 8) return;
+      if (drag.turn || e.buttons === 2) { CD3.yaw -= dx * .008; CD3.p = clP(CD3.p + dy * .005); go(); return }
+      const k = CD3.d * .0021, cy = Math.cos(CD3.yaw), sy = Math.sin(CD3.yaw), mx = -(cy * dx) * k + (-sy) * (-dy) * k, mz = -(-sy * dx) * k + (-cy) * (-dy) * k; CD3.x = clX(CD3.x + mx); CD3.z = cl(CD3.z + mz); CD3.y = 0; vx = mx; vz = mz; go() });
+    const up = e => { PT3.delete(e.pointerId); if (PT3.size) { if (drag) drag.two = null; return } if (drag && drag.moved <= 8 && performance.now() - drag.t < 450) { const r = cv2.getBoundingClientRect(); tapAt(drag.x0 - r.left, drag.y0 - r.top) } drag = null; go() }; cv2.addEventListener('pointerup', up); cv2.addEventListener('pointercancel', up);
+    holder.addEventListener('wheel', e => { e.preventDefault(); if (e.shiftKey) CD3.yaw -= e.deltaY * .004; else CD3.d = clD(CD3.d * Math.exp(e.deltaY * .0012)); hint.style.opacity = 0; go() }, { passive: false });
     holder.addEventListener('click', e => { const b = e.target.closest('.m3n'); if (b && !b.disabled) onPick(+b.dataset.n, b.dataset.a) });
     new ResizeObserver(() => { size(); go() }).observe(holder); return true
   }
-  const cl = z => Math.min(zMax, Math.max(zMin, z));
+  const cl = z => Math.min(zMax + 2, Math.max(zMin - 4, z)), clX = x => Math.max(-9, Math.min(9, x)), clD = d => Math.max(3.2, Math.min(30, d)), clP = p => Math.max(.3, Math.min(1.38, p));
   function size() { if (!R2) return; const w = holder.clientWidth || 360, h = holder.clientHeight || 520; R2.setSize(w, h, false); c3.aspect = w / h; c3.updateProjectionMatrix() }
 
   // levels: [{n, title, state:'done'|'now'|'lock'|'soon', score, due, mark, g:'ML'}]; focus: the level to start at.
@@ -96,14 +110,14 @@ const MAP3D = (() => {
     });
     zMin = -(N - 1) * SP - 1; zMax = 1; size(); jump(focus)
   }
-  function jump(focus) { const i = Math.max(0, ui3.findIndex(u => +u.b.dataset.n === focus)); fz = cl(-i * SP + 3); go() }
+  function jump(focus) { const i = Math.max(0, ui3.findIndex(u => +u.b.dataset.n === focus)), z = cl(-i * SP); Object.assign(CD3, { x: roadX(z) * .35, y: 0, z, yaw: 0, p: .75, d: 18.4 }); CC3 = null; go() }
   const roadX = z => { let b = RS[0]; for (const q of RS) if (Math.abs(q.z - z) < Math.abs(b.z - z)) b = q; return b ? b.x : 0 };
   const PV3 = V(0, 0), CP = V(0, 0), CT = V(0, 0);
   function frame() {
-    raf = 0; if (!S3 || !R2 || !holder.offsetParent) return; const now = performance.now(), dt = Math.min(.05, lastF ? (now - lastF) / 1000 : .016); lastF = now; mt += dt; L.idle(mt); for (const f of TICK) f(mt, dt);
-    if (!drag && Math.abs(vz) > .002) { fz = cl(fz + vz); vz *= .9 } const w = holder.clientWidth || 360, h = holder.clientHeight || 520;
-    const rx = roadX(fz - 3) * .35; CP.set(rx, 12.5, fz + 10.5); CT.set(rx, 0, fz - 3); CP.sub(CT).multiplyScalar(1 - zz).add(CT);
-    fk += (fkT - fk) * (1 - Math.exp(-dt * 2.6)); if (fk > .001) { const e = fk * fk * (3 - 2 * fk); CP.lerp(PV3.copy(FP3).add(V(0, 2.6, 3.2)), e); CT.lerp(FP3, e) }
+    raf = 0; if (!S3 || !R2 || !holder.getClientRects().length) return; const now = performance.now(), dt = Math.min(.05, lastF ? (now - lastF) / 1000 : .016); lastF = now; mt += dt; L.idle(mt); for (const f of TICK) f(mt, dt);
+    if (!drag && (Math.abs(vz) > .002 || Math.abs(vx) > .002)) { CD3.x = clX(CD3.x + vx); CD3.z = cl(CD3.z + vz); vx *= .9; vz *= .9 } const w = holder.clientWidth || 360, h = holder.clientHeight || 520;
+    if (!CC3) CC3 = Object.assign({}, CD3); { const k1 = 1 - Math.exp(-dt * (drag ? 14 : 3.2)), k2 = 1 - Math.exp(-dt * (drag ? 12 : 2.6)); CC3.x += (CD3.x - CC3.x) * k1; CC3.y += (CD3.y - CC3.y) * k1; CC3.z += (CD3.z - CC3.z) * k1; let dy = CD3.yaw - CC3.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); CC3.yaw += dy * k2; CC3.p += (CD3.p - CC3.p) * k2; CC3.d += (CD3.d - CC3.d) * k2 }
+    CT.set(CC3.x, CC3.y, CC3.z); CP.set(Math.sin(CC3.yaw) * Math.cos(CC3.p), Math.sin(CC3.p), Math.cos(CC3.yaw) * Math.cos(CC3.p)).multiplyScalar(CC3.d).add(CT);
     c3.position.copy(CP); c3.lookAt(CT); L.camAt(CP); sun.position.set(CT.x + 6, 15, CT.z + 7); sun.target.position.copy(CT); R2.render(S3, c3); c3.updateMatrixWorld();
     for (const u of ui3) { PV3.copy(u.p).project(c3); const vis = PV3.z < 1 && PV3.y > -1.2 && PV3.y < 1.15, x = (PV3.x + 1) / 2 * w, y = (1 - PV3.y) / 2 * h, s = Math.min(1.1, Math.max(.62, 17 / c3.position.distanceTo(u.p))); for (const e of [u.b, u.l]) { e.style.display = vis ? '' : 'none'; e.style.left = x + 'px'; e.style.top = y + 'px'; e.style.setProperty('--s', s.toFixed(3)) } }
     if (bub) { if (mt > bub.until) { bub = null; bubEl.classList.remove('on') } else { const a = bub.e.o.localToWorld(PV3.set(0, bub.e.by != null ? bub.e.by : bub.e.y + .8, 0)); a.project(c3); bubEl.style.left = Math.max(70, Math.min(w - 70, (a.x + 1) / 2 * w)) + 'px'; bubEl.style.top = Math.max(60, (1 - a.y) / 2 * h) + 'px' } }
@@ -116,9 +130,9 @@ const MAP3D = (() => {
     for (const q of RC3.intersectObjects(S3.children, true)) { if (q.object.isSprite || q.object.isLineSegments) continue; hit = q; break }
     if (hit) for (let n = hit.object; n; n = n.parent) if (n.userData.tk) { e = n.userData.tk; break }
     if (!e || e.kind === 'water') { let best = 1e9; for (const c of L.touches()) { if (rootOf(c.o) !== S3 || c.kind === 'water') continue; const a = c.o.localToWorld(PV3.set(0, c.y, 0)), d = a.distanceTo(c3.position); a.project(c3); if (a.z > 1) continue; const px = (a.x + 1) / 2 * w, py = (1 - a.y) / 2 * h, ppu = h / (2 * Math.tan(c3.fov * Math.PI / 360) * d), r = Math.max(24, c.r * ppu), dd = Math.hypot(px - x, py - y); if (dd < r && dd / r < best) { best = dd / r; e = c } } if (!e && hit && hit.object.userData.tk) e = hit.object.userData.tk }
-    if (!e) { if (fkT) { fkT = 0; go() } return }
+    if (!e) { if (hit && hit.point) { CD3.x = clX(hit.point.x); CD3.z = cl(hit.point.z); CD3.y = 0; go() } return }
     L.poke(e, hit ? hit.point : null); const lines = String(t('say_' + (e.say || e.kind))).split('|'), sx = lines[(e.n - 1) % lines.length]; if (sx && sx.indexOf('say_') !== 0) { bubEl.textContent = sx; bub = { e, until: mt + 2.9 }; bubEl.classList.remove('on'); void bubEl.offsetWidth; bubEl.classList.add('on') }
-    FP3.copy(e.kind === 'water' && hit ? hit.point : e.o.localToWorld(V(0, e.y, 0))); fkT = 1; hint.style.opacity = 0; go()
+    FP3.copy(e.kind === 'water' && hit ? hit.point : e.o.localToWorld(V(0, e.y, 0))); Object.assign(CD3, { x: clX(FP3.x), y: Math.max(0, FP3.y), z: cl(FP3.z), d: Math.min(CD3.d, 5.5), p: Math.min(CD3.p, .7) }); hint.style.opacity = 0; go()
   }
   // Life on the island: people on the road, shepherds and sheep, camels in the desert, deer in the woods, boats on the sea, birds.
   function life(levels, curve, hAt, dRoad, edge, N, LAND, tree) {
