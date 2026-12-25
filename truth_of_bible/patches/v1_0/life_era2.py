@@ -9,6 +9,7 @@ from truth_of_bible.life import seed
 
 
 def execute():
+	frappe.reload_doc("truth_of_bible", "doctype", "tob_life_moment")
 	path = seed.HERE / "levels_era2.json"
 	if not path.exists():
 		return
