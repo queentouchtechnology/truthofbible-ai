@@ -47,7 +47,7 @@
    "fieldname": "pin",
    "fieldtype": "Select",
    "label": "Small map pin",
-   "options": "\nbethlehem\njerusalem\ntemple\nnazareth\ngalilee\njudea\nwilderness\negypt\neast\nbabylon\nheaven\njordan\ncana\ncapernaum\nsamaria",
+   "options": "\nbethlehem\njerusalem\ntemple\nnazareth\ngalilee\njudea\nwilderness\negypt\neast\nbabylon\nheaven\njordan\ncana\ncapernaum\nsamaria\nbethany\njericho\ngadara\ntyre\ncaesarea\nemmaus\ngolgotha\ngethsemane",
    "columns": 1,
    "in_list_view": 1
   },
@@ -81,5 +81,5 @@
   }
  ],
  "permissions": [],
- "modified": "2026-12-25 13:10:00.000000"
+ "modified": "2026-12-27 13:00:00.000000"
 }
