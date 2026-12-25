@@ -35,6 +35,10 @@
   $('#eras').addEventListener('click', e => { const b = e.target.closest('button[data-e]'); if (!b) return; era = +b.dataset.e; renderMap(); b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }) });
   $('#rv').addEventListener('click', () => { const d = (HOME.levels || []).find(l => l.due); if (d) openLevel(d.n, true) });
   $('#mb').addEventListener('click', () => call('close'));
+  // Sound on/off for this phone (TOB Life Settings can turn sounds off for everyone; then the button hides).
+  const SND_ON = '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>', SND_OFF = '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+  function sndBtns() { for (const b of document.querySelectorAll('.snd')) { b.hidden = !SOUND.enabled(); b.innerHTML = SOUND.muted() ? SND_OFF : SND_ON; b.setAttribute('aria-label', t(SOUND.muted() ? 'soundOn' : 'soundOff')) } }
+  document.addEventListener('click', e => { const b = e.target.closest('.snd'); if (!b) return; e.stopPropagation(); SOUND.setMuted(!SOUND.muted()); sndBtns() }, true);
 
   // ---- The level ----
   let PF = null;
@@ -108,7 +112,7 @@
     tapRing(x, y); const { e, pt } = pick(x, y);
     // A tap only touches: the camera stays where the fingers put it (pinch to come close).
     if (!e) return;
-    L.poke(e, pt); say(e); const w = cv.clientWidth, h = cv.clientHeight, o = onScreen(e, w, h, e.by); if (o && POPS[e.kind]) pops(o.x, o.y - 10, POPS[e.kind], 3);
+    L.poke(e, pt); SOUND.tap(e.kind, e.say); say(e); const w = cv.clientWidth, h = cv.clientHeight, o = onScreen(e, w, h, e.by); if (o && POPS[e.kind]) pops(o.x, o.y - 10, POPS[e.kind], 3);
     if (e.light != null) hintSpot(e.light);
     if (!found.has(e.kind)) { found.add(e.kind); fdEl.innerHTML = `✨ ${esc(t('found', { n: found.size, t: kinds }))}`; fdEl.classList.remove('on'); void fdEl.offsetWidth; fdEl.classList.add('on', 'new'); clearTimeout(fdEl._t); fdEl._t = setTimeout(() => fdEl.classList.remove('new'), 2400) }
   }
@@ -131,7 +135,7 @@
     if (!looking) { if (f <= 1) return; let { pt } = pick(x, y); if (!pt) pt = CV.t.clone(); looking = true; lf.classList.add('look'); const o = PV.copy(cam.position).sub(pt), d = o.length(); CV.t.copy(pt); CV.d = d; CV.y = Math.atan2(o.x, o.z); CV.p = Math.asin(o.y / d); CD.t.copy(pt); CD.d = d; CD.y = CV.y; CD.p = CV.p }
     CD.d = Math.max(1.3, Math.min(ovD * 1.02, CD.d / f)); if (f < 1 && CD.d >= ovD * .98) wholeRoad()
   }
-  function backToMap() { try { call('stop_speaking') } catch (_) { } disposeLevel(); LV = null; showView('map'); refreshHome() }
+  function backToMap() { try { SOUND.unduck(); SOUND.music(false); call('stop_speaking') } catch (_) { } disposeLevel(); LV = null; showView('map'); refreshHome() }
   async function refreshHome() { const h = await call('home'); if (h) { HOME = h; renderMap() } }
 
   // Where light i sits, and where the camera flies to see it close.
@@ -140,7 +144,7 @@
   // The warm glow that covers a change of scene, like flying into the light.
   function melt(fn, s) { fdv.style.transition = 'opacity .3s ease-in'; fdv.style.opacity = 1; setTimeout(() => { fn(); requestAnimationFrame(() => { fdv.style.transition = `opacity ${s}s ease-out`; fdv.style.opacity = 0 }) }, 300) }
   function swapTo(n, then) {
-    const go = () => { vg = n; if (n) VIG[n - 1].in0 = vt; if (then) then(); lifeRender() };
+    const go = () => { vg = n; SOUND.music(n > 0); if (n) VIG[n - 1].in0 = vt; if (then) then(); lifeRender() };
     if (n > 0 && vg === 0) { fcam = nearLight(n - 1); focus = true; setTimeout(() => melt(() => { go(); focus = false; fk = 0 }, .6), LV.moments[n - 1].fly === 'stable' ? 1350 : (road.figs && road.figs[n - 1] ? 1900 : 800)); return }
     if (n === 0 && vg > 0) { fcam = nearLight(vg - 1); focus = false; melt(() => { go(); fk = 1 }, .6); return }
     melt(go, .5)
@@ -215,15 +219,15 @@
   lf.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; if (b.classList.contains('spot')) return spotTap(b); const a = b.dataset.a;
     if (a === 'act') return actTap(+b.dataset.i);
-    if (a === 'back') { if (vg) { call('stop_speaking'); swapTo(0); return } if (looking) return wholeRoad(); return backToMap() }
+    if (a === 'back') { if (vg) { SOUND.unduck(); call('stop_speaking'); swapTo(0); return } if (looking) return wholeRoad(); return backToMap() }
     if (a === 'whole') return wholeRoad();
     if (a === 'map') return backToMap();
     if (a === 'retry') return openLevel(+b.dataset.n);
     if (a === 'nextlevel') return openLevel(+b.dataset.n);
-    if (a === 'close') { call('stop_speaking'); swapTo(0); return }
-    if (a === 'listen') { const s = LV.moments[vg - 1]; call('speak', { text: s.text }); return }
+    if (a === 'close') { SOUND.unduck(); call('stop_speaking'); swapTo(0); return }
+    if (a === 'listen') { const s = LV.moments[vg - 1]; SOUND.duck(String(s.text || '').split(/\s+/).length * .42 + 1); call('speak', { text: s.text }); return }
     if (a === 'ref') { call('open_ref', { ref: b.dataset.r }); return }
-    if (a === 'go') { call('stop_speaking'); const nx = vg; if (nx >= N) { swapTo(0); return } mmsg = ''; swapTo(0, () => setTimeout(() => hintSpot(nx), 500)); return }
+    if (a === 'go') { SOUND.unduck(); call('stop_speaking'); const nx = vg; if (nx >= N) { swapTo(0); return } mmsg = ''; swapTo(0, () => setTimeout(() => hintSpot(nx), 500)); return }
     if (a === 'chunk') { const v = VIG[vg - 1], k = +b.dataset.i; if (k === v.bi) { v.bi++; v.bad = -1; if (v.bi >= v.chunks.length) seen.add(vg - 1) } else { v.bad = k; setTimeout(() => { v.bad = -1; lifeRender() }, 450) } lifeRender(); return }
     if (a === 'hint') { const s = [...Array(N).keys()].find(i => !seen.has(i)); if (s != null) hintSpot(s); return }
     if (a === 'again') { const rv = review; lifeReset(); review = rv; if (rv) { lv = 2; for (let i = 0; i < N; i++) seen.add(i) } lifeRender(); return }
@@ -297,7 +301,14 @@
     fk += ((focus ? 1 : 0) - fk > 0 ? 1 : -1) * Math.min(Math.abs((focus ? 1 : 0) - fk), dt / 1.2);
     cam.up.set(0, 1, 0); if (fk > 0 && fcam) { const fe = ez(fk), arc = Math.sin(Math.PI * fe); FP.copy(fcam.p); FL.copy(fcam.t); FL.y -= .24 * FP.distanceTo(FL); flySide = Math.sign(FP.x - road.cam.p.x) || flySide; const d = P.distanceTo(FP); P.lerp(FP, fe); P.y += arc * Math.min(2.2, d * .16); Lk.lerp(FL, ez(Math.min(1, fk * 1.3))); cam.up.set(-flySide * .07 * arc, 1, 0).normalize() }
     cam.aspect = w / h; cam.fov = (road.fov || 50) * (w < h ? 1.12 : .9); cam.updateProjectionMatrix(); cam.position.copy(P); cam.lookAt(Lk);
-    L.camAt(cam.position); placeSpots(w, h); placeBub(w, h); if (PF) PF.tick(); R.render(S, cam)
+    roadSound(dt); L.camAt(cam.position); placeSpots(w, h); placeBub(w, h); if (PF) PF.tick(); R.render(S, cam)
+  }
+  let sndT = 0;
+  function roadSound(dt) {
+    if ((sndT += dt) < .4) return; sndT = 0; const rd = (LV && LV.road) || {}, night = rd.time === 'night' || rd.kit === 'christmas', heaven = rd.time === 'heaven', desert = rd.land === 'desert';
+    const town = (rd.marks || []).filter(m => ['village', 'temple', 'gate', 'palace', 'house', 'well', 'desk'].includes(m)).length / Math.max(1, N);
+    let fire = 0, water = 0; for (const e of L.touches()) { if (rootOf(e.o) !== S) continue; if (e.kind === 'fire' || e.kind === 'camp' || e.kind === 'water') { const d = e.o.getWorldPosition(PV).distanceTo(CV.t), k = Math.max(0, 1 - d / (e.kind === 'water' ? 7 : 4)); if (e.kind === 'water') water = Math.max(water, k); else fire = Math.max(fire, k) } }
+    const f = vg ? .45 : 1; SOUND.mix({ wind: (desert ? .9 : heaven ? .25 : .4) * f, birds: night || heaven ? 0 : (desert ? .25 : .8) * f, night: night ? f : 0, town: town * (night ? .3 : 1) * f, fire: fire * f, water: water * f, sea: 0 })
   }
   function placeBub(w, h) { if (!bub) return; if (vt > bub.until || vg) { bub = null; bubEl.classList.remove('on'); return } cam.updateMatrixWorld(); const o = onScreen(bub.e, w, h, bub.e.by != null ? bub.e.by : bub.e.y + .8); if (!o) { bubEl.style.opacity = 0; return } bubEl.style.opacity = ''; bubEl.style.left = Math.max(70, Math.min(w - 70, o.x)) + 'px'; bubEl.style.top = Math.max(110, o.y) + 'px' }
   function loop(n) { if (!running) return; const dt = Math.min(.05, last ? (n - last) / 1000 : 0); last = n; if (!document.hidden) draw(dt); requestAnimationFrame(loop) }
@@ -307,7 +318,7 @@
   // ---- Start ----
   (async () => {
     const h = await call('home'); if (!h) { $('#mc').textContent = t('offline'); return }
-    HOME = h; window.LIFE_LANG = h.lang || 'en'; document.documentElement.lang = window.LIFE_LANG; theme(h.theme);
+    HOME = h; SOUND.config(h.settings); sndBtns(); window.LIFE_LANG = h.lang || 'en'; document.documentElement.lang = window.LIFE_LANG; theme(h.theme);
     const cur = (h.levels || []).find(l => l.state === 'now') || (h.levels || [])[0]; era = cur ? cur.era : 0;
     showView('map'); renderMap(); if (h.open) openLevel(h.open, false)
   })();

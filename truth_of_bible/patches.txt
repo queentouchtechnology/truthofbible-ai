@@ -32,3 +32,4 @@ truth_of_bible.patches.v1_0.life_map_routes
 truth_of_bible.patches.v1_0.life_map_talk
 truth_of_bible.patches.v1_0.life_era2
 truth_of_bible.patches.v1_0.life_english_only
+truth_of_bible.patches.v1_0.life_sounds

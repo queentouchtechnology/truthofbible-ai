@@ -25,6 +25,10 @@
   "section_map",
   "map_talks",
   "map_return",
+  "section_sound",
+  "sound_on",
+  "music_on",
+  "sound_volume",
   "section_bundle",
   "use_built_in",
   "bundle",
@@ -132,6 +136,32 @@
    "description": "Some groups on the journey map (and the people watching the sky on the Mount of Olives) talk about these verses, ; between. Empty: they talk about their stop's verses like everyone else."
   },
   {
+   "fieldname": "section_sound",
+   "fieldtype": "Section Break",
+   "label": "Sounds"
+  },
+  {
+   "fieldname": "sound_on",
+   "fieldtype": "Check",
+   "default": "1",
+   "label": "Sounds",
+   "description": "On: wind, birds, sea, town voices, campfires and animal calls when touched. Members can still mute on their phone (the speaker button). Off: no sound at all and the button is hidden."
+  },
+  {
+   "fieldname": "music_on",
+   "fieldtype": "Check",
+   "default": "1",
+   "label": "Music in the films",
+   "description": "Soft harp music while a moment's short film plays. It steps back while a verse is read aloud."
+  },
+  {
+   "fieldname": "sound_volume",
+   "fieldtype": "Int",
+   "default": "70",
+   "label": "Sound volume (0-100)",
+   "description": "How loud sounds and music are. 70 is a calm level."
+  },
+  {
    "fieldname": "section_bundle",
    "fieldtype": "Section Break",
    "label": "Scene files",
@@ -188,5 +218,5 @@
   }
  ],
  "links": [],
- "modified": "2026-12-25 14:00:00.000000"
+ "modified": "2026-12-25 15:00:00.000000"
 }
