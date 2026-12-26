@@ -13,12 +13,11 @@ reading-plan day, a quiz submission, a recitation that passed the check)
 or from the app's activity events, each capped per day by its rule.
 """
 
-import random
-
 import frappe
 from frappe.utils import add_days, add_to_date, get_datetime, getdate, now_datetime, nowdate
 
 from truth_of_bible import errors
+from truth_of_bible.xp import rules as pure
 
 GAME_CATEGORY = "Games"
 #: Ledger sources that aren't TOB XP Rule activities.
@@ -52,7 +51,7 @@ DEFAULT_RULES = [
 	("auto_post", "Post for me posted", "Sharing", 2, 1, "", 0),
 	# Reading plans (api/reading_plan.py); the activity names keep the ledger keys they always had
 	("plan_day", "Reading plan day", "Reading plans", 10, 3, "", 0),
-	("plan_done", "Finished a reading plan", "Reading plans", 50, 0, "", 0),
+	("plan_done", "Finished a reading plan", "Reading plans", 50, 1, "", 0),
 	# Walk with Jesus (life/engine.py): once a level, once a review step
 	("life_event_done", "Pass a Walk with Jesus level", "Life of Jesus", 40, 0, "", 0),
 	("life_event_review", "Review a Walk with Jesus level", "Life of Jesus", 10, 10, "", 0),
@@ -198,30 +197,66 @@ def record(user: str, activity: str, title: str | None = None, reference: str | 
 		n = count_today(user, activity)
 		if r.daily_limit and n >= r.daily_limit:
 			return 0
-		key = f"{activity}:{once_key}" if once_key else f"{activity}:{nowdate()}:{n + 1}"
-		granted = progress.award_xp(user, int(amount), activity, title or r.label, key, reference, category=r.category)
-		if granted:
-			missions(user)
-		return granted
+		frappe.db.savepoint("tob_xp")
+		while True:
+			key = f"{activity}:{once_key}" if once_key else f"{activity}:{nowdate()}:{n + 1}"
+			granted, why = progress.pay(user, int(amount), activity, title or r.label, key, reference, category=r.category)
+			if once_key or why != "before":
+				break
+			n += 1  # the same activity was counted a moment ago by another request: this is the next one
+			if r.daily_limit and n >= r.daily_limit:
+				break
 	except Exception:
-		errors.log_error(title=f"XP: recording {activity} failed", message=frappe.get_traceback())
+		_undo(f"XP: recording {activity} failed")
 		return 0
+	if granted:
+		try:
+			frappe.db.savepoint("tob_xp")
+			missions(user)
+		except Exception:
+			_undo("XP: today's missions failed")
+	return granted
+
+
+def _undo(title: str) -> None:
+	"""All of it or none: never XP in the history that the total doesn't have."""
+	message = frappe.get_traceback()
+	try:
+		frappe.db.rollback(save_point="tob_xp")
+	except Exception:
+		pass  # the database already took everything back
+	errors.log_error(title=title, message=message)
+
+
+def give_badges(user: str) -> None:
+	"""Badges reached by anything, not only by games. Never raises."""
+	from truth_of_bible.games.arcade import progress
+
+	try:
+		frappe.db.savepoint("tob_xp")
+		progress.check_badges(user)
+	except Exception:
+		_undo("XP: giving badges failed")
 
 
 # --- fair play -------------------------------------------------------------
 
 
-def guard(user: str, category: str, xp: int) -> int:
+def guard(user: str, category: str, xp: int, source: str = "") -> int:
 	"""How much of this XP may be paid now, by the category's Fair Play limits: none while it comes faster than
-	"Seconds Between" or "Most Times a Minute" allow, and never past "Most XP a Day"."""
+	"Seconds Between" or "Most Times a Minute" allow, and never past "Most XP a Day". Activities with No Waiting Time
+	(TOB XP Rule) come together with another one: they neither wait nor make others wait."""
 	g = settings()["guards"].get((category or "").strip())
 	if not g or xp <= 0:
 		return xp
-	if g.gap_seconds and frappe.db.exists("TOB Game XP Ledger", {
-			"user": user, "category": category, "creation": [">=", add_to_date(now_datetime(), seconds=-int(g.gap_seconds))]}):
+	free = frappe.get_all("TOB XP Rule", filters={"no_wait": 1}, pluck="activity")
+	others = {"source": ["not in", free]} if free else {}
+	waits = source not in free
+	if waits and g.gap_seconds and frappe.db.exists("TOB Game XP Ledger", {
+			**others, "user": user, "category": category, "creation": [">=", add_to_date(now_datetime(), seconds=-int(g.gap_seconds))]}):
 		return 0
-	if g.per_minute and frappe.db.count("TOB Game XP Ledger", {
-			"user": user, "category": category, "creation": [">=", add_to_date(now_datetime(), seconds=-60)]}) >= g.per_minute:
+	if waits and g.per_minute and frappe.db.count("TOB Game XP Ledger", {
+			**others, "user": user, "category": category, "creation": [">=", add_to_date(now_datetime(), seconds=-60)]}) >= g.per_minute:
 		return 0
 	if g.daily_xp_cap:
 		today = int(frappe.db.sql("""select coalesce(sum(xp),0) from `tabTOB Game XP Ledger`
@@ -250,7 +285,8 @@ def _settle(user: str, event_time) -> None:
 	if getdate(started) != getdate(nowdate()):
 		return
 	if (at - started).total_seconds() >= int(raw.get("seconds") or 0):
-		record(user, raw["activity"], once_key=raw.get("once_key"))
+		if record(user, raw["activity"], once_key=raw.get("once_key")):
+			give_badges(user)
 
 
 def on_activity(user: str, event: str, event_time, data=None) -> None:
@@ -273,7 +309,8 @@ def on_activity(user: str, event: str, event_time, data=None) -> None:
 				"activity": r.activity, "once_key": _once_key(data, day), "seconds": int(r.pay_after_seconds),
 				"at": str(get_datetime(event_time) if event_time else now_datetime())}, expires_in_sec=6 * 3600)
 		else:
-			record(user, r.activity, once_key=_once_key(data, day))
+			if record(user, r.activity, once_key=_once_key(data, day)):
+				give_badges(user)
 
 
 def _once_key(data: dict, day) -> str | None:
@@ -292,7 +329,10 @@ def quiz_xp(user: str, quiz_submission: str, percentage: float | None) -> int:
 		return 0
 	pct = max(0.0, min(100.0, float(percentage or 0)))
 	amount = (r.xp or 0) + round((r.bonus_xp or 0) * pct / 100)
-	return record(user, "quiz_completed", f"Finished a quiz · {round(pct)}%", quiz_submission, once_key=quiz_submission, xp=amount)
+	granted = record(user, "quiz_completed", f"Finished a quiz · {round(pct)}%", quiz_submission, once_key=quiz_submission, xp=amount)
+	if granted:
+		give_badges(user)
+	return granted
 
 
 # --- streak ------------------------------------------------------------------
@@ -329,16 +369,15 @@ def _todays_missions(user: str) -> list:
 	)
 	if not enabled:
 		return []
-	per_day = min(settings()["missions_per_day"], len(enabled))
-	rng = random.Random(f"{user}:{nowdate()}")
-	picked = rng.sample(enabled, per_day)
-	# Never two missions counting the same thing on one day.
-	seen, out = set(), []
-	for m in picked:
-		if m.activity not in seen:
-			seen.add(m.activity)
-			out.append(m)
-	return out
+	return pure.pick_missions(enabled, f"{user}:{nowdate()}", settings()["missions_per_day"], lambda counts: _can_do(user, counts))
+
+
+def _can_do(user: str, counts: str) -> bool:
+	"""A reading-plan mission is only for someone who had a plan to read when the day began."""
+	if counts not in ("category:Reading plans", "plan_day", "plan_done"):
+		return True
+	return bool(frappe.db.sql("""select 1 from `tabTOB User Reading Plan` where user = %s and started_at < %s
+		and (status = 'Active' or completed_at >= %s) limit 1""", (user, nowdate(), nowdate())))
 
 
 # Counts → the app screen a mission opens when "Opens in app" is Auto.
@@ -359,6 +398,11 @@ def mission_opens(chosen, counts: str) -> str:
 
 def _mission_progress(user: str, counts: str) -> int:
 	today = nowdate()
+	if counts == "category:Memory verses":
+		# Saying a learned verse again before its review day is practice too, though it earns no XP of its own.
+		practised = frappe.db.count("TOB Memory Verse Progress", {"user": user, "status": "Learned", "attempts": [">", 0], "modified": [">=", today]})
+		paid = frappe.db.count("TOB Game XP Ledger", {"user": user, "category": "Memory verses", "creation": [">=", today]})
+		return max(practised, paid)
 	if counts.startswith("category:"):
 		return frappe.db.count("TOB Game XP Ledger", {"user": user, "category": counts.split(":", 1)[1], "creation": [">=", today]})
 	return frappe.db.count("TOB Game XP Ledger", {"user": user, "source": counts, "creation": [">=", today]})
@@ -390,6 +434,8 @@ def missions(user: str, language: str = "en", award: bool = True) -> dict:
 		user, cfg["all_missions_xp"], "mission", "All daily missions", f"mission:{today}:all", category="Missions"
 	):
 		completed_now.append("all")
+	if completed_now:
+		frappe.local.flags.commit = True  # the screens ask with GET, which otherwise saves nothing
 	return {"missions": rows, "all_done": all_done, "bonus_xp": cfg["all_missions_xp"], "completed_now": completed_now}
 
 

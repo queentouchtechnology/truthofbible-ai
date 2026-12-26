@@ -45,27 +45,38 @@ def award_xp(user: str, xp: int, source: str, title: str, dedupe_key: str, sessi
 	"""Grants XP once per (user, dedupe_key). Returns the XP granted.
 	`category` defaults from the source (games → Games, …); game XP stops
 	when TOB XP Rule "game_round" is switched off."""
+	return pay(user, xp, source, title, dedupe_key, session, category)[0]
+
+
+def pay(user: str, xp: int, source: str, title: str, dedupe_key: str, session: str | None = None,
+		category: str | None = None) -> tuple[int, str]:
+	"""(XP granted, why): "paid", or nothing because it was granted "before", is "off", or has to "wait"."""
 	from truth_of_bible.xp import engine as xp_engine
 
 	if xp <= 0:
-		return 0
+		return 0, "off"
 	category = category or xp_engine.category_of(source)
 	if category == xp_engine.GAME_CATEGORY and not xp_engine.games_enabled():
-		return 0
+		return 0, "off"
 	_lock_user(user)
 	if frappe.db.exists("TOB Game XP Ledger", {"user": user, "dedupe_key": dedupe_key}):
-		return 0
-	xp = xp_engine.guard(user, category, xp)  # fair play: too fast or past the day's most earns nothing
+		return 0, "before"
+	xp = xp_engine.guard(user, category, xp, source)  # fair play: too fast or past the day's most earns nothing
 	if xp <= 0:
-		return 0
-	frappe.get_doc({
-		"doctype": "TOB Game XP Ledger", "user": user, "xp": xp, "source": source, "category": category,
-		"title": title, "dedupe_key": dedupe_key, "session": session,
-	}).insert(ignore_permissions=True)
-	profile = get_profile(user)
+		return 0, "wait"
+	try:
+		frappe.get_doc({
+			"doctype": "TOB Game XP Ledger", "user": user, "xp": xp, "source": source, "category": category,
+			"title": title, "dedupe_key": dedupe_key, "session": session,
+		}).insert(ignore_permissions=True)
+	except (frappe.UniqueValidationError, frappe.DuplicateEntryError):
+		# Another request granted it after this one began, so the check above couldn't see it.
+		frappe.clear_last_message()
+		return 0, "before"
+	profile = get_profile(user, lock=True)
 	profile.total_xp = (profile.total_xp or 0) + xp
 	profile.save(ignore_permissions=True)
-	return xp
+	return xp, "paid"
 
 
 def xp_today(user: str, sources: tuple | None = None) -> int:
@@ -85,12 +96,23 @@ def xp_rounds_today(user: str, game: str) -> int:
 # --- profile --------------------------------------------------------------
 
 
-def get_profile(user: str, country: str | None = None, language: str | None = None):
-	if frappe.db.exists("TOB Game Profile", user):
-		profile = frappe.get_doc("TOB Game Profile", user)
+def get_profile(user: str, country: str | None = None, language: str | None = None, lock: bool = False):
+	"""The person's profile. To change it, ask with `lock`: then it is the newest one and nobody else can write it
+	until this request is done. Without it, two things finished at the same moment made one of the saves fail."""
+	if lock:
+		_lock_user(user)
+		found = frappe.db.sql("select name from `tabTOB Game Profile` where name=%s for update", user)
+	else:
+		found = frappe.db.exists("TOB Game Profile", user)
+	if found:
+		profile = frappe.get_doc("TOB Game Profile", user, for_update=True) if lock else frappe.get_doc("TOB Game Profile", user)
+	elif not lock:
+		return get_profile(user, country, language, lock=True)
 	else:
 		profile = frappe.get_doc({"doctype": "TOB Game Profile", "user": user, "total_xp": 0})
 		profile.insert(ignore_permissions=True)
+	if lock and not country and not language:
+		return profile
 	changed = False
 	if not country and not profile.country:
 		home = frappe.db.get_value("User", user, "country")
@@ -101,8 +123,11 @@ def get_profile(user: str, country: str | None = None, language: str | None = No
 	if language and language != profile.language:
 		profile.language = language
 		changed = True
+	if changed and not lock:
+		return get_profile(user, profile.country, profile.language, lock=True)
 	if changed:
 		profile.save(ignore_permissions=True)
+		frappe.local.flags.commit = True  # the screens ask with GET, which otherwise saves nothing
 	return profile
 
 
@@ -352,6 +377,12 @@ def check_badges(user: str, language: str = "en") -> list[dict]:
 		new.append(b)
 	if not new:
 		return []
+	profile = get_profile(user, lock=True)
+	earned = _json(profile.badges, {})
+	new = [b for b in new if b["code"] not in earned]
+	if not new:
+		return []
+	earned.update({b["code"]: nowdate() for b in new})
 	profile.badges = json.dumps(earned)
 	profile.save(ignore_permissions=True)
 	from truth_of_bible.xp import engine as xp_engine

@@ -184,13 +184,21 @@ def streak(user: str) -> int:
 
 
 def _award_streak_milestone(user: str) -> int:
-	current = streak(user)
-	for length, bonus in cfg()["streak"]:
-		if current == length:
-			start = add_days(_today(), -(length - 1))
-			if bonus > 0 and _award(user, f"streak_{length}", bonus, f"{length}-day streak bonus", f"streak_{length}:{start}"):
-				return bonus
-	return 0
+	"""Every bonus this streak has reached, once a streak. Only on a day that counts: before that, the streak is still
+	yesterday's and would look like one that began a day later."""
+	from truth_of_bible.xp.rules import streak_bonuses
+
+	if _today() not in _active_days(user):
+		return 0
+	current, given = streak(user), 0
+	start = add_days(_today(), -(current - 1))
+	for length, bonus in streak_bonuses(current, cfg()["streak"]):
+		code = f"streak_{length}"
+		if frappe.db.exists("TOB Reward Ledger", {"user": user, "reason": code, "creation": [">=", start]}):
+			continue
+		if _award(user, code, bonus, f"{length}-day streak bonus", f"{code}:{start}"):
+			given += bonus
+	return given
 
 
 # --- automatic earning -------------------------------------------------
@@ -206,7 +214,7 @@ def on_activity(user: str, event: str, event_time) -> None:
 		return
 	# Once a day is enough: the streak and an invite only change by the day.
 	key = f"tob_rewards_active:{user}:{day}"
-	if frappe.cache().get_value(key):
+	if frappe.cache().get_value(key) or _today() not in _active_days(user):
 		return
 	frappe.cache().set_value(key, 1, expires_in_sec=26 * 3600)
 	_settle_referral(user)
@@ -231,6 +239,7 @@ def check_in(user: str) -> dict:
 	from truth_of_bible.xp import engine as xp_engine
 
 	xp = xp_engine.record(user, "daily_checkin", once_key=nowdate())
+	xp_engine.give_badges(user)
 	bonus = _award_streak_milestone(user)
 	_settle_referral(user)
 	return {"granted": bonus, "xp": xp, "already": already}
@@ -530,6 +539,7 @@ def _sync_used(user: str) -> None:
 			)
 			if r.status_code == 200 and r.json() and int(r.json()[0].get("usage_count") or 0) > 0:
 				frappe.db.set_value("TOB Reward Coupon", c.name, "status", "USED")
+				frappe.local.flags.commit = True  # also when asked with GET
 			frappe.cache().set_value(key, 1, expires_in_sec=600)
 		except requests.RequestException:
 			continue
@@ -629,12 +639,18 @@ def referral_code(user: str) -> str:
 	code = frappe.db.get_value("TOB Reward Profile", {"user": user}, "referral_code")
 	if code:
 		return code
+	_lock_user(user)
+	found = frappe.db.sql("select referral_code from `tabTOB Reward Profile` where user=%s for update", user)
+	if found and found[0][0]:
+		return found[0][0]
 	for _ in range(8):
 		code = "".join(secrets.choice(_CODE_ALPHABET) for _ in range(6))
 		if not frappe.db.exists("TOB Reward Profile", {"referral_code": code}):
 			frappe.get_doc({"doctype": "TOB Reward Profile", "user": user, "referral_code": code}).insert(
 				ignore_permissions=True
 			)
+			# The screens ask with GET, which otherwise saves nothing: the member would share a code nobody can use.
+			frappe.local.flags.commit = True
 			return code
 	frappe.throw(frappe._("Couldn't create your invite code. Please try again."), frappe.ValidationError)
 

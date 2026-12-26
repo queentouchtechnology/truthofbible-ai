@@ -89,7 +89,7 @@ def finish(user: str, session_name: str) -> dict:
 	session.completed_at = now_datetime()
 	eligible = progress.xp_rounds_today(user, session.game) < progress.DAILY_XP_ROUNDS
 	round_xp = (session.score + (progress.PERFECT_BONUS if perfect else 0)) if eligible and answered else 0
-	progress.record_round(progress.get_profile(user), session.game, session.correct, answered, perfect)
+	progress.record_round(progress.get_profile(user, lock=True), session.game, session.correct, answered, perfect)
 	if round_xp:
 		# Fair play may pay less (too fast, or past the day's most): the round shows what was really paid.
 		round_xp = progress.award_xp(user, round_xp, session.game, f"{session.game} round", f"round:{session.name}", session.name)

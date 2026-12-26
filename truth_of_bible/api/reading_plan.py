@@ -451,8 +451,10 @@ def _reward_day(user: str, enrollment, day_number: int, finished: bool) -> dict:
 										  once_key=f"{enrollment.name}:{day_number}")
 		out["points"] += rewards._award_rule(user, "plan_day")
 		if finished:
-			out["xp"] += xp_engine.record(user, "plan_done", "Finished a reading plan", enrollment.name,
-										  once_key=enrollment.name)
+			# Like its days: only for a plan read by its own dates, not one ticked off in a minute.
+			if _on_time(enrollment, max(_day_numbers(enrollment.plan) or [day_number])):
+				out["xp"] += xp_engine.record(user, "plan_done", "Finished a reading plan", enrollment.name,
+											  once_key=enrollment.name)
 			out["points"] += rewards._award_rule(user, "plan_complete", ref=enrollment.name)
 		out["badges"] = [b["title"] for b in progress.check_badges(user)]
 		progress.missions(user)

@@ -385,6 +385,11 @@ def check_recitation(user: str, verse: str, heard: str, method: str = "voice", v
 		xp = xp_engine.record(user, "memory_review", f"Reviewed {v.reference}", v.name, once_key=f"{v.name}:{today}")
 
 	new_badges = []
+	if prog.status == "Learned" and not xp:
+		try:
+			xp_progress.missions(user)  # practice counts for today's mission also when it earns no XP itself
+		except Exception:
+			errors.log_error(title="Memory verses: missions failed", message=frappe.get_traceback())
 	if passed:
 		try:
 			new_badges = xp_progress.check_badges(user)
