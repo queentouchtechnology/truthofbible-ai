@@ -119,7 +119,10 @@ def overview(platform="android", days=7) -> dict:
 	bad.sort(key=lambda r: r.status != rules.CANT_OPEN)  # stays newest first within each
 	starts = _starts(platform, since)
 	slow_ms = flt(frappe.db.get_single_value(SETTINGS, "slow_start") or 4) * 1000
+	from truth_of_bible.health import play as p, server as sv
+
 	return {
+		"server": sv.summary(), "play": p.summary() if platform == "android" else None,
 		"cant_open": count(rules.CANT_OPEN), "feature": count(rules.FEATURE), "working": count(rules.WORKING),
 		"phones": len(mine), "not_reporting": len(installs) - len(mine),
 		"problems": _problem_rows(platform, since, 5), "versions": _versions(installs),
@@ -508,9 +511,46 @@ def send_test_reminder(language="en") -> dict:
 	return r.send_test(frappe.session.user, language)
 
 
+# --- the server, and Play Console ---
+
+
+@frappe.whitelist(methods=["GET"])
+def server() -> dict:
+	require_admin()
+	from truth_of_bible.health import server as sv
+
+	return sv.page()
+
+
+@frappe.whitelist(methods=["POST"])
+def check_server() -> dict:
+	require_admin()
+	from truth_of_bible.health import server as sv
+
+	sv.run()
+	return sv.page()
+
+
+@frappe.whitelist(methods=["GET"])
+def play(days=28) -> dict:
+	require_admin()
+	from truth_of_bible.health import play as p
+
+	return p.page(7 if cint(days) == 7 else 28)
+
+
+@frappe.whitelist(methods=["POST"])
+def check_play() -> dict:
+	require_admin()
+	from truth_of_bible.health import play as p
+
+	p.refresh()
+	return p.page(28)
+
+
 # --- alerts and privacy ---
 
-_CHECKS = ("alert_cant_open", "alert_worse", "alert_slow", "alert_push", "alert_email")
+_CHECKS = ("alert_cant_open", "alert_worse", "alert_slow", "alert_service", "alert_play", "alert_push", "alert_email")
 _NUMBERS = {"alert_phones": (1, 1000), "worse_times": (1.1, 100), "slow_percent": (5, 1000), "quiet_from": (0, 23), "quiet_to": (0, 23),
 	"again_hours": (1, 720), "keep_days": (0, 730)}
 

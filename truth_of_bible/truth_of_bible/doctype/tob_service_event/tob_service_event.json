@@ -1,0 +1,72 @@
+{
+ "doctype": "DocType",
+ "name": "TOB Service Event",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 0,
+ "issingle": 0,
+ "track_changes": 0,
+ "engine": "InnoDB",
+ "description": "App Health: one time a service was slow or stopped.",
+ "autoname": "hash",
+ "naming_rule": "Random",
+ "sort_field": "started_at",
+ "sort_order": "DESC",
+ "field_order": [
+  "service_key",
+  "status",
+  "started_at",
+  "ended_at",
+  "why",
+  "alerted_at"
+ ],
+ "fields": [
+  {
+   "fieldname": "service_key",
+   "fieldtype": "Data",
+   "label": "Service",
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Slow\nStopped",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "started_at",
+   "fieldtype": "Datetime",
+   "label": "Started",
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "ended_at",
+   "fieldtype": "Datetime",
+   "label": "Ended",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "why",
+   "fieldtype": "Small Text",
+   "label": "Why"
+  },
+  {
+   "fieldname": "alerted_at",
+   "fieldtype": "Datetime",
+   "label": "Admins told at"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "delete": 1,
+   "report": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-26 14:00:00.000000"
+}

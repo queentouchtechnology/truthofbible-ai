@@ -141,5 +141,49 @@ class ReminderTest(unittest.TestCase):
 		self.assertIsNone(self.next(22, [(0, True, "push", 1), (20, True, "email", 1)]))
 
 
+
+class ServiceTest(unittest.TestCase):
+	def run_all(self, checks):
+		was, out = {}, []
+		for ok, ms in checks:
+			was = R.service_step(was, ok, ms, 3)
+			out.append(was["status"])
+		return out, was
+
+	def test_one_lost_answer_is_nothing(self):
+		self.assertEqual(self.run_all([(True, 300), (False, None), (True, 300)])[0], ["Working"] * 3)
+
+	def test_stops_and_comes_back(self):
+		self.assertEqual(self.run_all([(True, 300), (False, None), (False, None), (False, None), (True, 300)])[0],
+			["Working", "Working", "Stopped", "Stopped", "Working"])
+
+	def test_slow_twice(self):
+		got, was = self.run_all([(True, 900), (True, 4000), (True, 4000), (True, 900)])
+		self.assertEqual(got, ["Working", "Working", "Slow", "Working"])
+		self.assertEqual(was["usual_ms"], 900, "slow answers don't become the usual")
+		self.assertEqual(self.run_all([(True, 50), (True, 900), (True, 900)])[0][-1], "Working", "under 2 seconds is never slow")
+
+
+class PlayTest(unittest.TestCase):
+	def row(self, day, value, code=None):
+		return {"startTime": {"year": 2026, "month": 12, "day": day}, "metrics": [{"metric": "m", "decimalValue": {"value": value}}],
+			"dimensions": [{"dimension": "versionCode", "int64Value": code}] if code else []}
+
+	def test_newest_day_as_percent(self):
+		self.assertEqual(R.play_newest([self.row(3, "0.004"), self.row(5, "0.0109"), self.row(4, "0.5")], "m"), {"": 1.09})
+		self.assertEqual(R.play_newest([self.row(3, "0.004", "39"), self.row(3, "0.001", "37")], "m", "versionCode"), {"39": 0.4, "37": 0.1})
+		self.assertEqual(R.play_newest([{"metrics": [{"metric": "m"}]}], "m"), {}, "hidden by Google")
+
+	def test_issue(self):
+		i = R.play_issue({"type": "APPLICATION_NOT_RESPONDING", "cause": "Input dispatching timed out", "distinctUsers": "7", "errorReportCount": "9",
+			"lastAppVersion": {"versionCode": "39"}, "issueUri": "https://evil.example/x"}, {"39": "1.4.2"})
+		self.assertEqual((i["freeze"], i["version"], i["members"], i["link"]), (True, "1.4.2", 7, ""))
+
+	def test_missing_step(self):
+		self.assertEqual(R.play_step(403, "SERVICE_DISABLED"), "enable")
+		self.assertEqual(R.play_step(403, "The caller does not have permission"), "invite")
+		self.assertEqual(R.play_step(500, ""), "other")
+
+
 if __name__ == "__main__":
 	unittest.main()

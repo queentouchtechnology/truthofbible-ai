@@ -21,6 +21,10 @@ def check() -> None:
 			_worse(s)
 		if s.alert_slow:
 			_slow(s)
+		if s.alert_service:
+			_services(s)
+		if s.alert_play:
+			_play(s)
 	except Exception:
 		frappe.db.rollback()
 		errors.log_error(title="App Health: checking for alerts failed", message=frappe.get_traceback())
@@ -81,6 +85,38 @@ def _slow(s) -> None:
 		new, old = usual(week, now), usual(add_days(week, -7), week)
 		if new and old and new >= old * (1 + cint(s.slow_percent) / 100):
 			_once(f"slow_{platform}", s, _("The app opens slower"), _("It takes {0} s now. The week before it was {1} s.").format(round(new / 1000, 1), round(old / 1000, 1)))
+
+
+def _services(s) -> None:
+	"""One message when a service stops, and one when it works again (only if the first was sent)."""
+	E = "TOB Service Event"
+	for e in frappe.get_all(E, filters={"status": "Stopped", "alerted_at": ["is", "not set"], "ended_at": ["is", "not set"]}, fields=["name", "service_key", "started_at", "why"]):
+		key = f"tob_app_health_service_{e.service_key}"
+		if not _due(frappe.db.get_global(key), s):
+			continue  # one that keeps stopping and coming back is told once
+		frappe.db.set_global(key, str(now_datetime()))
+		frappe.db.set_value(E, e.name, "alerted_at", now_datetime(), update_modified=False)
+		frappe.db.commit()
+		if e.service_key in ("disk", "backup"):
+			send(_("Please look at the server"), e.why or "")
+		else:
+			send(_("{0} stopped").format(rules.SERVICES.get(e.service_key, e.service_key)), _("Since {0}. {1}").format(get_datetime(e.started_at).strftime("%H:%M"), e.why or ""))
+	for e in frappe.get_all(E, filters={"status": "Stopped", "alerted_at": ["is", "set"], "ended_at": [">=", add_to_date(now_datetime(), hours=-24)]}, fields=["name", "service_key", "started_at", "ended_at"]):
+		key = f"tob_service_back_{e.name}"
+		if frappe.cache().get_value(key):
+			continue
+		frappe.cache().set_value(key, 1, expires_in_sec=48 * 3600)
+		minutes = max(1, round((get_datetime(e.ended_at) - get_datetime(e.started_at)).total_seconds() / 60))
+		send(_("{0} works again").format(rules.SERVICES.get(e.service_key, e.service_key)), _("It took {0} minutes.").format(minutes))
+
+
+def _play(s) -> None:
+	from truth_of_bible.health import play
+
+	d = play.stored(s)
+	for key, limit, title in (("crash_28", s.play_crash_limit, _("Too many crashes")), ("freeze_28", s.play_freeze_limit, _("Too many freezes"))):
+		if d.get(key) is not None and limit and d[key] >= flt(limit):
+			_once(f"play_{key}", s, title, _("{0}% of members in 28 days. Google's limit is {1}%, and above it Google may show the app less.").format(d[key], limit))
 
 
 def admins() -> list:

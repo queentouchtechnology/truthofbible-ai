@@ -1,0 +1,90 @@
+{
+ "doctype": "DocType",
+ "name": "TOB Service",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 0,
+ "issingle": 0,
+ "track_changes": 0,
+ "engine": "InnoDB",
+ "description": "App Health: how each service the app needs is doing now. Filled by a check every 5 minutes.",
+ "autoname": "field:service_key",
+ "naming_rule": "By fieldname",
+ "sort_field": "checked_at",
+ "sort_order": "DESC",
+ "field_order": [
+  "service_key",
+  "status",
+  "since",
+  "checked_at",
+  "ms",
+  "usual_ms",
+  "fails",
+  "slows",
+  "why"
+ ],
+ "fields": [
+  {
+   "fieldname": "service_key",
+   "fieldtype": "Data",
+   "label": "Service",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Working\nSlow\nStopped\nSwitched off",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "since",
+   "fieldtype": "Datetime",
+   "label": "Since",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "checked_at",
+   "fieldtype": "Datetime",
+   "label": "Checked at",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "ms",
+   "fieldtype": "Int",
+   "label": "Answered in (ms)"
+  },
+  {
+   "fieldname": "usual_ms",
+   "fieldtype": "Int",
+   "label": "Usual (ms)"
+  },
+  {
+   "fieldname": "fails",
+   "fieldtype": "Int",
+   "label": "Failed checks in a row"
+  },
+  {
+   "fieldname": "slows",
+   "fieldtype": "Int",
+   "label": "Slow checks in a row"
+  },
+  {
+   "fieldname": "why",
+   "fieldtype": "Small Text",
+   "label": "Why"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "delete": 1,
+   "report": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-26 14:00:00.000000"
+}

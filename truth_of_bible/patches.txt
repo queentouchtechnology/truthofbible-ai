@@ -49,3 +49,4 @@ truth_of_bible.patches.v1_0.app_health_alerts
 truth_of_bible.patches.v1_0.life_quality
 truth_of_bible.patches.v1_0.app_health_reminders
 truth_of_bible.patches.v1_0.xp_totals_and_limits
+truth_of_bible.patches.v1_0.app_health_server

@@ -51,7 +51,20 @@
   "auto_again_days",
   "auto_max",
   "release_version",
-  "release_seen_at"
+  "release_seen_at",
+  "s6",
+  "alert_service",
+  "service_slow_times",
+  "disk_percent",
+  "backup_hours",
+  "s7",
+  "alert_play",
+  "play_crash_limit",
+  "play_freeze_limit",
+  "cb5",
+  "play_checked_at",
+  "play_problem",
+  "play_data"
  ],
  "fields": [
   {
@@ -307,6 +320,85 @@
    "fieldtype": "Datetime",
    "label": "Noticed at",
    "read_only": 1
+  },
+  {
+   "fieldname": "s6",
+   "fieldtype": "Section Break",
+   "label": "Server"
+  },
+  {
+   "fieldname": "alert_service",
+   "fieldtype": "Check",
+   "label": "Tell the admins when a service stops",
+   "default": "1",
+   "description": "AI, voice, email, notifications, WhatsApp, community, nearly full disk, missing backup."
+  },
+  {
+   "fieldname": "service_slow_times",
+   "fieldtype": "Float",
+   "label": "Slow from this many times the usual",
+   "default": "3"
+  },
+  {
+   "fieldname": "disk_percent",
+   "fieldtype": "Int",
+   "label": "Disk is nearly full from (%)",
+   "default": "90"
+  },
+  {
+   "fieldname": "backup_hours",
+   "fieldtype": "Int",
+   "label": "Backup is late after (hours)",
+   "default": "30"
+  },
+  {
+   "fieldname": "s7",
+   "fieldtype": "Section Break",
+   "label": "Play Console"
+  },
+  {
+   "fieldname": "alert_play",
+   "fieldtype": "Check",
+   "label": "Tell the admins when crashes or freezes pass Google's limit",
+   "default": "1"
+  },
+  {
+   "fieldname": "play_crash_limit",
+   "fieldtype": "Float",
+   "label": "Google's crash limit (%)",
+   "default": "1.09",
+   "precision": "2"
+  },
+  {
+   "fieldname": "play_freeze_limit",
+   "fieldtype": "Float",
+   "label": "Google's freeze limit (%)",
+   "default": "0.47",
+   "precision": "2",
+   "description": "From Google's Android vitals rules. Change them here if Google does."
+  },
+  {
+   "fieldname": "cb5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "play_checked_at",
+   "fieldtype": "Datetime",
+   "label": "Last asked",
+   "read_only": 1
+  },
+  {
+   "fieldname": "play_problem",
+   "fieldtype": "Small Text",
+   "label": "Problem",
+   "read_only": 1
+  },
+  {
+   "fieldname": "play_data",
+   "fieldtype": "Long Text",
+   "label": "Last answer",
+   "read_only": 1,
+   "hidden": 1
   }
  ],
  "permissions": [
@@ -319,5 +411,5 @@
   }
  ],
  "links": [],
- "modified": "2026-12-26 12:00:00.000000"
+ "modified": "2026-12-26 14:00:00.000000"
 }

@@ -216,6 +216,85 @@ def slow_reason(ram_mb, ram_free_mb, server_ms, usual_server_ms) -> str:
 	return "App work"
 
 
+SERVICES = {
+	"app": "App server", "ai": "AI answers", "voice": "Voice", "email": "Email", "push": "App notifications", "whatsapp": "WhatsApp",
+	"community": "Community", "disk": "Disk space", "backup": "Backup",
+}
+
+
+def service_step(was: dict, ok: bool, ms, slow_times: float) -> dict:
+	"""A service after one more check. Slow or stopped only when two checks in a row say so: one lost answer is nothing."""
+	fails, slows, usual, status = was.get("fails") or 0, was.get("slows") or 0, was.get("usual_ms") or 0, was.get("status") or "Working"
+	if status == "Switched off":
+		status = "Working"
+	if not ok:
+		fails += 1
+		return {"status": "Stopped" if fails >= 2 else status, "fails": fails, "slows": 0, "usual_ms": usual}
+	slow = bool(ms and usual and ms >= max(2000, usual * max(1.5, slow_times)))
+	slows = slows + 1 if slow else 0
+	if ms and not slow:
+		usual = round(usual * 0.95 + ms * 0.05) if usual else ms
+	if slow and slows < 2:
+		status = "Working" if status == "Stopped" else status
+	else:
+		status = "Slow" if slow else "Working"
+	return {"status": status, "fails": 0, "slows": slows, "usual_ms": usual}
+
+
+# --- Play Console (Play Developer Reporting) ---
+
+
+def play_value(row: dict, metric: str):
+	"""A rate as a percentage, or None when Google hides it."""
+	for m in row.get("metrics") or []:
+		if m.get("metric") == metric:
+			try:
+				return round(float((m.get("decimalValue") or {})["value"]) * 100, 3)
+			except (KeyError, TypeError, ValueError):
+				return None
+	return None
+
+
+def play_day(row: dict) -> tuple:
+	t = row.get("startTime") or {}
+	return t.get("year") or 0, t.get("month") or 0, t.get("day") or 0
+
+
+def play_newest(rows: list, metric: str, dimension: str = "") -> dict:
+	"""The newest day's value for each version or phone model ("" without a dimension)."""
+	out, days = {}, {}
+	for row in rows or []:
+		value = play_value(row, metric)
+		if value is None:
+			continue
+		key = ""
+		if dimension:
+			dim = next((d for d in row.get("dimensions") or [] if d.get("dimension") == dimension), None)
+			if not dim:
+				continue
+			key = str(dim.get("valueLabel") or dim.get("stringValue") or dim.get("int64Value") or "")
+		if key not in days or play_day(row) > days[key]:
+			out[key], days[key] = value, play_day(row)
+	return out
+
+
+def play_issue(i: dict, versions: dict) -> dict:
+	code = str((i.get("lastAppVersion") or {}).get("versionCode") or "")
+	freeze = "NOT_RESPONDING" in (i.get("type") or "")
+	return {
+		"freeze": freeze, "cause": scrub(i.get("cause"), 160), "where": scrub(i.get("location"), 120), "build": code, "version": versions.get(code, ""),
+		"members": _int(i.get("distinctUsers")) or 0, "times": _int(i.get("errorReportCount")) or 0,
+		"last": str(i.get("lastErrorReportTime") or "")[:10], "link": i.get("issueUri") if str(i.get("issueUri") or "").startswith("https://play.google.com/") else "",
+	}
+
+
+def play_step(status: int, text: str) -> str:
+	"""What is still missing in Google's settings: "enable" the service, "invite" the account, or something "other"."""
+	if status == 403 and ("SERVICE_DISABLED" in text or "has not been used" in text):
+		return "enable"
+	return "invite" if status in (401, 403, 404) else "other"
+
+
 def next_reminder(sent: list, today, push: bool, email: bool, email_after: int, again: int, most: int):
 	"""What a member on an older version gets today: ("push" or "email", reminder number), or None.
 

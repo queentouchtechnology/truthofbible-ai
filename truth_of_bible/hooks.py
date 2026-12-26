@@ -180,7 +180,9 @@ scheduler_events = {
 		# on its own size — see communication/campaign.py's own docstring.
 		"*/2 * * * *": ["truth_of_bible.communication.campaign.process_queue"],
 		# Post for Me: plan ahead, ask "Ask me first" people, send what's due, learn results (share/autopost.py).
-		"*/5 * * * *": ["truth_of_bible.share.autopost.tick"],
+		"*/5 * * * *": ["truth_of_bible.share.autopost.tick", "truth_of_bible.health.server.check"],
+		# App Health: crashes and freezes from Play Console, once a day (Google renews them once a day).
+		"30 6 * * *": ["truth_of_bible.health.play.refresh"],
 		# App Health: tells the admins when the app can't open, a new version is worse or it gets slow.
 		"*/10 * * * *": ["truth_of_bible.health.alerts.check"],
 	},

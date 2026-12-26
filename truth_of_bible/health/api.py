@@ -169,6 +169,7 @@ def daily_cleanup() -> None:
 	"""Drops reports, phones not seen, and problems past TOB App Health Settings → Keep reports for (days)."""
 	# Kept longer than reports: they stop a member from being reminded again and again about one version.
 	frappe.db.delete(REMINDER, {"sent_at": ["<", add_days(now_datetime(), -400)]})
+	frappe.db.delete("TOB Service Event", {"started_at": ["<", add_days(now_datetime(), -90)]})
 	days = cint(frappe.db.get_single_value(SETTINGS, "keep_days"))
 	if days <= 0:
 		return
