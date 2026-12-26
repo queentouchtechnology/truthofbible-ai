@@ -49,23 +49,27 @@ const TOWN = (() => {
     const wood = L.MC('twwood', () => L.MT(0x7a5636, 'wood', [1, 2], { roughness: .9 })), stone = L.MC('twstone', () => L.MT(0xd2bf98, 'stone', [1, 1], { roughness: .95 })), clay = MCm('clay', 0xb8774a), dark = MCm('dark', 0x2a1e18), leaf = L.MC('twleaf', () => L.MT(0x4f7f3a, 'leaf', [1, 1], { roughness: .9 })), rope = MCm('rope', 0xc8b088), white = MCm('white', 0xf4efe4);
     const FLAT = () => L.G('twflat', () => L.lumpy(new T.SphereGeometry(1, 10, 6), .3, 1.5, 2));
     const isFree = (x, z, r) => USED.every(u => Math.hypot(x - u[0], z - u[1]) > r + u[2]);
-    // A free, fairly flat place for a scene near the given stretch of road.
-    function spot(r, z0, z1) {
-      for (let k = 0; k < 90; k++) { const e = edge((z0 + z1) / 2), x = (rnd() - .5) * 2 * (e - r - .5), z = z0 + rnd() * (z1 - z0), h = H(x, z); if (dRoad(x, z) < r + .7 || dRiver(x, z) < r + .4 || Math.abs(x) > edge(z) - r - .45 || h < -.08 || h > 1.2) continue; if (Math.abs(H(x + r * .7, z) - H(x - r * .7, z)) > .4 || Math.abs(H(x, z + r * .7) - H(x, z - r * .7)) > .4) continue; if (!isFree(x, z, r)) continue; USED.push([x, z, r]); return [x, z] }
+    // Dry ground all the way round: at the farthest thing or person of a scene and half way there. Looking only at the
+    // middle put wine presses and people in the sea.
+    const dry = (x, z, q) => { for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8, c = Math.cos(a), s = Math.sin(a); if (H(x + c * q, z + s * q) < SEA + .06 || H(x + c * q * .55, z + s * q * .55) < SEA + .06) return false } return true };
+    // A free, fairly flat place for a scene near the given stretch of road; `q` is how far the scene really reaches.
+    function spot(r, z0, z1, q = r) {
+      for (let k = 0; k < 150; k++) { const e = edge((z0 + z1) / 2), x = (rnd() - .5) * 2 * (e - r - .5), z = z0 + rnd() * (z1 - z0), h = H(x, z); if (dRoad(x, z) < r + .7 || dRiver(x, z) < r + .4 || Math.abs(x) > edge(z) - r - .45 || h < -.08 || h > 1.2) continue; if (Math.abs(H(x + r * .7, z) - H(x - r * .7, z)) > .4 || Math.abs(H(x, z + r * .7) - H(x, z - r * .7)) > .4) continue; if (!isFree(x, z, r) || !dry(x, z, q)) continue; USED.push([x, z, r]); return [x, z] }
       return null;
     }
     // The last dry ground on one side of the island, and a free place there.
     function shoreAt(side, z) { let a = edge(z) - 2.2, b = edge(z) + 2.2; for (let k = 0; k < 20; k++) { const m = (a + b) / 2; if (H(side * m, z) > SEA) a = m; else b = m } return side * a }
-    function shoreSpot(r, z0, z1, side0) { for (let k = 0; k < 60; k++) { const side = side0 || (rnd() > .5 ? 1 : -1), z = z0 + rnd() * (z1 - z0), xs = shoreAt(side, z), x = xs - side * (r * .6 + .2); if (dRoad(x, z) < r + .5 || dRiver(x, z) < r || !isFree(x, z, r) || H(x, z) < SEA) continue; USED.push([x, z, r]); return [x, z, side, xs] } return null }
+    function shoreSpot(r, z0, z1, side0, q = 0) { for (let k = 0; k < 60; k++) { const side = side0 || (rnd() > .5 ? 1 : -1), z = z0 + rnd() * (z1 - z0), xs = shoreAt(side, z), x = xs - side * Math.max(r * .6 + .2, q ? q + .15 : 0); if (dRoad(x, z) < r + .5 || dRiver(x, z) < r || !isFree(x, z, r) || H(x, z) < SEA || (q && !dry(x, z, q))) continue; USED.push([x, z, r]); return [x, z, side, xs] } return null }
 
     // A scene: one group in its own place. Touching it (or anyone in it) gives its line.
     function scene(x, z, say, yb = .5) { const R = new T.Group(); R.position.set(x, 0, z); S3.add(R); const v = { R, x, z, ticks: [], say }; VG.push(v); if (say) v.e = L.touch(R, 'scene', { say, y: H(x, z) + yb, by: H(x, z) + yb + .8, r: .9 }); return v }
     const put = (v, geo, mat, x, z, dy = 0, s) => add(v.R, geo, mat, x - v.x, H(x, z) + dy, z - v.z, s);
-    const place = (v, o, x, z, dy = 0) => { o.position.set(x - v.x, H(x, z) + dy, z - v.z); return o };
+    const up = (x, z) => Math.max(H(x, z), SEA + .02); // nobody ever stands under the water
+    const place = (v, o, x, z, dy = 0) => { o.position.set(x - v.x, up(x, z) + dy, z - v.z); return o };
     const face = (o, dx, dz) => { o.rotation.y = Math.atan2(-dz, dx) };
     const P2 = (v, r, cx = v.x, cz = v.z) => (a, b) => [cx + a * Math.cos(r) + b * Math.sin(r), cz - a * Math.sin(r) + b * Math.cos(r)];
     const tag = (p, say, kind) => { const e = p.userData.tk; if (e) { if (say) e.say = say; if (kind) e.kind = kind } return p };
-    function man(v, x, z, robe, o, act, s = .34) { const p = L.person(v.R, x - v.x, H(x, z), z - v.z, s, robe, o || {}); if (act) L.doing(p, act); return tag(p, v.say) }
+    function man(v, x, z, robe, o, act, s = .34) { const p = L.person(v.R, x - v.x, up(x, z), z - v.z, s, robe, o || {}); if (act) L.doing(p, act); return tag(p, v.say) }
     const FOLK = [[0xd9ccae, { turban: 0xd8c8a8, beard: BEARD, mantle: 0x34507a }], [0x9a5a6a, { veil: 0xe8dcc0 }], [0x4f6b5a, { turban: 0xe8dcc2, beard: BEARD }], [0x6a7a9a, { veil: 0xd8c8a8 }], [0x9a3b2e, { age: 'young', hair: 'curly' }], [0xb07a4a, { veil: 0x7a3a3a }], [0xcdbb98, { turban: 0xe0d0b0, beard: GREY, mantle: 0x6b5a44 }], [0x3f6a7a, { veil: 0xefe6d2 }], [0x8a6a4a, { turban: 0xc8b890, dress: 'work' }], [0x5c5048, { head: 'shawl', veil: 0x34507a, age: 'elder' }]];
     const WOMEN = FOLK.filter(f => f[1].veil), MEN = FOLK.filter(f => !f[1].veil), pick = (a, k) => a[((k % a.length) + a.length) % a.length];
     const folk = (v, x, z, k, act, s) => { const [rb, o] = pick(FOLK, k); return man(v, x, z, rb, o, act, s) };
@@ -314,8 +318,10 @@ const TOWN = (() => {
     const KIND = m => ({ temple: 'city', palace: 'city', gate: 'city', scroll: 'city', desk: 'city', pyramid: 'desert', tent: 'desert', desert: 'desert', village: 'village', house: 'village', well: 'village' }[m] || 'green');
     const LIST = { green: ['plough', 'harvest', 'vineyard', 'thresh', 'press'], village: ['build', 'well', 'synagogue', 'baker', 'potter', 'carpenter', 'kids'], city: ['market', 'synagogue', 'smith', 'build', 'baker'], desert: ['camp', 'well', 'camp'] };
     const MIX = { green: 'village', village: 'green', city: 'village', desert: 'desert' }, CNT = {}, R = { plough: 1.35, harvest: 1.3, vineyard: 1.45, thresh: 1.1, press: 1.05, build: 1.05, market: 1.35, synagogue: 1.25, well: 1, potter: .85, carpenter: .8, smith: .75, baker: .85, kids: .7, camp: 1.15 };
+    // How far each scene's things and people reach from its middle (measured): all of it has to stand on dry ground.
+    const REACH = { plough: 1.8, harvest: 1.5, vineyard: 1.95, thresh: 1.15, press: 1.25, build: 1.3, market: 1.45, synagogue: 1.05, well: .95, potter: .95, carpenter: .9, smith: .85, baker: 1.05, kids: .9, camp: 1.25, shepherds: .8, neighbours: .7, leaders: .5, watchers: .7 };
     const next = c => { CNT[c] = (CNT[c] || 0) + 1; return LIST[c][(CNT[c] - 1) % LIST[c].length] };
-    const make = (k, z0, z1) => { const p = spot(R[k] || 1, z0, z1); if (!p) return; try { S[k](scene(p[0], p[1], k === 'kids' ? 'kids' : k)) } catch (e) { window.MAP_ERR = String(e && e.stack || e) } };
+    const make = (k, z0, z1) => { const p = spot(R[k] || 1, z0, z1, REACH[k]); if (!p) return; try { S[k](scene(p[0], p[1], k === 'kids' ? 'kids' : k)) } catch (e) { window.MAP_ERR = String(e && e.stack || e) } };
     // Every stop gets two scenes from its kind of land, one group that talks (shepherds, neighbours, teachers, a camp),
     // and two strangers meeting at the roadside.
     const TALKER = { green: 'shepherds', village: 'neighbours', city: 'leaders', desert: 'camp' };
@@ -323,7 +329,7 @@ const TOWN = (() => {
     function roadside(z0, z1) { for (let k = 0; k < 80; k++) { const x = (rnd() - .5) * 2 * (edge((z0 + z1) / 2) - 1), z = z0 + rnd() * (z1 - z0), d = dRoad(x, z), h = H(x, z); if (d < 1.15 || d > 1.7 || h < -.05 || dRiver(x, z) < .8 || !isFree(x, z, .5)) continue; USED.push([x, z, .5]); return [x, z] } return null }
     levels.forEach((lv, i) => { const c = KIND(lv.mark), z0 = -i * SP - 3, z1 = -i * SP + 3; make(next(c), z0, z1); make(next(MIX[c]), z0, z1); make(TALKER[c], z0, z1); if (c === 'desert') make('camp', z0, z1); const rs = roadside(z0 + .5, z1 - .5); if (rs) S.strangers(scene(rs[0], rs[1], 'strangers')) });
     // At the beach, by turns: women washing clothes and fishermen mending nets. And at the river on the way to Egypt.
-    for (let k = 0, n = Math.max(3, Math.round(N / 3)); k < n; k++) { const z = -(k + .3) * len / n, p = shoreSpot(.8, z - 2, z + 2); if (p) { const kd = ['wash', 'nets', 'camp'][k % 3], v = scene(p[0], p[1], kd); if (kd === 'camp') S.camp(v, true); else S[kd](v, p[2], p[3]) } }
+    for (let k = 0, n = Math.max(3, Math.round(N / 3)); k < n; k++) { const z = -(k + .3) * len / n, kd = ['wash', 'nets', 'camp'][k % 3], p = shoreSpot(.8, z - 2, z + 2, 0, { nets: .6, camp: 1.15 }[kd]); if (p) { const v = scene(p[0], p[1], kd); if (kd === 'camp') S.camp(v, true); else S[kd](v, p[2], p[3]) } }
     for (const br of BR || []) if (br.river) { const rv = br.river, q = rv[Math.floor(rv.length * .55)], q2 = rv[Math.floor(rv.length * .75)]; for (const [pt, k] of [[q, 'wash'], [q2, 'shaduf']]) { const sd = -br.side, x = pt.x + sd * .55, z = pt.z; if (H(x, z) > SEA && isFree(x, z, .6) && dRoad(x, z) > .7) { USED.push([x, z, .6]); const v = scene(x, z, k); if (k === 'wash') S.wash(v, -sd, pt.x + sd * .32); else S.shaduf(v, sd) } } }
 
     R.watchers = .7; for (let i = 2; i < N; i += 4) make('watchers', -i * SP - 3, -i * SP + 3);

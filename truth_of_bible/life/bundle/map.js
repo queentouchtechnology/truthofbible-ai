@@ -288,7 +288,7 @@ const MAP3D = (() => {
   // Written lines win where an event has them; anything missing falls back to the English Bible.
   function talkScript(g, vs, en) {
     const W = talkLines(), n = g.ps.length, pick = (a, i) => a.length ? a[(i + g.off) % a.length] : { s: '', m: '' }, S = []; let who = g.off % n;
-    const secs = tx => Math.min(11, 4.5 + String(tx).length / 40), h = Math.ceil(vs.length / 2), mode = (OPT.talkMode && OPT.talkMode()) || 'bible';
+    const secs = tx => Math.min(14, 4.5 + String(tx).length / 40), h = Math.ceil(vs.length / 2), mode = (OPT.talkMode && OPT.talkMode()) || 'bible';
     const SAY = (OPT.sayLines && OPT.sayLines(g.refs)) || null, SV = SAY ? Object.values(SAY) : [], ix = vs.map((v, i) => i);
     let use = vs.length >= 4 ? (g.part ? ix.slice(h) : ix.slice(0, h)) : ix; if (g.part && vs.length < 4) use = ix.slice(Math.min(vs.length - 1, 1)).concat(ix.slice(0, 1));
     use = use.slice(0, 5);
@@ -298,7 +298,7 @@ const MAP3D = (() => {
       let line = '', mood = lead.m || 'tell', ld = lead.s;
       if (said) { const m = String(said).match(/^\[(\w+)\]\s*(.*)$/); line = m && MOOD[m[1].toLowerCase()] ? m[2] : String(said); if (m && MOOD[m[1].toLowerCase()]) mood = m[1].toLowerCase(); ld = '' }
       else if (e) line = '“' + String(e.text).trim() + '”';
-      S.push({ who, v, line, lead: ld, mood, secs: secs(line || v.text) + 1 });
+      S.push({ who, v, line, lead: ld, mood, secs: secs(String(v.text).length > line.length ? v.text : line) + 1 });
       if (n > 1) { const r = (who + 1 + (i % Math.max(1, n - 1))) % n, ln = pick(i === use.length - 1 ? W.end : W.reply, i); if (ln.s) S.push({ who: r === who ? (who + 1) % n : r, reply: ln.s, mood: ln.m || (i === use.length - 1 ? 'joy' : 'wow'), secs: 3 }); who = (who + 1 + (i % 2)) % n }
     });
     return S
@@ -331,7 +331,7 @@ const MAP3D = (() => {
       if (tn.v) { const tx = String(tn.v.text).trim(), cut = x => x.length > 190 ? x.slice(0, 187).replace(/\s+\S*$/, '') + '…' : x;
         talkEl.className = 'vt sp'; talkEl.innerHTML = `${tn.lead ? `<em>${esc(tn.lead)}</em>` : ''}${tn.line ? `<p>${esc(cut(tn.line))}</p>` : ''}`; talkEl.dataset.ref = tn.v.ref || '';
         if (!tn.line && !tn.lead) talkEl.className = 'vt sp off';
-        vcard.style.setProperty('--sc', col); vcard.innerHTML = `<div class="h"><i></i>${esc(t('talkAbout'))}</div><p>${esc(cut(tx))}</p><small>${esc(tn.v.ref || '')}</small>`; vcard.dataset.ref = tn.v.ref || ''; vcard.classList.remove('on'); void vcard.offsetWidth; vcard.classList.add('on') }
+        vcard.style.setProperty('--sc', col); vcard.innerHTML = `<div class="h"><i></i>${esc(t('talkAbout'))}</div><p>${esc(tx)}</p><small><span>${esc(tn.v.ref || '')}</span><span class="mr">${esc(t('readMore'))}</span></small>`; vcard.dataset.ref = tn.v.ref || ''; vcard.classList.remove('on'); void vcard.offsetWidth; { const p = vcard.querySelector('p'); vcard.classList.toggle('long', !!(tn.v.ref && OPT.openRef) && p.scrollHeight > p.clientHeight + 2) } vcard.classList.add('on') }
       else { talkEl.className = 'vt rp'; talkEl.innerHTML = `${mo[0] ? `<i>${mo[0]}</i>` : ''}<p>${esc(tn.reply)}</p>`; talkEl.dataset.ref = '' }
       // One listener shows a face while a verse is told.
       TALK.emo = null; TALK.emc = false; if (tn.v && best.ps.length > 1 && TALK.k % 2 === 0) { const j = (tn.who + 1 + TALK.k) % best.ps.length, f = ['🙂', '🤔', '😮', '🙏'][(TALK.k / 2 + g0(best)) % 4 | 0]; if (best.ps[j] !== sp0) { TALK.emo = best.ps[j]; emoEl.textContent = f; emoEl.classList.remove('on'); void emoEl.offsetWidth; emoEl.classList.add('on') } }
@@ -340,7 +340,7 @@ const MAP3D = (() => {
     const sp = TALK.sp;
     if (RING && RING.visible && RING.userData.p) { RING.userData.p.getWorldPosition(RING.position); S3.worldToLocal(RING.position); RING.position.y += .04; const k = 1 + .08 * Math.sin(mt * 5); RING.scale.set(k, k, k); RING.material.opacity = .65 + .25 * Math.sin(mt * 5) }
     const a = sp.localToWorld(PV3.set(0, 1.75, 0)); a.project(c3); let box = null; if (a.z > 1) talkEl.style.opacity = 0; else {
-      const bw = talkEl.offsetWidth, bh = talkEl.offsetHeight, x = Math.max(120, Math.min(w - 176, (a.x + 1) / 2 * w)), y = Math.max(bh + 46, (1 - a.y) / 2 * h);
+      const bw = talkEl.offsetWidth, bh = talkEl.offsetHeight, x = Math.max(120, Math.min(w - 176, (a.x + 1) / 2 * w)), y = Math.max(bh + 46, Math.min((1 - a.y) / 2 * h, vcard.classList.contains('on') ? vcard.offsetTop : h));
       talkEl.style.opacity = ''; talkEl.style.left = x + 'px'; talkEl.style.top = y + 'px'; if (bw) box = { l: x - bw / 2, r: x + bw / 2, t: y - bh - BUB_UP, b: y } }
     if (TALK.emo) { const b = TALK.emo.localToWorld(PV3.set(0, 1.55, 0)); b.project(c3);
       const q = emoSpot(b.z > 1 ? -99 : (b.x + 1) / 2 * w, (1 - b.y) / 2 * h, box, w, vcard.classList.contains('on') ? vcard.offsetTop : h, TALK.emc); TALK.emc = q.corner; emoEl.style.left = q.x + 'px'; emoEl.style.top = q.y + 'px' }

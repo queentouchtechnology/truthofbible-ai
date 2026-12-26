@@ -137,10 +137,12 @@ svg{width:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round
    the bottom with the same colour dot; a glowing ring of that colour sits at the speaker's feet */
 .vt.sp{border-left:4px solid var(--sc,#E2B24C);background:#fffdf6}.vt.sp em{display:block;margin-bottom:3px;font:italic 500 11.5px/1.35 Poppins,sans-serif;color:#7a6243}.vt.sp p{font:500 13.5px/1.42 Poppins,sans-serif}.vt.sp.off{display:none}
 .vt.rp{border-left:4px solid var(--sc,#E2B24C)}
-.vcard{position:absolute;left:12px;right:64px;bottom:52px;z-index:3;text-align:left;padding:10px 14px 9px;border-radius:20px;background:#101A33ee;color:#fff;box-shadow:0 8px 24px #0007;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}
+.vcard{position:absolute;--vw:min(560px,100% - 24px);width:var(--vw);left:calc((100% - var(--vw))/2);bottom:52px;z-index:3;text-align:left;padding:10px 14px 9px;border-radius:20px;background:#101A33ee;color:#fff;box-shadow:0 8px 24px #0007;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}
 .vcard.on{opacity:1;transform:none;pointer-events:auto}.vcard .h{display:flex;align-items:center;gap:7px;font:600 11px Poppins,sans-serif;color:#ffffffa8;margin-bottom:4px}.vcard .h i{width:10px;height:10px;border-radius:99px;background:var(--sc,#E2B24C);box-shadow:0 0 0 3px color-mix(in srgb,var(--sc,#E2B24C) 35%,transparent)}
-.vcard p{margin:0;font:400 14px/1.5 Poppins,"Noto Sans Tamil",sans-serif;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.vcard small{display:block;margin-top:4px;font:700 12px Poppins,"Noto Sans Tamil",sans-serif;color:#E2B24C}
-.map3d:not(.full) .vcard{bottom:44px;padding:8px 12px}.map3d:not(.full) .vcard p{-webkit-line-clamp:2;font-size:13px}
+.vcard p{margin:0;font:400 14px/1.5 Poppins,"Noto Sans Tamil",sans-serif;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}.vcard small{display:flex;justify-content:space-between;gap:12px;margin-top:4px;font:700 12px Poppins,"Noto Sans Tamil",sans-serif;color:#E2B24C}
+.map3d:not(.full) .vcard{bottom:44px;padding:8px 12px}.map3d:not(.full) .vcard p{-webkit-line-clamp:2;font-size:13px}.vcard .mr{display:none;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}.vcard.long .mr{display:inline}
+/* A phone held sideways: the round buttons come down beside the card, so it keeps clear of them and stays low. */
+@media(max-height:520px){.vcard{--vw:min(560px,100% - 128px)}.vcard p{-webkit-line-clamp:3}}
 /* The map fills the screen: the old header, level card, era chips and review row stay out of sight. */
 #map>.mh,#map>.mc,#map>.rv,#map>.eras,#map>.et,#map>.d8{display:none!important}
 .m3p{width:46px!important;height:46px!important;top:calc(8px + env(safe-area-inset-top))!important;right:9px!important;padding:0}.m3p .rg{position:absolute;inset:2px;width:40px!important;height:40px!important;transform:rotate(-90deg);stroke-width:3.2!important}
