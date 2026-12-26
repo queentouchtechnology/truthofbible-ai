@@ -1,0 +1,94 @@
+{
+ "doctype": "DocType",
+ "name": "TOB App Update Reminder",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 0,
+ "issingle": 0,
+ "track_changes": 0,
+ "engine": "InnoDB",
+ "description": "One update reminder to one member. App Health uses it to know who was already told, when to stop, and who updated after.",
+ "autoname": "hash",
+ "naming_rule": "Random",
+ "sort_field": "sent_at",
+ "sort_order": "DESC",
+ "field_order": [
+  "user",
+  "platform",
+  "from_version",
+  "to_version",
+  "automatic",
+  "way",
+  "turn",
+  "run",
+  "sent_at"
+ ],
+ "fields": [
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "Member",
+   "options": "User",
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "platform",
+   "fieldtype": "Data",
+   "label": "Platform",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "from_version",
+   "fieldtype": "Data",
+   "label": "Had version",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "to_version",
+   "fieldtype": "Data",
+   "label": "Newest version",
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "automatic",
+   "fieldtype": "Check",
+   "label": "Automatic",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "way",
+   "fieldtype": "Data",
+   "label": "Sent by",
+   "description": "push, email or both"
+  },
+  {
+   "fieldname": "turn",
+   "fieldtype": "Int",
+   "label": "Reminder number"
+  },
+  {
+   "fieldname": "run",
+   "fieldtype": "Data",
+   "label": "Sent together",
+   "search_index": 1
+  },
+  {
+   "fieldname": "sent_at",
+   "fieldtype": "Datetime",
+   "label": "Sent at",
+   "in_list_view": 1,
+   "search_index": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "delete": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-26 12:00:00.000000"
+}

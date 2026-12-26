@@ -1,7 +1,7 @@
 """App Health reports from phones (pure functions; no site or database needed)."""
 
 import unittest
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 
 from truth_of_bible.health import rules as R
 
@@ -106,6 +106,39 @@ class AdminTest(unittest.TestCase):
 		self.assertTrue(R.is_worse(5, 50, 1, 50, 2))
 		self.assertFalse(R.is_worse(2, 9, 0, 50, 2))
 		self.assertFalse(R.is_worse(5, 50, 4, 50, 2))
+
+
+
+class ReminderTest(unittest.TestCase):
+	def next(self, day, sent=(), push=True, email=True):
+		start = date(2026, 12, 1)
+		rows = [{"day": start + timedelta(days=d), "automatic": auto, "way": way, "turn": turn} for d, auto, way, turn in sent]
+		return R.next_reminder(rows, start + timedelta(days=day), push, email, 4, 14, 3)
+
+	def test_every_day_for_two_months(self):
+		sent, got = [], []
+		for day in range(60):
+			step = self.next(day, sent)
+			if step:
+				got.append((day, *step))
+				sent.append((day, True, *step))
+		self.assertEqual(got, [(0, "push", 1), (4, "email", 1), (14, "push", 2), (18, "email", 2), (28, "push", 3), (32, "email", 3)])
+
+	def test_one_way_only(self):
+		self.assertEqual(self.next(0, push=False), ("email", 1))
+		self.assertIsNone(self.next(13, [(0, True, "email", 1)], push=False))
+		self.assertEqual(self.next(14, [(0, True, "email", 1)], push=False), ("email", 2))
+		self.assertEqual(self.next(14, [(0, True, "push", 1)], email=False), ("push", 2))
+		self.assertIsNone(self.next(0, push=False, email=False))
+
+	def test_waits_after_one_sent_by_hand(self):
+		self.assertIsNone(self.next(3, [(0, False, "both", 0)]))
+		self.assertEqual(self.next(4, [(0, False, "both", 0)]), ("push", 1))
+		self.assertIsNone(self.next(5, [(0, True, "push", 1), (3, False, "email", 0)]))
+
+	def test_a_day_the_server_was_off_only_delays(self):
+		self.assertEqual(self.next(20, [(0, True, "push", 1)]), ("email", 1))
+		self.assertIsNone(self.next(22, [(0, True, "push", 1), (20, True, "email", 1)]))
 
 
 if __name__ == "__main__":

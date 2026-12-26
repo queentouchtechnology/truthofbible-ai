@@ -47,3 +47,4 @@ truth_of_bible.patches.v1_0.share_link_placeholder
 truth_of_bible.patches.v1_0.app_health
 truth_of_bible.patches.v1_0.app_health_alerts
 truth_of_bible.patches.v1_0.life_quality
+truth_of_bible.patches.v1_0.app_health_reminders

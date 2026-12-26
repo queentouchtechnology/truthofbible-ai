@@ -216,6 +216,26 @@ def slow_reason(ram_mb, ram_free_mb, server_ms, usual_server_ms) -> str:
 	return "App work"
 
 
+def next_reminder(sent: list, today, push: bool, email: bool, email_after: int, again: int, most: int):
+	"""What a member on an older version gets today: ("push" or "email", reminder number), or None.
+
+	One reminder is an app notification, then an email when they haven't updated some days later. `sent` holds what
+	they already got about this version: {automatic, way, turn, day}. `push` and `email`: can get it, and it is on."""
+	if not (push or email):
+		return None
+	mine = [s for s in sent if s["automatic"]]
+	quiet = (today - max(s["day"] for s in sent)).days if sent else None
+	if quiet is not None and quiet < email_after:  # also after a reminder an admin sent by hand
+		return None
+	turn = max((s["turn"] for s in mine), default=0)
+	this = [s for s in mine if s["turn"] == turn]
+	if this and email and all(s["way"] != "email" for s in this):
+		return "email", turn
+	if turn >= most or (this and (today - min(s["day"] for s in this)).days < again):
+		return None
+	return ("push" if push else "email"), turn + 1
+
+
 def in_quiet(hour: int, start: int, end: int) -> bool:
 	if start == end:
 		return False

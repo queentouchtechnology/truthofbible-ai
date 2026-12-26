@@ -1,0 +1,52 @@
+{
+ "doctype": "DocType",
+ "name": "TOB App Update Message",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 1,
+ "issingle": 0,
+ "track_changes": 0,
+ "engine": "InnoDB",
+ "description": "The update reminder in one language.",
+ "autoname": "hash",
+ "naming_rule": "Random",
+ "field_order": [
+  "language",
+  "title",
+  "body",
+  "button"
+ ],
+ "fields": [
+  {
+   "fieldname": "language",
+   "fieldtype": "Link",
+   "label": "Language",
+   "options": "Language",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "body",
+   "fieldtype": "Small Text",
+   "label": "Message",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "button",
+   "fieldtype": "Data",
+   "label": "Button",
+   "description": "Empty uses the English button."
+  }
+ ],
+ "permissions": [],
+ "links": [],
+ "modified": "2026-12-26 12:00:00.000000"
+}

@@ -36,7 +36,22 @@
   "s4",
   "update_title",
   "update_body",
-  "update_button"
+  "update_button",
+  "update_messages",
+  "s5",
+  "auto_on",
+  "auto_hour",
+  "auto_wait_days",
+  "auto_active_days",
+  "auto_cant_open_first",
+  "cb4",
+  "auto_push",
+  "auto_email",
+  "auto_email_after",
+  "auto_again_days",
+  "auto_max",
+  "release_version",
+  "release_seen_at"
  ],
  "fields": [
   {
@@ -201,6 +216,97 @@
    "fieldtype": "Data",
    "label": "Button",
    "default": "Update now"
+  },
+  {
+   "fieldname": "update_messages",
+   "fieldtype": "Table",
+   "label": "In other languages",
+   "options": "TOB App Update Message",
+   "description": "Each member gets their own language, or the words above when it isn't here."
+  },
+  {
+   "fieldname": "s5",
+   "fieldtype": "Section Break",
+   "label": "Automatic update reminders"
+  },
+  {
+   "fieldname": "auto_on",
+   "fieldtype": "Check",
+   "label": "Send automatically",
+   "default": "0",
+   "description": "Every day, to members whose app is older than App Settings, Latest version."
+  },
+  {
+   "fieldname": "auto_hour",
+   "fieldtype": "Int",
+   "label": "Check at (hour, 0 to 23)",
+   "default": "10"
+  },
+  {
+   "fieldname": "auto_wait_days",
+   "fieldtype": "Int",
+   "label": "After a release, wait (days)",
+   "default": "3",
+   "description": "Counted from the day App Settings got the new version."
+  },
+  {
+   "fieldname": "auto_active_days",
+   "fieldtype": "Int",
+   "label": "Used the app in the last (days)",
+   "default": "60"
+  },
+  {
+   "fieldname": "auto_cant_open_first",
+   "fieldtype": "Check",
+   "label": "App can't open: no waiting",
+   "default": "1",
+   "description": "As soon as their problem is marked fixed in the newest version."
+  },
+  {
+   "fieldname": "cb4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "auto_push",
+   "fieldtype": "Check",
+   "label": "App notification",
+   "default": "1"
+  },
+  {
+   "fieldname": "auto_email",
+   "fieldtype": "Check",
+   "label": "Email",
+   "default": "1"
+  },
+  {
+   "fieldname": "auto_email_after",
+   "fieldtype": "Int",
+   "label": "Email if not updated after (days)",
+   "default": "4"
+  },
+  {
+   "fieldname": "auto_again_days",
+   "fieldtype": "Int",
+   "label": "Remind again after (days)",
+   "default": "14"
+  },
+  {
+   "fieldname": "auto_max",
+   "fieldtype": "Int",
+   "label": "Stop after (reminders)",
+   "default": "3"
+  },
+  {
+   "fieldname": "release_version",
+   "fieldtype": "Data",
+   "label": "Newest version noticed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "release_seen_at",
+   "fieldtype": "Datetime",
+   "label": "Noticed at",
+   "read_only": 1
   }
  ],
  "permissions": [
@@ -213,5 +319,5 @@
   }
  ],
  "links": [],
- "modified": "2026-12-26 10:00:00.000000"
+ "modified": "2026-12-26 12:00:00.000000"
 }

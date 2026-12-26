@@ -17,6 +17,7 @@ from truth_of_bible.health import rules
 
 SETTINGS = "TOB App Health Settings"
 PHONE, REPORT, PROBLEM = "TOB App Phone", "TOB App Report", "TOB App Problem"
+REMINDER = "TOB App Update Reminder"
 MAX_REPORTS, MAX_BYTES = 10, 200_000
 
 
@@ -152,6 +153,7 @@ def remove_for_user(doc, method=None):
 	"""The member deleted their account: their phones and reports go too."""
 	phones = frappe.get_all(PHONE, filters={"user": doc.name}, pluck="name")
 	frappe.db.delete(REPORT, {"user": doc.name})
+	frappe.db.delete(REMINDER, {"user": doc.name})
 	_forget(phones)
 
 
@@ -165,6 +167,8 @@ def _forget(phones: list) -> None:
 
 def daily_cleanup() -> None:
 	"""Drops reports, phones not seen, and problems past TOB App Health Settings → Keep reports for (days)."""
+	# Kept longer than reports: they stop a member from being reminded again and again about one version.
+	frappe.db.delete(REMINDER, {"sent_at": ["<", add_days(now_datetime(), -400)]})
 	days = cint(frappe.db.get_single_value(SETTINGS, "keep_days"))
 	if days <= 0:
 		return

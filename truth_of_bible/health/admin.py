@@ -11,7 +11,7 @@ from frappe.utils import add_days, cint, escape_html, flt, now_datetime
 
 from truth_of_bible.communication.auth import require_admin
 from truth_of_bible.health import rules
-from truth_of_bible.health.api import PHONE, PROBLEM, REPORT, SETTINGS
+from truth_of_bible.health.api import PHONE, PROBLEM, REMINDER, REPORT, SETTINGS
 
 PLATFORMS = {"android": "Android", "ios": "iPhone", "web": "Web"}
 UPDATE, ABOUT = "App update", "App problem"  # how these campaigns are named, to find who was already told
@@ -256,7 +256,7 @@ def ask_report(name: str) -> dict:
 	user = frappe.db.get_value(PHONE, name, "user")
 	if not user:
 		frappe.throw(_("This phone has no signed-in member to ask."))
-	if not _reach([user])[user]["push"]:
+	if not _reach([user], everyone=True)[user]["push"]:
 		frappe.throw(_("This member can't get app notifications."))
 	ok = delivery.send_push(user=user, title=_("Is the app working well for you?"),
 		body=_("Please tell us what is not working. Tap here, then Report a problem."), route="/issueList", notif_type="APP_HEALTH")
@@ -319,8 +319,9 @@ def speed(platform="android", days=7, version="") -> dict:
 # --- who is on a version, and telling them ---
 
 
-def _reach(users: list) -> dict:
-	"""Which of these members can get an app notification or an email (their own choice comes first)."""
+def _reach(users: list, everyone: bool = False) -> dict:
+	"""Which of these members can get an app notification or an email (their own choice comes first). The
+	Communication Center never writes to admin accounts, so they can't get one unless `everyone`."""
 	users = list({u for u in users if u})
 	if not users:
 		return {}
@@ -328,7 +329,8 @@ def _reach(users: list) -> dict:
 		fields=["user", "communication_center_push_opt_out as push", "communication_center_email_opt_out as email"], limit=0)}
 	tokens = set(frappe.get_all("User FCM Token", filters={"user": ["in", users]}, pluck="user", limit=0))
 	out = {}
-	for u in frappe.get_all("User", filters={"name": ["in", users], "enabled": 1}, fields=["name", "email"], limit=0):
+	who = {"name": ["in", users], "enabled": 1, **({} if everyone else {"user_type": "Website User"})}
+	for u in frappe.get_all("User", filters=who, fields=["name", "email"], limit=0):
 		p = prefs.get(u.name) or {}
 		out[u.name] = {"push": u.name in tokens and not p.get("push"), "email": bool(_EMAIL.match(u.email or "")) and not p.get("email"),
 			"has_email": bool(_EMAIL.match(u.email or ""))}
@@ -347,20 +349,23 @@ def _told(users: list, kind: str) -> dict:
 		group by r.user""", {"kind": kind + ":%", "users": users}))
 
 
-def _group(platform: str, version, problem_name: str) -> list:
-	"""The phones on a version, or with a problem. One row for each member; guests one for each phone."""
+def _group(platform: str, version, problem_name: str, days=90) -> list:
+	"""The phones on a version, or with a problem. One row for each member, with how many `phones` they have there;
+	guests one for each phone."""
 	if problem_name:
 		doc = frappe.get_doc(PROBLEM, problem_name)
 		ids = [p.phone for p in doc.phones]
 		rows = frappe.get_all(PHONE, filters={"name": ["in", ids]}, fields=_PHONE_FIELDS, order_by="last_seen desc", limit=MAX_ROWS) if ids else []
 	else:
-		rows = [r for r in _installs(platform, _since(90)) if (r.app_version or "") == (version or "")]
+		rows = [r for r in _installs(platform, _since(days)) if (r.app_version or "") == (version or "")]
 		rows.sort(key=lambda r: str(r.last_seen or ""), reverse=True)
-	seen, out = set(), []
+	seen, out = {}, []
 	for r in rows:
 		if r.user and r.user in seen:
+			seen[r.user].phones += 1
 			continue
-		seen.add(r.user)
+		r.phones = 1
+		seen[r.user] = r
 		out.append(r)
 	return out
 
@@ -370,19 +375,20 @@ def _store_url(platform: str) -> str:
 
 
 @frappe.whitelist(methods=["GET"])
-def members(platform="android", version="", problem="") -> dict:
+def members(platform="android", version="", problem="", days=90) -> dict:
+	"""`total` counts phones, like the overview does for the same days; `rows` has one for each member."""
 	require_admin()
 	platform = _platform(platform)
-	group = _group(platform, version, problem)
+	group = _group(platform, version, problem, days)
 	shown = group[:MAX_SEND]
 	users = [r.user for r in shown if r.user]
 	reach, told, names = _reach(users), _told(users, ABOUT if problem else UPDATE), _names(users)
 	s = frappe.get_cached_doc(SETTINGS)
 	return {
-		"total": len(group),
+		"total": sum(r.phones for r in group), "members": len(group),
 		"rows": [{
 			"id": r.name or f"user:{r.user}", "phone": r.name, "user": r.user or "", "name": names.get(r.user) or r.user or _("Guest"), "model": r.model or "",
-			"last_seen": r.last_seen, "told_at": told.get(r.user), **reach.get(r.user, {"push": False, "email": False, "has_email": False}),
+			"phones": r.phones, "last_seen": r.last_seen, "told_at": told.get(r.user), **reach.get(r.user, {"push": False, "email": False, "has_email": False}),
 		} for r in shown],
 		"latest": "" if platform == "web" else (frappe.db.get_single_value("App Settings", "latest_version") or ""),
 		"title": "" if problem else s.update_title or "", "body": "" if problem else s.update_body or "",
@@ -391,7 +397,7 @@ def members(platform="android", version="", problem="") -> dict:
 
 
 @frappe.whitelist(methods=["POST"])
-def send_message(users, title: str, body: str, push=0, email=0, platform="android", version="", problem="") -> dict:
+def send_message(users, title: str, body: str, push=0, email=0, platform="android", version="", problem="", days=90) -> dict:
 	"""An update reminder to members on `version`, or a message to members with `problem`. Goes through the
 	Communication Center, so opt-outs, its send log and its results all apply."""
 	require_admin()
@@ -404,7 +410,7 @@ def send_message(users, title: str, body: str, push=0, email=0, platform="androi
 	if not (push or email):
 		frappe.throw(_("Choose app notification, email or both."))
 	wanted = set(users if isinstance(users, list) else _json(users, []))
-	allowed = {r.user for r in _group(platform, version, problem) if r.user}
+	allowed = {r.user for r in _group(platform, version, problem, days) if r.user}
 	reach = _reach([u for u in wanted if u in allowed])
 	chosen = sorted(u for u, r in reach.items() if (push and r["push"]) or (email and r["email"]))
 	if not chosen:
@@ -418,19 +424,88 @@ def send_message(users, title: str, body: str, push=0, email=0, platform="androi
 	if email:
 		channels["email"] = {"subject": title, "body_html": _email_html(title, body, "" if problem else _store_url(platform)), "body_text": body}
 	made = create_campaign(label[:140], "SELECTED_USERS", "send_now", audience_user_ids=chosen, channels=channels)
+	if not problem:
+		from truth_of_bible.health import reminders as r
+
+		r.note([{"user": u, "from": version or "", "way": "both" if push and email else "push" if push else "email", "turn": 0} for u in chosen], platform, automatic=False)
 	return {"members": len(chosen), "push": made["channel_recipient_counts"]["push"], "email": made["channel_recipient_counts"]["email"]}
 
 
-def _email_html(title: str, body: str, url: str) -> str:
-	button = frappe.db.get_single_value(SETTINGS, "update_button") or _("Update now")
+def _email_html(title: str, body: str, url: str, button: str = "", lang: str | None = None) -> str:
+	button = button or frappe.db.get_single_value(SETTINGS, "update_button") or _("Update now")
 	link = (f'<p style="margin:24px 0"><a href="{escape_html(url)}" style="background:#F5B52E;color:#241A04;text-decoration:none;font-weight:600;'
 		f'padding:14px 28px;border-radius:24px;display:inline-block">{escape_html(button)}</a></p>') if url else ""
 	text = escape_html(body).replace("\n", "<br>")
 	return (
 		'<div style="font-family:Arial,sans-serif;max-width:520px;margin:0 auto;padding:24px;color:#1F1B14;font-size:16px;line-height:1.5">'
-		f'<h1 style="font-size:20px;margin:0 0 12px">{escape_html(title)}</h1><p>{escape_html(_("Hello"))} {{{{first_name}}}},</p><p>{text}</p>{link}'
+		f'<h1 style="font-size:20px;margin:0 0 12px">{escape_html(title)}</h1><p>{escape_html(_("Hello", lang))} {{{{first_name}}}},</p><p>{text}</p>{link}'
 		'<p style="font-size:12px;color:#6E6656;margin-top:32px">Truth Of Bible · '
-		f'<a href="{{{{unsubscribe_url}}}}" style="color:#6E6656">{escape_html(_("Stop these emails"))}</a></p></div>')
+		f'<a href="{{{{unsubscribe_url}}}}" style="color:#6E6656">{escape_html(_("Stop these emails", lang))}</a></p></div>')
+
+
+# --- automatic update reminders ---
+
+_AUTO_CHECKS = ("auto_on", "auto_cant_open_first", "auto_push", "auto_email")
+_AUTO_NUMBERS = {"auto_hour": (0, 23), "auto_wait_days": (0, 60), "auto_active_days": (1, 90), "auto_email_after": (1, 30),
+	"auto_again_days": (2, 90), "auto_max": (1, 10)}
+
+
+@frappe.whitelist(methods=["GET"])
+def reminders() -> dict:
+	"""The settings, what the next check would send, and how many updated after a reminder."""
+	require_admin()
+	from truth_of_bible.health import reminders as r
+
+	s = frappe.get_single(SETTINGS)
+	used = dict(frappe.db.sql("select language, count(*) from `tabUser` where enabled = 1 and user_type = 'Website User' group by language"))
+	languages = frappe.get_all("Language", filters={"enabled": 1}, fields=["name as code", "language_name as name"], order_by="language_name asc", limit=0)
+	languages.sort(key=lambda x: -used.get(x.code, 0))  # the members' own languages first
+	return {
+		**{k: bool(s.get(k)) for k in _AUTO_CHECKS}, **{k: cint(s.get(k)) for k in _AUTO_NUMBERS}, **r.outlook(s),
+		"messages": [{"code": "en", "name": "English", "title": s.update_title or "", "body": s.update_body or "", "button": s.update_button or ""}]
+			+ [{"code": m.language, "name": frappe.db.get_value("Language", m.language, "language_name") or m.language, "title": m.title, "body": m.body,
+				"button": m.button or ""} for m in s.update_messages],
+		"languages": [x for x in languages if x.code != "en"], "results": r.results(),
+	}
+
+
+@frappe.whitelist(methods=["POST"])
+def save_reminders(values) -> dict:
+	"""Any of the settings, and `messages`: {language: {title, body, button}}. Empty words take a language away."""
+	require_admin()
+	values = values if isinstance(values, dict) else _json(values, {})
+	s = frappe.get_single(SETTINGS)
+	_put(s, values, _AUTO_CHECKS, _AUTO_NUMBERS)
+	if s.auto_on and not (s.auto_push or s.auto_email):
+		frappe.throw(_("Choose app notification, email or both."))
+	if s.auto_push and s.auto_email and s.auto_again_days <= s.auto_email_after:
+		frappe.throw(_("Remind again must be later than the email."))
+	for code, m in (values.get("messages") or {}).items():
+		title, body, button = ((m.get(k) or "").strip()[:n] for k, n in (("title", 120), ("body", 1500), ("button", 40)))
+		if bool(title) != bool(body) or (code == "en" and not title):
+			frappe.throw(_("Write a title and a message."))
+		if code == "en":
+			s.update_title, s.update_body, s.update_button = title, body, button or s.update_button
+			continue
+		row = next((x for x in s.update_messages if x.language == code), None)
+		if not title:
+			if row:
+				s.remove(row)
+		elif row:
+			row.title, row.body, row.button = title, body, button
+		else:
+			s.append("update_messages", {"language": code, "title": title, "body": body, "button": button})
+	s.save(ignore_permissions=True)
+	return {"saved": True}
+
+
+@frappe.whitelist(methods=["POST"])
+def send_test_reminder(language="en") -> dict:
+	"""The saved reminder, only to the admin who asks."""
+	require_admin()
+	from truth_of_bible.health import reminders as r
+
+	return r.send_test(frappe.session.user, language)
 
 
 # --- alerts and privacy ---
@@ -450,19 +525,22 @@ def alert_settings() -> dict:
 @frappe.whitelist(methods=["POST"])
 def save_alert_settings(values) -> dict:
 	require_admin()
-	values = values if isinstance(values, dict) else _json(values, {})
 	s = frappe.get_single(SETTINGS)
-	for k in _CHECKS:
+	_put(s, values if isinstance(values, dict) else _json(values, {}), _CHECKS, _NUMBERS)
+	s.save(ignore_permissions=True)
+	return alert_settings()
+
+
+def _put(s, values: dict, checks, numbers: dict) -> None:
+	for k in checks:
 		if k in values:
 			s.set(k, 1 if values[k] in (True, 1, "1", "true") else 0)
-	for k, (low, high) in _NUMBERS.items():
+	for k, (low, high) in numbers.items():
 		if k in values:
 			n = flt(values[k])
 			if not low <= n <= high:
 				frappe.throw(_("{0} must be from {1} to {2}.").format(s.meta.get_label(k), low, high))
 			s.set(k, n if k == "worse_times" else int(n))
-	s.save(ignore_permissions=True)
-	return alert_settings()
 
 
 @frappe.whitelist(methods=["POST"])
