@@ -4,7 +4,10 @@
 const T = window.THREE;
 const LIFE3D = (() => {
   const M = (c, o = {}) => new T.MeshStandardMaterial({ color: c, roughness: .82, ...o });
-  const add = (p, g, m, x = 0, y = 0, z = 0, s) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); if (s) o.scale.set(...s); o.castShadow = o.receiveShadow = true; p.add(o); return o };
+  // Flat-shaded pieces get real face normals instead of the GPU working them out per pixel: on some phones that sum
+  // runs out of precision far away or on sharp screens and the piece turns black.
+  const FLAT = new WeakMap(), flatGeo = g => { let f = FLAT.get(g); if (!f) { f = g.index ? g.toNonIndexed() : g.clone(); f.computeVertexNormals(); FLAT.set(g, f); if (typeof SHARED !== 'undefined' && SHARED.has(g)) SHARED.add(f) } return f };
+  const add = (p, g, m, x = 0, y = 0, z = 0, s) => { if (m && (m.flatShading || (m.userData && m.userData.flat))) { m.userData.flat = true; if (m.flatShading) { m.flatShading = false; m.needsUpdate = true } g = flatGeo(g) } const o = new T.Mesh(g, m); o.position.set(x, y, z); if (s) o.scale.set(...s); o.castShadow = o.receiveShadow = true; p.add(o); return o };
   const ball = new T.SphereGeometry(1, 28, 20), box = new T.BoxGeometry(1, 1, 1), V = (x, y, z = 0) => new T.Vector3(x, y, z);
   const SHARED = new Set([ball, box]);
   // A limb, neck or trunk: a tube along points whose thickness changes from r0 to r1.
