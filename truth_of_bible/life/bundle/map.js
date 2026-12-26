@@ -334,13 +334,26 @@ const MAP3D = (() => {
         vcard.style.setProperty('--sc', col); vcard.innerHTML = `<div class="h"><i></i>${esc(t('talkAbout'))}</div><p>${esc(cut(tx))}</p><small>${esc(tn.v.ref || '')}</small>`; vcard.dataset.ref = tn.v.ref || ''; vcard.classList.remove('on'); void vcard.offsetWidth; vcard.classList.add('on') }
       else { talkEl.className = 'vt rp'; talkEl.innerHTML = `${mo[0] ? `<i>${mo[0]}</i>` : ''}<p>${esc(tn.reply)}</p>`; talkEl.dataset.ref = '' }
       // One listener shows a face while a verse is told.
-      TALK.emo = null; if (tn.v && best.ps.length > 1 && TALK.k % 2 === 0) { const j = (tn.who + 1 + TALK.k) % best.ps.length, f = ['🙂', '🤔', '😮', '🙏'][(TALK.k / 2 + g0(best)) % 4 | 0]; if (best.ps[j] !== sp0) { TALK.emo = best.ps[j]; emoEl.textContent = f; emoEl.classList.remove('on'); void emoEl.offsetWidth; emoEl.classList.add('on') } }
+      TALK.emo = null; TALK.emc = false; if (tn.v && best.ps.length > 1 && TALK.k % 2 === 0) { const j = (tn.who + 1 + TALK.k) % best.ps.length, f = ['🙂', '🤔', '😮', '🙏'][(TALK.k / 2 + g0(best)) % 4 | 0]; if (best.ps[j] !== sp0) { TALK.emo = best.ps[j]; emoEl.textContent = f; emoEl.classList.remove('on'); void emoEl.offsetWidth; emoEl.classList.add('on') } }
       if (!TALK.emo) emoEl.classList.remove('on')
       void talkEl.offsetWidth; talkEl.classList.add('on') }
     const sp = TALK.sp;
     if (RING && RING.visible && RING.userData.p) { RING.userData.p.getWorldPosition(RING.position); S3.worldToLocal(RING.position); RING.position.y += .04; const k = 1 + .08 * Math.sin(mt * 5); RING.scale.set(k, k, k); RING.material.opacity = .65 + .25 * Math.sin(mt * 5) }
-    if (TALK.emo) { const b = TALK.emo.localToWorld(PV3.set(0, 1.55, 0)); b.project(c3); emoEl.style.left = (b.x + 1) / 2 * w + 'px'; emoEl.style.top = (1 - b.y) / 2 * h + 'px' }
-    const a = sp.localToWorld(PV3.set(0, 1.75, 0)); a.project(c3); if (a.z > 1) { talkEl.style.opacity = 0; return } talkEl.style.opacity = ''; talkEl.style.left = Math.max(120, Math.min(w - 176, (a.x + 1) / 2 * w)) + 'px'; talkEl.style.top = Math.max(talkEl.offsetHeight + 24, (1 - a.y) / 2 * h) + 'px';
+    const a = sp.localToWorld(PV3.set(0, 1.75, 0)); a.project(c3); let box = null; if (a.z > 1) talkEl.style.opacity = 0; else {
+      const bw = talkEl.offsetWidth, bh = talkEl.offsetHeight, x = Math.max(120, Math.min(w - 176, (a.x + 1) / 2 * w)), y = Math.max(bh + 46, (1 - a.y) / 2 * h);
+      talkEl.style.opacity = ''; talkEl.style.left = x + 'px'; talkEl.style.top = y + 'px'; if (bw) box = { l: x - bw / 2, r: x + bw / 2, t: y - bh - BUB_UP, b: y } }
+    if (TALK.emo) { const b = TALK.emo.localToWorld(PV3.set(0, 1.55, 0)); b.project(c3);
+      const q = emoSpot(b.z > 1 ? -99 : (b.x + 1) / 2 * w, (1 - b.y) / 2 * h, box, w, vcard.classList.contains('on') ? vcard.offsetTop : h, TALK.emc); TALK.emc = q.corner; emoEl.style.left = q.x + 'px'; emoEl.style.top = q.y + 'px' }
+  }
+  // Where a listener's face goes: over their head while that place is free. When the bubble, the verse card or the edge
+  // of the screen is in the way, on the bubble's top corner on their side, clear of the words. It stays there until the
+  // next turn (`stay`), so it doesn't jump while the map moves. (x, y) is the face's bottom middle; it is 22px and rises.
+  const BUB_UP = 14, EMO = { side: 15, up: 38 };
+  function emoSpot(x, y, box, w, floor, stay) {
+    const off = x < EMO.side || x > w - EMO.side || y < EMO.up || y > floor;
+    const hit = box && x + EMO.side > box.l && x - EMO.side < box.r && y > box.t && y - EMO.up < box.b;
+    if (!box || !(off || hit || stay)) return { x, y, corner: false };
+    return { x: Math.max(EMO.side, Math.min(w - EMO.side, x < (box.l + box.r) / 2 ? box.l + 6 : box.r - 6)), y: Math.max(EMO.up, box.t + 6), corner: true }
   }
   // Touching the map: the thing under the finger answers, and the camera comes down close to it.
   const RC3 = new T.Raycaster(), N3 = new T.Vector2(), rootOf = o => { while (o.parent) o = o.parent; return o };
