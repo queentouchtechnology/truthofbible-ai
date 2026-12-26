@@ -99,7 +99,7 @@ const LIFE3D = (() => {
   // Every frame: people breathe and look around a little, and their shadows follow them.
   function idle(t) {
     const dt = Math.max(0, Math.min(.05, t - LASTT)); LASTT = t; NOW = t; fxTick(dt);
-    for (const a of LIVE) { const p = a.ph; a.bd.scale.y = 1 + .009 * Math.sin(t * 1.6 + p); a.hd.rotation.y = .16 * Math.sin(t * .29 + p) * Math.sin(t * .11 + p * 2); a.hd.rotation.z = .05 * Math.sin(t * .43 + p); a.hd.rotation.x = .03 * Math.sin(t * .37 + p * 3); a.arms.forEach((m, i) => { m.rotation.z = .035 * Math.sin(t * .8 + p + i * 1.3) }); if (a.act) doAct(a, t, p); if (a.pk != null) { const e = t - a.pk; if (e > 2.8) { a.pk = null; if (!a.act || !/praise|bless|walk|run|carry|walktalk/.test(a.act)) a.bd.position.y = 0 } else react(a, t, e) } }
+    for (const a of LIVE) { const p = a.ph; a.bd.scale.y = 1 + .009 * Math.sin(t * 1.6 + p); a.hd.rotation.y = .16 * Math.sin(t * .29 + p) * Math.sin(t * .11 + p * 2); a.hd.rotation.z = .05 * Math.sin(t * .43 + p); a.hd.rotation.x = .03 * Math.sin(t * .37 + p * 3); a.arms.forEach((m, i) => { m.rotation.z = .035 * Math.sin(t * .8 + p + i * 1.3); if (i < a.na) m.rotation.y = 0 }); if (a.act) doAct(a, t, p); if (a.pk != null) { const e = t - a.pk; if (e > 2.8) { a.pk = null; if (!a.act || !/praise|bless|walk|run|carry|walktalk/.test(a.act)) a.bd.position.y = 0 } else react(a, t, e) } }
     // Trees shake when touched; sheep hop.
     for (const e of TK) { const q = t - e.t0; if (q > 1.6 || q < 0) continue; if (e.kind === 'tree') { const d = 1 - q / 1.6; e.o.rotation.z = .07 * Math.sin(q * 26) * d; e.o.rotation.x = .05 * Math.sin(q * 21 + 1) * d } else if (e.hop) e.hop.position.y = .14 * Math.abs(Math.sin(q * 9)) * (1 - q / 1.6) }
     for (const [o, b, w] of BLOBS) { b.position.x = o.position.x; b.position.z = o.position.z; const k = clamp01(1 - Math.max(0, o.position.y) / 1.6), s = w * (.55 + .45 * k); b.visible = o.visible && k > .05; b.scale.set(s, 1, s) }
@@ -129,6 +129,8 @@ const LIFE3D = (() => {
       case 'hold': up(.32); B.rotation.x = .05 * Math.sin(t * 1.2 + p); H.rotation.z = -.22; break;
       case 'walk': { const s2 = Math.sin(t * 3.6 + p); A.forEach((m, i) => { m.rotation.z = .22 * s2 * (i ? 1 : -1) }); B.position.y = .025 * Math.abs(s2); break }
       case 'look': H.rotation.y = .6 * Math.sin(t * .7 + p); break;
+      case 'point': if (Lf) { Lf.rotation.y = .95; Lf.rotation.z = .45 + .06 * Math.sin(t * 1.3 + p) } H.rotation.y = .25; break;
+      case 'raise': A.forEach((m, i) => { m.rotation.y = i ? -.55 : .55; m.rotation.z = 1.2 + .08 * Math.sin(t * .9 + p) }); H.rotation.z = .28; break;
       case 'row': { const s2 = Math.sin(t * 2.4); up(.45 + .3 * s2); B.rotation.z = -.12 * s2; break }
       case 'cast': { const s2 = Math.max(0, Math.sin(t * .9 + p)); up(.3 + 1.1 * s2 * s2); B.rotation.z = -.1 + .15 * s2; break }
       case 'fish': up(.55); H.rotation.z = -.12; break;
@@ -146,44 +148,145 @@ const LIFE3D = (() => {
 
   const skin = M(0xb07a55), gold = M(0xffc24a, { metalness: .8, roughness: .26 }), dark = M(0x2b1d18), wood = MT(0x7a5236, 'wood', [1, 2], { roughness: .9 });
 
-  // A person: a robe with folds, shoulders, belt, sandals; a head with face, eyes, brows, nose, ears and hair; sleeves and hands.
+  // A person of first-century Judea and Galilee: a tunic of wool or linen (to the ankles, or to the knees with legs and sandals),
+  // belt, sleeves and hands, a head with face, eyes, brows, nose, ears, hair and beard, and what they wear on top.
   // Faces +x; face(o,a) turns them. The inner groups (body, head, arms) move by themselves, so acts can still move the whole person.
-  const TONES = [0xa06a46, 0xb07854, 0x8f5d3e, 0xbb8660];
-  const ROBE = () => G('robe', () => { const g = new T.LatheGeometry([[0, 0], [.35, 0], [.37, .035], [.32, .36], [.27, .7], [.25, .82], [.265, 1.0], [.27, 1.1], [.21, 1.21], [.09, 1.28], [0, 1.29]].map(([x, y]) => new T.Vector2(x, y)), 56), p = g.attributes.position, v = V(0, 0); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const r = Math.hypot(v.x, v.z); if (r < 1e-4) continue; const a = Math.atan2(v.z, v.x), h = clamp01(1 - v.y / 1.05), f = 1 + .07 * h * (Math.sin(a * 9) + .5 * Math.sin(a * 19 + 1.3)) + .015 * Math.sin(a * 5 + v.y * 6); p.setXYZ(i, v.x * f, v.y < .04 ? v.y + .012 * Math.sin(a * 13) : v.y, v.z * f) } g.computeVertexNormals(); return g });
+  // Options (all optional):
+  //   age: 'child' | 'young' | 'adult' | 'elder'       skin: 0-5      hair: 'short' | 'curly' | 'long' | 'bald'   hairC: 'black' | 'brown' | 'grey' | 'white'
+  //   beard: a material (old way) or true; beardS: 'short' | 'full' | 'long'; beardC: a colour (string or number)
+  //   dress: 'long' | 'work' | 'short' | 'roman' | 'priest' | 'highpriest'
+  //   head: 'cloth' (head cloth tied with a cord) | 'turban' | 'priest' | 'helmet' | 'diadem' | 'veil' | 'shawl'; cloth, band: colours
+  //   mantle: colour (outer cloak over one shoulder), tassels: true | 'long', trim: colour; tefillin, scroll, net, shield, staff, spear
+  //   Old options still work: veil, turban (becomes a head cloth unless wrap is set), mitre (a priest), helmet (a Roman soldier),
+  //   crown, halo, wings, cape, sash, arms: 0. A light beard makes an elder.
+  const SKINS = [0xc08d66, 0xb07a55, 0xa8754e, 0x9e6a47, 0x8d5a3b, 0x74492f];
+  const HAIRS = { black: 0x1c130e, brown: 0x3a2418, grey: 0x8f8a84, white: 0xe2ded6 };
+  const P_LONG = [[0, 0], [.35, 0], [.37, .035], [.32, .36], [.27, .7], [.25, .82], [.265, 1.0], [.27, 1.1], [.21, 1.21], [.09, 1.28], [0, 1.29]];
+  const P_SHORT = [[0, .42], [.31, .42], [.32, .45], [.28, .62], [.25, .82], [.265, 1.0], [.27, 1.1], [.21, 1.21], [.09, 1.28], [0, 1.29]];
+  const robeGeo = short => G(short ? 'robeS' : 'robe', () => {
+    const prof = short ? P_SHORT : P_LONG, fold = short ? .04 : .07, y0 = prof[0][1];
+    const g = new T.LatheGeometry(prof.map(([x, y]) => new T.Vector2(x, y)), 56), p = g.attributes.position, v = V(0, 0);
+    for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const r = Math.hypot(v.x, v.z); if (r < 1e-4) continue; const a = Math.atan2(v.z, v.x), h = clamp01(1 - (v.y - y0) / (1.05 - y0)), f = 1 + fold * h * (Math.sin(a * 9) + .5 * Math.sin(a * 19 + 1.3)) + .015 * Math.sin(a * 5 + v.y * 6); p.setXYZ(i, v.x * f, v.y < y0 + .04 && !short ? v.y + .012 * Math.sin(a * 13) : v.y, v.z * f) }
+    g.computeVertexNormals(); return g
+  });
+  const part = (key, prof, a0, len, seg = 36) => G(key, () => new T.LatheGeometry(prof.map(([x, y]) => new T.Vector2(x, y)), seg, a0, len));
   const SLEEVE = q => G('sleeve' + q, () => limb([V(0, 0, 0), V(.1, -.19, q * .03), V(.27, -.21, -q * .07), V(.36, -.18, -q * .15)], .062, .082, 14));
   function wingGeo() { return G('wing', () => { const s = new T.Shape(); s.moveTo(0, 0); s.bezierCurveTo(-.1, .35, -.35, .8, -.82, 1.02); s.lineTo(-.7, .82); s.lineTo(-.78, .7); s.lineTo(-.62, .55); s.lineTo(-.7, .42); s.lineTo(-.5, .3); s.lineTo(-.56, .16); s.bezierCurveTo(-.4, .05, -.2, -.02, 0, 0); return new T.ExtrudeGeometry(s, { depth: .025, bevelEnabled: true, bevelThickness: .01, bevelSize: .012, bevelSegments: 1, curveSegments: 10 }) }) }
   const fine = o => { o.castShadow = false; return o };
+  const wool = (c, rep = [7, 3], o) => MT(c, 'cloth', rep, { roughness: .95, ...o });
+  const steel = () => MC('steel', () => M(0xb9bec4, { metalness: .85, roughness: .32 })), bronze = () => MC('bronze', () => M(0xb08a3a, { metalness: .8, roughness: .3 }));
+  const goldW = () => MC('goldw', () => M(0xffc24a, { metalness: .85, roughness: .22 }));
+  let netM = null;
+  function netMat() {
+    if (netM) return netM; const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); x.strokeStyle = '#e8dcc0'; x.lineWidth = 3;
+    for (let i = 0; i <= 128; i += 16) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, 128); x.stroke(); x.beginPath(); x.moveTo(0, i); x.lineTo(128, i); x.stroke() }
+    const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(3, 3);
+    return netM = new T.MeshStandardMaterial({ map: t, alphaTest: .4, transparent: true, side: T.DoubleSide, roughness: 1, color: 0xd8cba8 })
+  }
+  const lightBeard = m => { if (!m || !m.color) return false; const h = {}; m.color.getHSL(h); return h.l > .6 };
   function person(p, x, y, z, s, robe, o = {}) {
-    const g = new T.Group(); g.position.set(x, y, z); g.scale.setScalar(s); p.add(g); const tone = (robe >>> 3) % 4;
-    const m = MT(robe, 'cloth', [7, 3]), bd = new T.Group(); g.add(bd);
-    const sk = MC('skin' + tone, () => MT(TONES[tone], 'skin', [2, 2], { roughness: .6 })), hairM = MC('hair' + (tone % 2), () => MT(tone % 2 ? 0x2a1a12 : 0x1e1510, 'hair', [2, 2], { roughness: .92 }));
+    const g = new T.Group(); g.position.set(x, y, z); g.scale.setScalar(s); p.add(g);
+    const near = s >= .5; // small details (tassels, sandal straps) only where they can be seen
+    // Old options become the new looks.
+    const elderly = o.age === 'elder' || (o.age == null && lightBeard(o.beard));
+    const age = o.age || (elderly ? 'elder' : 'adult'), child = age === 'child', elder = age === 'elder', young = age === 'young';
+    const dress = o.dress || (o.helmet ? 'roman' : o.mitre ? 'priest' : 'long');
+    const roman = dress === 'roman', priest = dress === 'priest' || dress === 'highpriest', short = !o.wings && (child || roman || dress === 'work' || dress === 'short');
+    const head = o.head || (o.helmet ? 'helmet' : o.mitre ? 'priest' : o.veil ? 'veil' : o.turban ? (o.wrap ? 'turban' : 'cloth') : null);
+    const covered = head === 'veil' || head === 'shawl';
+    const bd = new T.Group(); g.add(bd);
+    if (child) bd.scale.set(.92, .8, .92);
+    if (elder) bd.rotation.z = -.06;
+    const m = wool(priest ? 0xf4f0e6 : robe, [7, 3]);
+    const tone = o.skin ?? ((robe >>> 3) % 6), sk = MC('skin' + tone, () => MT(SKINS[tone] ?? SKINS[1], 'skin', [2, 2], { roughness: .6 }));
+    const hc = o.hairC || (elder ? 'grey' : tone % 3 === 1 ? 'brown' : 'black'), hairM = MC('hair' + hc, () => MT(HAIRS[hc] ?? hc, 'hair', [2, 2], { roughness: .92 }));
     const leather = MC('leather', () => MT(0x4a3020, 'wood', [1, 1], { roughness: .7 })), eyeW = MC('eyew', () => new T.MeshStandardMaterial({ color: 0xeee6da, roughness: .3 })), eyeD = MC('eyed', () => new T.MeshStandardMaterial({ color: 0x1a120e, roughness: .15 }));
-    const rb = add(bd, ROBE(), m); rb.scale.set(.8, 1, 1); rb.rotation.y = (rnd() - .5) * .5;
-    add(bd, ball, m, .0, 1.12, 0, [.19, .14, .285]);
-    for (const q of [-1, 1]) fine(add(bd, ball, leather, .2, .03, q * .1, [.09, .032, .05]));
-    if (!o.sash && !o.cape && !o.wings) { const r = add(bd, G('belt', () => new T.TorusGeometry(.238, .02, 8, 40)), MC('belt' + robe, () => MT(new T.Color(robe).multiplyScalar(.5).getHex(), 'cloth', [10, 1])), 0, .82, 0); r.rotation.x = 1.57; r.scale.set(.86, 1, 1) }
+    const rb = add(bd, robeGeo(short), m); rb.scale.set(.8, 1, 1); rb.rotation.y = (rnd() - .5) * .5;
+    add(bd, ball, m, 0, 1.12, 0, [.19, .14, .285]);
+    // Feet: sandals; priests serve barefoot. Short tunics show the legs.
+    if (short) for (const q of [-1, 1]) {
+      add(bd, G('leg', () => limb([V(0, .5, 0), V(.01, .25, 0), V(0, .07, 0)], .056, .044, 8)), sk, 0, 0, q * .1);
+      if (roman) add(bd, G('greave', () => new T.CylinderGeometry(.06, .052, .26, 14)), bronze(), .005, .22, q * .1);
+      fine(add(bd, ball, leather, .06, .03, q * .1, [.11, .032, .055]));
+      if (near) fine(add(bd, G('strap', () => new T.TorusGeometry(.05, .009, 6, 16).rotateX(Math.PI / 2)), leather, 0, .1, q * .1));
+    } else for (const q of [-1, 1]) fine(add(bd, ball, priest ? sk : leather, .2, .03, q * .1, [.09, .032, .05]));
+    // Belt: leather, a rope for workers, a wide woven sash for priests.
+    if (!o.sash && !o.cape && !o.wings && !roman && !priest) { const bc = o.belt ?? (dress === 'work' ? 0xb8a47a : new T.Color(robe).multiplyScalar(.5).getHex()); const r = add(bd, G('belt', () => new T.TorusGeometry(.238, .02, 8, 40)), MC('belt' + bc, () => wool(bc, [10, 1])), 0, .82, 0); r.rotation.x = 1.57; r.scale.set(.86, 1, 1) }
+    if (priest) { const sc = o.sash || 0x3a4f9a, sm = MC('psash' + sc, () => wool(sc, [10, 1])); const r = add(bd, G('pbelt', () => new T.TorusGeometry(.238, .045, 8, 40)), sm, 0, .82, 0); r.rotation.x = 1.57; r.scale.set(.86, 1, 1); for (const q of [-1, 1]) add(bd, G('sashend', () => limb([V(.2, .8, 0), V(.23, .55, 0), V(.22, .35, 0)], .03, .025, 6)), sm, 0, 0, q * .05) }
+    else if (o.sash) { const r = add(bd, G('sash', () => new T.TorusGeometry(.238, .028, 8, 40)), wool(o.sash, [10, 1]), 0, .8, 0); r.rotation.x = 1.57; r.scale.set(.86, 1, 1) }
+    // Mantle: the outer cloak, over the back and one shoulder, with blue-threaded tassels at its corners (Numbers 15:38).
+    if (o.mantle && !roman) {
+      const mm = wool(o.mantle, [6, 3], { side: T.DoubleSide });
+      add(bd, part(short ? 'mantleS' : 'mantle', [[.17, 1.25], [.27, 1.13], [.3, .9], [.33, .6], [.35, short ? .5 : .32]], Math.PI / 2 + .75, Math.PI * 2 - 1.5), mm, -.05, 0, 0).scale.set(.9, 1, 1);
+      add(bd, G('drape', () => limb([V(.3, .6, -.26), V(.37, .85, -.1), V(.31, 1.08, .13), V(.1, 1.26, .24)], .13, .1, 16)), mm).scale.set(.62, 1, 1);
+      if (o.trim) add(bd, G('trim', () => limb([V(.36, .6, -.38), V(.44, .85, -.2), V(.37, 1.08, .04), V(.14, 1.28, .16)], .02, .02, 14)), M(o.trim, { metalness: .6, roughness: .35 })).scale.set(.62, 1, 1);
+      if (o.tassels && near) { const tl = o.tassels === 'long' ? .22 : .12, tw = MC('tassel', () => M(0xe8e0cc)), tb = MC('tblue', () => M(0x2a4f8f)), yb = short ? .52 : .36; for (const q of [-1, 1]) for (const k of [0, 1]) fine(add(bd, G('tassel' + tl, () => limb([V(0, 0, 0), V(.01, -tl, 0)], .012, .009, 3)), k ? tb : tw, .22 - k * .07, yb, q * (.27 + k * .04))) }
+    }
+    // Roman soldier: iron strips on the body, shoulder plates, a skirt of leather strips, a red cloak.
+    if (roman) {
+      for (let i = 0; i < 5; i++) { const r = add(bd, G('lor' + i, () => new T.TorusGeometry(.262 - i * .004, .03, 6, 36)), steel(), 0, .86 + i * .065, 0); r.rotation.x = 1.57; r.scale.set(.86, 1, 1) }
+      for (const q of [-1, 1]) add(bd, G('pauld', () => new T.SphereGeometry(.13, 16, 10, 0, Math.PI * 2, 0, 1.3)), steel(), 0, 1.17, q * .21).scale.set(1, .7, 1);
+      if (near) for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; fine(add(bd, box, leather, Math.cos(a) * .22, .68, Math.sin(a) * .26, [.07, .16, .012])).rotation.y = -a + Math.PI / 2 }
+      add(bd, part('rcloak', [[.2, 1.22], [.3, .95], [.36, .5], [.38, .42]], Math.PI / 2 + .9, Math.PI * 2 - 1.8), MC('rcloak' + (o.cape || 0x8a1f22), () => wool(o.cape || 0x8a1f22, [6, 3], { side: T.DoubleSide })), -.07, 0, 0);
+    }
+    // High priest: blue robe under a gold ephod and the breastplate of twelve stones (Exodus 28).
+    if (dress === 'highpriest') {
+      add(bd, part('hpblue', [[.262, 1.2], [.28, .95], [.29, .62]], 0, Math.PI * 2, 40), MC('hpblue', () => wool(0x2c3f86, [6, 2])), 0, 0, 0).scale.set(.83, 1, 1);
+      add(bd, part('ephod', [[.272, 1.16], [.285, .9], [.29, .72]], 0, Math.PI * 2, 40), MC('ephod', () => M(0xc9a24a, { metalness: .5, roughness: .45 })), 0, 0, 0).scale.set(.85, 1, 1);
+      fine(add(bd, box, MC('bplate', () => M(0xd8b45a, { metalness: .7, roughness: .3 })), .235, 1.02, 0, [.02, .2, .17]));
+      [0xb5303f, 0x2f8a5a, 0xd9b23a, 0x2f62b5, 0x7a3fa0, 0xe8e0d0, 0xc0603a, 0x3a9a9a, 0x9a3a6a, 0xd0c040, 0x3a5aa0, 0x6aa04a].forEach((c, i) => fine(add(bd, box, MC('gem' + c, () => M(c, { roughness: .2, metalness: .1 })), .248, 1.09 - Math.floor(i / 3) * .045, (i % 3 - 1) * .05, [.012, .034, .036])));
+    }
+    if (o.cape && !roman) add(bd, part('cape', [[.2, 1.22], [.3, .95], [.36, .5], [.4, .04]], Math.PI / 2 + .8, Math.PI * 2 - 1.6), wool(o.cape, [6, 3], { side: T.DoubleSide }), -.06, 0, 0);
+    // Neck and head. Children have a bigger head for their size.
     add(bd, G('neck', () => limb([V(0, 1.18, 0), V(.03, 1.38, 0)], .056, .05, 4)), sk);
-    const hd = new T.Group(); hd.position.set(.03, 1.335, 0); hd.scale.setScalar(.8); bd.add(hd);
+    const hd = new T.Group(); hd.position.set(.03, 1.335, 0); bd.add(hd);
+    if (child) hd.scale.set(.98, .98 / .8, .98); else hd.scale.setScalar(.8);
     add(hd, ball, sk, 0, .13, 0, [.165, .2, .158]); add(hd, ball, sk, .045, .06, 0, [.128, .11, .124]);
     fine(add(hd, G('nose', () => new T.ConeGeometry(.026, .075, 10).rotateZ(-Math.PI / 2)), sk, .178, .115, 0));
-    for (const q of [-1, 1]) { fine(add(hd, ball, sk, -.005, .12, q * .156, [.026, .044, .02])); fine(add(hd, ball, eyeW, .141, .152, q * .058, [.022, .016, .021])); fine(add(hd, ball, eyeD, .159, .152, q * .058, [.011, .013, .011])); fine(add(hd, box, hairM, .157, .188, q * .058, [.014, .013, .05])).rotation.x = q * .12 }
-    const bare = !o.veil && !o.turban && !o.mitre && !o.helmet;
-    if (bare) add(hd, ball, hairM, -.028, .16, 0, [.162, .19, .166]);
-    if (o.beard) { add(hd, ball, o.beard, .085, .025, 0, [.105, .14, .128]); fine(add(hd, box, o.beard, .16, .085, 0, [.022, .022, .1])) }
-    if (o.veil) { const v = MT(o.veil, 'cloth', [5, 3], { side: T.DoubleSide }); add(hd, ball, v, -.05, .15, 0, [.2, .238, .206]); add(bd, new T.LatheGeometry([[.13, 1.5], [.215, 1.28], [.29, 1.0], [.33, .72], [.35, .55]].map(([a, b]) => new T.Vector2(a, b)), 30, Math.PI / 2 + .75, Math.PI * 2 - 1.5), v, -.06, 0, 0).scale.set(.9, 1, 1) }
-    if (o.turban) { const t = MT(o.turban, 'cloth', [8, 2]); [[.205, .155, .072, .14], [.255, .138, .066, -.1]].forEach(([yy, r, rr, tl]) => { const w = add(hd, G('tb' + r, () => new T.TorusGeometry(r, rr, 10, 30)), t, -.015, yy, 0); w.rotation.x = 1.57 + tl }); add(hd, ball, t, -.015, .27, 0, [.15, .1, .15]) }
-    if (o.mitre) { const t = MT(o.mitre, 'cloth', [4, 2]); add(hd, new T.CylinderGeometry(.15, .17, .26, 24), t, -.03, .39, 0); fine(add(hd, box, gold, .13, .35, 0, [.02, .06, .14])) }
-    if (o.helmet) { add(hd, new T.SphereGeometry(.2, 24, 12, 0, 7, 0, 1.6), M(0xb08a3a, { metalness: .8, roughness: .3 }), -.03, .22, 0); add(hd, box, M(0xb5303f), -.05, .47, 0, [.32, .08, .03]) }
+    const brow = elder ? MC('browW', () => M(0xd8d2c8)) : hairM;
+    for (const q of [-1, 1]) { fine(add(hd, ball, sk, -.005, .12, q * .156, [.026, .044, .02])); fine(add(hd, ball, eyeW, .141, .152, q * .058, [.022, .016, .021])); fine(add(hd, ball, eyeD, .159, .152, q * .058, [.011, .013, .011])); fine(add(hd, box, brow, .157, .188, q * .058, [.014, .013, .05])).rotation.x = q * .12 }
+    // Hair: short, curly, long, or a bald crown with a fringe.
+    const hair = o.hair || (elder && !covered && !head ? 'bald' : 'short');
+    if (!head || head === 'diadem') {
+      if (hair === 'bald') add(hd, ball, hairM, -.05, .1, 0, [.14, .1, .162]);
+      else { add(hd, ball, hairM, -.028, .16, 0, [.162, .19, .166]); if (hair === 'curly') for (let i = 0; i < 16; i++) { const a = i * 2.4; fine(add(hd, ball, hairM, -.05 + Math.cos(a) * .06, .25 + Math.sin(i) * .05, Math.sin(a) * .126, [.05, .05, .05])) } if (hair === 'long') add(hd, ball, hairM, -.1, -.02, 0, [.11, .24, .15]) }
+    } else if (covered) add(hd, ball, hairM, .05, .26, 0, [.07, .035, .1]);
+    // Beard: none for women, children and Roman soldiers.
+    const bc = o.beardC != null ? MC('bdc' + o.beardC, () => MT(HAIRS[o.beardC] ?? new T.Color(o.beardC).getHex(), 'hair', [2, 2], { roughness: .92 })) : (o.beard && o.beard.isMaterial ? o.beard : elder ? MC('hairwhite', () => MT(HAIRS.white, 'hair', [2, 2], { roughness: .92 })) : hairM);
+    const bs = covered || child || roman ? null : o.beardS || (o.beard || o.beardC != null ? (elder ? 'long' : young ? 'short' : 'full') : null);
+    if (bs === 'short') add(hd, ball, bc, .07, .05, 0, [.115, .09, .13]);
+    if (bs === 'full') { add(hd, ball, bc, .085, .025, 0, [.105, .14, .128]); fine(add(hd, box, bc, .16, .085, 0, [.022, .022, .1])) }
+    if (bs === 'long') { add(hd, ball, bc, .085, -.02, 0, [.1, .21, .12]); add(hd, ball, bc, .11, -.15, 0, [.06, .12, .07]); fine(add(hd, box, bc, .16, .085, 0, [.022, .022, .1])) }
+    // What they wear on the head.
+    if (covered) { const vc = o.veil ?? 0xd9c9a6, v = wool(vc, [5, 3], { side: T.DoubleSide }); add(hd, ball, v, -.05, .15, 0, [.2, .238, .206]); add(bd, part(head === 'shawl' ? 'shawl' : 'veil', [[.13, 1.5], [.215, 1.28], [.29, 1.0], [.33, .72], [.35, head === 'shawl' ? .7 : .55]], Math.PI / 2 + .75, Math.PI * 2 - 1.5, 30), v, -.06, 0, 0).scale.set(.9, 1, 1) }
+    if (head === 'cloth') { const cc = o.cloth ?? o.turban ?? 0xd8ccb0, c = wool(cc, [5, 3], { side: T.DoubleSide }); add(hd, ball, c, -.04, .17, 0, [.19, .2, .19]); add(hd, part('hcloth', [[.16, .2], [.2, -.05], [.23, -.3]], Math.PI / 2 + 1.1, Math.PI * 2 - 2.2, 24), c, -.05, 0, 0); const bn = o.band ?? 0x4a3020, b = add(hd, G('band', () => new T.TorusGeometry(.172, .02, 8, 30)), MC('band' + bn, () => wool(bn, [6, 1])), -.03, .22, 0); b.rotation.x = 1.57; b.rotation.y = -.15 }
+    if (head === 'turban' || head === 'priest') { const t = wool(head === 'priest' ? (o.mitre ?? 0xf4f0e6) : (o.cloth ?? o.turban ?? 0xd8ccb0), [8, 2]), n = head === 'priest' ? 4 : 2; for (let i = 0; i < n; i++) { const w = add(hd, G('tbw' + i, () => new T.TorusGeometry(.155 - i * .012, .066, 10, 30)), t, -.015, .2 + i * .06, 0); w.rotation.x = 1.57 + (i % 2 ? -.1 : .12) } add(hd, ball, t, -.015, .2 + n * .06, 0, [.13, .08, .13]) }
+    if (dress === 'highpriest') fine(add(hd, box, goldW(), .17, .29, 0, [.015, .045, .14]));
+    if (o.tefillin) fine(add(hd, box, MC('tef', () => M(0x141210, { roughness: .4 })), .13, .31, 0, [.06, .06, .06]));
+    if (head === 'diadem') { const d = add(hd, G('diadem', () => new T.TorusGeometry(.17, .022, 8, 32)), goldW(), -.02, .26, 0); d.rotation.x = 1.57; d.rotation.y = -.12 }
+    if (head === 'helmet') {
+      add(hd, G('galea', () => new T.SphereGeometry(.205, 24, 12, 0, Math.PI * 2, 0, 1.55)), steel(), -.03, .2, 0);
+      add(hd, part('neckg', [[.2, .2], [.25, .08]], Math.PI + .6, Math.PI - 1.2, 16), steel(), -.03, 0, 0);
+      for (const q of [-1, 1]) fine(add(hd, box, bronze(), .06, .07, q * .17, [.1, .16, .015]));
+      add(hd, box, MC('crest', () => M(0xb5303f, { roughness: .9 })), -.03, .44, 0, o.crest === 'across' ? [.06, .1, .4] : [.3, .09, .04]);
+    }
     if (o.crown) { add(hd, new T.CylinderGeometry(.17, .15, .1, 28, 1, true), M(0xffc24a, { metalness: .85, roughness: .22, side: T.DoubleSide }), -.03, .39, 0); for (let i = 0; i < 7; i++) fine(add(hd, G('crownpt', () => new T.ConeGeometry(.04, .13, 8)), gold, -.03 + Math.cos(i * .9) * .165, .49, Math.sin(i * .9) * .165)) }
-    if (o.cape) { add(bd, new T.LatheGeometry([[.2, 1.22], [.3, .95], [.36, .5], [.4, .04]].map(([a, b]) => new T.Vector2(a, b)), 36, Math.PI / 2 + .8, Math.PI * 2 - 1.6), MT(o.cape, 'cloth', [6, 3], { side: T.DoubleSide }), -.06, 0, 0) }
-    if (o.sash) { const r = add(bd, G('sash', () => new T.TorusGeometry(.238, .028, 8, 40)), MT(o.sash, 'cloth', [10, 1]), 0, .8, 0); r.rotation.x = 1.57; r.scale.set(.86, 1, 1) }
+    // Arms. Short tunics have short sleeves and bare forearms.
     const arms = [];
-    if (o.arms !== 0) for (const q of [-1, 1]) { const a = new T.Group(); a.position.set(.0, 1.15, q * .255); bd.add(a); add(a, SLEEVE(q), m); add(a, ball, sk, .4, -.17, -q * .165, [.052, .034, .06]); fine(add(a, ball, sk, .415, -.15, -q * .135, [.02, .02, .032])); arms.push(a) }
+    if (o.arms !== 0) for (const q of [-1, 1]) {
+      const a = new T.Group(); a.position.set(0, 1.15, q * .255); bd.add(a);
+      if (short) { add(a, G('ssl' + q, () => limb([V(0, 0, 0), V(.06, -.12, q * .02)], .07, .075, 6)), m); add(a, G('farm' + q, () => limb([V(.04, -.1, q * .02), V(.1, -.19, q * .03), V(.27, -.21, -q * .07), V(.36, -.18, -q * .15)], .046, .04, 12)), sk) }
+      else add(a, SLEEVE(q), m);
+      add(a, ball, sk, .4, -.17, -q * .165, [.052, .034, .06]); fine(add(a, ball, sk, .415, -.15, -q * .135, [.02, .02, .032])); arms.push(a);
+    }
     if (o.staff) add(bd, G('staff', () => limb([V(.42, 0, -.14), V(.45, 1.0, -.15), V(.42, 1.95, -.14)], .026, .02, 8)), wood);
-    if (o.spear) { add(bd, G('spear', () => limb([V(.46, 0, -.14), V(.46, 2.3, -.14)], .022, .018, 6)), wood); add(bd, G('spearhd', () => new T.ConeGeometry(.04, .16, 8)), M(0xcfd3d8, { metalness: .8, roughness: .25 }), .46, 2.37, -.14) }
+    if (o.spear) { if (roman) { add(bd, G('pilum', () => limb([V(.46, 0, -.14), V(.46, 2.1, -.14)], .02, .016, 6)), wood); add(bd, G('piluml', () => limb([V(.46, 2.1, -.14), V(.46, 2.45, -.14)], .009, .007, 4)), steel()); add(bd, G('pilumh', () => new T.ConeGeometry(.03, .1, 6)), steel(), .46, 2.5, -.14) } else { add(bd, G('spear', () => limb([V(.46, 0, -.14), V(.46, 2.3, -.14)], .022, .018, 6)), wood); add(bd, G('spearhd', () => new T.ConeGeometry(.04, .16, 8)), M(0xcfd3d8, { metalness: .8, roughness: .25 }), .46, 2.37, -.14) } }
+    if (o.shield) add(bd, G('scutum', () => new T.CylinderGeometry(.55, .55, 1.0, 24, 1, true, -.6, 1.2)), MC('scutum', () => M(0x9a2a22, { roughness: .7, side: T.DoubleSide })), -.05, .82, .66).rotation.y = Math.PI / 2 + .5;
+    if (o.scroll) add(bd, G('scroll', () => new T.CylinderGeometry(.035, .035, .32, 12).rotateX(Math.PI / 2)), MC('scrollm', () => M(0xe8dcb8)), .4, .95, 0);
+    if (o.net) { add(bd, ball, MC('netb', () => MT(0xcdbf98, 'thatch', [4, 4], { roughness: 1 })), -.12, 1.2, .2, [.12, .09, .15]); if (near) add(bd, G('netp', () => new T.PlaneGeometry(.35, .7)), netMat(), -.24, .85, .2).rotation.y = 1.57 }
     if (o.wings) { const w = MC('wingm', () => MT(0xfffaf0, 'thatch', [3, 3], { emissive: 0xfff2d0, emissiveIntensity: .3, side: T.DoubleSide, roughness: .7 })); for (const q of [-1, 1]) { const f = add(bd, wingGeo(), w, -.14, .98, q * .1); f.rotation.y = q * .8; f.rotation.x = q * .12; f.scale.setScalar(1.15); f.castShadow = false; arms.push(f) } }
     if (o.halo) { sprite(g, 0, 1.2, 0, 2.6, 3, .55, 0xfff0c0); const l = new T.PointLight(0xfff0d0, 6, 6, 1.6); l.position.set(.4, 1.3, 0); g.add(l); g.userData.light = l }
-    const a = { g, bd, hd, arms, na: o.arms !== 0 ? 2 : 0, act: null, ph: rnd() * 6.283, kid: s < .72 }; LIVE.push(a); touch(g, o.wings ? 'angel' : s < .72 ? 'child' : 'person', { a, y: 1.0, by: 1.75, r: .5 });
+    const a = { g, bd, hd, arms, na: o.arms !== 0 ? 2 : 0, act: null, ph: rnd() * 6.283, kid: child || s < .72 }; LIVE.push(a); touch(g, o.wings ? 'angel' : child || s < .72 ? 'child' : 'person', { a, y: 1.0, by: 1.75, r: .5 });
     return g
   }
   // A baby in swaddling clothes (Luke 2:7).

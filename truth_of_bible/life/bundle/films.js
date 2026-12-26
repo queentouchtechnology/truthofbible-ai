@@ -9,37 +9,37 @@ const FILMS = (() => {
   const beardM = {}; const bm = c => beardM[c] || (beardM[c] = MT(new T.Color(c).getHex(), 'hair', [2, 2], { roughness: .9 }));
   // Who is who: robe colour, what they wear, size.
   const ROLES = {
-    mary: [0xe6d6c4, { veil: 0x2f62b5 }, .86], joseph: [0x4f6b5a, { beard: '#3a251b', turban: 0xd9c39a, staff: 1 }, .98],
+    mary: [0xe6d6c4, { veil: 0x2f62b5 }, .86], joseph: [0x4f6b5a, { beard: '#3a251b', turban: 0xd9c39a, staff: 1, mantle: 0x7a5a3e, tassels: 1 }, .98],
     angel: [0xfdf8ee, { wings: 1, halo: 1 }, 1.06], zechariah: [0xece4d4, { mitre: 0xf6f0e2, beard: '#e9e2d6', sash: 0x2f62b5 }, .98],
-    priest: [0xece4d4, { mitre: 0xf6f0e2, beard: '#3a251b', sash: 0x9c2233 }, .96], elizabeth: [0x8a5a3c, { veil: 0xc9a27a }, .88],
-    shepherd: [0x8d6a4a, { turban: 0xe8dcc2, beard: '#2a1c17', staff: 1 }, .94], shepherd2: [0x6d5a44, { turban: 0xb9a88a, beard: '#4a3021', staff: 1 }, .92],
-    boy: [0x9a7a5a, { turban: 0xe8dcc2 }, .66], jesus12: [0xe8dccb, { sash: 0x9c2233 }, .74], child: [0xf3e9d8, {}, .45], youngjohn: [0x8a6a3a, { beard: '#4a3021' }, .9],
-    simeon: [0xd8d0c0, { beard: '#f2ede4', turban: 0xece4d4 }, .95], anna: [0x5a4a6a, { veil: 0x3a2f4a }, .84],
-    herod: [0x6b2a6b, { crown: 1, cape: 0x8e2f5b, beard: '#2a1c17' }, .98], teacher: [0xe8e2d4, { turban: 0x2f62b5, beard: '#d8d2c4' }, .96],
-    scribe: [0x3e5f8a, { turban: 0xe8e2d4, beard: '#2a1c17' }, .95], soldier: [0x7a2a22, { helmet: 1, spear: 1 }, .98],
-    luke: [0x5a6a8a, { beard: '#6a4a32' }, .96], elder: [0x7a5a3a, { beard: '#e9e2d6', turban: 0xd8c8a8, staff: 1 }, .95],
-    man: [0x7a6a52, { turban: 0xd8c8a8, beard: '#3a251b' }, .95], man2: [0x5a6a7a, { turban: 0xe8dcc2, beard: '#2a1c17' }, .93],
+    priest: [0xece4d4, { mitre: 0xf6f0e2, beard: '#3a251b', sash: 0x9c2233 }, .96], elizabeth: [0x8a5a3c, { veil: 0xc9a27a, age: 'elder' }, .88],
+    shepherd: [0xcdbb98, { turban: 0xe8dcc2, beard: '#2a1c17', staff: 1, dress: 'work', belt: 0x7a5a3e }, .94], shepherd2: [0x8d6a4a, { turban: 0xb9a88a, beard: '#4a3021', staff: 1, dress: 'work' }, .92],
+    boy: [0xd8ccb0, { age: 'child', hair: 'curly', belt: 0x9a3b2e }, .74], jesus12: [0xe8dccb, { sash: 0x9c2233, age: 'young' }, .74], child: [0xf3e9d8, { age: 'child', hair: 'curly' }, .56], youngjohn: [0x8a6a3a, { beard: '#4a3021', age: 'young' }, .9],
+    simeon: [0xd8d0c0, { beard: '#f2ede4', turban: 0xece4d4, mantle: 0x6b5a44, tassels: 1 }, .95], anna: [0x5a4a6a, { head: 'shawl', veil: 0x34507a, age: 'elder', staff: 1 }, .84],
+    herod: [0xe8e0d0, { head: 'diadem', hair: 'curly', mantle: 0x5a2a5e, trim: 0xd8b45a, beard: '#2a1c17', beardS: 'short' }, .98], teacher: [0xe6dcc6, { turban: 0xf2ece0, band: 0x2f62b5, beard: '#d8d2c4', tefillin: 1, mantle: 0xf0e8d6, tassels: 'long' }, .96],
+    scribe: [0x3e5f8a, { turban: 0xe8e2d4, beard: '#2a1c17', tefillin: 1, scroll: 1, mantle: 0xe6dcc6, tassels: 'long' }, .95], soldier: [0x9a2a22, { helmet: 1, spear: 1, shield: 1 }, .98],
+    luke: [0x5a6a8a, { beard: '#6a4a32' }, .96], elder: [0xcdbb98, { beard: '#e9e2d6', turban: 0xd8c8a8, staff: 1, mantle: 0x6b5a44, tassels: 1 }, .95],
+    man: [0xd9ccae, { turban: 0xc9b48a, beard: '#3a251b', mantle: 0x34507a, tassels: 1 }, .95], man2: [0xcdbb98, { turban: 0xe8dcc2, beard: '#2a1c17', mantle: 0x7a5a3e, tassels: 1 }, .93],
     woman: [0x9a5a4a, { veil: 0xd8b48a }, .86], woman2: [0x6a7a52, { veil: 0xc8b89a }, .85], messenger: [0x8a7a5a, { turban: 0xd9913a }, .9],
-    abraham: [0x7a5a3a, { beard: '#f2ede4', turban: 0xe8dcc2, staff: 1 }, .97], david: [0x2f4f8a, { crown: 1, beard: '#6a4a32', cape: 0x9c2233 }, .98],
+    abraham: [0x7a5a3a, { beard: '#f2ede4', turban: 0xe8dcc2, staff: 1, mantle: 0xcdbb98 }, .97], david: [0x2f4f8a, { crown: 1, beard: '#6a4a32', cape: 0x9c2233 }, .98],
     adam: [0xc9a27a, { beard: '#4a3021' }, .96], eve: [0xb98a6a, { veil: 0x8a5a3c }, .88], john: [0x8a6a3a, { beard: '#2a1c17' }, .97],
     // Era II. Jesus as a man: a plain white robe with a red sash, brown hair and beard. The tempter is a figure in dark robes.
     jesus: [0xf4efe4, { sash: 0x9c2233, beard: '#4a3021' }, .98],
     // People of the later eras.
     judas: [0x4a3a2a, { turban: 0x6a5a3a, beard: '#1e140f', sash: 0x8a6a2a }, .95], thomas: [0x5a7a5a, { turban: 0xd8ccb0, beard: '#3a251b' }, .95],
-    pilate: [0xf2ece0, { cape: 0x8a1f2a, sash: 0xc8a040 }, 1], caiaphas: [0x3a2f6a, { turban: 0xf2ece0, beard: '#d8d0c0', cape: 0xc8a040, sash: 0x8a1f2a }, 1],
+    pilate: [0xf2ece0, { cape: 0x8a1f2a, sash: 0xc8a040 }, 1], caiaphas: [0xf4f0e6, { dress: 'highpriest', head: 'priest', beard: '#d8d0c0', sash: 0x7a2a6a }, 1],
     martha: [0x8a5a3a, { veil: 0xe2d4b8 }, .92], marym: [0x7a3a4a, { veil: 0xd8c8b0 }, .92], lazarus: [0xe8e0d0, { beard: '#3a251b' }, .95],
-    zacchaeus: [0x6a4a8a, { turban: 0xd9c39a, beard: '#2a1c17', cape: 0x8a6a2a }, .78], centurion: [0x8a2a22, { helmet: 1, cape: 0x5a1a14 }, 1],
-    cleopas: [0x6a6a4a, { turban: 0xd8ccb0, beard: '#5a3a24' }, .95], widow: [0x3a3a44, { veil: 0x2a2a30 }, .9], youngman: [0x7a8a9a, {}, .94],
-    girl: [0xd8a0a0, { veil: 0xf2e4cc }, .7], blind: [0x8a7a62, { turban: 0xa8987e, beard: '#4a3a2a' }, .94], rich: [0x6a2a5a, { turban: 0xe8c860, cape: 0xc8a040 }, .96], tempter: [0x2a2430, { cape: 0x1a1420, turban: 0x1a1420 }, .98],
-    peter: [0x5a6a7a, { turban: 0xd8c8a8, beard: '#5a3a24' }, .96], andrew: [0x7a6a42, { turban: 0xe8dcc2, beard: '#3a251b' }, .94], philip: [0x4f6b8a, { beard: '#2a1c17' }, .94],
-    nathanael: [0x8a5a3a, { turban: 0xd9c39a, beard: '#2a1c17' }, .94], nicodemus: [0x3e4f7a, { turban: 0xe8e2d4, beard: '#d8d2c4', cape: 0x6a2a4a }, .96],
+    zacchaeus: [0x6a4a8a, { turban: 0xd9c39a, beard: '#2a1c17', cape: 0x8a6a2a }, .78], centurion: [0x8a2a22, { helmet: 1, crest: 'across', cape: 0x5a1a14 }, 1],
+    cleopas: [0x6a6a4a, { turban: 0xd8ccb0, beard: '#5a3a24' }, .95], widow: [0x3a3a44, { head: 'shawl', veil: 0x2a2a30 }, .9], youngman: [0x9a3b2e, { age: 'young', hair: 'curly', mantle: 0xd8ccb0, tassels: 1 }, .94],
+    girl: [0xb58a3c, { age: 'child', hair: 'long', belt: 0x34507a }, .76], blind: [0x8a7a62, { turban: 0xa8987e, beard: '#4a3a2a' }, .94], rich: [0x6a2a5a, { turban: 0xe8c860, cape: 0xc8a040 }, .96], tempter: [0x2a2430, { cape: 0x1a1420, turban: 0x1a1420 }, .98],
+    peter: [0xd9ccae, { turban: 0xd8c8a8, beard: '#5a3a24', mantle: 0x34507a, tassels: 1 }, .96], andrew: [0xcdbb98, { turban: 0xe8dcc2, beard: '#3a251b', mantle: 0x6b6a3e, tassels: 1 }, .94], philip: [0x4f6b8a, { beard: '#2a1c17' }, .94],
+    nathanael: [0x8a5a3a, { turban: 0xd9c39a, beard: '#2a1c17' }, .94], nicodemus: [0x3e4f7a, { turban: 0xe8e2d4, beard: '#d8d2c4', cape: 0x6a2a4a, tefillin: 1 }, .96],
     samaritan: [0x8a4a5a, { veil: 0xe0c89a }, .86], nobleman: [0x5a3a6a, { cape: 0x8a6a2a, turban: 0xe8dcc2, beard: '#2a1c17' }, .97], servant: [0x9a8a6a, { turban: 0xc8b890 }, .9],
     // Era III. James and John (sons of Zebedee), their father, Matthew at the tax table, Pharisees, the sick and the healed.
-    james: [0x6a4a3a, { turban: 0xc8b890, beard: '#2a1c17' }, .95], johnz: [0x4a6a5a, { beard: '#5a3a24' }, .92], zebedee: [0x7a6a52, { turban: 0xe8dcc2, beard: '#d8d2c4' }, .95],
-    matthew: [0x6a3a5a, { turban: 0xd9c39a, beard: '#3a251b', cape: 0x8a6a2a }, .94], pharisee: [0x2f4a6a, { turban: 0xf2ece0, beard: '#2a1c17', cape: 0x5a6a8a, sash: 0x1e2f4a }, .96],
-    pharisee2: [0x4a3a5a, { turban: 0xe8e2d4, beard: '#d8d2c4', cape: 0x2f2a4a }, .95], leper: [0x9a917c, { veil: 0x8a826e }, .9], sick: [0xd8ccb4, { beard: '#4a3021' }, .92],
-    mil: [0x7a5a6a, { veil: 0xb8a890 }, .84], demon: [0x4a3e34, { beard: '#2a1c17' }, .93], fisher: [0x8a7a5a, { turban: 0xa89870, beard: '#3a251b' }, .93],
-    wise1: [0x9c2233, { cape: 0xb5303f, crown: 1, beard: '#e9e2d6' }, 1], wise2: [0x4a2f86, { cape: 0x5d3da3, turban: 0xf0e2c4, beard: '#2a1c17' }, 1], wise3: [0x116a5e, { cape: 0x168374, turban: 0xd9913a, beard: '#4a3021' }, 1],
+    james: [0x6a4a3a, { turban: 0xc8b890, beard: '#2a1c17', mantle: 0xcdbb98, tassels: 1 }, .95], johnz: [0x9a3b2e, { beard: '#5a3a24', age: 'young', mantle: 0xd8ccb0, tassels: 1 }, .92], zebedee: [0x7a6a52, { turban: 0xe8dcc2, beard: '#d8d2c4' }, .95],
+    matthew: [0x6a3a5a, { turban: 0xd9c39a, beard: '#3a251b', cape: 0x8a6a2a }, .94], pharisee: [0xe6dcc6, { turban: 0xf2ece0, band: 0x1e2f4a, beard: '#2a1c17', tefillin: 1, mantle: 0xf0e8d6, tassels: 'long' }, .96],
+    pharisee2: [0x4a3a5a, { turban: 0xe8e2d4, band: 0x2f2a4a, beard: '#d8d2c4', tefillin: 1, mantle: 0xe6dcc6, tassels: 'long' }, .95], leper: [0x9a917c, { veil: 0x8a826e }, .9], sick: [0xd8ccb4, { beard: '#4a3021' }, .92],
+    mil: [0x7a5a6a, { head: 'shawl', veil: 0xb8a890, age: 'elder' }, .84], demon: [0x4a3e34, { beard: '#2a1c17' }, .93], fisher: [0xcdbf9e, { turban: 0xb8a47a, beard: '#3a251b', dress: 'work', net: 1 }, .93],
+    wise1: [0x9c2233, { cape: 0xb5303f, crown: 1, beard: '#e9e2d6' }, 1], wise2: [0x4a2f86, { cape: 0x5d3da3, turban: 0xf0e2c4, wrap: 1, beard: '#2a1c17' }, 1], wise3: [0x116a5e, { cape: 0x168374, turban: 0xd9913a, wrap: 1, beard: '#4a3021' }, 1],
   };
   // Tags shown without being listed: roles that are always the same person.
   const AUTO = { james: 'james', johnz: 'john_z', matthew: 'matthew', jesus: 'jesus', peter: 'peter', andrew: 'andrew', philip: 'philip', nathanael: 'nathanael', nicodemus: 'nicodemus', samaritan: 'samaritan_woman', nobleman: 'nobleman', tempter: 'the_tempter', mary: 'mary', joseph: 'joseph', zechariah: 'zechariah', elizabeth: 'elizabeth', herod: 'herod', simeon: 'simeon', anna: 'anna', jesus12: 'jesus', luke: 'luke', david: 'david', abraham: 'abraham', adam: 'adam', john: 'john', judas: 'judas', thomas: 'thomas', pilate: 'pilate', caiaphas: 'caiaphas', martha: 'martha', marym: 'mary_magdalene', lazarus: 'lazarus', zacchaeus: 'zacchaeus', cleopas: 'cleopas' };
@@ -402,7 +402,7 @@ const FILMS = (() => {
       room(g, 0x7d6248, 0x8a7a66); const gd = M(0xffc24a, { metalness: .6, roughness: .35 }); add(g, box, M(0x5a2a5e), 0, 2.4, -2.88, [3.4, 3.4, .05]);
       for (const q of [-1, 1]) { add(g, new T.CylinderGeometry(.25, .28, 3.8, 20), M(0xe8dcc6), q * 2.6, 1.9, -1.8); add(g, box, gd, q * 2.6, 3.85, -1.8, [.7, .15, .7]); torch(g, q * 3.6, 2.4, -2.7) }
       add(g, box, M(0x6b2a2a), 0, .9, -2.45, [1.4, 1.8, .25]); add(g, box, gd, 0, .35, -1.9, [1.4, .7, 1]); add(g, box, M(0x9c2233), 0, .72, -1.9, [1.2, .06, .8]);
-      const hd = face(person(g, 0, .4, -1.95, .95, 0x6b2a6b, { crown: 1, cape: 0x8e2f5b, beard: bm('#2a1c17') }), -Math.PI / 2);
+      const hd = face(person(g, 0, .4, -1.95, .95, 0xe8e0d0, { head: 'diadem', hair: 'curly', mantle: 0x5a2a5e, trim: 0xd8b45a, beard: bm('#2a1c17'), beardS: 'short' }), -Math.PI / 2);
       face(person(g, -1.5, 0, .3, .95, 0xe8e2d4, { turban: 0x2f62b5, beard: bm('#d8d2c4') }), .5); face(person(g, 1.4, 0, .4, .95, 0x3e5f8a, { turban: 0xe8e2d4, beard: bm('#2a1c17') }), 2.6);
       add(g, box, M(0x6f4c36), -.2, .42, -.1, [1.4, .84, .8]); const sc = prop(g, ['map', -.2, -.1, .83]); const u = sc.userData;
       v.acts = [V(-.2, .95, -.1)]; v.tags = [['herod', () => FL2.set(0, hd.position.y + 2, -1.95), -1], ['chief_priests', () => FL2.set(-1.5, 2, .3), -1], ['scribes', () => FL2.set(1.4, 2, .4), -1], ['ref:Micah 5:2', () => FL2.set(-.2, 1.25, -.1), 0]];
