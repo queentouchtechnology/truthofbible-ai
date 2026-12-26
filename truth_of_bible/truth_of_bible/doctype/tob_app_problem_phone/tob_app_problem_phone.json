@@ -1,0 +1,51 @@
+{
+ "doctype": "DocType",
+ "name": "TOB App Problem Phone",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 1,
+ "issingle": 0,
+ "track_changes": 0,
+ "engine": "InnoDB",
+ "description": "A phone that has the problem.",
+ "autoname": "hash",
+ "naming_rule": "Random",
+ "field_order": [
+  "phone",
+  "times",
+  "app_version",
+  "last_seen"
+ ],
+ "fields": [
+  {
+   "fieldname": "phone",
+   "fieldtype": "Link",
+   "label": "Phone",
+   "options": "TOB App Phone",
+   "reqd": 1,
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "times",
+   "fieldtype": "Int",
+   "label": "Times",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "app_version",
+   "fieldtype": "Data",
+   "label": "App version",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "last_seen",
+   "fieldtype": "Datetime",
+   "label": "Last seen",
+   "in_list_view": 1
+  }
+ ],
+ "permissions": [],
+ "links": [],
+ "modified": "2026-12-26 10:00:00.000000"
+}

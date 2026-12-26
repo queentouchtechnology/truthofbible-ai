@@ -1,0 +1,203 @@
+{
+ "doctype": "DocType",
+ "name": "TOB App Report",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 0,
+ "issingle": 0,
+ "track_changes": 0,
+ "engine": "InnoDB",
+ "description": "One report from the app: a start that failed, one use of the app, or what a member wrote in Report a problem.",
+ "autoname": "hash",
+ "naming_rule": "Random",
+ "sort_field": "happened_at",
+ "sort_order": "DESC",
+ "field_order": [
+  "phone",
+  "user",
+  "kind",
+  "happened_at",
+  "problem",
+  "cb1",
+  "platform",
+  "app_version",
+  "build",
+  "model",
+  "s1",
+  "start_ok",
+  "start_ms",
+  "stopped_at",
+  "cb2",
+  "server_ms",
+  "seconds",
+  "s2",
+  "area",
+  "message",
+  "ticket",
+  "s3",
+  "steps",
+  "screens",
+  "features",
+  "errors"
+ ],
+ "fields": [
+  {
+   "fieldname": "phone",
+   "fieldtype": "Link",
+   "label": "Phone",
+   "options": "TOB App Phone",
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "Member",
+   "options": "User",
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "kind",
+   "fieldtype": "Select",
+   "label": "Kind",
+   "options": "start\nuse\nmember",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "start: the app did not open. use: one use of the app. member: the member's own report."
+  },
+  {
+   "fieldname": "happened_at",
+   "fieldtype": "Datetime",
+   "label": "Time",
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "problem",
+   "fieldtype": "Link",
+   "label": "Problem",
+   "options": "TOB App Problem"
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "platform",
+   "fieldtype": "Select",
+   "label": "Platform",
+   "options": "android\nios\nweb"
+  },
+  {
+   "fieldname": "app_version",
+   "fieldtype": "Data",
+   "label": "App version",
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "build",
+   "fieldtype": "Data",
+   "label": "Build"
+  },
+  {
+   "fieldname": "model",
+   "fieldtype": "Data",
+   "label": "Phone model",
+   "search_index": 1
+  },
+  {
+   "fieldname": "s1",
+   "fieldtype": "Section Break",
+   "label": "Start and speed"
+  },
+  {
+   "fieldname": "start_ok",
+   "fieldtype": "Check",
+   "label": "Opened"
+  },
+  {
+   "fieldname": "start_ms",
+   "fieldtype": "Int",
+   "label": "Opens in (ms)"
+  },
+  {
+   "fieldname": "stopped_at",
+   "fieldtype": "Data",
+   "label": "Stopped at step"
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "server_ms",
+   "fieldtype": "Int",
+   "label": "Server replies in (ms)"
+  },
+  {
+   "fieldname": "seconds",
+   "fieldtype": "Int",
+   "label": "Time in the app (seconds)"
+  },
+  {
+   "fieldname": "s2",
+   "fieldtype": "Section Break",
+   "label": "Member's report"
+  },
+  {
+   "fieldname": "area",
+   "fieldtype": "Data",
+   "label": "What is not working"
+  },
+  {
+   "fieldname": "message",
+   "fieldtype": "Small Text",
+   "label": "What happened"
+  },
+  {
+   "fieldname": "ticket",
+   "fieldtype": "Data",
+   "label": "Help Desk ticket"
+  },
+  {
+   "fieldname": "s3",
+   "fieldtype": "Section Break",
+   "label": "Details"
+  },
+  {
+   "fieldname": "steps",
+   "fieldtype": "Long Text",
+   "label": "Start steps (JSON)"
+  },
+  {
+   "fieldname": "screens",
+   "fieldtype": "Long Text",
+   "label": "Screens (JSON)"
+  },
+  {
+   "fieldname": "features",
+   "fieldtype": "Long Text",
+   "label": "Features (JSON)"
+  },
+  {
+   "fieldname": "errors",
+   "fieldtype": "Long Text",
+   "label": "Errors (JSON)"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-26 10:00:00.000000"
+}

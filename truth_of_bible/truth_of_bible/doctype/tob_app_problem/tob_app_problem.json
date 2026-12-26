@@ -1,0 +1,158 @@
+{
+ "doctype": "DocType",
+ "name": "TOB App Problem",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 0,
+ "issingle": 0,
+ "track_changes": 0,
+ "engine": "InnoDB",
+ "description": "The same problem seen on one or more phones. Written by the app's reports.",
+ "autoname": "hash",
+ "naming_rule": "Random",
+ "sort_field": "last_seen",
+ "sort_order": "DESC",
+ "title_field": "title",
+ "field_order": [
+  "title",
+  "kind",
+  "status",
+  "fixed_in",
+  "cb1",
+  "phone_count",
+  "times",
+  "first_seen",
+  "last_seen",
+  "first_version",
+  "last_version",
+  "s1",
+  "stopped_at",
+  "error",
+  "stack",
+  "s2",
+  "phones"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Problem",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "kind",
+   "fieldtype": "Select",
+   "label": "Kind",
+   "options": "Can't open\nFeature problem",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Open\nFixed\nIgnored",
+   "default": "Open",
+   "in_list_view": 1,
+   "search_index": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "fixed_in",
+   "fieldtype": "Data",
+   "label": "Fixed in version",
+   "description": "For example 1.4.3. If the problem is seen in this version or a later one, it opens again by itself."
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "phone_count",
+   "fieldtype": "Int",
+   "label": "Phones",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "times",
+   "fieldtype": "Int",
+   "label": "Times",
+   "read_only": 1
+  },
+  {
+   "fieldname": "first_seen",
+   "fieldtype": "Datetime",
+   "label": "First seen",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_seen",
+   "fieldtype": "Datetime",
+   "label": "Last seen",
+   "in_list_view": 1,
+   "search_index": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "first_version",
+   "fieldtype": "Data",
+   "label": "First seen in version",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_version",
+   "fieldtype": "Data",
+   "label": "Last seen in version",
+   "read_only": 1
+  },
+  {
+   "fieldname": "s1",
+   "fieldtype": "Section Break",
+   "label": "For the developer"
+  },
+  {
+   "fieldname": "stopped_at",
+   "fieldtype": "Data",
+   "label": "Stopped at step",
+   "read_only": 1
+  },
+  {
+   "fieldname": "error",
+   "fieldtype": "Small Text",
+   "label": "Error",
+   "read_only": 1
+  },
+  {
+   "fieldname": "stack",
+   "fieldtype": "Code",
+   "label": "Where in the code",
+   "read_only": 1
+  },
+  {
+   "fieldname": "s2",
+   "fieldtype": "Section Break",
+   "label": "Phones"
+  },
+  {
+   "fieldname": "phones",
+   "fieldtype": "Table",
+   "label": "Phones",
+   "options": "TOB App Problem Phone",
+   "read_only": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-26 10:00:00.000000"
+}

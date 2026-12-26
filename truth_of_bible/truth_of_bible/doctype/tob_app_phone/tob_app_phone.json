@@ -1,0 +1,260 @@
+{
+ "doctype": "DocType",
+ "name": "TOB App Phone",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 0,
+ "issingle": 0,
+ "track_changes": 0,
+ "engine": "InnoDB",
+ "description": "One row per phone (or browser) with the app installed, written by the app itself. Never holds a phone number, IMEI or serial number.",
+ "autoname": "hash",
+ "naming_rule": "Random",
+ "sort_field": "last_seen",
+ "sort_order": "DESC",
+ "field_order": [
+  "user",
+  "platform",
+  "status",
+  "model",
+  "brand",
+  "os_version",
+  "cb1",
+  "app_version",
+  "build",
+  "previous_version",
+  "updated_at",
+  "first_seen",
+  "last_seen",
+  "s1",
+  "ram_mb",
+  "ram_free_mb",
+  "disk_mb",
+  "disk_free_mb",
+  "cb2",
+  "language",
+  "text_size",
+  "network",
+  "notifications",
+  "s2",
+  "start_ok",
+  "stopped_at",
+  "failed_starts",
+  "start_ms",
+  "cb3",
+  "slowest_screen",
+  "slowest_ms",
+  "server_ms",
+  "s3",
+  "start_steps",
+  "features"
+ ],
+ "fields": [
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "Member",
+   "options": "User",
+   "in_list_view": 1,
+   "search_index": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "platform",
+   "fieldtype": "Select",
+   "label": "Platform",
+   "options": "android\nios\nweb",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Working\nFeature problem\nCan't open",
+   "default": "Working",
+   "in_list_view": 1,
+   "search_index": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "model",
+   "fieldtype": "Data",
+   "label": "Phone model",
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "brand",
+   "fieldtype": "Data",
+   "label": "Make"
+  },
+  {
+   "fieldname": "os_version",
+   "fieldtype": "Data",
+   "label": "Android / iOS version"
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "app_version",
+   "fieldtype": "Data",
+   "label": "App version",
+   "in_list_view": 1,
+   "search_index": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "build",
+   "fieldtype": "Data",
+   "label": "Build"
+  },
+  {
+   "fieldname": "previous_version",
+   "fieldtype": "Data",
+   "label": "Updated from"
+  },
+  {
+   "fieldname": "updated_at",
+   "fieldtype": "Datetime",
+   "label": "Updated on"
+  },
+  {
+   "fieldname": "first_seen",
+   "fieldtype": "Datetime",
+   "label": "First seen"
+  },
+  {
+   "fieldname": "last_seen",
+   "fieldtype": "Datetime",
+   "label": "Last seen",
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "s1",
+   "fieldtype": "Section Break",
+   "label": "Phone"
+  },
+  {
+   "fieldname": "ram_mb",
+   "fieldtype": "Int",
+   "label": "Memory (MB)"
+  },
+  {
+   "fieldname": "ram_free_mb",
+   "fieldtype": "Int",
+   "label": "Free memory (MB)"
+  },
+  {
+   "fieldname": "disk_mb",
+   "fieldtype": "Int",
+   "label": "Space (MB)"
+  },
+  {
+   "fieldname": "disk_free_mb",
+   "fieldtype": "Int",
+   "label": "Free space (MB)"
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "language",
+   "fieldtype": "Data",
+   "label": "Phone language"
+  },
+  {
+   "fieldname": "text_size",
+   "fieldtype": "Data",
+   "label": "Text size"
+  },
+  {
+   "fieldname": "network",
+   "fieldtype": "Data",
+   "label": "Internet"
+  },
+  {
+   "fieldname": "notifications",
+   "fieldtype": "Data",
+   "label": "Notifications"
+  },
+  {
+   "fieldname": "s2",
+   "fieldtype": "Section Break",
+   "label": "Last start and speed"
+  },
+  {
+   "fieldname": "start_ok",
+   "fieldtype": "Check",
+   "label": "Opened"
+  },
+  {
+   "fieldname": "stopped_at",
+   "fieldtype": "Data",
+   "label": "Stopped at step"
+  },
+  {
+   "fieldname": "failed_starts",
+   "fieldtype": "Int",
+   "label": "Failed starts in a row"
+  },
+  {
+   "fieldname": "start_ms",
+   "fieldtype": "Int",
+   "label": "Opens in (ms)"
+  },
+  {
+   "fieldname": "cb3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "slowest_screen",
+   "fieldtype": "Data",
+   "label": "Slowest screen"
+  },
+  {
+   "fieldname": "slowest_ms",
+   "fieldtype": "Int",
+   "label": "Slowest screen (ms)"
+  },
+  {
+   "fieldname": "server_ms",
+   "fieldtype": "Int",
+   "label": "Server replies in (ms)"
+  },
+  {
+   "fieldname": "s3",
+   "fieldtype": "Section Break",
+   "label": "Details"
+  },
+  {
+   "fieldname": "start_steps",
+   "fieldtype": "Long Text",
+   "label": "Start steps (JSON)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "features",
+   "fieldtype": "Long Text",
+   "label": "Features (JSON)",
+   "read_only": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-26 10:00:00.000000"
+}

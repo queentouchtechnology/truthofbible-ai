@@ -1,0 +1,81 @@
+{
+ "doctype": "DocType",
+ "name": "TOB App Health Settings",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 0,
+ "issingle": 1,
+ "track_changes": 1,
+ "engine": "InnoDB",
+ "description": "App Health: reports from members' phones, and the help screen shown when the app can't open.",
+ "field_order": [
+  "enabled",
+  "keep_days",
+  "cb1",
+  "help_after",
+  "start_wait",
+  "s1",
+  "android_url",
+  "ios_url"
+ ],
+ "fields": [
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Phones send reports",
+   "default": "1",
+   "description": "Off: the app stops sending reports the next time it hears from the server."
+  },
+  {
+   "fieldname": "keep_days",
+   "fieldtype": "Int",
+   "label": "Keep reports for (days)",
+   "default": "90",
+   "description": "0 keeps them for ever."
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "help_after",
+   "fieldtype": "Int",
+   "label": "Show the help screen after this many failed starts",
+   "default": "2"
+  },
+  {
+   "fieldname": "start_wait",
+   "fieldtype": "Int",
+   "label": "Also show it when starting takes longer than (seconds)",
+   "default": "25"
+  },
+  {
+   "fieldname": "s1",
+   "fieldtype": "Section Break",
+   "label": "Update links"
+  },
+  {
+   "fieldname": "android_url",
+   "fieldtype": "Data",
+   "label": "Google Play page",
+   "default": "https://play.google.com/store/apps/details?id=in.bizzui.truthofbible"
+  },
+  {
+   "fieldname": "ios_url",
+   "fieldtype": "Data",
+   "label": "App Store page",
+   "description": "Leave empty until the iPhone app is in the App Store."
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-26 10:00:00.000000"
+}
