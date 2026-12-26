@@ -137,6 +137,7 @@ def _problem(p: dict, r: dict, phone: str, now) -> str:
 		doc.last_seen, doc.last_version = r["at"], r["app_version"]
 	if doc.status == "Fixed" and rules.opens_again(doc.fixed_in, r["app_version"]):
 		doc.status = "Open"
+		doc.alerted_at = None  # the admins hear that the fix didn't hold
 	row = next((x for x in doc.phones if x.phone == phone), None)
 	if row:
 		row.times, row.last_seen, row.app_version = cint(row.times) + p["times"], r["at"], r["app_version"]

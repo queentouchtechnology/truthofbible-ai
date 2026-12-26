@@ -16,7 +16,27 @@
   "start_wait",
   "s1",
   "android_url",
-  "ios_url"
+  "ios_url",
+  "s2",
+  "alert_cant_open",
+  "alert_phones",
+  "alert_worse",
+  "worse_times",
+  "cb2",
+  "alert_slow",
+  "slow_percent",
+  "slow_start",
+  "s3",
+  "alert_push",
+  "alert_email",
+  "cb3",
+  "quiet_from",
+  "quiet_to",
+  "again_hours",
+  "s4",
+  "update_title",
+  "update_body",
+  "update_button"
  ],
  "fields": [
   {
@@ -65,6 +85,122 @@
    "fieldtype": "Data",
    "label": "App Store page",
    "description": "Leave empty until the iPhone app is in the App Store."
+  },
+  {
+   "fieldname": "s2",
+   "fieldtype": "Section Break",
+   "label": "Alerts"
+  },
+  {
+   "fieldname": "alert_cant_open",
+   "fieldtype": "Check",
+   "label": "The app can't open",
+   "default": "1",
+   "description": "Tells the admins when several phones have the same problem."
+  },
+  {
+   "fieldname": "alert_phones",
+   "fieldtype": "Int",
+   "label": "From this many phones",
+   "default": "3"
+  },
+  {
+   "fieldname": "alert_worse",
+   "fieldtype": "Check",
+   "label": "A new version is worse",
+   "default": "1"
+  },
+  {
+   "fieldname": "worse_times",
+   "fieldtype": "Float",
+   "label": "Fails this many times more than the version before",
+   "default": "2"
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "alert_slow",
+   "fieldtype": "Check",
+   "label": "The app gets slow",
+   "default": "1"
+  },
+  {
+   "fieldname": "slow_percent",
+   "fieldtype": "Int",
+   "label": "Opens this much slower than the week before (%)",
+   "default": "50"
+  },
+  {
+   "fieldname": "slow_start",
+   "fieldtype": "Float",
+   "label": "A start is slow from (seconds)",
+   "default": "4",
+   "description": "Used on the Speed page."
+  },
+  {
+   "fieldname": "s3",
+   "fieldtype": "Section Break",
+   "label": "How alerts are sent"
+  },
+  {
+   "fieldname": "alert_push",
+   "fieldtype": "Check",
+   "label": "App notification",
+   "default": "1"
+  },
+  {
+   "fieldname": "alert_email",
+   "fieldtype": "Check",
+   "label": "Email",
+   "default": "1"
+  },
+  {
+   "fieldname": "cb3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "quiet_from",
+   "fieldtype": "Int",
+   "label": "Quiet from (hour, 0 to 23)",
+   "default": "22",
+   "description": "Alerts wait until the quiet hours end. The same hour in both turns them off."
+  },
+  {
+   "fieldname": "quiet_to",
+   "fieldtype": "Int",
+   "label": "Quiet until (hour, 0 to 23)",
+   "default": "6"
+  },
+  {
+   "fieldname": "again_hours",
+   "fieldtype": "Int",
+   "label": "Same alert again after (hours)",
+   "default": "24"
+  },
+  {
+   "fieldname": "s4",
+   "fieldtype": "Section Break",
+   "label": "Update reminder"
+  },
+  {
+   "fieldname": "update_title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "default": "A new version of Truth Of Bible is ready"
+  },
+  {
+   "fieldname": "update_body",
+   "fieldtype": "Small Text",
+   "label": "Message",
+   "default": "Please update the app to get the latest fixes. Your saved verses and notes stay safe."
+  },
+  {
+   "fieldname": "update_button",
+   "fieldtype": "Data",
+   "label": "Button",
+   "default": "Update now"
   }
  ],
  "permissions": [

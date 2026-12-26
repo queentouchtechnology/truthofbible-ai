@@ -178,3 +178,52 @@ def version_key(version) -> tuple:
 def opens_again(fixed_in: str, seen_in: str) -> bool:
 	"""A problem marked fixed is open again when it is seen in that version or a later one."""
 	return bool(fixed_in) and bool(seen_in) and version_key(seen_in) >= version_key(fixed_in)
+
+
+# --- the admin screens and alerts ---
+
+
+def middle(values, part: float = 0.5):
+	"""The value at `part` of the way through (0.5: the usual one; 0.9: the slowest 1 in 10). None without values."""
+	v = sorted(x for x in values if x is not None)
+	return v[min(len(v) - 1, int(len(v) * part))] if v else None
+
+
+def start_steps(steps: list, stopped_at: str, ok) -> list:
+	"""Every part of opening the app, in order: done, stopped or waiting. Parts too quick to time have no ms."""
+	times = {s.get("key"): s.get("ms") for s in steps if isinstance(s, dict)}
+	out, reached = [], True
+	for key, name in STEP_NAMES.items():
+		if key == "version":  # older test builds only
+			continue
+		if not ok and key == stopped_at:
+			out.append({"name": name, "state": "stopped", "ms": None})
+			reached = False
+		elif reached and (ok or stopped_at):
+			out.append({"name": name, "state": "done", "ms": times.get(key)})
+		else:
+			out.append({"name": name, "state": "waiting", "ms": None})
+	return out
+
+
+def slow_reason(ram_mb, ram_free_mb, server_ms, usual_server_ms) -> str:
+	"""The likeliest reason one start was slow."""
+	if (ram_mb and ram_mb <= 3200) or (ram_mb and ram_free_mb and ram_free_mb * 100 < ram_mb * 12):
+		return "Phone is short of memory"
+	if server_ms and server_ms >= 1500:
+		# Slow for this phone while others are answered quickly: its internet, not our server.
+		return "Server replied late" if (usual_server_ms or 0) >= 1500 else "Slow internet"
+	return "App work"
+
+
+def in_quiet(hour: int, start: int, end: int) -> bool:
+	if start == end:
+		return False
+	return start <= hour < end if start < end else hour >= start or hour < end
+
+
+def is_worse(new_failed: int, new_all: int, old_failed: int, old_all: int, times: float) -> bool:
+	"""A new version fails `times` more often than the one before. Too few phones prove nothing."""
+	if new_all < 10 or old_all < 10 or new_failed < 3:
+		return False
+	return new_failed / new_all >= max(old_failed / old_all, 0.005) * times

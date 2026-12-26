@@ -30,7 +30,8 @@
   "error",
   "stack",
   "s2",
-  "phones"
+  "phones",
+  "alerted_at"
  ],
  "fields": [
   {
@@ -139,6 +140,12 @@
    "fieldtype": "Table",
    "label": "Phones",
    "options": "TOB App Problem Phone",
+   "read_only": 1
+  },
+  {
+   "fieldname": "alerted_at",
+   "fieldtype": "Datetime",
+   "label": "Admins told at",
    "read_only": 1
   }
  ],

@@ -75,5 +75,38 @@ class ProblemTest(unittest.TestCase):
 		self.assertFalse(R.opens_again("", "1.4.2"))
 
 
+class AdminTest(unittest.TestCase):
+	def test_usual_and_slowest(self):
+		self.assertEqual(R.middle([5, 1, 3]), 3)
+		self.assertEqual(R.middle(range(1, 11), 0.9), 10)
+		self.assertIsNone(R.middle([None]))
+
+	def test_steps_of_a_stopped_start(self):
+		steps = {s["name"]: s for s in R.start_steps([{"key": "certificates", "ms": 90}], "saved_data", False)}
+		self.assertEqual(steps["Certificates"], {"name": "Certificates", "state": "done", "ms": 90})
+		self.assertEqual(steps["Opening saved data"]["state"], "stopped")
+		self.assertEqual(steps["First screen"]["state"], "waiting")
+		self.assertTrue(all(s["state"] == "done" for s in R.start_steps([], "", True)))
+
+	def test_why_slow(self):
+		self.assertEqual(R.slow_reason(2000, 900, 100, 300), "Phone is short of memory")
+		self.assertEqual(R.slow_reason(6000, 300, 100, 300), "Phone is short of memory")
+		self.assertEqual(R.slow_reason(6000, 3000, 2500, 300), "Slow internet")
+		self.assertEqual(R.slow_reason(6000, 3000, 2500, 2000), "Server replied late")
+		self.assertEqual(R.slow_reason(None, None, None, None), "App work")
+
+	def test_quiet_hours(self):
+		self.assertTrue(R.in_quiet(23, 22, 6))
+		self.assertTrue(R.in_quiet(5, 22, 6))
+		self.assertFalse(R.in_quiet(6, 22, 6))
+		self.assertTrue(R.in_quiet(13, 12, 14))
+		self.assertFalse(R.in_quiet(3, 0, 0))
+
+	def test_worse_needs_enough_phones(self):
+		self.assertTrue(R.is_worse(5, 50, 1, 50, 2))
+		self.assertFalse(R.is_worse(2, 9, 0, 50, 2))
+		self.assertFalse(R.is_worse(5, 50, 4, 50, 2))
+
+
 if __name__ == "__main__":
 	unittest.main()

@@ -181,6 +181,8 @@ scheduler_events = {
 		"*/2 * * * *": ["truth_of_bible.communication.campaign.process_queue"],
 		# Post for Me: plan ahead, ask "Ask me first" people, send what's due, learn results (share/autopost.py).
 		"*/5 * * * *": ["truth_of_bible.share.autopost.tick"],
+		# App Health: tells the admins when the app can't open, a new version is worse or it gets slow.
+		"*/10 * * * *": ["truth_of_bible.health.alerts.check"],
 	},
 	"hourly": [
 		# sends only on the chosen day/hour, once a week, while switched on (TOB Newsletter Settings)
