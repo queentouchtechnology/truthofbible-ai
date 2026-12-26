@@ -1,0 +1,4862 @@
+{
+ "names": {
+  "the_lightning": [
+   "Thing",
+   "as the lightning",
+   "மின்னல் பிரகாசிக்கிறதுபோல"
+  ],
+  "lazarus": [
+   "Person",
+   "Lazarus",
+   "லாசரு"
+  ],
+  "thomas": [
+   "Person",
+   "Thomas",
+   "தோமா"
+  ],
+  "caiaphas": [
+   "Person",
+   "Caiaphas",
+   "காய்பா"
+  ],
+  "judas": [
+   "Person",
+   "Judas Iscariot",
+   "யூதாஸ் காரியோத்து"
+  ],
+  "zacchaeus": [
+   "Person",
+   "Zacchaeus",
+   "சகேயு"
+  ],
+  "he_whom_thou_lovest": [
+   "Thing",
+   "he whom thou lovest is sick",
+   "நீர் சிநேகிக்கிறவன் வியாதியாயிருக்கிறான்"
+  ],
+  "glory_of_god": [
+   "Thing",
+   "for the glory of God",
+   "தேவனுடைய மகிமைக்காக"
+  ],
+  "lazarus_sleepeth": [
+   "Thing",
+   "Our friend Lazarus sleepeth",
+   "நம்முடைய சிநேகிதனாகிய லாசரு நித்திரையடைந்திருக்கிறான்"
+  ],
+  "die_with_him": [
+   "Thing",
+   "that we may die with him",
+   "அவரோடேகூட மரிக்கும்படி"
+  ],
+  "four_days": [
+   "Thing",
+   "in the grave four days already",
+   "கல்லறையில் வைக்கப்பட்டு நாலு நாளாயிற்று"
+  ],
+  "resurrection_life": [
+   "Thing",
+   "I am the resurrection, and the life",
+   "நானே உயிர்த்தெழுதலும் ஜீவனுமாயிருக்கிறேன்"
+  ],
+  "jesus_wept": [
+   "Thing",
+   "Jesus wept",
+   "இயேசு கண்ணீர்விட்டார்"
+  ],
+  "the_grave": [
+   "Place",
+   "the grave",
+   "கல்லறை"
+  ],
+  "take_away_stone": [
+   "Thing",
+   "Take ye away the stone",
+   "கல்லை எடுத்துப்போடுங்கள்"
+  ],
+  "lazarus_come_forth": [
+   "Thing",
+   "Lazarus, come forth",
+   "லாசருவே, வெளியே வா"
+  ],
+  "grave_clothes": [
+   "Thing",
+   "Loose him, and let him go",
+   "அவனைக் கட்டவிழ்த்துவிடுங்கள்"
+  ],
+  "the_council": [
+   "Person",
+   "a council",
+   "ஆலோசனைச் சங்கம்"
+  ],
+  "one_man_die": [
+   "Thing",
+   "one man should die for the people",
+   "ஜனங்களுக்காக ஒரே மனுஷன் சாகிறது"
+  ],
+  "ephraim": [
+   "Place",
+   "a city called Ephraim",
+   "எப்பிராயீம் என்னும் ஊர்"
+  ],
+  "ten_lepers": [
+   "Person",
+   "ten men that were lepers",
+   "குஷ்டரோகிகளான பத்து மனுஷர்"
+  ],
+  "shew_priests": [
+   "Thing",
+   "shew yourselves unto the priests",
+   "ஆசாரியர்களுக்கு உங்களைக் காண்பியுங்கள்"
+  ],
+  "one_returned": [
+   "Person",
+   "one of them ... turned back",
+   "அவர்களில் ஒருவன் ... திரும்பிவந்து"
+  ],
+  "where_nine": [
+   "Thing",
+   "where are the nine?",
+   "மற்ற ஒன்பதுபேர் எங்கே?"
+  ],
+  "kingdom_within": [
+   "Thing",
+   "the kingdom of God is within you",
+   "தேவனுடைய ராஜ்யம் உங்களுக்குள் இருக்கிறது"
+  ],
+  "days_of_noe": [
+   "Thing",
+   "in the days of Noe",
+   "நோவாவின் நாட்களில்"
+  ],
+  "lots_wife": [
+   "Person",
+   "Lot's wife",
+   "லோத்தின் மனைவி"
+  ],
+  "one_taken": [
+   "Thing",
+   "the one shall be taken",
+   "ஒருவன் ஏற்றுக்கொள்ளப்படுவான்"
+  ],
+  "unjust_judge": [
+   "Person",
+   "a judge, which feared not God",
+   "தேவனுக்குப் பயப்படாத ஒரு நியாயாதிபதி"
+  ],
+  "persistent_widow": [
+   "Person",
+   "a widow",
+   "ஒரு விதவை"
+  ],
+  "avenge_me": [
+   "Thing",
+   "Avenge me of mine adversary",
+   "என் எதிராளிக்கு நீதிசெய்யும்"
+  ],
+  "faith_on_earth": [
+   "Thing",
+   "shall he find faith on the earth?",
+   "பூமியிலே விசுவாசத்தைக் காண்பாரோ?"
+  ],
+  "pharisee_prayed": [
+   "Person",
+   "the Pharisee stood and prayed",
+   "பரிசேயன் நின்று ஜெபம்பண்ணினான்"
+  ],
+  "publican_prayed": [
+   "Person",
+   "the publican, standing afar off",
+   "ஆயக்காரன் தூரத்திலே நின்று"
+  ],
+  "be_merciful": [
+   "Thing",
+   "God be merciful to me a sinner",
+   "தேவனே, பாவியாகிய என்மேல் கிருபையாயிரும்"
+  ],
+  "humbleth": [
+   "Thing",
+   "he that humbleth himself shall be exalted",
+   "தன்னைத் தாழ்த்துகிறவன் உயர்த்தப்படுவான்"
+  ],
+  "beyond_jordan": [
+   "Place",
+   "beyond Jordan",
+   "யோர்தானுக்கு அப்புறம்"
+  ],
+  "one_flesh": [
+   "Thing",
+   "they twain shall be one flesh",
+   "இருவரும் ஒரே மாம்சமாயிருப்பார்கள்"
+  ],
+  "god_joined": [
+   "Thing",
+   "What therefore God hath joined together",
+   "தேவன் இணைத்ததை"
+  ],
+  "from_beginning": [
+   "Thing",
+   "from the beginning it was not so",
+   "ஆதிமுதலாய் அப்படியிருக்கவில்லை"
+  ],
+  "little_children_come": [
+   "Thing",
+   "Suffer little children, and forbid them not",
+   "சிறுபிள்ளைகளை என்னிடத்தில் வரவிடுங்கள், அவர்களைத் தடைபண்ணாதிருங்கள்"
+  ],
+  "took_in_arms": [
+   "Thing",
+   "he took them up in his arms",
+   "அவர்களை அணைத்துக்கொண்டு"
+  ],
+  "rich_young_man": [
+   "Person",
+   "the young man",
+   "அந்த வாலிபன்"
+  ],
+  "good_master": [
+   "Thing",
+   "Good Master",
+   "நல்ல போதகரே"
+  ],
+  "sell_all": [
+   "Thing",
+   "sell that thou hast, and give to the poor",
+   "உனக்கு உண்டானவைகளை விற்று, தரித்திரருக்குக் கொடு"
+  ],
+  "went_away_sorrowful": [
+   "Thing",
+   "he went away sorrowful",
+   "துக்கத்தோடே போய்விட்டான்"
+  ],
+  "camel_needle": [
+   "Thing",
+   "a camel to go through the eye of a needle",
+   "ஒட்டகம் ஊசியின் காதிலே நுழைவது"
+  ],
+  "all_things_possible": [
+   "Thing",
+   "with God all things are possible",
+   "தேவனாலே எல்லாம் கூடும்"
+  ],
+  "householder_hire": [
+   "Person",
+   "an householder",
+   "வீட்டெஜமானாகிய ஒரு மனுஷன்"
+  ],
+  "labourers": [
+   "Person",
+   "labourers into his vineyard",
+   "தன் திராட்சத்தோட்டத்துக்கு வேலையாட்கள்"
+  ],
+  "eleventh_hour": [
+   "Thing",
+   "about the eleventh hour",
+   "பதினோராம்மணி நேரத்திலும்"
+  ],
+  "a_penny": [
+   "Thing",
+   "every man a penny",
+   "ஒவ்வொரு பணம்"
+  ],
+  "last_first_again": [
+   "Thing",
+   "So the last shall be first",
+   "இவ்விதமாக, பிந்தினோர் முந்தினோராயிருப்பார்கள்"
+  ],
+  "going_up": [
+   "Thing",
+   "we go up to Jerusalem",
+   "எருசலேமுக்குப் போகிறோம்"
+  ],
+  "mock_scourge": [
+   "Thing",
+   "to mock, and to scourge, and to crucify",
+   "பரியாசம்பண்ணவும், வாரினால் அடிக்கவும், சிலுவையில் அறையவும்"
+  ],
+  "zebedees_wife": [
+   "Person",
+   "the mother of Zebedee's children",
+   "செபெதேயுவின் குமாரருடைய தாய்"
+  ],
+  "right_left": [
+   "Thing",
+   "the one on thy right hand, and the other on the left",
+   "ஒருவன் உமது வலதுபாரிசத்திலும், ஒருவன் உமது இடதுபாரிசத்திலும்"
+  ],
+  "the_cup": [
+   "Thing",
+   "the cup that I shall drink of",
+   "நான் குடிக்கும் பாத்திரம்"
+  ],
+  "your_servant": [
+   "Thing",
+   "let him be your servant",
+   "உங்களுக்கு ஊழியக்காரனாயிருக்கக்கடவன்"
+  ],
+  "ransom": [
+   "Thing",
+   "to give his life a ransom for many",
+   "அநேகரை மீட்கும்பொருளாகத் தம்முடைய ஜீவனைக் கொடுக்கவும்"
+  ],
+  "bartimaeus": [
+   "Person",
+   "blind Bartimaeus",
+   "குருடனான பர்திமேயு"
+  ],
+  "son_of_david": [
+   "Thing",
+   "Jesus, thou Son of David, have mercy on me",
+   "இயேசுவே, தாவீதின் குமாரனே, எனக்கு இரங்கும்"
+  ],
+  "cast_garment": [
+   "Thing",
+   "casting away his garment",
+   "தன் மேல்வஸ்திரத்தை எறிந்துவிட்டு"
+  ],
+  "receive_sight": [
+   "Thing",
+   "Lord, that I might receive my sight",
+   "ஆண்டவரே, நான் பார்வையடைய வேண்டும்"
+  ],
+  "followed_in_way": [
+   "Thing",
+   "followed Jesus in the way",
+   "வழியிலே இயேசுவுக்குப் பின்சென்றான்"
+  ],
+  "sycomore_tree": [
+   "Thing",
+   "a sycomore tree",
+   "காட்டத்திமரம்"
+  ],
+  "make_haste": [
+   "Thing",
+   "make haste, and come down",
+   "சீக்கிரமாய் இறங்கிவா"
+  ],
+  "half_goods": [
+   "Thing",
+   "the half of my goods I give to the poor",
+   "என் ஆஸ்திகளில் பாதியை ஏழைகளுக்குக் கொடுக்கிறேன்"
+  ],
+  "fourfold": [
+   "Thing",
+   "I restore him fourfold",
+   "நாலத்தனையாகத் திரும்பச் செலுத்துகிறேன்"
+  ],
+  "seek_save": [
+   "Thing",
+   "to seek and to save that which was lost",
+   "இழந்துபோனதைத் தேடவும் இரட்சிக்கவும்"
+  ],
+  "nobleman": [
+   "Person",
+   "A certain nobleman",
+   "பிரபுவாகிய ஒருவன்"
+  ],
+  "ten_pounds": [
+   "Thing",
+   "ten pounds",
+   "பத்து ராத்தல்"
+  ],
+  "thy_pound": [
+   "Thing",
+   "thy pound hath gained ten pounds",
+   "உமது ராத்தலினால் பத்து ராத்தல் ஆதாயம் கிடைத்தது"
+  ],
+  "napkin": [
+   "Thing",
+   "laid up in a napkin",
+   "ஒரு சீலையிலே கட்டிவைத்திருந்தேன்"
+  ],
+  "over_ten_cities": [
+   "Thing",
+   "have thou authority over ten cities",
+   "பத்துப் பட்டணங்களுக்கு அதிகாரியாயிரு"
+  ],
+  "simon_leper": [
+   "Person",
+   "Simon the leper",
+   "குஷ்டரோகியாயிருந்த சீமோன்"
+  ],
+  "spikenard": [
+   "Thing",
+   "ointment of spikenard, very costly",
+   "விலையேறப்பெற்ற நளதம் என்னும் தைலம்"
+  ],
+  "wiped_hair": [
+   "Thing",
+   "wiped his feet with her hair",
+   "தன் தலைமயிரினால் அவர் பாதங்களைத் துடைத்தாள்"
+  ],
+  "odour": [
+   "Thing",
+   "the house was filled with the odour",
+   "வீடு முழுவதும் தைலத்தின் வாசனையால் நிறைந்தது"
+  ],
+  "three_hundred_pence": [
+   "Thing",
+   "three hundred pence",
+   "முந்நூறு பணம்"
+  ],
+  "my_burying": [
+   "Thing",
+   "against the day of my burying",
+   "என்னை அடக்கம்பண்ணும் நாளுக்கென்று"
+  ],
+  "memorial": [
+   "Thing",
+   "for a memorial of her",
+   "அவளை நினைப்பதற்கு அடையாளமாக"
+  ]
+ },
+ "titles_ta": {
+  "165": "லாசரு வியாதிப்பட்டு மரிக்கிறான்",
+  "166": "இயேசு மார்த்தாளையும் மரியாளையும் தேற்றுகிறார்",
+  "167": "இயேசு லாசருவை உயிரோடெழுப்புகிறார்",
+  "168": "மதத் தலைவர்கள் இயேசுவைக் கொல்ல ஆலோசனைபண்ணுகிறார்கள்",
+  "169": "இயேசு பத்துக் குஷ்டரோகிகளைச் சுகமாக்குகிறார்",
+  "170": "தேவனுடைய ராஜ்யத்தின் வருகை",
+  "171": "விடாமல் கேட்ட விதவையின் உவமை",
+  "172": "இரண்டு மனுஷர் ஜெபம்பண்ணின உவமை",
+  "173": "விவாகத்தைக் குறித்து இயேசு போதிக்கிறார்",
+  "174": "இயேசு சிறுபிள்ளைகளை ஆசீர்வதிக்கிறார்",
+  "175": "ஐசுவரியமுள்ள வாலிபனோடு இயேசு பேசுகிறார்",
+  "176": "சமமான கூலி பெற்ற வேலையாட்களின் உவமை",
+  "177": "இயேசு மூன்றாம் முறை தமது மரணத்தை முன்னறிவிக்கிறார்",
+  "178": "பிறருக்கு ஊழியம் செய்வதைக் குறித்து",
+  "179": "இயேசு பர்திமேயுவுக்குப் பார்வை தருகிறார்",
+  "180": "சகேயுவின் வீட்டுக்கு இரட்சிப்பு வருகிறது",
+  "181": "ராஜாவின் பத்து ஊழியக்காரரின் உவமை",
+  "182": "ஒரு ஸ்திரீ இயேசுவுக்குத் தைலம் பூசுகிறாள்"
+ },
+ "levels": [
+  {
+   "level": 165,
+   "look": "sorrow",
+   "mark": "house",
+   "road": {
+    "kit": "road",
+    "time": "sorrow",
+    "marks": [
+     "village",
+     "none",
+     "house",
+     "none",
+     "river"
+    ],
+    "travelers": "none"
+   },
+   "moments": [
+    {
+     "ref": "John 11:1",
+     "name": "lazarus",
+     "place": "bethany",
+     "pin": "bethany",
+     "also": "",
+     "film": {
+      "kit": "room",
+      "time": "sorrow",
+      "cast": [
+       [
+        "lazarus",
+        0,
+        -0.8,
+        "cam",
+        "lie"
+       ],
+       [
+        "martha",
+        -1,
+        0.2,
+        "c0"
+       ],
+       [
+        "mary",
+        1,
+        0.2,
+        "c0",
+        "kneel"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "bow",
+        "on": "c1"
+       },
+       {
+        "do": "bow",
+        "on": "c2"
+       }
+      ],
+      "props": [
+       [
+        "bed",
+        0,
+        -0.8,
+        0,
+        0.9
+       ],
+       [
+        "lampoil",
+        1.4,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "John 11:3",
+     "name": "he_whom_thou_lovest",
+     "place": "beyond_jordan",
+     "pin": "jordan",
+     "also": "",
+     "film": {
+      "kit": "river",
+      "cast": [
+       [
+        "man",
+        0.6,
+        0,
+        "c1"
+       ],
+       [
+        "jesus",
+        -0.5,
+        -0.6,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "meet",
+        "on": "c0",
+        "to": "c1"
+       },
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "John 11:4",
+     "name": "glory_of_god",
+     "place": "beyond_jordan",
+     "pin": "jordan",
+     "also": "",
+     "film": {
+      "kit": "river",
+      "time": "heaven",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1,
+        "cam"
+       ],
+       [
+        "peter",
+        -1,
+        0.4,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "glow",
+        "on": "c0"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "John 11:11",
+     "name": "lazarus_sleepeth",
+     "place": "beyond_jordan",
+     "pin": "jordan",
+     "also": "",
+     "film": {
+      "kit": "river",
+      "time": "dusk",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.2,
+        "cam"
+       ],
+       [
+        "peter",
+        -1,
+        0.3,
+        "c0"
+       ],
+       [
+        "johnz",
+        1,
+        0.3,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "John 11:16",
+     "name": "die_with_him",
+     "place": "beyond_jordan",
+     "pin": "jordan",
+     "also": "",
+     "film": {
+      "kit": "road",
+      "time": "dusk",
+      "cast": [
+       [
+        "thomas",
+        0.5,
+        0,
+        "c1"
+       ],
+       [
+        "jesus",
+        -0.4,
+        -0.8,
+        "away"
+       ],
+       [
+        "peter",
+        -1.1,
+        0.3,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "walk",
+        "on": "c1",
+        "by": [
+         0,
+         -1.6
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "order": [
+    3,
+    1,
+    2,
+    4,
+    0
+   ],
+   "match": [
+    1,
+    2,
+    4,
+    3,
+    0
+   ]
+  },
+  {
+   "level": 166,
+   "look": "sorrow",
+   "mark": "house",
+   "road": {
+    "kit": "road",
+    "time": "sorrow",
+    "marks": [
+     "river",
+     "none",
+     "village",
+     "none",
+     "house"
+    ],
+    "travelers": "none"
+   },
+   "moments": [
+    {
+     "ref": "John 11:17",
+     "name": "four_days",
+     "place": "bethany",
+     "pin": "bethany",
+     "also": "",
+     "film": {
+      "kit": "garden",
+      "time": "sorrow",
+      "cast": [
+       [
+        "woman",
+        -0.8,
+        0,
+        "c2",
+        "kneel"
+       ],
+       [
+        "woman2",
+        0.8,
+        0.1,
+        "c2",
+        "kneel"
+       ],
+       [
+        "man",
+        0,
+        0.8,
+        "c2"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "bow",
+        "on": "c0"
+       },
+       {
+        "do": "bow",
+        "on": "c1"
+       },
+       {
+        "do": "bow",
+        "on": "c2"
+       }
+      ],
+      "props": [
+       [
+        "tomb",
+        0,
+        -2.4
+       ],
+       [
+        "rollstone",
+        0.9,
+        -2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "John 11:20",
+     "name": "martha",
+     "place": "bethany",
+     "pin": "bethany",
+     "also": "",
+     "film": {
+      "kit": "road",
+      "time": "sorrow",
+      "cast": [
+       [
+        "martha",
+        0,
+        -1.2,
+        "c1"
+       ],
+       [
+        "jesus",
+        0,
+        0.6,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "meet",
+        "on": "c0",
+        "to": "c1"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "John 11:25",
+     "name": "resurrection_life",
+     "place": "bethany",
+     "pin": "bethany",
+     "also": "",
+     "film": {
+      "kit": "road",
+      "time": "heaven",
+      "cast": [
+       [
+        "jesus",
+        -0.4,
+        -0.6,
+        "c1"
+       ],
+       [
+        "martha",
+        0.5,
+        0,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "glow",
+        "on": "c0"
+       }
+      ],
+      "props": [
+       [
+        "light",
+        0,
+        -2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "John 11:32",
+     "name": "mary_bethany",
+     "place": "bethany",
+     "pin": "bethany",
+     "also": "",
+     "film": {
+      "kit": "road",
+      "time": "sorrow",
+      "cast": [
+       [
+        "mary",
+        0.3,
+        -0.2,
+        "c1",
+        "kneel"
+       ],
+       [
+        "jesus",
+        -0.3,
+        -0.8,
+        "c0"
+       ],
+       [
+        "woman",
+        1.2,
+        0.4,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "bow",
+        "on": "c0"
+       },
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "John 11:35",
+     "name": "jesus_wept",
+     "place": "bethany",
+     "pin": "bethany",
+     "also": "",
+     "film": {
+      "kit": "garden",
+      "time": "sorrow",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -0.8,
+        "cam"
+       ],
+       [
+        "mary",
+        -1,
+        0.2,
+        "c0"
+       ],
+       [
+        "martha",
+        1,
+        0.2,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "bow",
+        "on": "c0"
+       }
+      ],
+      "props": [
+       [
+        "tomb",
+        0,
+        -2.6
+       ]
+      ]
+     }
+    }
+   ],
+   "order": [
+    2,
+    0,
+    4,
+    3,
+    1
+   ],
+   "match": [
+    3,
+    4,
+    1,
+    0,
+    2
+   ]
+  },
+  {
+   "level": 167,
+   "look": "dawn",
+   "mark": "garden",
+   "road": {
+    "kit": "road",
+    "time": "dawn",
+    "marks": [
+     "house",
+     "none",
+     "garden",
+     "none",
+     "village"
+    ],
+    "travelers": "none"
+   },
+   "moments": [
+    {
+     "ref": "John 11:38",
+     "name": "the_grave",
+     "place": "bethany",
+     "pin": "bethany",
+     "also": "",
+     "film": {
+      "kit": "garden",
+      "time": "dawn",
+      "cast": [
+       [
+        "jesus",
+        0,
+        0,
+        "away"
+       ],
+       [
+        "martha",
+        -1,
+        0.6,
+        "away"
+       ],
+       [
+        "mary",
+        1,
+        0.6,
+        "away"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "walk",
+        "on": "c0",
+        "by": [
+         0,
+         -0.8
+        ]
+       }
+      ],
+      "props": [
+       [
+        "tomb",
+        0,
+        -2.4
+       ],
+       [
+        "rollstone",
+        0,
+        -1.9
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "John 11:39",
+     "name": "take_away_stone",
+     "place": "bethany",
+     "pin": "bethany",
+     "also": "",
+     "film": {
+      "kit": "garden",
+      "time": "dawn",
+      "cast": [
+       [
+        "man",
+        -0.6,
+        -1.4,
+        "c2"
+       ],
+       [
+        "man2",
+        0.6,
+        -1.4,
+        "c2"
+       ],
+       [
+        "jesus",
+        0,
+        0.4,
+        "away"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "walk",
+        "on": "p1",
+        "by": [
+         1.4,
+         0
+        ]
+       }
+      ],
+      "props": [
+       [
+        "tomb",
+        0,
+        -2.4
+       ],
+       [
+        "rollstone",
+        0,
+        -1.9
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "John 11:41",
+     "name": "jesus",
+     "place": "bethany",
+     "pin": "bethany",
+     "also": "",
+     "film": {
+      "kit": "garden",
+      "time": "dawn",
+      "cast": [
+       [
+        "jesus",
+        0,
+        0,
+        "away"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "lift",
+        "on": "c0"
+       },
+       {
+        "do": "glow",
+        "on": "c0"
+       }
+      ],
+      "props": [
+       [
+        "tomb",
+        0,
+        -2.4
+       ],
+       [
+        "rollstone",
+        1.4,
+        -1.9
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "John 11:43",
+     "name": "lazarus_come_forth",
+     "place": "bethany",
+     "pin": "bethany",
+     "also": "",
+     "film": {
+      "kit": "garden",
+      "time": "heaven",
+      "cast": [
+       [
+        "jesus",
+        0,
+        0.2,
+        "away"
+       ],
+       [
+        "lazarus",
+        0,
+        -2,
+        "cam"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "appear",
+        "on": "c1"
+       },
+       {
+        "do": "walk",
+        "on": "c1",
+        "by": [
+         0,
+         1
+        ]
+       }
+      ],
+      "props": [
+       [
+        "tomb",
+        0,
+        -2.6
+       ],
+       [
+        "rollstone",
+        1.4,
+        -2.1
+       ],
+       [
+        "light",
+        0,
+        -2.4
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "John 11:44",
+     "name": "grave_clothes",
+     "place": "bethany",
+     "pin": "bethany",
+     "also": "",
+     "film": {
+      "kit": "garden",
+      "time": "dawn",
+      "cast": [
+       [
+        "lazarus",
+        0,
+        -0.6,
+        "cam"
+       ],
+       [
+        "martha",
+        -0.8,
+        0,
+        "c0"
+       ],
+       [
+        "mary",
+        0.8,
+        0,
+        "c0"
+       ],
+       [
+        "jesus",
+        0,
+        -1.6,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "meet",
+        "on": "c1",
+        "to": "c0"
+       },
+       {
+        "do": "praise",
+        "on": "c1"
+       },
+       {
+        "do": "praise",
+        "on": "c2"
+       }
+      ]
+     }
+    }
+   ],
+   "order": [
+    3,
+    2,
+    4,
+    0,
+    1
+   ],
+   "match": [
+    1,
+    3,
+    4,
+    0,
+    2
+   ]
+  },
+  {
+   "level": 168,
+   "look": "night",
+   "mark": "temple",
+   "road": {
+    "kit": "road",
+    "time": "night",
+    "marks": [
+     "garden",
+     "none",
+     "temple",
+     "none",
+     "village"
+    ],
+    "travelers": "none"
+   },
+   "moments": [
+    {
+     "ref": "John 11:45",
+     "name": "people",
+     "place": "bethany",
+     "pin": "bethany",
+     "also": "",
+     "film": {
+      "kit": "garden",
+      "cast": [
+       [
+        "man",
+        -0.8,
+        0,
+        "cam",
+        "kneel"
+       ],
+       [
+        "woman",
+        0.8,
+        0,
+        "cam",
+        "kneel"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "praise",
+        "on": "c0"
+       },
+       {
+        "do": "praise",
+        "on": "c1"
+       }
+      ],
+      "props": [
+       [
+        "tomb",
+        0,
+        -2.6
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "John 11:47",
+     "name": "the_council",
+     "place": "jerusalem",
+     "pin": "jerusalem",
+     "also": "",
+     "film": {
+      "kit": "court",
+      "time": "night",
+      "cast": [
+       [
+        "caiaphas",
+        0,
+        -1.4,
+        "cam",
+        "sit"
+       ],
+       [
+        "pharisee",
+        -1.1,
+        -0.2,
+        "c0",
+        "sit"
+       ],
+       [
+        "priest",
+        1.1,
+        -0.2,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c1"
+       }
+      ],
+      "props": [
+       [
+        "torch",
+        -1.8,
+        -1.4
+       ],
+       [
+        "torch",
+        1.8,
+        -1.4
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "John 11:50",
+     "name": "one_man_die",
+     "place": "jerusalem",
+     "pin": "jerusalem",
+     "also": "",
+     "film": {
+      "kit": "court",
+      "time": "night",
+      "cast": [
+       [
+        "caiaphas",
+        0,
+        -1,
+        "cam"
+       ],
+       [
+        "pharisee",
+        -1.1,
+        0.2,
+        "c0"
+       ],
+       [
+        "priest",
+        1.1,
+        0.2,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "lift",
+        "on": "c0"
+       }
+      ],
+      "props": [
+       [
+        "torch",
+        -1.8,
+        -1.4
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "John 11:53",
+     "name": "the_council",
+     "place": "jerusalem",
+     "pin": "jerusalem",
+     "also": "",
+     "film": {
+      "kit": "court",
+      "time": "night",
+      "cast": [
+       [
+        "pharisee",
+        -0.6,
+        0,
+        "c1"
+       ],
+       [
+        "priest",
+        0.6,
+        0,
+        "c0"
+       ],
+       [
+        "caiaphas",
+        0,
+        -1.2,
+        "cam"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "speak",
+        "on": "c1"
+       }
+      ],
+      "props": [
+       [
+        "torch",
+        0,
+        -2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "John 11:54",
+     "name": "ephraim",
+     "place": "ephraim",
+     "pin": "judea",
+     "also": "",
+     "film": {
+      "kit": "road",
+      "time": "night",
+      "cast": [
+       [
+        "jesus",
+        0,
+        0.4,
+        "away"
+       ],
+       [
+        "peter",
+        -0.7,
+        1,
+        "away"
+       ],
+       [
+        "johnz",
+        0.7,
+        1,
+        "away"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "walk",
+        "on": "c0",
+        "by": [
+         0,
+         -2
+        ]
+       },
+       {
+        "do": "walk",
+        "on": "c1",
+        "by": [
+         0,
+         -2
+        ]
+       },
+       {
+        "do": "walk",
+        "on": "c2",
+        "by": [
+         0,
+         -2
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "order": [
+    3,
+    4,
+    1,
+    2,
+    0
+   ],
+   "match": [
+    2,
+    3,
+    0,
+    4,
+    1
+   ]
+  },
+  {
+   "level": 169,
+   "look": "day",
+   "mark": "village",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "none",
+     "none",
+     "village",
+     "none",
+     "temple"
+    ],
+    "travelers": "none"
+   },
+   "moments": [
+    {
+     "ref": "Luke 17:11",
+     "name": "samaria",
+     "place": "samaria",
+     "pin": "samaria",
+     "also": "",
+     "film": {
+      "kit": "road",
+      "cast": [
+       [
+        "jesus",
+        0,
+        0.4,
+        "away"
+       ],
+       [
+        "peter",
+        -0.7,
+        1,
+        "away"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "walk",
+        "on": "c0",
+        "by": [
+         0,
+         -2
+        ]
+       },
+       {
+        "do": "walk",
+        "on": "c1",
+        "by": [
+         0,
+         -2
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Luke 17:13",
+     "name": "ten_lepers",
+     "place": "samaria",
+     "pin": "samaria",
+     "also": "",
+     "film": {
+      "kit": "village",
+      "cast": [
+       [
+        "leper",
+        -0.8,
+        -1.4,
+        "c3"
+       ],
+       [
+        "leper",
+        0,
+        -1.6,
+        "c3"
+       ],
+       [
+        "leper",
+        0.8,
+        -1.4,
+        "c3"
+       ],
+       [
+        "jesus",
+        0,
+        0.6,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "speak",
+        "on": "c1"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Luke 17:14",
+     "name": "shew_priests",
+     "place": "samaria",
+     "pin": "samaria",
+     "also": "",
+     "film": {
+      "kit": "village",
+      "cast": [
+       [
+        "jesus",
+        0,
+        0,
+        "cam"
+       ],
+       [
+        "leper",
+        -0.6,
+        -1.2,
+        "away"
+       ],
+       [
+        "leper",
+        0.6,
+        -1.2,
+        "away"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "walk",
+        "on": "c1",
+        "by": [
+         0,
+         -1.6
+        ]
+       },
+       {
+        "do": "walk",
+        "on": "c2",
+        "by": [
+         0,
+         -1.6
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Luke 17:15",
+     "name": "one_returned",
+     "place": "samaria",
+     "pin": "samaria",
+     "also": "",
+     "film": {
+      "kit": "road",
+      "cast": [
+       [
+        "samaritan",
+        0,
+        -1.4,
+        "c1"
+       ],
+       [
+        "jesus",
+        0,
+        0.4,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "walk",
+        "on": "c0",
+        "by": [
+         0,
+         -0.6
+        ]
+       },
+       {
+        "do": "heal",
+        "on": "c0"
+       },
+       {
+        "do": "praise",
+        "on": "c0"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Luke 17:17",
+     "name": "where_nine",
+     "place": "samaria",
+     "pin": "samaria",
+     "also": "",
+     "film": {
+      "kit": "road",
+      "cast": [
+       [
+        "samaritan",
+        0.3,
+        -0.2,
+        "c1",
+        "kneel"
+       ],
+       [
+        "jesus",
+        -0.4,
+        -0.8,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c1"
+       },
+       {
+        "do": "bow",
+        "on": "c0"
+       }
+      ]
+     }
+    }
+   ],
+   "order": [
+    3,
+    0,
+    4,
+    1,
+    2
+   ],
+   "match": [
+    0,
+    1,
+    3,
+    2,
+    4
+   ]
+  },
+  {
+   "level": 170,
+   "look": "day",
+   "mark": "village",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "village",
+     "none",
+     "hill",
+     "none",
+     "house"
+    ],
+    "travelers": "none"
+   },
+   "moments": [
+    {
+     "ref": "Luke 17:20",
+     "name": "kingdom_within",
+     "place": "samaria",
+     "pin": "samaria",
+     "also": "",
+     "film": {
+      "kit": "village",
+      "cast": [
+       [
+        "pharisee",
+        0.6,
+        0,
+        "c1"
+       ],
+       [
+        "jesus",
+        -0.5,
+        -0.6,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "glow",
+        "on": "c1"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Luke 17:24",
+     "name": "the_lightning",
+     "place": "samaria",
+     "pin": "samaria",
+     "also": "",
+     "film": {
+      "kit": "sky",
+      "time": "storm",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -0.6,
+        "cam"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "appear",
+        "on": "c0"
+       },
+       {
+        "do": "glow",
+        "on": "c0"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Luke 17:26",
+     "name": "days_of_noe",
+     "place": "samaria",
+     "pin": "samaria",
+     "also": "",
+     "film": {
+      "kit": "river",
+      "time": "storm",
+      "cast": [
+       [
+        "man",
+        -0.7,
+        0,
+        "cam"
+       ],
+       [
+        "woman",
+        0.7,
+        0,
+        "cam"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "turn",
+        "on": "c0",
+        "by": 1.6
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Luke 17:32",
+     "name": "lots_wife",
+     "place": "samaria",
+     "pin": "samaria",
+     "also": "",
+     "film": {
+      "kit": "desert",
+      "time": "dusk",
+      "cast": [
+       [
+        "woman",
+        0,
+        -0.4,
+        "away"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "turn",
+        "on": "c0",
+        "by": 3.1
+       }
+      ],
+      "props": [
+       [
+        "column",
+        0,
+        -0.4,
+        0,
+        0.6
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Luke 17:34",
+     "name": "one_taken",
+     "place": "samaria",
+     "pin": "samaria",
+     "also": "",
+     "film": {
+      "kit": "room",
+      "time": "night",
+      "cast": [
+       [
+        "man",
+        -0.5,
+        -0.6,
+        "cam",
+        "lie"
+       ],
+       [
+        "man2",
+        0.5,
+        -0.6,
+        "cam",
+        "lie"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "glow",
+        "on": "c0"
+       }
+      ],
+      "props": [
+       [
+        "bed",
+        -0.5,
+        -0.6
+       ],
+       [
+        "bed",
+        0.5,
+        -0.6
+       ]
+      ]
+     }
+    }
+   ],
+   "order": [
+    3,
+    0,
+    1,
+    4,
+    2
+   ],
+   "match": [
+    3,
+    0,
+    4,
+    2,
+    1
+   ]
+  },
+  {
+   "level": 171,
+   "look": "day",
+   "mark": "temple",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "village",
+     "none",
+     "palace",
+     "none",
+     "village"
+    ],
+    "travelers": "none"
+   },
+   "moments": [
+    {
+     "ref": "Luke 18:1",
+     "name": "ask_seek",
+     "place": "samaria",
+     "pin": "samaria",
+     "also": "",
+     "film": {
+      "kit": "room",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.2,
+        "cam"
+       ],
+       [
+        "peter",
+        -1,
+        0.3,
+        "c0",
+        "sit"
+       ],
+       [
+        "johnz",
+        1,
+        0.3,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Luke 18:2",
+     "name": "unjust_judge",
+     "place": "judea",
+     "pin": "judea",
+     "also": "",
+     "film": {
+      "kit": "court",
+      "cast": [
+       [
+        "elder",
+        0,
+        -1.4,
+        "cam",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "turn",
+        "on": "c0",
+        "by": 0.6
+       }
+      ],
+      "props": [
+       [
+        "throne",
+        0,
+        -1.8
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Luke 18:3",
+     "name": "persistent_widow",
+     "place": "judea",
+     "pin": "judea",
+     "also": "",
+     "film": {
+      "kit": "court",
+      "cast": [
+       [
+        "widow",
+        0,
+        0,
+        "c1",
+        "kneel"
+       ],
+       [
+        "elder",
+        0,
+        -1.4,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ],
+      "props": [
+       [
+        "throne",
+        0,
+        -1.8
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Luke 18:5",
+     "name": "avenge_me",
+     "place": "judea",
+     "pin": "judea",
+     "also": "",
+     "film": {
+      "kit": "court",
+      "cast": [
+       [
+        "elder",
+        0,
+        -1.4,
+        "c1"
+       ],
+       [
+        "widow",
+        0,
+        0,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "lift",
+        "on": "c0"
+       },
+       {
+        "do": "praise",
+        "on": "c1"
+       }
+      ],
+      "props": [
+       [
+        "throne",
+        0,
+        -1.8
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Luke 18:8",
+     "name": "faith_on_earth",
+     "place": "samaria",
+     "pin": "samaria",
+     "also": "",
+     "film": {
+      "kit": "sky",
+      "time": "dusk",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -0.6,
+        "cam"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "glow",
+        "on": "c0"
+       }
+      ],
+      "props": [
+       [
+        "earth",
+        0,
+        -2,
+        1.6,
+        0.8
+       ]
+      ]
+     }
+    }
+   ],
+   "order": [
+    2,
+    0,
+    1,
+    3,
+    4
+   ],
+   "match": [
+    1,
+    0,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "level": 172,
+   "look": "day",
+   "mark": "temple",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "village",
+     "none",
+     "temple",
+     "none",
+     "house"
+    ],
+    "travelers": "none"
+   },
+   "moments": [
+    {
+     "ref": "Luke 18:9",
+     "name": "the_righteous",
+     "place": "judea",
+     "pin": "judea",
+     "also": "",
+     "film": {
+      "kit": "village",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.2,
+        "cam"
+       ],
+       [
+        "pharisee",
+        -1,
+        0.3,
+        "c0"
+       ],
+       [
+        "man",
+        1,
+        0.3,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Luke 18:11",
+     "name": "pharisee_prayed",
+     "place": "the_temple",
+     "pin": "temple",
+     "also": "",
+     "film": {
+      "kit": "temple",
+      "cast": [
+       [
+        "pharisee",
+        0,
+        -0.8,
+        "away"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "lift",
+        "on": "c0"
+       }
+      ],
+      "props": [
+       [
+        "column",
+        -1.6,
+        -1.6
+       ],
+       [
+        "column",
+        1.6,
+        -1.6
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Luke 18:13",
+     "name": "publican_prayed",
+     "place": "the_temple",
+     "pin": "temple",
+     "also": "",
+     "film": {
+      "kit": "temple",
+      "cast": [
+       [
+        "matthew",
+        0,
+        0.8,
+        "away",
+        "kneel"
+       ],
+       [
+        "pharisee",
+        0,
+        -1.4,
+        "away"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "bow",
+        "on": "c0"
+       }
+      ],
+      "props": [
+       [
+        "column",
+        -1.6,
+        -1.6
+       ],
+       [
+        "column",
+        1.6,
+        -1.6
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Luke 18:13",
+     "name": "be_merciful",
+     "place": "the_temple",
+     "pin": "temple",
+     "also": "",
+     "film": {
+      "kit": "temple",
+      "time": "heaven",
+      "cast": [
+       [
+        "matthew",
+        0,
+        0,
+        "cam",
+        "kneel"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "bow",
+        "on": "c0"
+       },
+       {
+        "do": "glow",
+        "on": "c0"
+       }
+      ],
+      "props": [
+       [
+        "light",
+        0,
+        -1.6
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Luke 18:14",
+     "name": "humbleth",
+     "place": "the_temple",
+     "pin": "temple",
+     "also": "",
+     "film": {
+      "kit": "street",
+      "cast": [
+       [
+        "matthew",
+        -0.5,
+        0,
+        "cam"
+       ],
+       [
+        "pharisee",
+        0.6,
+        -0.6,
+        "away"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "praise",
+        "on": "c0"
+       },
+       {
+        "do": "walk",
+        "on": "c1",
+        "by": [
+         0.6,
+         -1.6
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "order": [
+    4,
+    3,
+    0,
+    1,
+    2
+   ],
+   "match": [
+    3,
+    4,
+    1,
+    0,
+    2
+   ]
+  },
+  {
+   "level": 173,
+   "look": "day",
+   "mark": "house",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "none",
+     "none",
+     "village",
+     "none",
+     "house"
+    ],
+    "travelers": "none"
+   },
+   "moments": [
+    {
+     "ref": "Matthew 19:1",
+     "name": "beyond_jordan",
+     "place": "beyond_jordan",
+     "pin": "jordan",
+     "also": "",
+     "film": {
+      "kit": "river",
+      "cast": [
+       [
+        "jesus",
+        0,
+        0.4,
+        "away"
+       ],
+       [
+        "peter",
+        -0.7,
+        1,
+        "away"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "walk",
+        "on": "c0",
+        "by": [
+         0,
+         -2
+        ]
+       },
+       {
+        "do": "walk",
+        "on": "c1",
+        "by": [
+         0,
+         -2
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 19:3",
+     "name": "pharisees",
+     "place": "beyond_jordan",
+     "pin": "jordan",
+     "also": "",
+     "film": {
+      "kit": "village",
+      "cast": [
+       [
+        "pharisee",
+        -0.6,
+        0.2,
+        "c2"
+       ],
+       [
+        "scribe",
+        0.6,
+        0.3,
+        "c2"
+       ],
+       [
+        "jesus",
+        0,
+        -1.2,
+        "cam"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 19:5",
+     "name": "one_flesh",
+     "place": "beyond_jordan",
+     "pin": "jordan",
+     "also": "",
+     "film": {
+      "kit": "garden",
+      "cast": [
+       [
+        "man",
+        -0.4,
+        0,
+        "c1"
+       ],
+       [
+        "woman",
+        0.4,
+        0,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "meet",
+        "on": "c0",
+        "to": "c1"
+       },
+       {
+        "do": "glow",
+        "on": "c0"
+       },
+       {
+        "do": "glow",
+        "on": "c1"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 19:6",
+     "name": "god_joined",
+     "place": "beyond_jordan",
+     "pin": "jordan",
+     "also": "",
+     "film": {
+      "kit": "village",
+      "time": "heaven",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.2,
+        "cam"
+       ],
+       [
+        "man",
+        -0.7,
+        0.2,
+        "c0"
+       ],
+       [
+        "woman",
+        0.7,
+        0.2,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "glow",
+        "on": "c1"
+       },
+       {
+        "do": "glow",
+        "on": "c2"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 19:8",
+     "name": "from_beginning",
+     "place": "beyond_jordan",
+     "pin": "jordan",
+     "also": "",
+     "film": {
+      "kit": "village",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.2,
+        "cam"
+       ],
+       [
+        "pharisee",
+        -1,
+        0.3,
+        "c0"
+       ],
+       [
+        "scribe",
+        1,
+        0.3,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ]
+     }
+    }
+   ],
+   "order": [
+    0,
+    1,
+    4,
+    3,
+    2
+   ],
+   "match": [
+    4,
+    0,
+    2,
+    3,
+    1
+   ]
+  },
+  {
+   "level": 174,
+   "look": "day",
+   "mark": "village",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "house",
+     "none",
+     "village",
+     "none",
+     "village"
+    ],
+    "travelers": "none"
+   },
+   "moments": [
+    {
+     "ref": "Mark 10:13",
+     "name": "little_children_come",
+     "place": "beyond_jordan",
+     "pin": "jordan",
+     "also": "",
+     "film": {
+      "kit": "village",
+      "cast": [
+       [
+        "woman",
+        -0.6,
+        0.4,
+        "c3"
+       ],
+       [
+        "child",
+        -0.2,
+        0,
+        "c3"
+       ],
+       [
+        "man",
+        0.7,
+        0.4,
+        "c3"
+       ],
+       [
+        "jesus",
+        0,
+        -1.4,
+        "cam"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "walk",
+        "on": "c0",
+        "by": [
+         0,
+         -0.6
+        ]
+       },
+       {
+        "do": "walk",
+        "on": "c1",
+        "by": [
+         0,
+         -0.6
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Mark 10:13",
+     "name": "disciples",
+     "place": "beyond_jordan",
+     "pin": "jordan",
+     "also": "",
+     "film": {
+      "kit": "village",
+      "cast": [
+       [
+        "peter",
+        0,
+        -0.4,
+        "c1"
+       ],
+       [
+        "woman",
+        0,
+        0.6,
+        "c0"
+       ],
+       [
+        "child",
+        0.4,
+        0.6,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "lift",
+        "on": "c0"
+       },
+       {
+        "do": "turn",
+        "on": "c1",
+        "by": 3.1
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Mark 10:14",
+     "name": "little_children_come",
+     "place": "beyond_jordan",
+     "pin": "jordan",
+     "also": "",
+     "film": {
+      "kit": "village",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.2,
+        "cam"
+       ],
+       [
+        "peter",
+        -1,
+        0.3,
+        "c0"
+       ],
+       [
+        "child",
+        0.6,
+        0,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "lift",
+        "on": "c0"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Mark 10:16",
+     "name": "took_in_arms",
+     "place": "beyond_jordan",
+     "pin": "jordan",
+     "also": "",
+     "film": {
+      "kit": "village",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -0.8,
+        "cam"
+       ],
+       [
+        "child",
+        -0.6,
+        -0.2,
+        "c0"
+       ],
+       [
+        "girl",
+        0.6,
+        -0.2,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "touch",
+        "on": "c0",
+        "to": "c1"
+       },
+       {
+        "do": "touch",
+        "on": "c0",
+        "to": "c2"
+       },
+       {
+        "do": "glow",
+        "on": "c0"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Luke 18:17",
+     "name": "as_little_children",
+     "place": "beyond_jordan",
+     "pin": "jordan",
+     "also": "",
+     "film": {
+      "kit": "village",
+      "time": "heaven",
+      "cast": [
+       [
+        "child",
+        0,
+        0,
+        "cam"
+       ],
+       [
+        "girl",
+        -0.8,
+        0.2,
+        "cam"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "praise",
+        "on": "c0"
+       },
+       {
+        "do": "praise",
+        "on": "c1"
+       }
+      ],
+      "props": [
+       [
+        "light",
+        0,
+        -1.6
+       ]
+      ]
+     }
+    }
+   ],
+   "order": [
+    2,
+    1,
+    4,
+    3,
+    0
+   ],
+   "match": [
+    1,
+    4,
+    3,
+    0,
+    2
+   ]
+  },
+  {
+   "level": 175,
+   "look": "day",
+   "mark": "tree",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "village",
+     "none",
+     "none",
+     "none",
+     "village"
+    ],
+    "travelers": "none"
+   },
+   "moments": [
+    {
+     "ref": "Mark 10:17",
+     "name": "good_master",
+     "place": "judea",
+     "pin": "judea",
+     "also": "",
+     "film": {
+      "kit": "road",
+      "cast": [
+       [
+        "rich",
+        0.3,
+        -0.2,
+        "c1",
+        "kneel"
+       ],
+       [
+        "jesus",
+        -0.4,
+        -0.9,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "bow",
+        "on": "c0"
+       },
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Mark 10:21",
+     "name": "sell_all",
+     "place": "judea",
+     "pin": "judea",
+     "also": "",
+     "film": {
+      "kit": "road",
+      "cast": [
+       [
+        "jesus",
+        -0.4,
+        -0.8,
+        "c1"
+       ],
+       [
+        "rich",
+        0.4,
+        0,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "glow",
+        "on": "c0"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Mark 10:22",
+     "name": "went_away_sorrowful",
+     "place": "judea",
+     "pin": "judea",
+     "also": "",
+     "film": {
+      "kit": "road",
+      "time": "dusk",
+      "cast": [
+       [
+        "rich",
+        0,
+        -0.4,
+        "away"
+       ],
+       [
+        "jesus",
+        0,
+        0.8,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "walk",
+        "on": "c0",
+        "by": [
+         0,
+         -2
+        ]
+       },
+       {
+        "do": "bow",
+        "on": "c0"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Mark 10:25",
+     "name": "camel_needle",
+     "place": "judea",
+     "pin": "judea",
+     "also": "",
+     "film": {
+      "kit": "desert",
+      "cast": [
+       [
+        "jesus",
+        -1,
+        0,
+        "cam"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "lift",
+        "on": "c0"
+       }
+      ],
+      "props": [
+       [
+        "camel",
+        0.6,
+        -1.4
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Mark 10:27",
+     "name": "all_things_possible",
+     "place": "judea",
+     "pin": "judea",
+     "also": "",
+     "film": {
+      "kit": "road",
+      "time": "heaven",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.2,
+        "cam"
+       ],
+       [
+        "peter",
+        -1,
+        0.3,
+        "c0"
+       ],
+       [
+        "johnz",
+        1,
+        0.3,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "glow",
+        "on": "c0"
+       }
+      ]
+     }
+    }
+   ],
+   "order": [
+    4,
+    2,
+    0,
+    1,
+    3
+   ],
+   "match": [
+    3,
+    4,
+    1,
+    0,
+    2
+   ]
+  },
+  {
+   "level": 176,
+   "look": "day",
+   "mark": "field",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "village",
+     "none",
+     "field",
+     "none",
+     "village"
+    ],
+    "travelers": "none"
+   },
+   "moments": [
+    {
+     "ref": "Matthew 20:1",
+     "name": "householder_hire",
+     "place": "judea",
+     "pin": "judea",
+     "also": "",
+     "film": {
+      "kit": "street",
+      "time": "dawn",
+      "cast": [
+       [
+        "rich",
+        -0.5,
+        -0.4,
+        "c1"
+       ],
+       [
+        "man",
+        0.5,
+        0,
+        "c0"
+       ],
+       [
+        "man2",
+        1.2,
+        0.3,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "lift",
+        "on": "c0"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 20:2",
+     "name": "labourers",
+     "place": "judea",
+     "pin": "judea",
+     "also": "",
+     "film": {
+      "kit": "field",
+      "cast": [
+       [
+        "man",
+        -0.6,
+        -0.6,
+        "away"
+       ],
+       [
+        "man2",
+        0.6,
+        -0.8,
+        "away"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "stir",
+        "on": "c0"
+       },
+       {
+        "do": "stir",
+        "on": "c1"
+       }
+      ],
+      "props": [
+       [
+        "fruittree",
+        -0.8,
+        -1.6
+       ],
+       [
+        "fruittree",
+        0.8,
+        -1.8
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 20:6",
+     "name": "eleventh_hour",
+     "place": "judea",
+     "pin": "judea",
+     "also": "",
+     "film": {
+      "kit": "street",
+      "time": "dusk",
+      "cast": [
+       [
+        "rich",
+        -0.5,
+        -0.4,
+        "c1"
+       ],
+       [
+        "youngman",
+        0.5,
+        0,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "walk",
+        "on": "c1",
+        "by": [
+         0,
+         -1
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 20:9",
+     "name": "a_penny",
+     "place": "judea",
+     "pin": "judea",
+     "also": "",
+     "film": {
+      "kit": "field",
+      "time": "dusk",
+      "cast": [
+       [
+        "rich",
+        0,
+        -0.8,
+        "cam"
+       ],
+       [
+        "youngman",
+        -0.8,
+        0,
+        "c0"
+       ],
+       [
+        "man",
+        0.8,
+        0,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "lift",
+        "on": "c0"
+       },
+       {
+        "do": "praise",
+        "on": "c1"
+       }
+      ],
+      "props": [
+       [
+        "coins",
+        0,
+        -0.6,
+        0.8
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 20:16",
+     "name": "last_first_again",
+     "place": "judea",
+     "pin": "judea",
+     "also": "",
+     "film": {
+      "kit": "village",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.2,
+        "cam"
+       ],
+       [
+        "youngman",
+        -1,
+        0.3,
+        "c0"
+       ],
+       [
+        "rich",
+        1,
+        0.3,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "glow",
+        "on": "c1"
+       }
+      ]
+     }
+    }
+   ],
+   "order": [
+    1,
+    2,
+    3,
+    4,
+    0
+   ],
+   "match": [
+    0,
+    1,
+    4,
+    2,
+    3
+   ]
+  },
+  {
+   "level": 177,
+   "look": "sorrow",
+   "mark": "tree",
+   "road": {
+    "kit": "road",
+    "time": "sorrow",
+    "marks": [
+     "village",
+     "none",
+     "none",
+     "none",
+     "gate"
+    ],
+    "travelers": "none"
+   },
+   "moments": [
+    {
+     "ref": "Mark 10:32",
+     "name": "going_up",
+     "place": "judea",
+     "pin": "judea",
+     "also": "",
+     "film": {
+      "kit": "road",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -0.6,
+        "away"
+       ],
+       [
+        "peter",
+        -0.7,
+        0.6,
+        "away"
+       ],
+       [
+        "johnz",
+        0.7,
+        0.6,
+        "away"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "walk",
+        "on": "c0",
+        "by": [
+         0,
+         -2
+        ]
+       },
+       {
+        "do": "walk",
+        "on": "c1",
+        "by": [
+         0,
+         -1.6
+        ]
+       },
+       {
+        "do": "walk",
+        "on": "c2",
+        "by": [
+         0,
+         -1.6
+        ]
+       }
+      ],
+      "props": [
+       [
+        "city",
+        0,
+        -6
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Mark 10:33",
+     "name": "betrayed",
+     "place": "judea",
+     "pin": "judea",
+     "also": "",
+     "film": {
+      "kit": "road",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1,
+        "cam"
+       ],
+       [
+        "peter",
+        -1,
+        0.3,
+        "c0"
+       ],
+       [
+        "johnz",
+        1,
+        0.3,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Mark 10:34",
+     "name": "mock_scourge",
+     "place": "judea",
+     "pin": "judea",
+     "also": "",
+     "film": {
+      "kit": "road",
+      "time": "darkness",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -0.8,
+        "cam"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "bow",
+        "on": "c0"
+       }
+      ],
+      "props": [
+       [
+        "cross",
+        0,
+        -2,
+        0,
+        0.6
+       ],
+       [
+        "whip",
+        0.6,
+        -0.4
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Luke 18:33",
+     "name": "third_day",
+     "place": "judea",
+     "pin": "judea",
+     "also": "",
+     "film": {
+      "kit": "sky",
+      "time": "dawn",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -0.6,
+        "cam"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "rise",
+        "on": "c0"
+       },
+       {
+        "do": "glow",
+        "on": "c0"
+       }
+      ],
+      "props": [
+       [
+        "light",
+        0,
+        -1.4
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Luke 18:34",
+     "name": "disciples",
+     "place": "judea",
+     "pin": "judea",
+     "also": "",
+     "film": {
+      "kit": "road",
+      "cast": [
+       [
+        "peter",
+        -0.6,
+        0,
+        "c1"
+       ],
+       [
+        "andrew",
+        0.6,
+        0.1,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "turn",
+        "on": "c0",
+        "by": 0.6
+       },
+       {
+        "do": "turn",
+        "on": "c1",
+        "by": -0.6
+       }
+      ]
+     }
+    }
+   ],
+   "order": [
+    2,
+    0,
+    4,
+    3,
+    1
+   ],
+   "match": [
+    4,
+    2,
+    1,
+    0,
+    3
+   ]
+  },
+  {
+   "level": 178,
+   "look": "day",
+   "mark": "tree",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "none",
+     "none",
+     "village",
+     "none",
+     "none"
+    ],
+    "travelers": "none"
+   },
+   "moments": [
+    {
+     "ref": "Matthew 20:20",
+     "name": "zebedees_wife",
+     "place": "judea",
+     "pin": "judea",
+     "also": "",
+     "film": {
+      "kit": "road",
+      "cast": [
+       [
+        "woman",
+        0.2,
+        -0.2,
+        "c3",
+        "kneel"
+       ],
+       [
+        "james",
+        0.8,
+        0.3,
+        "c3"
+       ],
+       [
+        "johnz",
+        1.3,
+        0.4,
+        "c3"
+       ],
+       [
+        "jesus",
+        -0.5,
+        -0.9,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "bow",
+        "on": "c0"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 20:21",
+     "name": "right_left",
+     "place": "judea",
+     "pin": "judea",
+     "also": "",
+     "film": {
+      "kit": "road",
+      "cast": [
+       [
+        "woman",
+        0.4,
+        0,
+        "c1"
+       ],
+       [
+        "jesus",
+        -0.4,
+        -0.8,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 20:22",
+     "name": "the_cup",
+     "place": "judea",
+     "pin": "judea",
+     "also": "",
+     "film": {
+      "kit": "road",
+      "time": "sorrow",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -0.8,
+        "cam"
+       ],
+       [
+        "james",
+        -0.9,
+        0.2,
+        "c0"
+       ],
+       [
+        "johnz",
+        0.9,
+        0.2,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "lift",
+        "on": "c0",
+        "to": "p0"
+       }
+      ],
+      "props": [
+       [
+        "cup",
+        0,
+        -0.4,
+        0.9
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Matthew 20:26",
+     "name": "your_servant",
+     "place": "judea",
+     "pin": "judea",
+     "also": "",
+     "film": {
+      "kit": "room",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.2,
+        "cam"
+       ],
+       [
+        "peter",
+        -1,
+        0.3,
+        "c0"
+       ],
+       [
+        "andrew",
+        1,
+        0.3,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "lift",
+        "on": "c0",
+        "to": "p0"
+       }
+      ],
+      "props": [
+       [
+        "basin",
+        0,
+        -0.6
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Mark 10:45",
+     "name": "ransom",
+     "place": "judea",
+     "pin": "judea",
+     "also": "",
+     "film": {
+      "kit": "hill",
+      "time": "heaven",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -0.8,
+        "cam"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "glow",
+        "on": "c0"
+       }
+      ],
+      "props": [
+       [
+        "cross",
+        0,
+        -2.4,
+        0,
+        0.5
+       ]
+      ]
+     }
+    }
+   ],
+   "order": [
+    1,
+    4,
+    2,
+    3,
+    0
+   ],
+   "match": [
+    4,
+    0,
+    1,
+    3,
+    2
+   ]
+  },
+  {
+   "level": 179,
+   "look": "day",
+   "mark": "gate",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "none",
+     "none",
+     "gate",
+     "none",
+     "village"
+    ],
+    "travelers": "none"
+   },
+   "moments": [
+    {
+     "ref": "Mark 10:46",
+     "name": "bartimaeus",
+     "place": "jericho",
+     "pin": "jericho",
+     "also": "",
+     "film": {
+      "kit": "road",
+      "cast": [
+       [
+        "blind",
+        0.8,
+        -0.4,
+        "cam",
+        "sit"
+       ],
+       [
+        "jesus",
+        -0.4,
+        0.6,
+        "away"
+       ],
+       [
+        "man",
+        -1,
+        1,
+        "away"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "walk",
+        "on": "c1",
+        "by": [
+         0,
+         -1.2
+        ]
+       },
+       {
+        "do": "walk",
+        "on": "c2",
+        "by": [
+         0,
+         -1.2
+        ]
+       }
+      ],
+      "props": [
+       [
+        "gate",
+        0,
+        -3
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Mark 10:47",
+     "name": "son_of_david",
+     "place": "jericho",
+     "pin": "jericho",
+     "also": "",
+     "film": {
+      "kit": "road",
+      "cast": [
+       [
+        "blind",
+        0.4,
+        -0.2,
+        "c1",
+        "sit"
+       ],
+       [
+        "jesus",
+        -0.6,
+        -1.2,
+        "cam"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "lift",
+        "on": "c0"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Mark 10:50",
+     "name": "cast_garment",
+     "place": "jericho",
+     "pin": "jericho",
+     "also": "",
+     "film": {
+      "kit": "road",
+      "cast": [
+       [
+        "blind",
+        0.4,
+        -0.2,
+        "c1"
+       ],
+       [
+        "jesus",
+        -0.4,
+        -1,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "stand",
+        "on": "c0"
+       },
+       {
+        "do": "walk",
+        "on": "c0",
+        "by": [
+         -0.4,
+         -0.4
+        ]
+       }
+      ],
+      "props": [
+       [
+        "cloak",
+        0.8,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Mark 10:51",
+     "name": "receive_sight",
+     "place": "jericho",
+     "pin": "jericho",
+     "also": "",
+     "film": {
+      "kit": "road",
+      "cast": [
+       [
+        "blind",
+        0.3,
+        -0.3,
+        "c1",
+        "kneel"
+       ],
+       [
+        "jesus",
+        -0.4,
+        -0.9,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "touch",
+        "on": "c1",
+        "to": "c0"
+       },
+       {
+        "do": "glow",
+        "on": "c0"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Mark 10:52",
+     "name": "followed_in_way",
+     "place": "jericho",
+     "pin": "jericho",
+     "also": "",
+     "film": {
+      "kit": "road",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -0.6,
+        "away"
+       ],
+       [
+        "blind",
+        0.6,
+        0.2,
+        "away"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "walk",
+        "on": "c0",
+        "by": [
+         0,
+         -2
+        ]
+       },
+       {
+        "do": "walk",
+        "on": "c1",
+        "by": [
+         0,
+         -2
+        ]
+       },
+       {
+        "do": "praise",
+        "on": "c1"
+       }
+      ]
+     }
+    }
+   ],
+   "order": [
+    4,
+    2,
+    3,
+    0,
+    1
+   ],
+   "match": [
+    3,
+    0,
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "level": 180,
+   "look": "day",
+   "mark": "house",
+   "road": {
+    "kit": "road",
+    "time": "day",
+    "marks": [
+     "gate",
+     "none",
+     "tree",
+     "none",
+     "house"
+    ],
+    "travelers": "none"
+   },
+   "moments": [
+    {
+     "ref": "Luke 19:2",
+     "name": "zacchaeus",
+     "place": "jericho",
+     "pin": "jericho",
+     "also": "",
+     "film": {
+      "kit": "street",
+      "cast": [
+       [
+        "zacchaeus",
+        0,
+        -0.6,
+        "cam"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "lift",
+        "on": "c0"
+       }
+      ],
+      "props": [
+       [
+        "taxtable",
+        0.6,
+        -1
+       ],
+       [
+        "coins",
+        0.6,
+        -1,
+        0.86
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Luke 19:4",
+     "name": "sycomore_tree",
+     "place": "jericho",
+     "pin": "jericho",
+     "also": "",
+     "film": {
+      "kit": "street",
+      "cast": [
+       [
+        "zacchaeus",
+        0.6,
+        -1.4,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "rise",
+        "on": "c0",
+        "by": 1.4
+       }
+      ],
+      "props": [
+       [
+        "tree",
+        0.6,
+        -1.6,
+        0,
+        1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Luke 19:5",
+     "name": "make_haste",
+     "place": "jericho",
+     "pin": "jericho",
+     "also": "",
+     "film": {
+      "kit": "street",
+      "cast": [
+       [
+        "jesus",
+        -0.4,
+        0,
+        "c1"
+       ],
+       [
+        "zacchaeus",
+        0.6,
+        -1.4,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "lift",
+        "on": "c0"
+       }
+      ],
+      "props": [
+       [
+        "tree",
+        0.6,
+        -1.6,
+        0,
+        1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Luke 19:8",
+     "name": "half_goods",
+     "place": "jericho",
+     "pin": "jericho",
+     "also": "",
+     "film": {
+      "kit": "room",
+      "cast": [
+       [
+        "zacchaeus",
+        0.4,
+        0,
+        "c1"
+       ],
+       [
+        "jesus",
+        -0.4,
+        -0.8,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "lift",
+        "on": "c0",
+        "to": "p0"
+       }
+      ],
+      "props": [
+       [
+        "coins",
+        0.4,
+        -0.3,
+        0.8
+       ],
+       [
+        "table",
+        -0.4,
+        -1.2
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Luke 19:10",
+     "name": "seek_save",
+     "place": "jericho",
+     "pin": "jericho",
+     "also": "",
+     "film": {
+      "kit": "room",
+      "time": "heaven",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.2,
+        "cam"
+       ],
+       [
+        "zacchaeus",
+        0,
+        0,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "glow",
+        "on": "c0"
+       },
+       {
+        "do": "praise",
+        "on": "c1"
+       }
+      ],
+      "props": [
+       [
+        "light",
+        0,
+        -1.8
+       ]
+      ]
+     }
+    }
+   ],
+   "order": [
+    4,
+    3,
+    2,
+    0,
+    1
+   ],
+   "match": [
+    3,
+    1,
+    0,
+    2,
+    4
+   ]
+  },
+  {
+   "level": 181,
+   "look": "dusk",
+   "mark": "palace",
+   "road": {
+    "kit": "road",
+    "time": "dusk",
+    "marks": [
+     "house",
+     "none",
+     "palace",
+     "none",
+     "gate"
+    ],
+    "travelers": "none"
+   },
+   "moments": [
+    {
+     "ref": "Luke 19:11",
+     "name": "the_kingdom",
+     "place": "jericho",
+     "pin": "jericho",
+     "also": "",
+     "film": {
+      "kit": "road",
+      "time": "dusk",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1.2,
+        "cam"
+       ],
+       [
+        "peter",
+        -1,
+        0.3,
+        "c0"
+       ],
+       [
+        "man",
+        1,
+        0.3,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ],
+      "props": [
+       [
+        "city",
+        0,
+        -6
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Luke 19:12",
+     "name": "nobleman",
+     "place": "far_country",
+     "pin": "east",
+     "also": "",
+     "film": {
+      "kit": "road",
+      "time": "dusk",
+      "cast": [
+       [
+        "herod",
+        0,
+        0,
+        "away"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "walk",
+        "on": "c0",
+        "by": [
+         0,
+         -2.4
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "ref": "Luke 19:13",
+     "name": "ten_pounds",
+     "place": "far_country",
+     "pin": "east",
+     "also": "",
+     "film": {
+      "kit": "hall",
+      "time": "dusk",
+      "cast": [
+       [
+        "herod",
+        0,
+        -1.4,
+        "cam"
+       ],
+       [
+        "servant",
+        -1,
+        0,
+        "c0"
+       ],
+       [
+        "servant",
+        0,
+        0.4,
+        "c0"
+       ],
+       [
+        "servant",
+        1,
+        0,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "lift",
+        "on": "c0",
+        "to": "p0"
+       }
+      ],
+      "props": [
+       [
+        "coins",
+        0,
+        -0.8,
+        0.8
+       ],
+       [
+        "throne",
+        0,
+        -1.8
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Luke 19:16",
+     "name": "thy_pound",
+     "place": "far_country",
+     "pin": "east",
+     "also": "",
+     "film": {
+      "kit": "hall",
+      "time": "dusk",
+      "cast": [
+       [
+        "servant",
+        0,
+        0,
+        "c1",
+        "kneel"
+       ],
+       [
+        "herod",
+        0,
+        -1.4,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "lift",
+        "on": "c0",
+        "to": "p0"
+       },
+       {
+        "do": "praise",
+        "on": "c1"
+       }
+      ],
+      "props": [
+       [
+        "coins",
+        0,
+        -0.3,
+        0.8
+       ],
+       [
+        "throne",
+        0,
+        -1.8
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Luke 19:20",
+     "name": "napkin",
+     "place": "far_country",
+     "pin": "east",
+     "also": "",
+     "film": {
+      "kit": "hall",
+      "time": "dusk",
+      "cast": [
+       [
+        "servant",
+        0,
+        0,
+        "c1"
+       ],
+       [
+        "herod",
+        0,
+        -1.4,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "lift",
+        "on": "c0",
+        "to": "p0"
+       },
+       {
+        "do": "turn",
+        "on": "c1",
+        "by": 0.8
+       }
+      ],
+      "props": [
+       [
+        "cloak",
+        0,
+        -0.3,
+        0.8
+       ],
+       [
+        "throne",
+        0,
+        -1.8
+       ]
+      ]
+     }
+    }
+   ],
+   "order": [
+    2,
+    1,
+    3,
+    0,
+    4
+   ],
+   "match": [
+    0,
+    4,
+    3,
+    1,
+    2
+   ]
+  },
+  {
+   "level": 182,
+   "look": "dusk",
+   "mark": "house",
+   "road": {
+    "kit": "road",
+    "time": "dusk",
+    "marks": [
+     "gate",
+     "none",
+     "house",
+     "none",
+     "village"
+    ],
+    "travelers": "none"
+   },
+   "moments": [
+    {
+     "ref": "John 12:1",
+     "name": "bethany",
+     "place": "bethany",
+     "pin": "bethany",
+     "also": "",
+     "film": {
+      "kit": "village",
+      "time": "dusk",
+      "cast": [
+       [
+        "jesus",
+        0,
+        0.4,
+        "away"
+       ],
+       [
+        "lazarus",
+        -0.4,
+        -1.4,
+        "c0"
+       ],
+       [
+        "martha",
+        0.5,
+        -1.4,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "walk",
+        "on": "c0",
+        "by": [
+         0,
+         -0.8
+        ]
+       },
+       {
+        "do": "meet",
+        "on": "c1",
+        "to": "c0"
+       }
+      ],
+      "props": [
+       [
+        "house",
+        0,
+        -3
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "John 12:2",
+     "name": "simon_leper",
+     "place": "bethany",
+     "pin": "bethany",
+     "also": "",
+     "film": {
+      "kit": "room",
+      "time": "dusk",
+      "cast": [
+       [
+        "jesus",
+        0,
+        -1,
+        "cam",
+        "sit"
+       ],
+       [
+        "lazarus",
+        -1,
+        -0.6,
+        "c0",
+        "sit"
+       ],
+       [
+        "martha",
+        1.2,
+        0,
+        "c0"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       }
+      ],
+      "props": [
+       [
+        "table",
+        0,
+        -1.2
+       ],
+       [
+        "bread",
+        0,
+        -1.2,
+        0.86
+       ],
+       [
+        "lampoil",
+        1.4,
+        -1.4
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "John 12:3",
+     "name": "spikenard",
+     "place": "bethany",
+     "pin": "bethany",
+     "also": "",
+     "film": {
+      "kit": "room",
+      "time": "dusk",
+      "cast": [
+       [
+        "mary",
+        0.2,
+        -0.2,
+        "c1",
+        "kneel"
+       ],
+       [
+        "jesus",
+        -0.4,
+        -0.9,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "lift",
+        "on": "c0",
+        "to": "p0"
+       },
+       {
+        "do": "glow",
+        "on": "c1"
+       }
+      ],
+      "props": [
+       [
+        "jar",
+        0.3,
+        -0.4,
+        0,
+        0.8
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "John 12:5",
+     "name": "three_hundred_pence",
+     "place": "bethany",
+     "pin": "bethany",
+     "also": "",
+     "film": {
+      "kit": "room",
+      "time": "dusk",
+      "cast": [
+       [
+        "judas",
+        0.8,
+        0,
+        "c1"
+       ],
+       [
+        "jesus",
+        -0.4,
+        -0.9,
+        "c0",
+        "sit"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "turn",
+        "on": "c0",
+        "by": 0.6
+       }
+      ],
+      "props": [
+       [
+        "coins",
+        1.2,
+        -0.4
+       ]
+      ]
+     }
+    },
+    {
+     "ref": "Mark 14:9",
+     "name": "memorial",
+     "place": "bethany",
+     "pin": "bethany",
+     "also": "",
+     "film": {
+      "kit": "room",
+      "time": "heaven",
+      "cast": [
+       [
+        "jesus",
+        -0.3,
+        -0.9,
+        "c1",
+        "sit"
+       ],
+       [
+        "mary",
+        0.4,
+        0,
+        "c0",
+        "kneel"
+       ]
+      ],
+      "acts": [
+       {
+        "do": "speak",
+        "on": "c0"
+       },
+       {
+        "do": "glow",
+        "on": "c1"
+       }
+      ],
+      "props": [
+       [
+        "jar",
+        0.6,
+        -0.2,
+        0,
+        0.8
+       ]
+      ]
+     }
+    }
+   ],
+   "order": [
+    1,
+    4,
+    0,
+    2,
+    3
+   ],
+   "match": [
+    3,
+    0,
+    1,
+    4,
+    2
+   ]
+  }
+ ]
+}
