@@ -14,7 +14,7 @@ import zipfile
 from pathlib import Path
 
 import frappe
-from frappe.utils import add_days, cint, date_diff, get_url, getdate, now_datetime, nowdate
+from frappe.utils import add_days, cint, date_diff, flt, get_url, getdate, now_datetime, nowdate
 
 from truth_of_bible import errors
 
@@ -99,6 +99,8 @@ def settings() -> dict:
 					   "trees": _num(s.get("trees_max"), 24), "rocks": _num(s.get("rocks_max"), 400), "dress": _num(s.get("dress_pct"), 100),
 					   "first": (s.get("models_first") or "").strip(), "wait": _num(s.get("models_wait"), 3),
 					   "forest": cint(s.get("forest_on")), "ftrees": _num(s.get("forest_trees"), 24)},
+			# Picture quality: how sharp the scenes are drawn (1 = normal, 2 = sharp, 3 = sharpest).
+			"quality": {"scene": flt(s.get("sharp_scene")) or 2, "map": flt(s.get("sharp_map")) or 2, "min": flt(s.get("sharp_min")) or 1},
 		}
 	s = _cached("settings", make)
 	if not (s["order"] or s["match"] or s["retell"]):

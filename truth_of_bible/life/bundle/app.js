@@ -62,7 +62,7 @@
   document.addEventListener('contextmenu', e => { if (!e.target.closest('input,textarea')) e.preventDefault() }); document.addEventListener('selectstart', e => { if (!e.target.closest('input,textarea')) e.preventDefault() });
   const cv = $('#cv'), lf = $('#lf'), lp = $('#lp'), sp = $('#spots'), stgEl = $('#stg'), fdv = $('#fdv'), tcEl = $('#tc'), lh = $('#lh');
   let R = null;
-  try { R = new T.WebGLRenderer({ canvas: cv, antialias: true }); R.setPixelRatio(Math.min(1.75, devicePixelRatio || 1)); R.shadowMap.enabled = true; PF = L.perf(R, 1.75); R.shadowMap.type = T.PCFSoftShadowMap; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.08 } catch (e) { R = null }
+  try { R = new T.WebGLRenderer({ canvas: cv, antialias: true }); R.setPixelRatio(Math.min(1.75, devicePixelRatio || 1)); R.shadowMap.enabled = true; PF = L.perf(R, 'scene'); R.shadowMap.type = T.PCFSoftShadowMap; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.08 } catch (e) { R = null }
   let S = null, VS = null, road = null, VIG = [], cam = new T.PerspectiveCamera(50, 1, .1, 140), vcam = new T.PerspectiveCamera(55, 1, .1, 140);
   const P = V(0, 0), Lk = V(0, 0), FP = V(0, 0), FL = V(0, 0), PV = V(0, 0), YAX = V(0, 1, 0), FL2 = FILMS.FL2;
   const SH = V(0, 0), SHP = V(0, 0), UP35 = V(0, .35, 0);
@@ -361,7 +361,7 @@
   // ---- Start ----
   (async () => {
     const h = await call('home'); if (!h) { $('#mc').textContent = t('offline'); const ml = $('#mlt'); if (ml) ml.textContent = t('offline'); return }
-    HOME = h; SOUND.config(h.settings); if (window.MODELS) MODELS.config((h.settings || {}).models); sndBtns(); window.LIFE_LANG = (h.settings || {}).english_only ? 'en' : (h.lang || 'en'); document.documentElement.lang = window.LIFE_LANG; theme(h.theme);
+    HOME = h; SOUND.config(h.settings); if (window.MODELS) MODELS.config((h.settings || {}).models); L.quality((h.settings || {}).quality); sndBtns(); window.LIFE_LANG = (h.settings || {}).english_only ? 'en' : (h.lang || 'en'); document.documentElement.lang = window.LIFE_LANG; theme(h.theme);
     const cur = (h.levels || []).find(l => l.state === 'now') || (h.levels || [])[0]; era = cur ? cur.era : 0;
     showView('map'); renderMap(); if (h.open) openLevel(h.open, false)
   })();

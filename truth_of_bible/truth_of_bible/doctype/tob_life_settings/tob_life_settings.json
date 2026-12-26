@@ -47,6 +47,11 @@
   "models_wait",
   "forest_on",
   "forest_trees",
+  "section_quality",
+  "sharp_scene",
+  "sharp_map",
+  "column_break_quality",
+  "sharp_min",
   "section_bundle",
   "use_built_in",
   "bundle",
@@ -304,6 +309,35 @@
    "depends_on": "forest_on"
   },
   {
+   "fieldname": "section_quality",
+   "fieldtype": "Section Break",
+   "label": "Picture quality",
+   "description": "How sharp the 3D scenes are drawn. 1 = normal, 2 = sharp, 3 = sharpest. Sharper pictures use more battery; on a slow phone the picture drops on its own, but never below the lowest sharpness."
+  },
+  {
+   "fieldname": "sharp_scene",
+   "fieldtype": "Float",
+   "label": "Sharpness of roads and films",
+   "default": "2"
+  },
+  {
+   "fieldname": "sharp_map",
+   "fieldtype": "Float",
+   "label": "Sharpness of the map",
+   "default": "2"
+  },
+  {
+   "fieldname": "column_break_quality",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sharp_min",
+   "fieldtype": "Float",
+   "label": "Lowest sharpness on slow phones",
+   "default": "1",
+   "description": "1 keeps people and words clear. 0.75 lets very slow phones stay smooth but blurry."
+  },
+  {
    "fieldname": "section_bundle",
    "fieldtype": "Section Break",
    "label": "Scene files",
@@ -360,5 +394,5 @@
   }
  ],
  "links": [],
- "modified": "2026-12-27 10:00:00.000000"
+ "modified": "2026-12-27 14:00:00.000000"
 }

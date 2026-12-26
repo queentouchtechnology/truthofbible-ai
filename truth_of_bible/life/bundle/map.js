@@ -24,7 +24,7 @@ const MAP3D = (() => {
   function mount(el, onPick, opt) {
     OPT = opt || {}; holder = el; const ld = holder.querySelector('.m3load'); holder.innerHTML = ''; cv2 = document.createElement('canvas'); holder.append(cv2); if (ld) holder.append(ld);
     try { R2 = new T.WebGLRenderer({ canvas: cv2, antialias: true }) } catch (e) { R2 = null; holder.textContent = t('no3d'); return false }
-    R2.setPixelRatio(Math.min(1.5, devicePixelRatio || 1)); R2.shadowMap.enabled = true; PF2 = L.perf(R2, 1.5); R2.shadowMap.type = T.PCFSoftShadowMap; R2.toneMapping = T.ACESFilmicToneMapping; R2.toneMappingExposure = 1.05;
+    R2.setPixelRatio(Math.min(1.5, devicePixelRatio || 1)); R2.shadowMap.enabled = true; PF2 = L.perf(R2, 'map'); R2.shadowMap.type = T.PCFSoftShadowMap; R2.toneMapping = T.ACESFilmicToneMapping; R2.toneMappingExposure = 1.05;
     hint = document.createElement('div'); hint.className = 'm3h'; hint.textContent = t('drag'); holder.append(hint);
     bubEl = document.createElement('div'); bubEl.className = 'bub'; holder.append(bubEl);
     // What people say to each other when you come close: a verse from the level, from the Bible on the phone. Tap to open it.
