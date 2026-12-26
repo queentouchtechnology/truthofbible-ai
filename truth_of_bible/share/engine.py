@@ -127,7 +127,8 @@ def quiz_item(q, t, language: str) -> dict:
 			"image_text": R.fill(words, {"title": q.title})}
 
 
-def caption_for(item: dict, language: str, personal: str = "", limit: int | None = None, s=None) -> str:
+def caption_for(item: dict, language: str, personal: str = "", limit: int | None = None, s=None, link: str | None = None) -> str:
+	"""link: what goes where {link} is; the App Link in TOB Share Settings unless a placeholder is wanted."""
 	s = s or settings()
 	if item.get("caption"):  # the item's own words, then the link
 		template = item["caption"] + "\n{personal}\n{link}"
@@ -137,7 +138,7 @@ def caption_for(item: dict, language: str, personal: str = "", limit: int | None
 	if title.strip() == reference.strip():  # a verse's title is its reference: say it once
 		title = ""
 	return R.fill(template, {"title": title, "reference": reference,
-							 "link": s.app_link or "", "personal": personal or ""}, limit)
+							 "link": (s.app_link or "") if link is None else link, "personal": personal or ""}, limit)
 
 
 # --- the Share tab -----------------------------------------------------------

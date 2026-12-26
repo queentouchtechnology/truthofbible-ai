@@ -27,6 +27,18 @@ from truth_of_bible.share import rules as R
 
 PLAN = "TOB Auto Post Plan"
 POST = "TOB Auto Post"
+# Planned posts keep this where the link goes; it becomes TOB Share Settings > App Link when the post is shown or
+# sent, so changing the App Link reaches posts that are already planned.
+LINK = "{LINK}"
+
+
+def _words(caption: str | None, s=None) -> str:
+	"""A post's words with today's App Link in place of the placeholder."""
+	caption = caption or ""
+	if LINK not in caption:
+		return caption
+	s = s or E.settings()
+	return R.fill(caption.replace(LINK, "{link}"), {"link": s.app_link or ""})
 
 
 # --- time --------------------------------------------------------------------
@@ -99,7 +111,7 @@ def _post_out(p, plan) -> dict:
 	local = _to_local(p.scheduled_for, plan) if p.scheduled_for else None
 	return {"name": p.name, "status": p.status, "goes_out": local.strftime("%Y-%m-%dT%H:%M") if local else None,
 			"share_type": p.share_type, "title": p.title, "reference": p.reference, "image_text": p.image_text,
-			"caption": p.caption, "picture": p.media_url or None, "error": p.error,
+			"caption": _words(p.caption), "picture": p.media_url or None, "error": p.error,
 			"results": R.load_list(p.results), "accounts": R.load_list(p.accounts)}
 
 
@@ -309,8 +321,10 @@ def answer(user: str, name: str, decision: str, caption: str | None = None) -> d
 	if p.status not in ("Waiting approval", "Planned", "Approved"):
 		frappe.throw(_("This post has already gone."))
 	if decision == "yes":
-		if caption is not None:
-			p.caption = str(caption).strip()[:2000] or p.caption
+		if caption is not None and str(caption).strip() != _words(p.caption).strip():
+			link = E.settings().app_link or ""
+			changed = str(caption).strip()[:2000]
+			p.caption = (changed.replace(link, LINK) if link else changed) or p.caption
 		p.status = "Approved"
 	elif decision == "skip":
 		p.status, p.error = "Skipped", "You skipped this one"
@@ -472,7 +486,7 @@ def _plan_post(plan, day, share_type: str | None, s) -> None:
 		"doctype": POST, "plan": plan.name, "user": plan.user, "status": "Planned", "share_type": share_type,
 		"scheduled_for": _to_system(R.local_moment(day, plan.post_time), plan), "content": content, "verse_of_the_day": vod,
 		"reference": item.get("reference") or "", "title": item.get("title") or "", "image_text": item.get("image_text") or "",
-		"caption": E.caption_for(item, plan.language or "en", plan.personal_line or "", s=s),
+		"caption": E.caption_for(item, plan.language or "en", plan.personal_line or "", s=s, link=LINK),
 	}).insert(ignore_permissions=True)
 
 
@@ -553,9 +567,10 @@ def _send() -> None:
 				p.db_set({"status": "Failed", "error": "No picture: the app didn't make it"})
 				_needs_you(plan, s.no_picture_body or "")
 				continue
-		captions = {a: R.fill(p.caption, {"link": s.app_link or ""}, limits.get(mine[a].get("platform")) or None) for a in chosen}
+		base = (p.caption or "").replace(LINK, "{link}")
+		captions = {a: R.fill(base, {"link": s.app_link or ""}, limits.get(mine[a].get("platform")) or None) for a in chosen}
 		try:
-			provider = S.post(p.caption, chosen, p.media_url, p.name, captions)
+			provider = S.post(R.fill(base, {"link": s.app_link or ""}), chosen, p.media_url, p.name, captions)
 		except S.ServiceError as e:
 			if get_datetime(p.scheduled_for) > now_datetime() - timedelta(hours=1):
 				continue  # try again next run, for up to an hour

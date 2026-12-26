@@ -67,7 +67,7 @@
    "fieldname": "app_link",
    "fieldtype": "Data",
    "label": "App Link",
-   "default": "https://truthofbible.org/app",
+   "default": "https://play.google.com/store/apps/details?id=in.bizzui.truthofbible",
    "description": "{link} in the words."
   },
   {

@@ -43,3 +43,4 @@ truth_of_bible.patches.v1_0.life_map_say
 truth_of_bible.patches.v1_0.life_era4
 truth_of_bible.patches.v1_0.life_era5
 truth_of_bible.patches.v1_0.life_eras_6_9
+truth_of_bible.patches.v1_0.share_link_placeholder
