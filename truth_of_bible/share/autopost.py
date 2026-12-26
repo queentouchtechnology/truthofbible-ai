@@ -121,6 +121,14 @@ def _next_post(plan):
 	return rows[0] if rows else None
 
 
+def _last_post(plan):
+	"""The latest post that went out in the last day, for "Posted today" on the Share tab card."""
+	rows = frappe.get_all(POST, filters={"plan": plan.name, "status": ["in", ["Posted", "Partly posted"]],
+										 "scheduled_for": [">=", now_datetime() - timedelta(hours=24)]},
+						  fields=["*"], order_by="scheduled_for desc", limit=1)
+	return rows[0] if rows else None
+
+
 def summary(user: str) -> dict:
 	"""For the Share tab card."""
 	s = E.settings()
@@ -130,9 +138,9 @@ def summary(user: str) -> dict:
 	plan = plan_of(user)
 	if not plan:
 		return {"available": True, "signed_in": True, "status": "Not started"}
-	nxt = _next_post(plan)
+	nxt, last = _next_post(plan), _last_post(plan)
 	return {"available": True, "signed_in": True, "status": plan.status, "plan": _plan_out(plan),
-			"next": _post_out(nxt, plan) if nxt else None,
+			"next": _post_out(nxt, plan) if nxt else None, "last": _post_out(last, plan) if last else None,
 			"posted": frappe.db.count(POST, {"plan": plan.name, "status": ["in", ["Posted", "Partly posted"]]}),
 			"accounts": len(R.load_list(plan.accounts)), "needs_you": plan.needs_you or None}
 
