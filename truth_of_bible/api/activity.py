@@ -46,6 +46,18 @@ def push(items, cursor: int = 0) -> dict:
 	items = json.loads(items) if isinstance(items, str) else items
 	if not isinstance(items, list) or len(items) > MAX_ITEMS:
 		frappe.throw(_("Please send at most {0} items at a time.").format(MAX_ITEMS))
+	for attempt in range(3):
+		try:
+			return _store(user, items)
+		except frappe.QueryDeadlockError:
+			# Several members' phones at the same moment: the database undid all of this one, so start it again.
+			frappe.db.rollback()
+			if attempt == 2:
+				raise
+			time.sleep(0.2 * (attempt + 1))
+
+
+def _store(user: str, items: list) -> dict:
 	now_ms = int(time.time() * 1000)
 
 	# One phone at a time for each member, so revisions never repeat or go missing.
