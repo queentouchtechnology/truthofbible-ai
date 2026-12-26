@@ -79,7 +79,8 @@ def push(items, cursor: int = 0) -> dict:
 				on duplicate key update modified = now(), kind = %(kind)s, title = %(title)s, description = %(description)s,
 					happened_at = %(at)s, book = %(book)s, chapter = %(chapter)s, verse = %(verse)s, ref = %(ref)s,
 					rev = %(rev)s, changed_ms = %(ms)s, deleted = 0, payload = %(extra)s""",
-				{**item, "name": name, "user": user, "at": _when(item["at_ms"]), "rev": rev, "ms": str(item["changed_ms"])},
+				# Frappe number columns can't be empty: 0 means no verse belongs to this row.
+				{**item, **{k: item[k] or 0 for k in ("book", "chapter", "verse")}, "name": name, "user": user, "at": _when(item["at_ms"]), "rev": rev, "ms": str(item["changed_ms"])},
 			)
 		stored_count += 1
 	return {"stored": stored_count, "rejected": rejected, "enabled": True}
