@@ -1,0 +1,171 @@
+{
+ "doctype": "DocType",
+ "name": "TOB Gate Settings",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 0,
+ "issingle": 1,
+ "editable_grid": 0,
+ "quick_entry": 0,
+ "track_changes": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "engine": "InnoDB",
+ "description": "Gate, the Bible game: version, maintenance, XP and prices.",
+ "field_order": [
+  "section_open",
+  "accounts",
+  "store_url",
+  "column_break_1",
+  "latest_version",
+  "oldest_version",
+  "update_message",
+  "section_closed",
+  "maintenance",
+  "maintenance_message",
+  "section_xp",
+  "story_xp",
+  "review_xp",
+  "fun_xp",
+  "pass_mark",
+  "column_break_2",
+  "task_most",
+  "play_day",
+  "day_most",
+  "section_prices",
+  "prices"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_open",
+   "fieldtype": "Section Break",
+   "label": "Gate (the Bible game)"
+  },
+  {
+   "fieldname": "accounts",
+   "fieldtype": "Check",
+   "label": "Accounts On",
+   "default": "1",
+   "description": "Players sign in with Google and use the same XP as in the app. Off: the game keeps everything on the phone."
+  },
+  {
+   "fieldname": "store_url",
+   "fieldtype": "Data",
+   "label": "Play Store Link"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "latest_version",
+   "fieldtype": "Data",
+   "label": "Newest Version",
+   "description": "Like 1.2.0. Older games show a small note that a new version is there."
+  },
+  {
+   "fieldname": "oldest_version",
+   "fieldtype": "Data",
+   "label": "Oldest Version Allowed",
+   "description": "Force update: games older than this must update before playing. Empty: nobody has to."
+  },
+  {
+   "fieldname": "update_message",
+   "fieldtype": "Small Text",
+   "label": "Update Message",
+   "default": "A new version of Gate is ready."
+  },
+  {
+   "fieldname": "section_closed",
+   "fieldtype": "Section Break",
+   "label": "Maintenance"
+  },
+  {
+   "fieldname": "maintenance",
+   "fieldtype": "Check",
+   "label": "Maintenance Now",
+   "description": "The game shows the message below and can't be played until this is off."
+  },
+  {
+   "fieldname": "maintenance_message",
+   "fieldtype": "Small Text",
+   "label": "Maintenance Message",
+   "default": "Gate is being improved. Please come back soon."
+  },
+  {
+   "fieldname": "section_xp",
+   "fieldtype": "Section Break",
+   "label": "XP"
+  },
+  {
+   "fieldname": "story_xp",
+   "fieldtype": "Int",
+   "label": "Bible Story Done",
+   "default": "100"
+  },
+  {
+   "fieldname": "review_xp",
+   "fieldtype": "Int",
+   "label": "Story Review Passed",
+   "default": "10"
+  },
+  {
+   "fieldname": "fun_xp",
+   "fieldtype": "Int",
+   "label": "New Thing Tried",
+   "default": "5"
+  },
+  {
+   "fieldname": "pass_mark",
+   "fieldtype": "Int",
+   "label": "Pass Mark (of 100)",
+   "default": "80",
+   "description": "From this many points on a Bible story is done."
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "task_most",
+   "fieldtype": "Int",
+   "label": "Most XP for One City Mission",
+   "default": "300"
+  },
+  {
+   "fieldname": "play_day",
+   "fieldtype": "Int",
+   "label": "Most XP a Day from Small Games",
+   "default": "150",
+   "description": "Fishing, races, basketball and so on."
+  },
+  {
+   "fieldname": "day_most",
+   "fieldtype": "Int",
+   "label": "Most XP a Day from Gate",
+   "default": "3000",
+   "description": "XP above it waits and is paid the next day. 0 = no limit."
+  },
+  {
+   "fieldname": "section_prices",
+   "fieldtype": "Section Break",
+   "label": "Prices"
+  },
+  {
+   "fieldname": "prices",
+   "fieldtype": "Code",
+   "label": "Prices",
+   "description": "One per line: name = price. For shops and houses: name = price, XP it brings every day. Keep the names; change only the numbers."
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1
+  }
+ ],
+ "links": [],
+ "modified": "2027-01-01 08:00:00.000000"
+}

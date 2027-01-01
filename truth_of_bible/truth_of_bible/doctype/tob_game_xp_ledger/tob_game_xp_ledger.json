@@ -16,6 +16,7 @@
  "field_order": [
   "user",
   "xp",
+  "spent",
   "source",
   "category",
   "column_break_title",
@@ -40,6 +41,13 @@
    "label": "XP",
    "reqd": 1,
    "in_list_view": 1
+  },
+  {
+   "fieldname": "spent",
+   "fieldtype": "Int",
+   "label": "XP Spent",
+   "default": "0",
+   "description": "Spent in Gate, the Bible game. Minus = given back, or brought in by the player's own shops."
   },
   {
    "fieldname": "source",
@@ -91,5 +99,6 @@
    "export": 1
   }
  ],
- "links": []
+ "links": [],
+ "modified": "2027-01-01 08:00:00.000000"
 }

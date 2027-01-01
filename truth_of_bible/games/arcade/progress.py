@@ -5,9 +5,9 @@ holds the editable rules, missions and settings.
 
 How it ties into the rest of the app:
 
-- XP lives in its own ledger (TOB Game XP Ledger) — it ranks players and
-  never buys anything, so it can be generous without touching the shop
-  economy.
+- XP lives in its own ledger (TOB Game XP Ledger) — it ranks players. It
+  buys things only inside Gate, the Bible game (gate/engine.py), never in
+  the shop; total_xp never gets less, spent XP is counted in spent_xp.
 - Reward points: playing a game earns the existing `play_game` rewards rule
   (rewards/engine.py, capped per day), and that rule also counts as an
   active day for the existing daily streak.

@@ -76,3 +76,16 @@ changed.
 - `openrouter`/`gemini`/`anthropic` provider classes aren't wired into
   `ai/bootstrap.py` yet — trivial to add (same pattern as `deepseek.py`)
   once there's a real account to configure.
+
+## Gate, the Bible game
+
+Gate is a Godot app of its own that uses this site's accounts and XP (`truth_of_bible/gate/`, `truth_of_bible/api/gate.py`).
+
+- **TOB Gate Settings** holds everything an admin changes: newest version, oldest version allowed (force update),
+  maintenance, XP amounts and prices.
+- XP earned in Gate is a row in TOB Game XP Ledger with the category `Gate game`. Spending never lowers the level: it is
+  counted in `TOB Game Profile.spent_xp`. `api.xp.get_progress` gives `xp` (all) and `xp_left` (to spend).
+- XP from Gate never becomes Faith Points and doesn't count for invite rewards.
+- Activity comes through `analytics.activity.record_batch` with one event, `gate_bible_game`; `data.action` says what.
+- "Continue with Google" opens the browser. It needs `google_clientid` and `google_clientsecret` in site_config.json, and
+  `https://<site>/api/method/truth_of_bible.api.gate.sign_in_done` in that web client's Authorized redirect URIs.

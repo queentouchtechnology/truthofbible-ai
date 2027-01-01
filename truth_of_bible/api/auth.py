@@ -39,6 +39,80 @@ def _token_is_for_this_app(access_token) -> bool:
 	return ok
 
 
+def member_from_google(data: dict) -> tuple[str | None, str | None]:
+	"""(the member's email, None) for a Google profile, made on the first sign-in; (None, why) when it can't be used.
+	The caller has already proven that the profile comes from Google."""
+	email = data.get("email")
+	if data.get("email_verified") in (False, "false", "False", 0):
+		return None, "Google email is not verified"
+	full_name = data.get("name")
+	picture = data.get("picture")
+
+	if not email:
+		return None, "Email not found"
+
+	if not full_name:
+		full_name = email.split("@")[0]
+
+	# ===============================
+	# CREATE USER
+	# ===============================
+
+	if not frappe.db.exists("User", email):
+		user = frappe.get_doc(
+			{
+				"doctype": "User",
+				"email": email,
+				"first_name": full_name,
+				"enabled": 1,
+				"user_type": "Website User",
+				"send_welcome_email": 0,
+			}
+		)
+		try:
+			user.insert(ignore_permissions=True)
+		except frappe.DuplicateEntryError:
+			# A second sign-in request (double tap, network retry) created the account a moment
+			# earlier — it exists now, so carry on and sign in.
+			frappe.db.rollback()
+		else:
+			for role in APP_MEMBER_ROLES:
+				user.append("roles", {"role": role})
+			user.save(ignore_permissions=True)
+
+	# ===============================
+	# SAVE PROFILE IMAGE
+	# only if null/google url
+	# ===============================
+
+	if picture:
+		try:
+			user_doc = frappe.get_doc("User", email)
+			existing_image = user_doc.user_image or ""
+			needs_update = (
+				not existing_image
+				or "googleusercontent.com" in existing_image
+				or existing_image.startswith("https://lh3.googleusercontent.com")
+			)
+
+			if needs_update:
+				image_response = requests.get(picture, timeout=20)
+				if image_response.status_code == 200:
+					file_doc = save_file(
+						fname=f"{email}_profile.jpg",
+						content=image_response.content,
+						dt="User",
+						dn=email,
+						is_private=0,
+					)
+					user_doc.user_image = file_doc.file_url
+					user_doc.save(ignore_permissions=True)
+		except Exception:
+			errors.log_error(frappe.get_traceback(), "Profile Image Error")
+
+	return email, None
+
+
 @frappe.whitelist(allow_guest=True)
 def google_login(access_token, referralCode=None):
 	# `referralCode` is accepted only so older app builds that still send it
@@ -61,73 +135,9 @@ def google_login(access_token, referralCode=None):
 		if not _token_is_for_this_app(access_token):
 			return {"status": "error", "message": "Invalid Google token"}
 
-		email = data.get("email")
-		if data.get("email_verified") in (False, "false", "False", 0):
-			return {"status": "error", "message": "Google email is not verified"}
-		full_name = data.get("name")
-		picture = data.get("picture")
-
-		if not email:
-			return {"status": "error", "message": "Email not found"}
-
-		if not full_name:
-			full_name = email.split("@")[0]
-
-		# ===============================
-		# CREATE USER
-		# ===============================
-
-		if not frappe.db.exists("User", email):
-			user = frappe.get_doc(
-				{
-					"doctype": "User",
-					"email": email,
-					"first_name": full_name,
-					"enabled": 1,
-					"user_type": "Website User",
-					"send_welcome_email": 0,
-				}
-			)
-			try:
-				user.insert(ignore_permissions=True)
-			except frappe.DuplicateEntryError:
-				# A second sign-in request (double tap, network retry) created the account a moment
-				# earlier — it exists now, so carry on and sign in.
-				frappe.db.rollback()
-			else:
-				for role in APP_MEMBER_ROLES:
-					user.append("roles", {"role": role})
-				user.save(ignore_permissions=True)
-
-		# ===============================
-		# SAVE PROFILE IMAGE
-		# only if null/google url
-		# ===============================
-
-		if picture:
-			try:
-				user_doc = frappe.get_doc("User", email)
-				existing_image = user_doc.user_image or ""
-				needs_update = (
-					not existing_image
-					or "googleusercontent.com" in existing_image
-					or existing_image.startswith("https://lh3.googleusercontent.com")
-				)
-
-				if needs_update:
-					image_response = requests.get(picture, timeout=20)
-					if image_response.status_code == 200:
-						file_doc = save_file(
-							fname=f"{email}_profile.jpg",
-							content=image_response.content,
-							dt="User",
-							dn=email,
-							is_private=0,
-						)
-						user_doc.user_image = file_doc.file_url
-						user_doc.save(ignore_permissions=True)
-			except Exception:
-				errors.log_error(frappe.get_traceback(), "Profile Image Error")
+		email, problem = member_from_google(data)
+		if problem:
+			return {"status": "error", "message": problem}
 
 		frappe.local.login_manager.login_as(email)
 

@@ -341,7 +341,7 @@ def quiz_xp(user: str, quiz_submission: str, percentage: float | None) -> int:
 def active_days(user: str) -> set:
 	rows = frappe.db.sql(
 		"""select distinct date(creation) from `tabTOB Game XP Ledger`
-		where user=%s and creation >= %s and coalesce(category,'') not in ('Missions','Badges')""",
+		where user=%s and creation >= %s and xp > 0 and coalesce(category,'') not in ('Missions','Badges')""",
 		(user, add_days(getdate(nowdate()), -400)),
 	)
 	return {getdate(r[0]) for r in rows}
@@ -453,7 +453,7 @@ def xp_by_category(user: str, days: int = 7) -> list[dict]:
 
 
 def history(user: str, category: str | None = None, limit: int = 50, offset: int = 0) -> list[dict]:
-	filters = {"user": user}
+	filters = {"user": user, "xp": [">", 0]}  # purchases in Gate are rows with 0 XP
 	if category:
 		filters["category"] = category
 	rows = frappe.get_all(
@@ -484,12 +484,12 @@ def review_scan(day=None) -> int:
 	day = getdate(day or add_days(nowdate(), -1))
 	start, end = str(day), str(add_days(day, 1))
 	rows = frappe.db.sql("""select user, sum(xp) xp, count(*) n from `tabTOB Game XP Ledger`
-		where creation >= %s and creation < %s and coalesce(category,'') not in ('Missions','Badges')
+		where creation >= %s and creation < %s and coalesce(category,'') not in ('Missions','Badges','Gate game','Gate shop')
 		group by user""", (start, end), as_dict=True)
 	made = 0
 	for r in rows:
 		busiest = int(frappe.db.sql("""select coalesce(max(c),0) from (select count(*) c from `tabTOB Game XP Ledger`
-			where user=%s and creation >= %s and creation < %s and coalesce(category,'') not in ('Missions','Badges')
+			where user=%s and creation >= %s and creation < %s and coalesce(category,'') not in ('Missions','Badges','Gate game','Gate shop')
 			group by date_format(creation, '%%Y-%%m-%%d %%H:%%i')) t""", (r.user, start, end))[0][0])
 		why = []
 		if int(r.xp or 0) > cfg["review_xp_per_day"]:
