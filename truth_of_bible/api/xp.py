@@ -39,6 +39,7 @@ def get_progress(country: str | None = None, language: str | None = None):
 	locked = sorted((b for b in badges if not b["earned"]), key=lambda b: -(b["progress"] / max(1, b["target"])))
 	return {
 		"xp": total,
+		"xp_left": max(0, total - (profile.get("spent_xp") or 0)),  # what was spent in Gate is gone here too
 		"level": (level := progress.level_info(total, language or "en")),
 		"levels": progress.levels(language or "en", level["level"]),
 		"xp_today": progress.xp_today(user),

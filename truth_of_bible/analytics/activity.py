@@ -89,6 +89,8 @@ _ALLOWED_EVENTS = {
 	"verse_read_chapter",
 	"verse_feature_opened",
 	"verse_wallpapers_opened",
+	# Gate, the Bible game: one event for everything, `data.action` says what (api/gate.py).
+	"gate_bible_game",
 }
 
 _MAX_BATCH_SIZE = 100

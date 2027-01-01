@@ -152,6 +152,8 @@ after_migrate = [
 	"truth_of_bible.share.engine.seed",
 	# Walk with Jesus: zips truth_of_bible/life/bundle into a public file when it changed (TOB Life Settings).
 	"truth_of_bible.life.engine.sync_bundle",
+	# Gate, the Bible game: fills an empty TOB Gate Settings once.
+	"truth_of_bible.gate.engine.seed",
 ]
 
 # Bible Battle's only background-job-shaped mechanism: a cron backstop for

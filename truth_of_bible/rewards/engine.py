@@ -148,7 +148,7 @@ def _active_days(user: str) -> set:
 		(user, _STREAK_REASONS, since),
 	)
 	xp_rows = frappe.db.sql(
-		"""select distinct date(creation) from `tabTOB Game XP Ledger` where user=%s and xp > 0 and creation >= %s""",
+		"""select distinct date(creation) from `tabTOB Game XP Ledger` where user=%s and xp > 0 and creation >= %s and coalesce(category, '') != 'Gate game'""",
 		(user, since),
 	)
 	return {getdate(r[0]) for r in rows} | {getdate(r[0]) for r in xp_rows}
@@ -690,7 +690,7 @@ def _settle_referral(user: str) -> int:
 	# throwaway accounts can't farm invites.
 	active_days = frappe.db.sql(
 		"""select count(distinct date(creation)) from `tabTOB Game XP Ledger`
-		where user=%s and xp > 0 and coalesce(source, '') != 'daily_checkin'""",
+		where user=%s and xp > 0 and coalesce(source, '') != 'daily_checkin' and coalesce(category, '') != 'Gate game'""",
 		user,
 	)[0][0]
 	if int(active_days or 0) < max(1, c["referee_min_days"]):
@@ -792,7 +792,8 @@ def referral_overview(user: str) -> dict:
 
 def _xp_today(user: str) -> int:
 	return int(frappe.db.sql(
-		"select coalesce(sum(xp), 0) from `tabTOB Game XP Ledger` where user=%s and creation >= %s", (user, _today())
+		"""select coalesce(sum(xp), 0) from `tabTOB Game XP Ledger` where user=%s and creation >= %s
+		and coalesce(category, '') != 'Gate game'""", (user, _today())
 	)[0][0] or 0)
 
 
