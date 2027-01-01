@@ -9,7 +9,10 @@ Signing in: the game has no Google library, so "Continue with Google" opens the 
 5. sign_in_check   the game, which asked every two seconds with its secret, gets the member's own API key, like the app.
 
 Needs google_clientid / google_clientsecret in site_config.json (the web client that social/google_oauth.py uses) and
-<site>/api/method/truth_of_bible.api.gate.sign_in_done in that client's "Authorized redirect URIs"."""
+<address>/api/method/truth_of_bible.api.gate.sign_in_done in that client's "Authorized redirect URIs".
+<address> is gate_web_url of site_config.json (https://gate.truthofbible.org), another name of this same site. The Truth of
+Bible app opens every link of learn.truthofbible.org itself, so there these pages would never reach the browser.
+Without gate_web_url it is the address of the site."""
 
 import hashlib
 import secrets
@@ -82,8 +85,15 @@ def _drop(kind: str, secret: str) -> None:
 	frappe.cache().delete_value(_key(kind, secret))
 
 
+def _web(page: str) -> str:
+	"""The address of a page for the browser. All of them are on one host, see the top of this file."""
+	path = f"/api/method/truth_of_bible.api.gate.{page}"
+	host = str(frappe.get_site_config().get("gate_web_url") or "").strip().rstrip("/")
+	return host + path if host else get_url(path)
+
+
 def _redirect_uri() -> str:
-	return get_url("/api/method/truth_of_bible.api.gate.sign_in_done")
+	return _web("sign_in_done")
 
 
 def _page(title: str, words: str, good: bool = False, button: tuple | None = None) -> None:
@@ -106,7 +116,7 @@ def sign_in_start() -> dict:
 	_put("code", code, {"user": None, "digits": digits})
 	_put("ticket", ticket, {"code": code, "digits": digits})
 	return {"status": "open", "code": code, "digits": digits, "seconds": _TTL,
-			"url": get_url(f"/api/method/truth_of_bible.api.gate.sign_in?t={ticket}")}
+			"url": _web(f"sign_in?t={ticket}")}
 
 
 @frappe.whitelist(allow_guest=True, methods=["GET"])
@@ -159,7 +169,7 @@ def sign_in_done(code: str = "", state: str = "", error: str = "", **_more):
 	_page(_("Is this your game?"),
 		  _("Gate on your phone must show the number {0}. If it shows another number, or if somebody sent you this link, close this page.").format(
 			  f"<br><b style='font-size:44px'>{ticket['digits']}</b><br>") + f"<br><br>{escape_html(user)}",
-		  True, (_("Yes, sign in to Gate"), get_url(f"/api/method/truth_of_bible.api.gate.sign_in_yes?y={yes}")))
+		  True, (_("Yes, sign in to Gate"), _web(f"sign_in_yes?y={yes}")))
 
 
 @frappe.whitelist(allow_guest=True, methods=["GET"])

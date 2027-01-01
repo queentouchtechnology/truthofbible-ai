@@ -88,4 +88,6 @@ Gate is a Godot app of its own that uses this site's accounts and XP (`truth_of_
 - XP from Gate never becomes Faith Points and doesn't count for invite rewards.
 - Activity comes through `analytics.activity.record_batch` with one event, `gate_bible_game`; `data.action` says what.
 - "Continue with Google" opens the browser. It needs `google_clientid` and `google_clientsecret` in site_config.json, and
-  `https://<site>/api/method/truth_of_bible.api.gate.sign_in_done` in that web client's Authorized redirect URIs.
+  `https://gate.truthofbible.org/api/method/truth_of_bible.api.gate.sign_in_done` in that web client's Authorized
+  redirect URIs. `gate_web_url` in site_config.json must be `https://gate.truthofbible.org`: the Truth of Bible app opens
+  every link of learn.truthofbible.org itself, so the sign-in pages need another address of the same site.
