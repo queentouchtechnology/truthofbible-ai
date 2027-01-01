@@ -25,6 +25,7 @@ from truth_of_bible import errors
 from truth_of_bible.gate import engine
 
 _TTL = 600
+# The limits are per internet address, and a mobile network has many phones behind one: they only stop floods.
 _AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth"
 _TOKEN_URL = "https://oauth2.googleapis.com/token"
 _PROFILE_URL = "https://www.googleapis.com/oauth2/v3/userinfo"
@@ -45,19 +46,19 @@ def start(version: str = "") -> dict:
 
 
 @frappe.whitelist(methods=["POST"])
-@rate_limit(limit=600, seconds=3600)
+@rate_limit(limit=6000, seconds=3600)
 def sync(earned=None, save=None, rev: int = 0) -> dict:
 	return engine.sync(_user(), earned, save, cint(rev))
 
 
 @frappe.whitelist(methods=["POST"])
-@rate_limit(limit=600, seconds=3600)
+@rate_limit(limit=6000, seconds=3600)
 def buy(thing: str, ref: str) -> dict:
 	return engine.buy(_user(), str(thing), str(ref))
 
 
 @frappe.whitelist(methods=["POST"])
-@rate_limit(limit=600, seconds=3600)
+@rate_limit(limit=6000, seconds=3600)
 def give_back(ref: str) -> dict:
 	return engine.give_back(_user(), str(ref))
 
@@ -95,7 +96,7 @@ def _old_link() -> None:
 
 
 @frappe.whitelist(allow_guest=True, methods=["POST"])
-@rate_limit(limit=30, seconds=600)
+@rate_limit(limit=300, seconds=600)
 def sign_in_start() -> dict:
 	conf = frappe.get_site_config()
 	if not conf.get("google_clientid") or not conf.get("google_clientsecret"):
@@ -109,7 +110,7 @@ def sign_in_start() -> dict:
 
 
 @frappe.whitelist(allow_guest=True, methods=["GET"])
-@rate_limit(limit=60, seconds=600)
+@rate_limit(limit=600, seconds=600)
 def sign_in(t: str = ""):
 	if not _get("ticket", t):
 		return _old_link()
@@ -131,7 +132,7 @@ def _google_profile(code: str) -> dict:
 
 
 @frappe.whitelist(allow_guest=True, methods=["GET"])
-@rate_limit(limit=60, seconds=600)
+@rate_limit(limit=600, seconds=600)
 def sign_in_done(code: str = "", state: str = "", error: str = "", **_more):
 	ticket = _get("ticket", state)
 	if not ticket:
@@ -162,7 +163,7 @@ def sign_in_done(code: str = "", state: str = "", error: str = "", **_more):
 
 
 @frappe.whitelist(allow_guest=True, methods=["GET"])
-@rate_limit(limit=60, seconds=600)
+@rate_limit(limit=600, seconds=600)
 def sign_in_yes(y: str = ""):
 	ok = _get("yes", y)
 	if not ok or not _get("code", ok["code"]):
@@ -173,7 +174,7 @@ def sign_in_yes(y: str = ""):
 
 
 @frappe.whitelist(allow_guest=True, methods=["POST"])
-@rate_limit(limit=600, seconds=600)
+@rate_limit(limit=12000, seconds=600)
 def sign_in_check(code: str = "") -> dict:
 	found = _get("code", code)
 	if not found:
