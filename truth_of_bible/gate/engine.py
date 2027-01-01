@@ -81,6 +81,7 @@ def _today(user: str, source: str | None = None) -> int:
 def _earn(user: str, earned: list, cfg: dict) -> list:
 	"""Pays what the player earned. Returns the keys the phone should send again tomorrow (the day's most is reached)."""
 	later, paid = [], 0
+	known = lambda item: frappe.db.exists(LEDGER, {"user": user, "dedupe_key": "gate:" + item["key"]})
 	today, play = _today(user), _today(user, "gate_play")
 	for raw in earned[:MAX_EARNED]:
 		item = rules.clean_earned(raw)
@@ -88,9 +89,11 @@ def _earn(user: str, earned: list, cfg: dict) -> list:
 			continue
 		amount = rules.worth(item, cfg, play)
 		if amount <= 0:
+			if item["key"].startswith("play:") and item["xp"] > 0 and not known(item):  # today's most is reached: it waits
+				later.append(item["key"])
 			continue
 		if cfg["day_most"] and today + amount > cfg["day_most"]:
-			if not frappe.db.exists(LEDGER, {"user": user, "dedupe_key": "gate:" + item["key"]}):
+			if not known(item):
 				later.append(item["key"])
 			continue
 		kind = item["key"].split(":", 1)[0]
