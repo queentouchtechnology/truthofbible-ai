@@ -3,10 +3,9 @@
 The app used to ship the Administrator API key and do everything (signup,
 password reset, every read) as Administrator. These methods replace that:
 
-- Every signed-in user gets THEIR OWN API key/secret (created on first use,
-  returned at login), so Frappe enforces that user's own roles and
-  permissions on every request — the same model `community_sso` already uses
-  for Discourse.
+- Every sign-in gets ITS OWN secret under that user's API key (returned once,
+  at login), so Frappe enforces that user's own roles and permissions on
+  every request and phones never sign each other out — see device_auth.py.
 - The steps that genuinely need elevated rights before login (signup, OTP,
   password reset) happen here, server-side, with fixed roles, rate limits
   and the OTP checked in the same request that changes the password.
@@ -20,9 +19,10 @@ import secrets
 import frappe
 from frappe import _
 from frappe.rate_limiter import rate_limit
+from frappe.sessions import clear_sessions
 from frappe.utils import add_to_date, cint, get_datetime, now_datetime, validate_email_address
-from frappe.utils.password import get_decrypted_password, set_encrypted_password, update_password
-from truth_of_bible import errors
+from frappe.utils.password import remove_encrypted_password, update_password
+from truth_of_bible import device_auth, errors
 
 # Roles every self-registered app member gets (was chosen by the app itself;
 # same as Google sign-up). Not Blogger (a desk role) and not Customer (the
@@ -45,41 +45,37 @@ _CHANNELS = ("email", "whatsapp")
 
 
 def _credentials(user: str) -> dict:
-	"""This user's own API key/secret, created on first use. Reuses an
-	existing pair so signing in on a second device doesn't sign out the
-	first (rotating the secret would)."""
+	"""A new secret for the phone signing in. Other phones keep theirs.
+
+	Doesn't touch the User's own api_secret: newer Frappe keeps only a hash of
+	it, so it can't be handed out a second time. Phones that signed in before
+	sign-ins had their own secret still use it, and it keeps working."""
 	if user in ("Guest", "Administrator"):
 		frappe.throw(_("Not permitted"), frappe.PermissionError)
 	if not frappe.db.get_value("User", user, "enabled"):
 		frappe.throw(_("This account is disabled"), frappe.AuthenticationError)
 
 	api_key = frappe.db.get_value("User", user, "api_key")
-	api_secret = (
-		get_decrypted_password("User", user, "api_secret", raise_exception=False) if api_key else None
-	)
-	if not api_key or not api_secret:
-		api_key = api_key or frappe.generate_hash(length=15)
-		api_secret = frappe.generate_hash(length=15)
-		set_encrypted_password("User", user, api_secret, "api_secret")
-		# The column must hold the masked placeholder (as Frappe's own
-		# generate_keys leaves it): an EMPTY Password field makes the next
-		# save of this User (profile edit, role change, ...) delete the
-		# stored secret, which silently breaks the member's key.
-		frappe.db.set_value(
-			"User", user, {"api_key": api_key, "api_secret": "*" * len(api_secret)}, update_modified=False
-		)
+	if not api_key:
+		api_key = frappe.generate_hash(length=15)
+		frappe.db.set_value("User", user, "api_key", api_key, update_modified=False)
+	return _as_credentials(api_key, device_auth.create(user))
+
+
+def _as_credentials(api_key: str, api_secret: str) -> dict:
 	return {"api_key": api_key, "api_secret": api_secret, "auth": f"token {api_key}:{api_secret}"}
 
 
-def _rotate_secret(user: str) -> None:
-	"""Give the member a new API secret: every phone still using the old one
-	is signed out on its next request (a stolen or leaked key stops working).
-	The api_key stays, so the key id seen in logs is unchanged."""
-	if not frappe.db.get_value("User", user, "api_key"):
-		return
-	secret = frappe.generate_hash(length=15)
-	set_encrypted_password("User", user, secret, "api_secret")
-	frappe.db.set_value("User", user, "api_secret", "*" * len(secret), update_modified=False)
+def _sign_out_everywhere(user: str) -> None:
+	"""Ends every sign-in of this member: each phone's secret, the User's own
+	API secret (phones from before per-phone secrets, and any stolen copy), and
+	login cookies, which could otherwise fetch a new key from `get_credentials`.
+	Only the browser session making this request, if any, is kept. The api_key
+	stays, so the key id seen in logs is unchanged."""
+	device_auth.revoke_all(user)
+	remove_encrypted_password("User", user, "api_secret")
+	frappe.db.set_value("User", user, "api_secret", "", update_modified=False)
+	clear_sessions(user, keep_current=True, force=True)
 
 
 def _profile(user: str) -> dict:
@@ -119,8 +115,13 @@ def login(usr: str, pwd: str) -> dict:
 @frappe.whitelist(methods=["POST"])
 def get_credentials() -> dict:
 	"""For a user who is already signed in (session cookie from an older app
-	build): hand out their own key so the app can stop using the session."""
-	return signed_in_payload(frappe.session.user)
+	build): hand out their own key so the app can stop using the session.
+	A phone that already has its own secret gets the same one back."""
+	user = frappe.session.user
+	current = device_auth.current(user)
+	if current:
+		return {**_profile(user), **_as_credentials(*current)}
+	return signed_in_payload(user)
 
 
 # --------------------------------------------------------------------- signup
@@ -362,7 +363,7 @@ def reset_password(reset_token: str, new_password: str) -> dict:
 	update_password(user, new_password)
 	# A reset usually means the account may be in someone else's hands: sign
 	# every phone out (they sign in again with the new password).
-	_rotate_secret(user)
+	_sign_out_everywhere(user)
 	return {"status": "success", "message": _("Password updated")}
 
 
@@ -376,20 +377,20 @@ def change_password(new_password: str) -> dict:
 	if not new_password or len(new_password) < 8:
 		frappe.throw(_("Password must be at least 8 characters"))
 	update_password(user, new_password)
-	# Other phones are signed out; this one gets the new key in the reply.
-	_rotate_secret(user)
+	# Other phones are signed out; this one gets a new key in the reply.
+	_sign_out_everywhere(user)
 	return {**signed_in_payload(user), "status": "success", "message": _("Password updated")}
 
 
 @frappe.whitelist(methods=["POST"])
 @rate_limit(limit=5, seconds=600)
 def sign_out_other_devices(fcm_token: str = "") -> dict:
-	"""Signs the member out on every other phone (new API secret; this phone
-	gets it in the reply) and stops pushes to those phones."""
+	"""Signs the member out on every other phone and browser (this phone gets a
+	new secret in the reply) and stops pushes to those phones."""
 	user = frappe.session.user
 	if user in ("Guest", "Administrator"):
 		frappe.throw(_("Not permitted"), frappe.PermissionError)
-	_rotate_secret(user)
+	_sign_out_everywhere(user)
 	keep = (fcm_token or "").strip()
 	filters = {"user": user}
 	if keep:

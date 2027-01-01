@@ -33,6 +33,9 @@ required_apps = ["lms"]
 # single-default enforcement, registered below via doc_events.
 fixtures = ["Custom Field"]
 
+# App sign-ins: each phone has its own secret — see device_auth.py.
+auth_hooks = ["truth_of_bible.device_auth.authenticate"]
+
 doc_events = {
 	# Every Error Log entry also goes to QTT's GlitchTip — see errors.forward_to_glitchtip.
 	"Error Log": {
@@ -68,6 +71,7 @@ doc_events = {
 			"truth_of_bible.truth_of_bible.doctype.tob_saved_item.tob_saved_item.remove_for_user",
 			"truth_of_bible.truth_of_bible.doctype.tob_activity_log.tob_activity_log.remove_for_user",
 			"truth_of_bible.health.api.remove_for_user",
+			"truth_of_bible.truth_of_bible.doctype.tob_app_sign_in.tob_app_sign_in.remove_for_user",
 		],
 	},
 	"LMS Enrollment": {

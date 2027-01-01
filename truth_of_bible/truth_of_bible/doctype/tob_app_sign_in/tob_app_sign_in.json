@@ -1,0 +1,63 @@
+{
+ "doctype": "DocType",
+ "name": "TOB App Sign-in",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 0,
+ "issingle": 0,
+ "quick_entry": 0,
+ "track_changes": 0,
+ "autoname": "hash",
+ "naming_rule": "Random",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "engine": "InnoDB",
+ "description": "One row per app sign-in, written by truth_of_bible.device_auth. Each phone has its own secret and only its hash is kept here, so it can't be read back. Deleting a row signs that one phone out.",
+ "field_order": [
+  "user",
+  "last_used",
+  "secret_hash"
+ ],
+ "fields": [
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "Member",
+   "read_only": 1,
+   "options": "User",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "last_used",
+   "fieldtype": "Datetime",
+   "label": "Last used",
+   "read_only": 1,
+   "in_list_view": 1,
+   "description": "Updated at most once a day."
+  },
+  {
+   "fieldname": "secret_hash",
+   "fieldtype": "Data",
+   "label": "Secret hash",
+   "read_only": 1,
+   "length": 64,
+   "reqd": 1,
+   "hidden": 1,
+   "print_hide": 1,
+   "report_hide": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "delete": 1,
+   "report": 1
+  }
+ ],
+ "links": [],
+ "modified": "2027-01-01 12:00:00.000000"
+}
