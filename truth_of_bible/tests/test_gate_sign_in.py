@@ -1,4 +1,5 @@
-"""Gate, the Bible game: every page of "Continue with Google" is on the address of the game (no site needed)."""
+"""Gate, the Bible game: "Continue with Google" inside the game, and in the browser with every page on the address of the
+game (no site needed)."""
 
 import importlib
 import sys
@@ -75,6 +76,38 @@ class SignInPages(unittest.TestCase):
 	def test_without_the_setting_they_are_on_the_site(self):
 		del self.conf["gate_web_url"]
 		self.walk(LEARN)
+
+	def app(self, profile=None, wrong=None):
+		"""sign_in_app, with what Google's library says about the token."""
+		names = ("google", "google.auth", "google.auth.exceptions", "google.auth.transport",
+				 "google.auth.transport.requests", "google.oauth2")
+		fakes = {n: types.ModuleType(n) for n in names}
+		fakes["google.auth.exceptions"].GoogleAuthError = type("GoogleAuthError", (Exception,), {})
+		fakes["google.auth.transport.requests"].Request = mock.Mock
+		self.verify = mock.Mock(return_value=profile, side_effect=wrong)
+		fakes["google.oauth2"].id_token = types.SimpleNamespace(verify_oauth2_token=self.verify)
+		with mock.patch.dict(sys.modules, fakes):
+			return self.gate.sign_in_app("token")
+
+	def test_the_list_of_accounts_signs_in(self):
+		a = self.app({"email": "a@example.org", "email_verified": True})
+		self.assertEqual(a, {"status": "ready", "user": "a@example.org", "name": "A", "auth": "key"})
+		self.assertEqual(self.verify.call_args.args[2], "cid")        # only tokens made for our own client
+
+	def test_a_wrong_token_gets_no_key(self):
+		self.assertEqual(self.app(wrong=ValueError("Token has wrong audience")), {"status": "browser"})
+		self.assertEqual(self.gate.sign_in_app(""), {"status": "browser"})
+
+	def test_accounts_that_cannot_be_used(self):
+		self.assertEqual(self.app({"email": "a@example.org", "email_verified": False}), {"status": "refused"})
+		self.assertEqual(self.app({"email": "a@example.org"}), {"status": "refused"})
+		self.frappe.db.get_value = lambda *a: 0
+		self.assertEqual(self.app({"email": "a@example.org", "email_verified": True}), {"status": "refused"})
+
+	def test_without_a_client_id_it_is_off(self):
+		del self.conf["google_clientid"]
+		self.assertEqual(self.app({"email": "a@example.org", "email_verified": True}), {"status": "off"})
+		self.verify.assert_not_called()
 
 
 if __name__ == "__main__":

@@ -1,6 +1,7 @@
 """Gate, the Bible game (a Godot app of its own). See gate/engine.py for XP, purchases and progress.
 
-Signing in: the game has no Google library, so "Continue with Google" opens the phone's browser, as Google wants it.
+Signing in: on Android the game shows Google's own list of accounts and sends the ID token it got to sign_in_app.
+Where that is not possible, "Continue with Google" opens the phone's browser:
 1. sign_in_start   the game gets a secret `code` for itself, a page to open, and two digits to show.
 2. sign_in         that page sends the browser on to Google.
 3. sign_in_done    Google sends it back; the page shows the same two digits and asks "Is this your game?". Without that
@@ -117,6 +118,40 @@ def sign_in_start() -> dict:
 	_put("ticket", ticket, {"code": code, "digits": digits})
 	return {"status": "open", "code": code, "digits": digits, "seconds": _TTL,
 			"url": _web(f"sign_in?t={ticket}")}
+
+
+def _token_profile(token: str) -> dict | None:
+	"""Who an ID token from Google's list of accounts belongs to. None when Google did not make it for our web client."""
+	from google.auth.exceptions import GoogleAuthError
+	from google.auth.transport.requests import Request
+	from google.oauth2 import id_token
+
+	try:
+		return id_token.verify_oauth2_token(token, Request(), frappe.get_site_config().get("google_clientid"))
+	except (ValueError, GoogleAuthError):
+		errors.log_error(title="Gate: Google ID token refused", message=frappe.get_traceback())
+		return None
+
+
+@frappe.whitelist(allow_guest=True, methods=["POST"])
+@rate_limit(limit=300, seconds=600)
+def sign_in_app(token: str = "") -> dict:
+	"""ready: the member's own API key. refused: this account can't be used. browser: try it with the browser."""
+	if not frappe.get_site_config().get("google_clientid"):      # without it every token of Google would be good
+		return {"status": "off"}
+	profile = _token_profile(str(token)) if token else None
+	if not profile:
+		return {"status": "browser"}
+	from truth_of_bible.api.app_auth import signed_in_payload
+	from truth_of_bible.api.auth import member_from_google
+
+	if profile.get("email_verified") is not True:
+		return {"status": "refused"}
+	user, problem = member_from_google(profile)
+	if problem or user == "Administrator" or not frappe.db.get_value("User", user, "enabled"):
+		return {"status": "refused"}
+	p = signed_in_payload(user)
+	return {"status": "ready", "user": p["user_id"], "name": p["full_name"], "auth": p["auth"]}
 
 
 @frappe.whitelist(allow_guest=True, methods=["GET"])
