@@ -85,6 +85,7 @@ Gate is a Godot app of its own that uses this site's accounts and XP (`truth_of_
   maintenance, XP amounts and prices.
 - XP earned in Gate is a row in TOB Game XP Ledger with the category `Gate game`. Spending never lowers the level: it is
   counted in `TOB Game Profile.spent_xp`. `api.xp.get_progress` gives `xp` (all) and `xp_left` (to spend).
+- Report **Gate XP History** (System Manager): what players spent in Gate, what came back and the XP left after it. Read only.
 - XP from Gate never becomes Faith Points and doesn't count for invite rewards.
 - Activity comes through `analytics.activity.record_batch` with one event, `gate_bible_game`; `data.action` says what.
 - "Continue with Google" opens the browser. It needs `google_clientid` and `google_clientsecret` in site_config.json, and
