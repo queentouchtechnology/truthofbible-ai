@@ -1,0 +1,147 @@
+{
+ "doctype": "DocType",
+ "name": "TOB Gate Line",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 1,
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "description": "One bus or tram line of the city in Gate.",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "field_order": [
+  "active",
+  "kind",
+  "line_name",
+  "colour",
+  "way",
+  "section_stops",
+  "stop_1",
+  "stop_2",
+  "stop_3",
+  "stop_4",
+  "stop_5",
+  "column_break_1",
+  "stop_6",
+  "stop_7",
+  "stop_8",
+  "stop_9",
+  "stop_10"
+ ],
+ "fields": [
+  {
+   "fieldname": "active",
+   "fieldtype": "Check",
+   "label": "Runs",
+   "in_list_view": 1,
+   "columns": 1,
+   "default": "1"
+  },
+  {
+   "fieldname": "kind",
+   "fieldtype": "Select",
+   "label": "Kind",
+   "in_list_view": 1,
+   "columns": 1,
+   "options": "Bus\nTram",
+   "default": "Bus",
+   "reqd": 1
+  },
+  {
+   "fieldname": "line_name",
+   "fieldtype": "Data",
+   "label": "Name",
+   "in_list_view": 1,
+   "columns": 2,
+   "reqd": 1
+  },
+  {
+   "fieldname": "colour",
+   "fieldtype": "Color",
+   "label": "Colour",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "way",
+   "fieldtype": "Small Text",
+   "label": "Stops in This Order",
+   "in_list_view": 1,
+   "columns": 4,
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_stops",
+   "fieldtype": "Section Break",
+   "label": "Stops",
+   "description": "Choose the stops in the right order. The bus drives back the same way. When the last stop is the first one again, the line is a ring."
+  },
+  {
+   "fieldname": "stop_1",
+   "fieldtype": "Select",
+   "label": "Stop 1",
+   "options": "\nAirfield\nAnimal park\nArmy base\nBeach\nCity park\nDamascus Gate\nDormition Abbey\nFire station\nFuel station\nGethsemane\nHospital\nJaffa Gate\nMarket\nMount of Olives\nMuseum\nParliament\nSchool\nStadium\nSynagogue\nThird Temple\nTrain station\nUniversity\nWindmill\nWorkshops"
+  },
+  {
+   "fieldname": "stop_2",
+   "fieldtype": "Select",
+   "label": "Stop 2",
+   "options": "\nAirfield\nAnimal park\nArmy base\nBeach\nCity park\nDamascus Gate\nDormition Abbey\nFire station\nFuel station\nGethsemane\nHospital\nJaffa Gate\nMarket\nMount of Olives\nMuseum\nParliament\nSchool\nStadium\nSynagogue\nThird Temple\nTrain station\nUniversity\nWindmill\nWorkshops"
+  },
+  {
+   "fieldname": "stop_3",
+   "fieldtype": "Select",
+   "label": "Stop 3",
+   "options": "\nAirfield\nAnimal park\nArmy base\nBeach\nCity park\nDamascus Gate\nDormition Abbey\nFire station\nFuel station\nGethsemane\nHospital\nJaffa Gate\nMarket\nMount of Olives\nMuseum\nParliament\nSchool\nStadium\nSynagogue\nThird Temple\nTrain station\nUniversity\nWindmill\nWorkshops"
+  },
+  {
+   "fieldname": "stop_4",
+   "fieldtype": "Select",
+   "label": "Stop 4",
+   "options": "\nAirfield\nAnimal park\nArmy base\nBeach\nCity park\nDamascus Gate\nDormition Abbey\nFire station\nFuel station\nGethsemane\nHospital\nJaffa Gate\nMarket\nMount of Olives\nMuseum\nParliament\nSchool\nStadium\nSynagogue\nThird Temple\nTrain station\nUniversity\nWindmill\nWorkshops"
+  },
+  {
+   "fieldname": "stop_5",
+   "fieldtype": "Select",
+   "label": "Stop 5",
+   "options": "\nAirfield\nAnimal park\nArmy base\nBeach\nCity park\nDamascus Gate\nDormition Abbey\nFire station\nFuel station\nGethsemane\nHospital\nJaffa Gate\nMarket\nMount of Olives\nMuseum\nParliament\nSchool\nStadium\nSynagogue\nThird Temple\nTrain station\nUniversity\nWindmill\nWorkshops"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "stop_6",
+   "fieldtype": "Select",
+   "label": "Stop 6",
+   "options": "\nAirfield\nAnimal park\nArmy base\nBeach\nCity park\nDamascus Gate\nDormition Abbey\nFire station\nFuel station\nGethsemane\nHospital\nJaffa Gate\nMarket\nMount of Olives\nMuseum\nParliament\nSchool\nStadium\nSynagogue\nThird Temple\nTrain station\nUniversity\nWindmill\nWorkshops"
+  },
+  {
+   "fieldname": "stop_7",
+   "fieldtype": "Select",
+   "label": "Stop 7",
+   "options": "\nAirfield\nAnimal park\nArmy base\nBeach\nCity park\nDamascus Gate\nDormition Abbey\nFire station\nFuel station\nGethsemane\nHospital\nJaffa Gate\nMarket\nMount of Olives\nMuseum\nParliament\nSchool\nStadium\nSynagogue\nThird Temple\nTrain station\nUniversity\nWindmill\nWorkshops"
+  },
+  {
+   "fieldname": "stop_8",
+   "fieldtype": "Select",
+   "label": "Stop 8",
+   "options": "\nAirfield\nAnimal park\nArmy base\nBeach\nCity park\nDamascus Gate\nDormition Abbey\nFire station\nFuel station\nGethsemane\nHospital\nJaffa Gate\nMarket\nMount of Olives\nMuseum\nParliament\nSchool\nStadium\nSynagogue\nThird Temple\nTrain station\nUniversity\nWindmill\nWorkshops"
+  },
+  {
+   "fieldname": "stop_9",
+   "fieldtype": "Select",
+   "label": "Stop 9",
+   "options": "\nAirfield\nAnimal park\nArmy base\nBeach\nCity park\nDamascus Gate\nDormition Abbey\nFire station\nFuel station\nGethsemane\nHospital\nJaffa Gate\nMarket\nMount of Olives\nMuseum\nParliament\nSchool\nStadium\nSynagogue\nThird Temple\nTrain station\nUniversity\nWindmill\nWorkshops"
+  },
+  {
+   "fieldname": "stop_10",
+   "fieldtype": "Select",
+   "label": "Stop 10",
+   "options": "\nAirfield\nAnimal park\nArmy base\nBeach\nCity park\nDamascus Gate\nDormition Abbey\nFire station\nFuel station\nGethsemane\nHospital\nJaffa Gate\nMarket\nMount of Olives\nMuseum\nParliament\nSchool\nStadium\nSynagogue\nThird Temple\nTrain station\nUniversity\nWindmill\nWorkshops"
+  }
+ ],
+ "permissions": [],
+ "links": [],
+ "modified": "2027-01-02 17:00:00.000000"
+}

@@ -18,8 +18,9 @@ from frappe.utils import cint, nowdate
 
 from truth_of_bible import errors
 from truth_of_bible.games.arcade import progress
-from truth_of_bible.gate import rules
+from truth_of_bible.gate import city, rules
 from truth_of_bible.gate.defaults import NAMES, PRICES
+from truth_of_bible.gate.missions import MISSIONS
 
 SETTINGS = "TOB Gate Settings"
 LEDGER = "TOB Game XP Ledger"
@@ -44,11 +45,88 @@ def seed() -> None:
 		errors.log_error(title="Gate: seeding settings failed", message=frappe.get_traceback())
 
 
+def seed_city() -> None:
+	"""after_migrate: fills the tables once, also on a site where the other settings are long in use, and adds what a new
+	version of the game brings. Never changes what an admin has saved."""
+	try:
+		s = frappe.get_single(SETTINGS)
+		changed = False
+		if not cint(s.get("city_ready")):
+			for f in s.meta.fields:
+				if f.default and f.fieldname in (*city.RIDES, *city.NUMBERS, *city.LIFE) and not s.get(f.fieldname):
+					s.set(f.fieldname, f.default)
+			for kind, name, colour, stops in city.LINES if not s.get("city_lines") else ():
+				s.append("city_lines", {"active": 1, "kind": kind, "line_name": name, "colour": colour,
+										**{f"stop_{i}": stop for i, stop in enumerate(stops, 1)}})
+			for kind, place in city.PLACES if not s.get("places") else ():
+				s.append("places", {"active": 1, "kind": kind, "place": place})
+			for moment, words in city.WORDS if not s.get("driver_words") else ():
+				s.append("driver_words", {"active": 1, "moment": moment, "words": words})
+			s.city_ready = changed = 1
+		there = {r.thing for r in s.get("price_list") or []}
+		prices, daily, _wrong = rules.read_prices(s.prices or PRICES)          # the prices of the old text field stay
+		first, first_daily, _wrong = rules.read_prices(PRICES)
+		parts = rules.parts(PRICES)
+		for thing, price in {**first, **prices}.items():
+			if thing not in there:
+				s.append("price_list", {"part": parts.get(thing, "Other"), "title": NAMES.get(thing, thing), "thing": thing, "price": price,
+										"daily": daily.get(thing, 0) if thing in prices else first_daily.get(thing, 0)})
+				changed = 1
+		there = {r.mission for r in s.get("missions") or []}
+		for kind, mission, title, xp in MISSIONS:
+			if mission not in there:
+				s.append("missions", {"active": 1, "kind": kind, "title": title, "mission": mission, "xp": xp})
+				changed = 1
+		if changed:
+			s.save(ignore_permissions=True)
+			frappe.db.commit()
+	except Exception:
+		frappe.db.rollback()
+		errors.log_error(title="Gate: filling the city tables failed", message=frappe.get_traceback())
+
+
+def _stops(row) -> list:
+	return city.line_stops(row.kind, [row.get(f"stop_{i}") for i in range(1, city.MOST_STOPS + 1)])[0]
+
+
+def _city(s) -> dict:
+	"""Empty until seed_city() has run, so that the game uses its own plan and nothing is free by mistake."""
+	if not cint(s.get("city_ready")):
+		return {}
+	lines = []
+	for row in s.get("city_lines") or []:
+		stops = _stops(row)
+		if cint(row.active) and len(stops) > 1:
+			lines.append({"kind": row.kind.lower(), "name": row.line_name, "colour": row.colour or "#191709", "stops": stops})
+	words = {}
+	for row in s.get("driver_words") or []:
+		if cint(row.active) and row.words:
+			words.setdefault(row.moment, []).append(row.words)
+	return {
+		"prices": {k: max(0, cint(s.get(k))) for k in city.RIDES},
+		"horse_minutes": city.within(s.get("horse_minutes"), 1, 60),
+		"gift_xp": max(0, cint(s.get("gift_xp"))),
+		"vehicles_near": city.within(s.get("vehicles_near"), 2, 12),
+		"tram_seconds": city.within(s.get("tram_seconds"), 20, 600),
+		"life": {k: cint(s.get(k)) for k in city.LIFE},
+		"lines": lines,
+		"places": [{"kind": r.kind, "place": r.place} for r in s.get("places") or [] if cint(r.active)],
+		"words": words,
+	}
+
+
 def settings() -> dict:
 	s = frappe.get_cached_doc(SETTINGS)
-	prices, daily, _wrong = rules.read_prices(s.prices or PRICES)
+	rows = s.get("price_list") or []
+	if rows:
+		prices = {r.thing: max(0, cint(r.price)) for r in rows}
+		daily = {r.thing: cint(r.daily) for r in rows if cint(r.daily) > 0}
+	else:
+		prices, daily, _wrong = rules.read_prices(s.prices or PRICES)
 	out = {k: cint(s.get(k)) for k in _NUMBERS}
-	return {**out, "prices": prices, "daily": daily}
+	missions = {r.mission: max(0, cint(r.xp)) for r in s.get("missions") or []}
+	closed = [r.mission for r in s.get("missions") or [] if not cint(r.active)]
+	return {**out, "prices": prices, "daily": daily, "missions": missions, "missions_closed": closed, "city": _city(s)}
 
 
 def start(version: str = "") -> dict:
@@ -150,7 +228,8 @@ def balance(user: str) -> dict:
 
 def buy(user: str, thing: str, ref: str) -> dict:
 	cfg = settings()
-	price = cfg["prices"].get(thing)
+	ride = thing in city.RIDES
+	price = (cfg["city"].get("prices", {}) if ride else cfg["prices"]).get(thing)
 	if price is None or not rules.good_ref(ref):
 		frappe.throw(_("This can't be bought."), frappe.ValidationError)
 	progress._lock_user(user)
@@ -159,14 +238,14 @@ def buy(user: str, thing: str, ref: str) -> dict:
 		p = progress.get_profile(user, lock=True)
 		if cint(p.total_xp) - cint(p.spent_xp) < price:
 			return {"ok": 0, "missing": price - (cint(p.total_xp) - cint(p.spent_xp)), **balance(user)}
-		_spend(user, "gate_buy", NAMES.get(thing, thing), f"gate_buy:{ref}", thing, price)
+		_spend(user, "gate_ride" if ride else "gate_buy", city.RIDES[thing] if ride else NAMES.get(thing, thing), f"gate_buy:{ref}", thing, price)
 	return {"ok": 1, **balance(user)}
 
 
 def give_back(user: str, ref: str) -> dict:
 	"""Takes a thing away and gives back what it cost when he bought it, even if the price is another one today."""
 	progress._lock_user(user)
-	row = frappe.db.get_value(LEDGER, {"user": user, "dedupe_key": f"gate_buy:{ref}"}, ["spent", "session", "title"], as_dict=True) if rules.good_ref(ref) else None
+	row = frappe.db.get_value(LEDGER, {"user": user, "source": "gate_buy", "dedupe_key": f"gate_buy:{ref}"}, ["spent", "session", "title"], as_dict=True) if rules.good_ref(ref) else None
 	if not row:
 		return {"ok": 0, **balance(user)}
 	_spend(user, "gate_back", f"{row.title}: given back", f"gate_back:{ref}", row.session, -cint(row.spent))

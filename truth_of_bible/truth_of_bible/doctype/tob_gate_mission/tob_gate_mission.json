@@ -1,0 +1,63 @@
+{
+ "doctype": "DocType",
+ "name": "TOB Gate Mission",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 1,
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "description": "One mission of the city in Gate.",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "field_order": [
+  "active",
+  "kind",
+  "title",
+  "xp",
+  "mission"
+ ],
+ "fields": [
+  {
+   "fieldname": "active",
+   "fieldtype": "Check",
+   "label": "Open",
+   "in_list_view": 1,
+   "columns": 1,
+   "default": "1"
+  },
+  {
+   "fieldname": "kind",
+   "fieldtype": "Data",
+   "label": "Kind",
+   "in_list_view": 1,
+   "columns": 2,
+   "read_only": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Mission",
+   "in_list_view": 1,
+   "columns": 5,
+   "read_only": 1
+  },
+  {
+   "fieldname": "xp",
+   "fieldtype": "Int",
+   "label": "XP",
+   "in_list_view": 1,
+   "columns": 2,
+   "non_negative": 1
+  },
+  {
+   "fieldname": "mission",
+   "fieldtype": "Data",
+   "label": "Name in the Game",
+   "read_only": 1,
+   "hidden": 1
+  }
+ ],
+ "permissions": [],
+ "links": [],
+ "modified": "2027-01-02 17:00:00.000000"
+}

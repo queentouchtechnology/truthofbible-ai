@@ -1,0 +1,64 @@
+{
+ "doctype": "DocType",
+ "name": "TOB Gate Price",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 1,
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "description": "What one thing costs in Gate.",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "field_order": [
+  "part",
+  "title",
+  "price",
+  "daily",
+  "thing"
+ ],
+ "fields": [
+  {
+   "fieldname": "part",
+   "fieldtype": "Data",
+   "label": "Part",
+   "in_list_view": 1,
+   "columns": 2,
+   "read_only": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Thing",
+   "in_list_view": 1,
+   "columns": 4,
+   "read_only": 1
+  },
+  {
+   "fieldname": "price",
+   "fieldtype": "Int",
+   "label": "Price (XP)",
+   "in_list_view": 1,
+   "columns": 2,
+   "non_negative": 1
+  },
+  {
+   "fieldname": "daily",
+   "fieldtype": "Int",
+   "label": "Brings Every Day (XP)",
+   "in_list_view": 1,
+   "columns": 2,
+   "non_negative": 1,
+   "description": "Only for shops and houses."
+  },
+  {
+   "fieldname": "thing",
+   "fieldtype": "Data",
+   "label": "Name in the Game",
+   "read_only": 1,
+   "hidden": 1
+  }
+ ],
+ "permissions": [],
+ "links": [],
+ "modified": "2027-01-02 17:00:00.000000"
+}

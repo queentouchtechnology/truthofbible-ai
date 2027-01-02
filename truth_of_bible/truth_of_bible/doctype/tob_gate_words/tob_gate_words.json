@@ -1,0 +1,47 @@
+{
+ "doctype": "DocType",
+ "name": "TOB Gate Words",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 1,
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "description": "What the drivers in Gate say.",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "field_order": [
+  "active",
+  "moment",
+  "words"
+ ],
+ "fields": [
+  {
+   "fieldname": "active",
+   "fieldtype": "Check",
+   "label": "Used",
+   "in_list_view": 1,
+   "columns": 1,
+   "default": "1"
+  },
+  {
+   "fieldname": "moment",
+   "fieldtype": "Select",
+   "label": "When",
+   "in_list_view": 1,
+   "columns": 3,
+   "options": "Hello\nPrice\nOn the way\nArrived\nYour stop\nNot enough XP\nSchool mission\nFree lift\nNo lift\nHorse owner",
+   "reqd": 1
+  },
+  {
+   "fieldname": "words",
+   "fieldtype": "Data",
+   "label": "What the Driver Says",
+   "in_list_view": 1,
+   "columns": 6,
+   "reqd": 1
+  }
+ ],
+ "permissions": [],
+ "links": [],
+ "modified": "2027-01-02 17:00:00.000000"
+}

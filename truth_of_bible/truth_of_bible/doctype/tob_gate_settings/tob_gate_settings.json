@@ -11,8 +11,9 @@
  "sort_field": "modified",
  "sort_order": "DESC",
  "engine": "InnoDB",
- "description": "Gate, the Bible game: version, maintenance, XP and prices.",
+ "description": "Gate, the Bible game: version, maintenance, XP, prices and the city.",
  "field_order": [
+  "tab_game",
   "section_open",
   "accounts",
   "store_url",
@@ -23,6 +24,7 @@
   "section_closed",
   "maintenance",
   "maintenance_message",
+  "tab_xp",
   "section_xp",
   "story_xp",
   "review_xp",
@@ -32,10 +34,55 @@
   "task_most",
   "play_day",
   "day_most",
+  "tab_missions",
+  "missions",
+  "tab_prices",
   "section_prices",
-  "prices"
+  "price_list",
+  "prices",
+  "tab_rides",
+  "section_city_prices",
+  "taxi_near",
+  "taxi_middle",
+  "taxi_far",
+  "car_rent",
+  "column_break_city_1",
+  "bus_fare",
+  "tram_fare",
+  "stop_more",
+  "horse_ride",
+  "horse_minutes",
+  "column_break_city_2",
+  "gift_cost",
+  "gift_xp",
+  "section_places",
+  "places",
+  "section_words",
+  "driver_words",
+  "tab_lines",
+  "section_city_lines",
+  "city_lines",
+  "tab_streets",
+  "section_city_life",
+  "vehicles_near",
+  "tram_seconds",
+  "column_break_city_3",
+  "lifts",
+  "people_wait",
+  "drivers_react",
+  "make_way",
+  "column_break_city_4",
+  "truck_jobs",
+  "day_night",
+  "bus_help",
+  "city_ready"
  ],
  "fields": [
+  {
+   "fieldname": "tab_game",
+   "fieldtype": "Tab Break",
+   "label": "Game"
+  },
   {
    "fieldname": "section_open",
    "fieldtype": "Section Break",
@@ -93,6 +140,11 @@
    "default": "Gate is being improved. Please come back soon."
   },
   {
+   "fieldname": "tab_xp",
+   "fieldtype": "Tab Break",
+   "label": "XP"
+  },
+  {
    "fieldname": "section_xp",
    "fieldtype": "Section Break",
    "label": "XP"
@@ -129,7 +181,7 @@
   {
    "fieldname": "task_most",
    "fieldtype": "Int",
-   "label": "Most XP for One City Mission",
+   "label": "Most XP for a Mission Not in the List",
    "default": "300"
   },
   {
@@ -147,15 +199,264 @@
    "description": "XP above it waits and is paid the next day. 0 = no limit."
   },
   {
+   "fieldname": "tab_missions",
+   "fieldtype": "Tab Break",
+   "label": "Missions"
+  },
+  {
+   "fieldname": "missions",
+   "fieldtype": "Table",
+   "label": "Missions",
+   "options": "TOB Gate Mission",
+   "description": "Change only the XP, or switch a mission off. New missions of the game appear here by themselves."
+  },
+  {
+   "fieldname": "tab_prices",
+   "fieldtype": "Tab Break",
+   "label": "Shop Prices"
+  },
+  {
    "fieldname": "section_prices",
    "fieldtype": "Section Break",
-   "label": "Prices"
+   "label": "Shop"
+  },
+  {
+   "fieldname": "price_list",
+   "fieldtype": "Table",
+   "label": "Shop Prices",
+   "options": "TOB Gate Price",
+   "description": "Change only the numbers."
   },
   {
    "fieldname": "prices",
    "fieldtype": "Code",
-   "label": "Prices",
-   "description": "One per line: name = price. For shops and houses: name = price, XP it brings every day. Keep the names; change only the numbers."
+   "label": "Prices (old text)",
+   "description": "Not used any more. The table above has the prices.",
+   "hidden": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "tab_rides",
+   "fieldtype": "Tab Break",
+   "label": "Rides"
+  },
+  {
+   "fieldname": "section_city_prices",
+   "fieldtype": "Section Break",
+   "label": "What Rides Cost (XP)",
+   "description": "0 = free. The game shows the price before the player pays."
+  },
+  {
+   "fieldname": "taxi_near",
+   "fieldtype": "Int",
+   "label": "Taxi up to 500 m",
+   "default": "5",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "taxi_middle",
+   "fieldtype": "Int",
+   "label": "Taxi up to 1 km",
+   "default": "10",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "taxi_far",
+   "fieldtype": "Int",
+   "label": "Taxi Farther",
+   "default": "20",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "car_rent",
+   "fieldtype": "Int",
+   "label": "Rent a Car in the Street",
+   "default": "15",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "column_break_city_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "bus_fare",
+   "fieldtype": "Int",
+   "label": "Bus to the Chosen Stop",
+   "default": "3",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "tram_fare",
+   "fieldtype": "Int",
+   "label": "Tram to the Chosen Stop",
+   "default": "3",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "stop_more",
+   "fieldtype": "Int",
+   "label": "Every Stop Too Far",
+   "default": "2",
+   "non_negative": 1,
+   "description": "For a player who stays in the bus or tram after his stop."
+  },
+  {
+   "fieldname": "horse_ride",
+   "fieldtype": "Int",
+   "label": "Horse Ride",
+   "default": "10",
+   "non_negative": 1,
+   "description": "Goes to the owner of the horse."
+  },
+  {
+   "fieldname": "horse_minutes",
+   "fieldtype": "Int",
+   "label": "Minutes of a Horse Ride",
+   "default": "5",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "column_break_city_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "gift_cost",
+   "fieldtype": "Int",
+   "label": "Food or Medicine for Somebody",
+   "default": "5",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "gift_xp",
+   "fieldtype": "Int",
+   "label": "XP Back for This Help",
+   "default": "15",
+   "non_negative": 1,
+   "description": "Counts as a small game: see Most XP a Day from Small Games."
+  },
+  {
+   "fieldname": "section_places",
+   "fieldtype": "Section Break",
+   "label": "Taxi Stands and Horses"
+  },
+  {
+   "fieldname": "places",
+   "fieldtype": "Table",
+   "label": "Places",
+   "options": "TOB Gate Place",
+   "description": "Choose what stands where."
+  },
+  {
+   "fieldname": "section_words",
+   "fieldtype": "Section Break",
+   "label": "What the Drivers Say"
+  },
+  {
+   "fieldname": "driver_words",
+   "fieldtype": "Table",
+   "label": "Sentences",
+   "options": "TOB Gate Words",
+   "description": "The game takes one of the used sentences of each moment. {place} becomes the place, {xp} the price."
+  },
+  {
+   "fieldname": "tab_lines",
+   "fieldtype": "Tab Break",
+   "label": "Bus and Tram"
+  },
+  {
+   "fieldname": "section_city_lines",
+   "fieldtype": "Section Break",
+   "label": "Bus and Tram"
+  },
+  {
+   "fieldname": "city_lines",
+   "fieldtype": "Table",
+   "label": "Lines",
+   "options": "TOB Gate Line",
+   "description": "Click the pencil of a line to choose its stops from lists. Drag a line to move it."
+  },
+  {
+   "fieldname": "tab_streets",
+   "fieldtype": "Tab Break",
+   "label": "Streets"
+  },
+  {
+   "fieldname": "section_city_life",
+   "fieldtype": "Section Break",
+   "label": "Life in the Streets"
+  },
+  {
+   "fieldname": "vehicles_near",
+   "fieldtype": "Int",
+   "label": "Vehicles Driving near the Player",
+   "default": "5",
+   "non_negative": 1,
+   "description": "2 to 12. More makes slow phones slower."
+  },
+  {
+   "fieldname": "tram_seconds",
+   "fieldtype": "Int",
+   "label": "Seconds between Two Trams",
+   "default": "30",
+   "non_negative": 1,
+   "description": "At least 20."
+  },
+  {
+   "fieldname": "column_break_city_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "lifts",
+   "fieldtype": "Check",
+   "label": "Some Private Cars Give a Lift",
+   "default": "1"
+  },
+  {
+   "fieldname": "people_wait",
+   "fieldtype": "Check",
+   "label": "People Wait at the Bus Stops",
+   "default": "1"
+  },
+  {
+   "fieldname": "drivers_react",
+   "fieldtype": "Check",
+   "label": "Drivers Honk and Call",
+   "default": "1"
+  },
+  {
+   "fieldname": "make_way",
+   "fieldtype": "Check",
+   "label": "Everybody Makes Way for the Ambulance",
+   "default": "1"
+  },
+  {
+   "fieldname": "column_break_city_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "truck_jobs",
+   "fieldtype": "Check",
+   "label": "Trucks Bring Goods",
+   "default": "1"
+  },
+  {
+   "fieldname": "day_night",
+   "fieldtype": "Check",
+   "label": "Few Vehicles at Night",
+   "default": "1"
+  },
+  {
+   "fieldname": "bus_help",
+   "fieldtype": "Check",
+   "label": "Help on the Bus Gives XP",
+   "default": "1"
+  },
+  {
+   "fieldname": "city_ready",
+   "fieldtype": "Check",
+   "label": "City Filled",
+   "hidden": 1,
+   "read_only": 1
   }
  ],
  "permissions": [
@@ -167,5 +468,5 @@
   }
  ],
  "links": [],
- "modified": "2027-01-01 08:00:00.000000"
+ "modified": "2027-01-02 17:00:00.000000"
 }

@@ -35,6 +35,17 @@ def read_prices(text: str) -> tuple[dict, dict, list]:
 	return prices, daily, wrong
 
 
+def parts(text: str) -> dict:
+	"""{thing: heading it stands under} of a price text."""
+	out, part = {}, ""
+	for line in (text or "").splitlines():
+		if line.startswith("#"):
+			part = line.strip("# ")
+		elif "=" in line:
+			out[line.split("=")[0].strip()] = part
+	return out
+
+
 def good_ref(ref) -> bool:
 	return isinstance(ref, str) and bool(_REF.match(ref))
 
@@ -57,7 +68,10 @@ def worth(item: dict, cfg: dict, play_today: int) -> int:
 	"""XP for one earned thing. The phone's number counts only up to what its kind may give."""
 	kind, rest = item["key"].split(":", 1)
 	if kind == "task":
-		return cfg["story_xp"] if rest.startswith("event_") else min(item["xp"], cfg["task_most"])
+		if rest.startswith("event_"):
+			return cfg["story_xp"]
+		known = cfg.get("missions", {}).get(rest.removeprefix("city_")) if rest.startswith("city_") else None
+		return known if known is not None else min(item["xp"], cfg["task_most"])
 	if kind == "review":
 		return cfg["review_xp"]
 	if kind == "fun":

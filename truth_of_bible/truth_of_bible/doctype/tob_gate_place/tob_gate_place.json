@@ -1,0 +1,49 @@
+{
+ "doctype": "DocType",
+ "name": "TOB Gate Place",
+ "module": "Truth Of Bible",
+ "custom": 0,
+ "istable": 1,
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "description": "Where taxis stand and horses wait in Gate.",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "field_order": [
+  "active",
+  "kind",
+  "place"
+ ],
+ "fields": [
+  {
+   "fieldname": "active",
+   "fieldtype": "Check",
+   "label": "Open",
+   "in_list_view": 1,
+   "columns": 1,
+   "default": "1"
+  },
+  {
+   "fieldname": "kind",
+   "fieldtype": "Select",
+   "label": "What",
+   "in_list_view": 1,
+   "columns": 4,
+   "options": "Taxi stand\nHorses with owner",
+   "default": "Taxi stand",
+   "reqd": 1
+  },
+  {
+   "fieldname": "place",
+   "fieldtype": "Select",
+   "label": "Where",
+   "in_list_view": 1,
+   "columns": 4,
+   "options": "\nAirfield\nAnimal park\nArmy base\nBeach\nCity park\nDamascus Gate\nDormition Abbey\nFire station\nFuel station\nGethsemane\nHospital\nJaffa Gate\nMarket\nMount of Olives\nMuseum\nParliament\nSchool\nStadium\nSynagogue\nThird Temple\nTrain station\nUniversity\nWindmill\nWorkshops",
+   "reqd": 1
+  }
+ ],
+ "permissions": [],
+ "links": [],
+ "modified": "2027-01-02 17:00:00.000000"
+}
