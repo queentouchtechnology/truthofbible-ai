@@ -18,11 +18,11 @@ from frappe.utils import cint, nowdate
 
 from truth_of_bible import errors
 from truth_of_bible.games.arcade import progress
-from truth_of_bible.gate import city, rules
+from truth_of_bible.gate import city, missions, rules
 from truth_of_bible.gate.defaults import NAMES, PRICES
-from truth_of_bible.gate.missions import MISSIONS
 
 SETTINGS = "TOB Gate Settings"
+MISSION = "TOB XP Mission"
 LEDGER = "TOB Game XP Ledger"
 MAX_SAVE = 400_000
 MAX_EARNED = 200
@@ -72,17 +72,40 @@ def seed_city() -> None:
 				s.append("price_list", {"part": parts.get(thing, "Other"), "title": NAMES.get(thing, thing), "thing": thing, "price": price,
 										"daily": daily.get(thing, 0) if thing in prices else first_daily.get(thing, 0)})
 				changed = 1
-		there = {r.mission for r in s.get("missions") or []}
-		for kind, mission, title, xp in MISSIONS:
-			if mission not in there:
-				s.append("missions", {"active": 1, "kind": kind, "title": title, "mission": mission, "xp": xp})
-				changed = 1
 		if changed:
 			s.save(ignore_permissions=True)
 			frappe.db.commit()
 	except Exception:
 		frappe.db.rollback()
 		errors.log_error(title="Gate: filling the city tables failed", message=frappe.get_traceback())
+
+
+def seed_missions() -> None:
+	"""after_migrate: every mission and Bible event of the game is a row of TOB XP Mission. Adds only what is not there, with
+	the XP that the owner had set in the old table of TOB Gate Settings. The daily missions of the app stay as they are."""
+	try:
+		there = set(frappe.get_all(MISSION, filters={"activity": ["like", "gate:%"]}, pluck="activity", limit_page_length=0))
+		old = {}
+		if frappe.db.table_exists("TOB Gate Mission"):
+			old = {r.mission: r for r in frappe.get_all("TOB Gate Mission", filters={"parent": SETTINGS}, fields=["mission", "xp", "active"], limit_page_length=0)}
+		for i, (kind, name, title, xp, verse) in enumerate(missions.rows(), 1):
+			if "gate:" + name in there:
+				continue
+			was = old.get(name)
+			frappe.get_doc({
+				"doctype": MISSION, "kind": kind, "title": title, "activity": "gate:" + name, "verse": verse, "sort_order": 1000 + i,
+				"xp": max(0, cint(was.xp)) if was else xp, "enabled": cint(was.active) if was else 1,
+			}).insert(ignore_permissions=True)
+		frappe.db.commit()
+	except Exception:
+		frappe.db.rollback()
+		errors.log_error(title="Gate: filling the missions failed", message=frappe.get_traceback())
+
+
+def _missions() -> dict:
+	"""XP, verse and "closed" of every mission, by its name in the game."""
+	rows = frappe.get_all(MISSION, filters={"activity": ["like", "gate:%"]}, fields=["activity", "xp", "verse", "enabled"], limit_page_length=0)
+	return rules.missions(rows)
 
 
 def _stops(row) -> list:
@@ -124,9 +147,7 @@ def settings() -> dict:
 	else:
 		prices, daily, _wrong = rules.read_prices(s.prices or PRICES)
 	out = {k: cint(s.get(k)) for k in _NUMBERS}
-	missions = {r.mission: max(0, cint(r.xp)) for r in s.get("missions") or []}
-	closed = [r.mission for r in s.get("missions") or [] if not cint(r.active)]
-	return {**out, "prices": prices, "daily": daily, "missions": missions, "missions_closed": closed, "city": _city(s)}
+	return {**out, "prices": prices, "daily": daily, **_missions(), "city": _city(s)}
 
 
 def start(version: str = "") -> dict:

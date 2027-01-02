@@ -8,7 +8,6 @@ import unittest
 from truth_of_bible.gate import city
 from truth_of_bible.gate import rules as R
 from truth_of_bible.gate.defaults import NAMES, PRICES
-from truth_of_bible.gate.missions import MISSIONS
 
 DOCTYPES = pathlib.Path(__file__).parents[1] / "truth_of_bible" / "doctype"
 
@@ -69,17 +68,6 @@ class Tables(unittest.TestCase):
 	def test_every_price_has_a_part(self):
 		self.assertEqual(set(R.parts(PRICES)), set(NAMES))
 		self.assertEqual(R.parts(PRICES)["villa"], "Home")
-
-
-class Missions(unittest.TestCase):
-	def test_names_are_there_once(self):
-		self.assertEqual(len({m[1] for m in MISSIONS}), len(MISSIONS))
-
-	def test_the_table_says_what_a_mission_is_worth(self):
-		cfg = {"task_most": 300, "missions": {"ambulance": 175}}
-		worth = lambda key, xp: R.worth(R.clean_earned({"key": key, "xp": xp}), cfg, 0)
-		self.assertEqual(worth("task:city_ambulance", 9999), 175)
-		self.assertEqual(worth("task:city_new_one", 9999), 300)
 
 
 if __name__ == "__main__":

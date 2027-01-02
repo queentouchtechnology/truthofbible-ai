@@ -155,6 +155,7 @@ after_migrate = [
 	# Gate, the Bible game: fills an empty TOB Gate Settings once.
 	"truth_of_bible.gate.engine.seed",
 	"truth_of_bible.gate.engine.seed_city",
+	"truth_of_bible.gate.engine.seed_missions",
 ]
 
 # Bible Battle's only background-job-shaped mechanism: a cron backstop for

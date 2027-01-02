@@ -11,17 +11,30 @@
  "sort_field": "modified",
  "sort_order": "DESC",
  "engine": "InnoDB",
- "description": "Daily missions. Each day every user gets a few of the enabled missions (TOB XP Settings → Missions per Day).",
+ "description": "Daily missions of the app, and all missions of Gate, the Bible game. Each day every user gets a few of the enabled daily missions (TOB XP Settings → Missions per Day). The missions of Gate are never among them.",
  "field_order": [
+  "kind",
   "title",
   "activity",
   "opens",
   "column_break_1",
   "target",
+  "xp",
+  "verse",
   "enabled",
   "sort_order"
  ],
  "fields": [
+  {
+   "fieldname": "kind",
+   "fieldtype": "Select",
+   "label": "Kind",
+   "options": "Daily mission\nGate: Bible event\nGate: City\nGate: Lesson\nGate: Help",
+   "default": "Daily mission",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
   {
    "fieldname": "title",
    "fieldtype": "Data",
@@ -34,8 +47,8 @@
    "fieldtype": "Data",
    "label": "Counts",
    "reqd": 1,
-   "in_list_view": 1,
-   "description": "An activity code from TOB XP Rule (e.g. read_chapter), or category:<Category> (e.g. category:Games) to count any activity of that category."
+   "description": "An activity code from TOB XP Rule (e.g. read_chapter), or category:<Category> (e.g. category:Games) to count any activity of that category. gate:<name> is a mission of Gate, the Bible game; the game fills it in.",
+   "read_only_depends_on": "eval:(doc.activity||'').startsWith('gate:')"
   },
   {
    "fieldname": "opens",
@@ -43,7 +56,8 @@
    "label": "Opens in app",
    "options": "Auto\nBible\nReading plans\nDevotional\nMemory verses\nGames\nQuiz\nAI Explore\nPray\nListen\nShare\nBible School\nCheck-in",
    "default": "Auto",
-   "description": "The screen the app opens when the member taps this mission. Auto picks it from Counts (read_chapter → Bible, category:Games → Games, ...)."
+   "description": "The screen the app opens when the member taps this mission. Auto picks it from Counts (read_chapter → Bible, category:Games → Games, ...).",
+   "depends_on": "eval:!(doc.activity||'').startsWith('gate:')"
   },
   {
    "fieldname": "column_break_1",
@@ -55,7 +69,23 @@
    "fieldtype": "Int",
    "label": "Target",
    "default": "1",
-   "in_list_view": 1
+   "depends_on": "eval:!(doc.activity||'').startsWith('gate:')"
+  },
+  {
+   "fieldname": "xp",
+   "fieldtype": "Int",
+   "label": "XP",
+   "non_negative": 1,
+   "in_list_view": 1,
+   "depends_on": "eval:(doc.activity||'').startsWith('gate:')",
+   "description": "What the player gets for it in Gate. Daily missions of the app take their XP from TOB XP Settings."
+  },
+  {
+   "fieldname": "verse",
+   "fieldtype": "Data",
+   "label": "Bible Verse at the End",
+   "depends_on": "eval:(doc.activity||'').startsWith('gate:')",
+   "description": "For example Matthew 25:35 or Luke 5:4-6. The player reads it in his own Bible language. Empty = the verse of the game."
   },
   {
    "fieldname": "enabled",
@@ -87,5 +117,5 @@
  "naming_rule": "Random",
  "title_field": "title",
  "show_title_field_in_link": 1,
- "modified": "2026-12-22 18:00:00.000000"
+ "modified": "2027-01-02 22:00:00.000000"
 }

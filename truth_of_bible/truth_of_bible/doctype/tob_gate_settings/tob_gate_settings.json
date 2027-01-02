@@ -35,7 +35,7 @@
   "play_day",
   "day_most",
   "tab_missions",
-  "missions",
+  "missions_place",
   "tab_prices",
   "section_prices",
   "price_list",
@@ -152,8 +152,9 @@
   {
    "fieldname": "story_xp",
    "fieldtype": "Int",
-   "label": "Bible Story Done",
-   "default": "100"
+   "label": "Bible Story not in the List",
+   "default": "100",
+   "description": "The XP of every Bible story is in TOB XP Mission (see the tab Missions). This number is only for a new story that is not there yet."
   },
   {
    "fieldname": "review_xp",
@@ -204,11 +205,10 @@
    "label": "Missions"
   },
   {
-   "fieldname": "missions",
-   "fieldtype": "Table",
+   "fieldname": "missions_place",
+   "fieldtype": "HTML",
    "label": "Missions",
-   "options": "TOB Gate Mission",
-   "description": "Change only the XP, or switch a mission off. New missions of the game appear here by themselves."
+   "options": "<p>The XP of every mission and Bible event of Gate is in the list <b>TOB XP Mission</b>. Change the XP or the verse there, or untick Enabled to close a mission.</p><p><a class=\"btn btn-default btn-sm\" href=\"/app/tob-xp-mission?kind=Gate%3A+Bible+event\">Bible events</a> <a class=\"btn btn-default btn-sm\" href=\"/app/tob-xp-mission?kind=Gate%3A+City\">City missions</a> <a class=\"btn btn-default btn-sm\" href=\"/app/tob-xp-mission?kind=Gate%3A+Lesson\">Lesson missions</a> <a class=\"btn btn-default btn-sm\" href=\"/app/tob-xp-mission?kind=Gate%3A+Help\">Help</a></p>"
   },
   {
    "fieldname": "tab_prices",
@@ -468,5 +468,5 @@
   }
  ],
  "links": [],
- "modified": "2027-01-02 17:00:00.000000"
+ "modified": "2027-01-02 22:00:00.000000"
 }

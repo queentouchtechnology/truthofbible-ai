@@ -104,7 +104,7 @@ def seed() -> None:
 				"doctype": "TOB XP Badge", "code": b["code"], "title": b["en"], "description": b["desc_en"],
 				"icon": b["icon"], "group": BADGE_GROUPS.get(b["code"], "Other"), "enabled": 1, "sort_order": i,
 			}).insert(ignore_permissions=True)
-		if not frappe.db.count("TOB XP Mission"):
+		if not frappe.db.count("TOB XP Mission", DAILY):
 			for i, (title, counts, target) in enumerate(DEFAULT_MISSIONS):
 				frappe.get_doc({
 					"doctype": "TOB XP Mission", "title": title, "activity": counts, "target": target,
@@ -362,10 +362,13 @@ def streak(user: str) -> int:
 
 # --- missions ----------------------------------------------------------------
 
+#: The same list holds the missions of Gate, the Bible game (Counts = "gate:..."). They are never a daily mission of the app.
+DAILY = {"activity": ["not like", "gate:%"]}
+
 
 def _todays_missions(user: str) -> list:
 	enabled = frappe.get_all(
-		"TOB XP Mission", filters={"enabled": 1}, fields=["name", "title", "activity", "target", "opens"], order_by="sort_order asc, creation asc"
+		"TOB XP Mission", filters={"enabled": 1, **DAILY}, fields=["name", "title", "activity", "target", "opens"], order_by="sort_order asc, creation asc"
 	)
 	if not enabled:
 		return []

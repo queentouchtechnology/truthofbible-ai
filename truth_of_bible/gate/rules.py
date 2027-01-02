@@ -13,6 +13,15 @@ _KEY = re.compile(r"^(task|review|fun|play|before):[A-Za-z0-9_\-:. ']{1,90}$")
 _REF = re.compile(r"^[A-Za-z0-9_\-]{1,60}$")
 _LINE = re.compile(r"^([a-z][a-z0-9_]{0,40})\s*=\s*(\d{1,7})(?:\s*,\s*(\d{1,6}))?$")
 
+_VERSE = re.compile(r"^([1-3]? ?[A-Za-z]+(?: [A-Za-z]+)*) \d{1,3}:(\d{1,3})(?:-(\d{1,3}))?$")
+#: the names of the books that the game knows (bible_text.gd)
+BOOKS = frozenset(b.strip() for b in """genesis, exodus, leviticus, numbers, deuteronomy, joshua, judges, ruth, 1 samuel, 2 samuel, 1 kings, 2 kings,
+	1 chronicles, 2 chronicles, ezra, nehemiah, esther, job, psalm, psalms, proverbs, ecclesiastes, song of songs, isaiah, jeremiah,
+	lamentations, ezekiel, daniel, hosea, joel, amos, obadiah, jonah, micah, nahum, habakkuk, zephaniah, haggai, zechariah, malachi,
+	matthew, mark, luke, john, acts, romans, 1 corinthians, 2 corinthians, galatians, ephesians, philippians, colossians,
+	1 thessalonians, 2 thessalonians, 1 timothy, 2 timothy, titus, philemon, hebrews, james, 1 peter, 2 peter, 1 john, 2 john,
+	3 john, jude, revelation""".split(","))
+
 #: XP from before the player had an account, paid once.
 BEFORE_MOST = 1500
 
@@ -46,6 +55,12 @@ def parts(text: str) -> dict:
 	return out
 
 
+def good_verse(text) -> bool:
+	"""One place of the Bible with its English name, as the game can read it: Matthew 25:35, 1 John 3:18, Luke 5:4-6."""
+	m = _VERSE.match(text) if isinstance(text, str) else None
+	return bool(m) and m[1].lower() in BOOKS and (not m[3] or int(m[2]) < int(m[3]))
+
+
 def good_ref(ref) -> bool:
 	return isinstance(ref, str) and bool(_REF.match(ref))
 
@@ -64,13 +79,35 @@ def clean_earned(raw) -> dict | None:
 	return {"key": key, "xp": max(0, xp), "title": str(raw.get("title") or "").strip()[:120]}
 
 
+def _mission_name(task: str) -> str:
+	"""The row of a task: "city_taxi" -> taxi, "patient_3" -> patient, "room_sad_girl" -> room, everything else -> no row."""
+	if task.startswith("city_"):
+		return task.removeprefix("city_")
+	head = task.split("_", 1)[0]
+	return head if "_" in task and head in ("patient", "room") else ""
+
+
+def missions(rows) -> dict:
+	"""What the phone gets from the rows of Gate in TOB XP Mission."""
+	out = {"missions": {}, "missions_closed": [], "mission_verses": {}}
+	for r in rows:
+		name = r["activity"].removeprefix("gate:")
+		out["missions"][name] = max(0, int(r["xp"] or 0))
+		if not int(r["enabled"] or 0):
+			out["missions_closed"].append(name)
+		if r["verse"]:
+			out["mission_verses"][name] = r["verse"]
+	return out
+
+
 def worth(item: dict, cfg: dict, play_today: int) -> int:
 	"""XP for one earned thing. The phone's number counts only up to what its kind may give."""
 	kind, rest = item["key"].split(":", 1)
 	if kind == "task":
+		missions = cfg.get("missions", {})
 		if rest.startswith("event_"):
-			return cfg["story_xp"]
-		known = cfg.get("missions", {}).get(rest.removeprefix("city_")) if rest.startswith("city_") else None
+			return missions.get(rest, cfg["story_xp"])
+		known = missions.get(_mission_name(rest))
 		return known if known is not None else min(item["xp"], cfg["task_most"])
 	if kind == "review":
 		return cfg["review_xp"]
