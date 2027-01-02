@@ -7,6 +7,7 @@
  "issingle": 0,
  "quick_entry": 0,
  "track_changes": 0,
+ "title_field": "title",
  "autoname": "hash",
  "naming_rule": "Random",
  "sort_field": "modified",
@@ -46,6 +47,7 @@
    "fieldname": "spent",
    "fieldtype": "Int",
    "label": "XP Spent",
+   "in_list_view": 1,
    "default": "0",
    "description": "Spent in Gate, the Bible game. Minus = given back, or brought in by the player's own shops."
   },
@@ -100,5 +102,5 @@
   }
  ],
  "links": [],
- "modified": "2027-01-01 08:00:00.000000"
+ "modified": "2027-01-02 21:00:00.000000"
 }
